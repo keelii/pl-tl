@@ -95,7 +95,7 @@
     },
     {
       "version": "1.24",
-      "date": "2025-02-25",
+      "date": "2025-02-11",
       "summary": "泛型别名与 Swiss Tables，运行时换芯。",
       "features": [
         { "name": "泛型类型别名 (Generic Type Aliases)", "description": "别名可以指向泛型类型并保留部分参数，大型泛型库的重构与迁移灵活性补齐。" },

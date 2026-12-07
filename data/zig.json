@@ -39,7 +39,7 @@
     },
     {
       "version": "0.9",
-      "date": "2021-11",
+      "date": "2021-12",
       "summary": "编译器自身改用 zig build 构建，自研编译器进入冲刺阶段。",
       "features": [
         { "name": "构建系统吃自家狗粮 (Bootstrapping the Build)", "description": "编译器仓库放弃 Makefile，全面改用 zig build 驱动自身构建，构建系统进入实战检验期。" },
@@ -48,7 +48,7 @@
     },
     {
       "version": "0.10",
-      "date": "2022-08",
+      "date": "2022-10",
       "summary": "自研编译器成为默认，C++ 实现进入退役流程。",
       "features": [
         { "name": "自研编译器转正 (Self-hosted Compiler Default)", "description": "用 Zig 写的 stage2 前端取代 C++ 实现成为默认编译路径，十余年的 C++ 遗产开始退场。" },
