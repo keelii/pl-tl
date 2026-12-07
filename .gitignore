@@ -1,0 +1,31 @@
+meta.json
+dist
+*.min.*
+.joycode
+.vscode
+.zcode
+.idea
+*.iml
+# 不带斜杠：同时匹配目录与符号链接（worktree 里为构建软链 node_modules）
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+
+# 测试运行时输出的临时文件
+test/.*-output.txt
+test/.reg-*.txt
+test/.build-*.txt
+test/.review-*.txt
+test/.rev2-*.txt
+test/.debug-*
+test/.perf/
+
+
+# Playwright 端到端运行时产物
+test-results/
+playwright-report/
+
+# 同步服务端本地开发数据库（make sync）
+.tmp/

@@ -1,0 +1,148 @@
+{
+  "id": "ruby",
+  "name": "Ruby",
+  "color": "#cc342d",
+  "category": "脚本语言",
+  "creator": "Yukihiro \"Matz\" Matsumoto",
+  "born": 1995,
+  "website": "https://www.ruby-lang.org",
+  "description": "一门为「程序员的快乐」设计的纯面向对象动态语言，一切皆对象，块与迭代器是其灵魂。语法优雅表达力强，因 Ruby on Rails 框架在 Web 领域广为人知；近年通过 YJIT、Ractor 与类型工具持续刷新性能与工程化能力。",
+  "releases": [
+    {
+      "version": "1.0",
+      "date": "1996-12-25",
+      "summary": "圣诞夜首发，Ruby 正式走向世界。",
+      "features": [
+        { "name": "核心语言形态 (Core Language)", "description": "纯面向对象——整数与 nil 也是对象；块与迭代器、模块 mixin、动态类型、异常处理与垃圾回收一应俱全。" },
+        { "name": "快乐编程哲学 (Programmer Happiness)", "description": "matz 融合 Perl 的实用、Smalltalk 的纯粹与 Lisp 的灵活，设计目标始终是让程序员用得开心、写得自然。" }
+      ]
+    },
+    {
+      "version": "1.8",
+      "date": "2003-08",
+      "summary": "支撑 Rails 崛起的时代版本，系列维护近十年。",
+      "features": [
+        { "name": "Rails 时代基石 (The Rails Era)", "description": "2004 年 Ruby on Rails 横空出世，1.8 系列随之成为 Web 2.0 时代的明星组合，并被 Mac OS X Tiger 预装。" },
+        { "name": "生态标准化 (RubyGems and Rake)", "description": "包管理器 RubyGems 与构建工具 rake 在同期诞生并普及，「gem 装包」的开发工作流成型，为 1.9 起官方捆绑铺路。" }
+      ]
+    },
+    {
+      "version": "1.9",
+      "date": "2007-12-25",
+      "summary": "YARV 虚拟机带来数倍提速，语言进入现代形态。",
+      "features": [
+        { "name": "YARV 虚拟机 (YARV)", "description": "解释器换成字节码虚拟机，执行速度成倍提升，是 Ruby 性能史的分水岭。" },
+        { "name": "新字面量语法 (New Literal Syntax)", "description": "{name: \"matz\"} 的 Symbol 键简写哈希与 ->(x){} 的 lambda 字面量诞生，沿用至今的惯用写法确立。" },
+        { "name": "多编码支持 (Character Encodings)", "description": "每个字符串对象自带编码标记，正则引擎更换为 Oniguruma，国际化文本处理能力大幅增强。" },
+        { "name": "块作用域修正 (Block Scoping)", "description": "块内变量不再泄漏到外层作用域，语义回归直觉；RubyGems 与 Rake 也自此随发行版捆绑。" }
+      ]
+    },
+    {
+      "version": "2.0",
+      "date": "2013-02-24",
+      "summary": "二十周年纪念版：关键字参数与 prepend。",
+      "features": [
+        { "name": "关键字参数 (Keyword Arguments)", "description": "def foo(key: default) 的具名参数成为语言级特性，此前靠哈希模拟的惯例正式转正。" },
+        { "name": "Module#prepend (Module#prepend)", "description": "在继承链之前插入模块，方法包装、日志与 AOP 风格扩展的标准利器。" },
+        { "name": "惰性枚举器 (Enumerator::Lazy)", "description": "each_lazy 让无限序列可以惰性求值，函数式管道不再被内存卡住。" },
+        { "name": "Refinements (Refinements, experimental)", "description": "限定作用域内的类扩展首次亮相，是猴子补丁的安全替代方案。" },
+        { "name": "默认 UTF-8 (Default UTF-8)", "description": "源码编码默认改为 UTF-8，国际化项目省去大量编码声明。" }
+      ]
+    },
+    {
+      "version": "2.1",
+      "date": "2013-12-25",
+      "summary": "分代垃圾回收，性能新时代开启。",
+      "features": [
+        { "name": "分代垃圾回收 (Generational GC)", "description": "RGenGC 引入分代收集，长生命周期对象不再被反复扫描，Web 请求吞吐显著提升。" },
+        { "name": "Rational 与 Complex 字面量 (Rational and Complex Literals)", "description": "r 与 i 后缀让有理数与复数成为一等字面量，科学计算代码更自然。" },
+        { "name": "必选关键字参数 (Required Keyword Arguments)", "description": "def foo(name:) 不带默认值即必填，参数约束表达更精确。" }
+      ]
+    },
+    {
+      "version": "2.3",
+      "date": "2015-12-25",
+      "summary": "安全导航符与 did_you_mean，开发者体验导向的版本。",
+      "features": [
+        { "name": "安全导航运算符 (Safe Navigation Operator &.)", "description": "obj&.foo 与 C#、Swift 的 ?. 一致，nil 链式调用不再炸裂。" },
+        { "name": "did_you_mean (did_you_mean)", "description": "拼写错误建议进入发行版核心，NameError 时提示「是不是想用……？」，是 Ruby 友好错误体验的代表。" },
+        { "name": "frozen 字符串注释 (frozen_string_literal Magic Comment)", "description": "按文件启用字符串冻结，向未来的不可变字符串时代迈出第一步。" },
+        { "name": "dig 方法 (dig)", "description": "Hash#dig 与 Array#dig 安全地嵌套取值，多层判断与 rescue NoMethodError 成为历史。" }
+      ]
+    },
+    {
+      "version": "2.6",
+      "date": "2018-12-25",
+      "summary": "首个 JIT 编译器 MJIT 亮相。",
+      "features": [
+        { "name": "MJIT 编译器 (MJIT, experimental)", "description": "官方首个 JIT 编译器登场，开启 Ruby 3 性能路线图的落地阶段。" },
+        { "name": "无限范围 (Endless Ranges)", "description": "(1..) 式无上界 Range 对象成为字面量，无限序列与步进表达更简洁。" },
+        { "name": "Kernel#then (Kernel#then)", "description": "yield_self 的更顺口别名，链式数据变换管道读起来更自然。" }
+      ]
+    },
+    {
+      "version": "2.7",
+      "date": "2019-12-25",
+      "summary": "模式匹配预演与 GC 压缩，3.0 前的过渡版本。",
+      "features": [
+        { "name": "模式匹配 (Pattern Matching, experimental)", "description": "case/in 结构化匹配首次亮相，数组、哈希与对象都可以作为模式进行解构。" },
+        { "name": "GC 压缩 (GC Compaction)", "description": "GC.compact 整理堆内存碎片，长驻进程的内存健康有了语言级工具。" },
+        { "name": "无头范围 (Beginless Ranges)", "description": "(..10) 式无下界 Range 补齐范围表达力。" },
+        { "name": "参数转发 (...)", "description": "def foo(...) 一行转发全部实参与块，包装方法样板清零。" }
+      ]
+    },
+    {
+      "version": "3.0",
+      "date": "2020-12-25",
+      "summary": "并行（Ractor）、类型（RBS）与性能三大方向同时落地。",
+      "features": [
+        { "name": "Ractor (Ractor, experimental)", "description": "Actor 风格的并行执行模型，以不共享可变状态的方式绕开 GVL，实现真正的多核并行。" },
+        { "name": "Fiber 调度器 (Fiber Scheduler)", "description": "阻塞操作可以透明地调度到 Fiber 上，为 Ruby 版 async/await 生态打下语言级地基。" },
+        { "name": "RBS 与 TypeProf (RBS and TypeProf)", "description": "官方类型签名语言 RBS 与类型推导工具 TypeProf 进入发行版，Ruby 正式拥抱静态类型分析。" },
+        { "name": "关键字参数彻底分离 (Separation of Keywords and Positional Arguments)", "description": "2.7 预警的不兼容变更最终落地，关键字参数不再能被普通哈希隐式替代。" }
+      ]
+    },
+    {
+      "version": "3.2",
+      "date": "2022-12-25",
+      "summary": "YJIT 生产可用，WebAssembly 目标登场。",
+      "features": [
+        { "name": "YJIT (YJIT)", "description": "Shopify 团队贡献的 JIT 编译器达到生产可用，Rails 官方基准最高提速约 1.4 倍。" },
+        { "name": "WebAssembly 支持 (WebAssembly/WASI)", "description": "官方支持编译到 WASI，Ruby 脚本可以运行在浏览器与边缘计算环境。" },
+        { "name": "Data 类 (Data Class)", "description": "Data.define 提供不可变的轻量值对象，比 Struct 更适合只读数据建模。" },
+        { "name": "正则超时 (Regexp.timeout)", "description": "正则匹配超时的全局设置，防御 ReDoS 有了语言级答案。" }
+      ]
+    },
+    {
+      "version": "3.3",
+      "date": "2023-12-25",
+      "summary": "Prism 解析器与 M:N 线程调度器落地。",
+      "features": [
+        { "name": "Prism 解析器 (Prism Parser)", "description": "全新维护友好、容错更强的解析器随版本发行并达到生产可用，为 LSP、RuboCop 等工具链生态提供坚实底座。" },
+        { "name": "M:N 线程调度器 (M:N Thread Scheduler)", "description": "用更少的真实线程调度大量 Ruby 线程，线程创建与切换成本大幅降低。" },
+        { "name": "YJIT 持续改进 (YJIT Improvements)", "description": "编译速度、内存占用与提速比例全面改善。" },
+        { "name": "Lrama (Lrama)", "description": "解析器生成器从 bison 迁移到维护活跃的 Lrama，老化的工具链换新。" }
+      ]
+    },
+    {
+      "version": "3.4",
+      "date": "2024-12-25",
+      "summary": "it 块参数与 Prism 默认化。",
+      "features": [
+        { "name": "it 块参数 (it)", "description": "无名块参数有了官方写法，[1, 2, 3].map { it * 2 } 不再需要竖线参数样板。" },
+        { "name": "Prism 成为默认解析器 (Prism as Default Parser)", "description": "默认解析器切换为 Prism，旧 parse.y 仍可通过开关临时回退。" },
+        { "name": "模块化 GC (Modular GC, experimental)", "description": "垃圾回收算法可以通过扩展替换，为未来引入多种 GC 策略打开大门。" }
+      ]
+    },
+    {
+      "version": "3.5",
+      "date": "2025-12-25",
+      "summary": "Prism 成为唯一解析器。",
+      "features": [
+        { "name": "Prism 成为唯一解析器 (Prism as the Sole Parser)", "description": "旧 parse.y 解析器正式移除，Prism 全面接管 Ruby 的语法解析。" },
+        { "name": "Happy Eyeballs 2.0 (Happy Eyeballs Version 2)", "description": "Socket 库默认实现 IPv6/IPv4 并发连接与快速回退，无需应用层手动处理。" },
+        { "name": "YJIT 与运行时优化 (YJIT and Runtime Improvements)", "description": "编译器优化与内存占用继续改善，性能路线持续推进。" }
+      ]
+    }
+  ]
+}

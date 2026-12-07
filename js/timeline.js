@@ -1,0 +1,360 @@
+/* 总览页：横向多泳道时间线
+   - 数据源 data/index.json（由 tools/build-index.mjs 生成）
+   - 交互：滚轮缩放（以光标为中心）、拖拽平移、圆点悬停提示、点击进入详情 */
+'use strict';
+
+(function () {
+
+  /* ---------- 常量 ---------- */
+  var DATA_URL = 'data/index.json';
+  var SVGNS = 'http://www.w3.org/2000/svg';
+
+  var LABEL_W = 132;                                  // 左侧语言名区宽度
+  var PAD = { top: 34, right: 36, bottom: 22, left: 18 };
+  var LANE_H = 46;                                    // 单条泳道高度
+  var DOT_R = 5.5;                                    // 版本圆点半径
+  var MIN_SPAN = 0.6;                                 // 最小可视跨度（年，约 7 个月）
+  var RANGE_PAD = 3;                                  // 数据范围外的缓冲（年）
+  var CLICK_SLOP = 5;                                 // 拖拽多少像素内仍算点击
+
+  /* ---------- DOM ---------- */
+  var svg = document.getElementById('timeline');
+  var wrap = document.getElementById('timeline-wrap');
+  var tooltip = document.getElementById('tooltip');
+  var chipsEl = document.getElementById('chips');
+  var searchEl = document.getElementById('search');
+  var statsEl = document.getElementById('stats');
+
+  /* ---------- 状态 ---------- */
+  var langs = [];                 // 全部语言
+  var visible = [];               // 过滤后的语言
+  var view = null;                // 当前可视范围 { start, end }（十进制年）
+  var range = { min: Infinity, max: -Infinity };
+  var activeCategory = '全部';
+  var searchTerm = '';
+  var drag = null;                // 拖拽状态
+  var dragMovedPx = 0;
+  var resizeTimer = 0;
+
+  /* ---------- 工具 ---------- */
+  function el(name, attrs, parent) {
+    var node = document.createElementNS(SVGNS, name);
+    for (var k in attrs) node.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  function parseYear(dateStr) {
+    var parts = dateStr.split('-');
+    var y = Number(parts[0]);
+    var m = parts.length > 1 ? Number(parts[1]) : 1;
+    var d = parts.length > 2 ? Number(parts[2]) : 1;
+    return y + (m - 1) / 12 + (d - 1) / 365.25;
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function plotW() {
+    return Math.max(wrap.clientWidth - LABEL_W - PAD.left - PAD.right, 50);
+  }
+
+  /* ---------- 坐标换算 ---------- */
+  function yearToX(year, W) {
+    return LABEL_W + PAD.left + (year - view.start) / (view.end - view.start) * plotW();
+  }
+  function xToYear(x) {
+    return view.start + (x - LABEL_W - PAD.left) / plotW() * (view.end - view.start);
+  }
+
+  /* ---------- 刻度 ---------- */
+  function computeTicks() {
+    var span = view.end - view.start;
+    var step, mode;
+    if (span > 40)       { step = 10;    mode = 'year'; }
+    else if (span > 16)  { step = 5;     mode = 'year'; }
+    else if (span > 7)   { step = 2;     mode = 'year'; }
+    else if (span > 3.2) { step = 1;     mode = 'year'; }
+    else if (span > 1.4) { step = 0.5;   mode = 'half'; }
+    else if (span > 0.7) { step = 0.25;  mode = 'quarter'; }
+    else                 { step = 1 / 12; mode = 'month'; }
+
+    var ticks = [];
+    var first = Math.ceil(view.start / step - 1e-9);
+    var last = Math.floor(view.end / step + 1e-9);
+    for (var i = first; i <= last; i++) {
+      var t = i * step;
+      var y = Math.floor(t + 1e-9);
+      var label;
+      if (mode === 'year') {
+        label = String(y);
+      } else {
+        var m = Math.round((t - y) * 12) + 1;
+        label = (mode === 'half' && m === 1) ? String(y) : y + '-' + String(m).padStart(2, '0');
+      }
+      ticks.push({ t: t, label: label });
+    }
+    return ticks;
+  }
+
+  /* ---------- 渲染 ---------- */
+  function render() {
+    var W = Math.max(wrap.clientWidth, 320);
+    var H = PAD.top + visible.length * LANE_H + PAD.bottom;
+    if (!visible.length) H = Math.max(H, 140);   // 空状态预留显示空间
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
+    svg.replaceChildren();
+
+    var plotLeft = LABEL_W + PAD.left;
+    var plotRight = W - PAD.right;
+
+    // 时间轴刻度与网格
+    computeTicks().forEach(function (tick) {
+      var x = yearToX(tick.t, W);
+      if (x < plotLeft - 0.5 || x > plotRight + 0.5) return;
+      el('line', { x1: x, y1: PAD.top - 10, x2: x, y2: H - PAD.bottom, class: 'grid' }, svg);
+      var label = el('text', { x: x, y: 19, class: 'axis-label', 'text-anchor': 'middle' }, svg);
+      label.textContent = tick.label;
+    });
+
+    // 泳道
+    visible.forEach(function (lang, i) {
+      var cy = PAD.top + i * LANE_H + LANE_H / 2;
+      var g = el('g', { class: 'lane' }, svg);
+
+      if (i > 0) {
+        el('line', { x1: LABEL_W, y1: cy - LANE_H / 2, x2: plotRight, y2: cy - LANE_H / 2, class: 'lane-sep' }, g);
+      }
+
+      // 基线（虚线）
+      el('line', { x1: plotLeft, y1: cy, x2: plotRight, y2: cy, class: 'lane-base' }, g);
+
+      // 左侧语言名（可点击进入详情）
+      var labelG = el('g', { class: 'lane-label', role: 'link', tabindex: 0 }, g);
+      el('circle', { cx: 16, cy: cy, r: 5, fill: lang.color }, labelG);
+      var text = el('text', { x: 30, y: cy + 4 }, labelG);
+      text.textContent = lang.name;
+      labelG.addEventListener('click', function () { go(lang.id, null); });
+      labelG.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(lang.id, null); }
+      });
+
+      // 版本圆点 + 版本号标签（与相邻标签重叠时自动省略）
+      var lastLabelRight = plotLeft - 4;
+      lang.releases.forEach(function (rel) {
+        var x = yearToX(parseYear(rel.date), W);
+        if (x < plotLeft - DOT_R || x > plotRight + DOT_R) return;
+        var dot = el('circle', { cx: x, cy: cy, r: DOT_R, fill: lang.color, class: 'dot', tabindex: 0 }, g);
+        dot.addEventListener('pointerenter', function (ev) { showTip(lang, rel, ev.target); });
+        dot.addEventListener('pointerleave', hideTip);
+        dot.addEventListener('click', function () {
+          if (dragMovedPx < CLICK_SLOP) go(lang.id, rel.version);
+        });
+        dot.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(lang.id, rel.version); }
+        });
+
+        // 版本号：估算文字宽度，仅在放得下时显示
+        var half = rel.version.length * 5.6 / 2 + DOT_R;
+        if (x - half > lastLabelRight + 4 && x + half < plotRight - 4) {
+          lastLabelRight = x + half;
+          var vt = el('text', { x: x, y: cy - DOT_R - 3.5, class: 'version-label', 'text-anchor': 'middle' }, g);
+          vt.textContent = rel.version;
+        }
+      });
+    });
+
+    if (!visible.length) {
+      var empty = el('text', { x: W / 2, y: Math.max(H / 2, 60), class: 'empty', 'text-anchor': 'middle' }, svg);
+      empty.textContent = '没有匹配的语言';
+    }
+  }
+
+  function go(langId, version) {
+    var url = 'language.html?lang=' + encodeURIComponent(langId);
+    if (version) url += '#v' + encodeURIComponent(version);
+    location.href = url;
+  }
+
+  /* ---------- Tooltip ---------- */
+  function showTip(lang, rel, node) {
+    var rect = node.getBoundingClientRect();
+    var wrapRect = wrap.getBoundingClientRect();
+    tooltip.innerHTML =
+      '<strong>' + esc(lang.name) + ' ' + esc(rel.version) + '</strong>' +
+      '<span class="tooltip-date">' + esc(rel.date) + '</span>' +
+      '<span class="tooltip-hint">点击查看特性详情 →</span>';
+    tooltip.classList.add('show');
+
+    var tw = tooltip.offsetWidth;
+    var th = tooltip.offsetHeight;
+    var x = rect.left - wrapRect.left + rect.width / 2 - tw / 2;
+    x = Math.max(8, Math.min(x, wrapRect.width - tw - 8));
+    var y = rect.top - wrapRect.top - th - 10;
+    if (y < 4) y = rect.bottom - wrapRect.top + 10;
+    tooltip.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+  }
+
+  function hideTip() {
+    tooltip.classList.remove('show');
+  }
+
+  /* ---------- 缩放与平移 ---------- */
+  function clampView() {
+    var lo = range.min - RANGE_PAD;
+    var hi = range.max + RANGE_PAD;
+    if (view.start < lo) { view.end += lo - view.start; view.start = lo; }
+    if (view.end > hi) { view.start -= view.end - hi; view.end = hi; }
+    if (view.start < lo) view.start = lo;
+    if (view.end - view.start < MIN_SPAN) view.end = view.start + MIN_SPAN;
+  }
+
+  function maxSpan() {
+    return (range.max + RANGE_PAD) - (range.min - RANGE_PAD);
+  }
+
+  function zoomAt(year, factor) {
+    var span = Math.min(Math.max((view.end - view.start) * factor, MIN_SPAN), maxSpan());
+    var ratio = (year - view.start) / (view.end - view.start);
+    view.start = year - ratio * span;
+    view.end = view.start + span;
+    clampView();
+    render();
+  }
+
+  wrap.addEventListener('wheel', function (e) {
+    // 仅按住 Meta（⌘/Win）时缩放；普通滚轮放行给页面滚动
+    if (!e.metaKey) return;
+    e.preventDefault();
+    var delta = e.deltaY * (e.deltaMode === 1 ? 33 : 1);
+    zoomAt(xToYear(e.clientX - svg.getBoundingClientRect().left), Math.pow(1.0016, delta));
+  }, { passive: false });
+
+  document.getElementById('zoom-in').addEventListener('click', function () {
+    zoomAt((view.start + view.end) / 2, 1 / 1.4);
+  });
+  document.getElementById('zoom-out').addEventListener('click', function () {
+    zoomAt((view.start + view.end) / 2, 1.4);
+  });
+  document.getElementById('zoom-reset').addEventListener('click', fitAll);
+
+  function fitAll() {
+    var pad = Math.max((range.max - range.min) * 0.02, 0.5);
+    view = { start: range.min - pad, end: range.max + pad };
+    render();
+  }
+
+  // 拖拽平移（窗口级监听，保证拖出画布仍然有效；不影响圆点的 click）
+  svg.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    drag = { x: e.clientX, start: view.start, end: view.end };
+    dragMovedPx = 0;
+    svg.classList.add('dragging');
+    window.addEventListener('pointermove', onDragMove);
+    window.addEventListener('pointerup', onDragEnd);
+    window.addEventListener('pointercancel', onDragEnd);
+  });
+
+  function onDragMove(e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.x;
+    dragMovedPx = Math.max(dragMovedPx, Math.abs(dx));
+    if (dragMovedPx >= CLICK_SLOP) hideTip();
+    var span = drag.end - drag.start;
+    var dYears = -dx / plotW() * span;
+    view.start = drag.start + dYears;
+    view.end = drag.end + dYears;
+    clampView();
+    render();
+  }
+
+  function onDragEnd() {
+    drag = null;
+    svg.classList.remove('dragging');
+    window.removeEventListener('pointermove', onDragMove);
+    window.removeEventListener('pointerup', onDragEnd);
+    window.removeEventListener('pointercancel', onDragEnd);
+  }
+
+  /* ---------- 筛选 ---------- */
+  function applyFilter() {
+    var term = searchTerm.toLowerCase();
+    visible = langs.filter(function (l) {
+      if (activeCategory !== '全部' && l.category !== activeCategory) return false;
+      if (term && l.name.toLowerCase().indexOf(term) < 0 && l.id.indexOf(term) < 0) return false;
+      return true;
+    });
+    var count = visible.reduce(function (n, l) { return n + l.releases.length; }, 0);
+    statsEl.textContent = visible.length + ' 种语言 · ' + count + ' 个版本';
+    render();
+  }
+
+  function buildChips() {
+    var cats = ['全部'];
+    langs.forEach(function (l) {
+      if (cats.indexOf(l.category) < 0) cats.push(l.category);
+    });
+    chipsEl.replaceChildren.apply(chipsEl, cats.map(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (c === activeCategory ? ' active' : '');
+      b.textContent = c;
+      b.addEventListener('click', function () {
+        activeCategory = c;
+        buildChips();
+        applyFilter();
+      });
+      return b;
+    }));
+  }
+
+  searchEl.addEventListener('input', function () {
+    searchTerm = searchEl.value.trim();
+    applyFilter();
+  });
+
+  /* ---------- 初始化 ---------- */
+  function computeRange() {
+    langs.forEach(function (l) {
+      l.releases.forEach(function (r) {
+        var y = parseYear(r.date);
+        if (y < range.min) range.min = y;
+        if (y > range.max) range.max = y;
+      });
+    });
+  }
+
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(render, 80);
+  });
+
+  function fail(msg) {
+    wrap.innerHTML = '<div class="error"><p>' + esc(msg) + '</p>' +
+      '<p>请通过本地静态服务器访问（如 <code style="font-family:var(--mono)">python3 -m http.server</code>），' +
+      '直接双击 HTML 文件无法加载数据。</p></div>';
+  }
+
+  fetch(DATA_URL)
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(function (data) {
+      langs = data.languages || [];
+      if (!langs.length) return fail('没有语言数据。');
+      computeRange();
+      fitAll();
+      buildChips();
+      applyFilter();
+    })
+    .catch(function (err) {
+      fail('数据加载失败：' + err.message);
+    });
+
+})();

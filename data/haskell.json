@@ -1,0 +1,97 @@
+{
+  "id": "haskell",
+  "name": "Haskell",
+  "color": "#5e5086",
+  "category": "函数式",
+  "creator": "Haskell 委员会",
+  "born": 1990,
+  "website": "https://www.haskell.org",
+  "description": "以纯函数式、惰性求值与强静态类型为信条的学院派旗舰语言。类型类、单子等核心抽象深刻影响了 Rust、Swift、Scala 3 等现代语言的设计；从编译器与形式验证到金融工业，均有严肃的生产应用。",
+  "releases": [
+    {
+      "version": "Haskell 1.0",
+      "date": "1990-04",
+      "summary": "委员会定稿的首个开放标准，惰性函数式语言的乱世归一。",
+      "features": [
+        { "name": "开放标准 (Open Standard)", "description": "以 Martin Odersky 之外的委员会整合 Miranda、LML、Orwell 等惰性函数式语言的探索，免费开放以回应 Miranda 的商业授权，一门「属于社区」的语言就此诞生。" },
+        { "name": "惰性求值标准 (Non-Strict Semantics)", "description": "非严格语义与惰性求值成为标准而非实现细节，无限数据结构与按需计算的程序风格从语言层面得到保证。" },
+        { "name": "类型类 (Type Classes)", "description": "Wadler 与 Blott 发明的类型类让 ad-hoc 多态有了原则化的表达，运算符重载无需牺牲类型安全，是 Haskell 对程序语言设计最重要的贡献。" }
+      ]
+    },
+    {
+      "version": "Haskell 1.3",
+      "date": "1996-05",
+      "summary": "I/O 模型的革命：单子登场。",
+      "features": [
+        { "name": "单子式 I/O (Monadic I/O)", "description": "以 IO 单子取代此前的对话流模型，副作用的顺序与类型在纯函数世界中得到精确刻画，这一决定影响远超 Haskell 本身。" },
+        { "name": "do 记法 (do-Notation)", "description": "为单子式计算配套的语法糖，命令式外观包装函数式内核，单子代码的可读性质变。" },
+        { "name": "构造器类 (Constructor Classes)", "description": "类构造器可以抽象于类型构造器之上，Functor、Monad 等抽象的统一框架自此成型。" }
+      ]
+    },
+    {
+      "version": "Haskell 98",
+      "date": "1999-02",
+      "summary": "极简主义定版：此后近十五年的稳定基准。",
+      "features": [
+        { "name": "精简定版 (A Minimal, Stable Standard)", "description": "委员会刻意做减法，剔除 1.3/1.4 中的实验性设计，语言与标准库报告分离，2002 年发布修订版，成为所有实现、教材与长期维护项目的共同基准。" },
+        { "name": "实现统一 (Implementation Convergence)", "description": "GHC 全面拥抱 Haskell 98 并逐渐成为事实标准实现，Hugs 等其它实现向标准对齐，社区从分裂实验走向统一生态。" }
+      ]
+    },
+    {
+      "version": "Haskell 2010",
+      "date": "2010-07",
+      "summary": "标准最后一次修订：拥抱现实。",
+      "features": [
+        { "name": "FFI 入标 (FFI in the Standard)", "description": "外部函数接口正式纳入语言标准，与 C 的互操作终于有章可循，Haskell 程序得以嵌入更大的软件生态。" },
+        { "name": "语言清理 (Language Cleanups)", "description": "移除 n+k 模式等历史包袱，标准向 GHC 已有的实践靠拢，此后标准演化停滞，GHC 事实上接管了语言的演进。" }
+      ]
+    },
+    {
+      "version": "GHC 7.8",
+      "date": "2014-04",
+      "summary": "类型级编程与安全派生的关键版本。",
+      "features": [
+        { "name": "闭合类型族 (Closed Type Families)", "description": "类型族可以声明封闭的规则集合，类型级计算有了可判定的匹配语义，类型级编程从黑魔法走向工程工具。" },
+        { "name": "角色注解 (Role Annotations)", "description": "以角色系统重新定义 newtype 派生的安全性，GeneralizedNewtypeDeriving 在保持零开销的同时不再破坏不变量，类型安全的零成本抽象成为默认。" }
+      ]
+    },
+    {
+      "version": "GHC 8.0",
+      "date": "2016-05",
+      "summary": "类型系统与严格语义双线突破。",
+      "features": [
+        { "name": "可见类型应用 (Type Applications)", "description": "read @Int 这样的 @ 语法允许显式实例化隐式类型参数，泛型代码的调试与教学第一次直观可见。" },
+        { "name": "严格扩展 (Strict and StrictData)", "description": "模块级 Strict/StrictData 扩展让开发者按需切换严格语义，惰性从强制风格变为可选项，性能敏感场景不再需要逐字段插入 bang。" },
+        { "name": "自定义类型错误 (Custom Type Errors)", "description": "TypeError 让库作者能为类型级 API 撰写人类可读的错误信息，类型错误的用户体验进入设计视野。" }
+      ]
+    },
+    {
+      "version": "GHC 9.0",
+      "date": "2021-02",
+      "summary": "线性类型进入主流实现。",
+      "features": [
+        { "name": "线性类型 (Linear Types)", "description": "a %1 -> b 要求参数恰好被使用一次，以线性逻辑为资源安全（文件句柄、原地更新、协议状态机）提供编译期保障，多年研究首次落地旗舰编译器。" },
+        { "name": "简化子类型消解 (Simplified Subsumption)", "description": "移除 deep subsumption，类型检查的可预测性增强，代价是更多场合需要显式 eta 展开，引发社区关于易用性的持续讨论。" },
+        { "name": "Template Haskell 的 Code 类型 (Code Type in TH)", "description": "typed Template Haskell 引入 Code Q a 与 [|| ... ||] 引号，类型化元编程的卫生性与组合性显著提升。" }
+      ]
+    },
+    {
+      "version": "GHC 9.2",
+      "date": "2021-10",
+      "summary": "记录系统的现代语法终于到来。",
+      "features": [
+        { "name": "记录点语法 (Record Dot Syntax)", "description": "OverloadedRecordDot 让 record.field 这一迟到二十年的写法落地，配合 OverloadedRecordField 提案，Haskell 记录系统最著名的历史欠账开始清偿。" },
+        { "name": "QualifiedDo", "description": "do 记法可以限定到其它单子实现（如 effect system 的包装单子），自定义 effect 生态与原生语法无缝衔接。" }
+      ]
+    },
+    {
+      "version": "GHC 9.6",
+      "date": "2023-03",
+      "summary": "平台工程与生态稳定的基石版本。",
+      "features": [
+        { "name": "Windows 新 I/O 管理器 (New I/O Manager on Windows)", "description": "基于 IOCP 的 I/O 管理器在 Windows 上转正，长期制约 Windows 并发性能的套接字与文件 I/O 可伸缩性问题被根治，Windows 从二等平台回归一等公民。" },
+        { "name": "生态稳定锚点 (Stable Toolchain Anchor)", "description": "9.6 系列长期作为 GHCup 推荐工具链与 Stackage 等生态的基准版本，是社区依赖树广泛收敛的稳定锚点。" }
+      ]
+    }
+  ]
+}

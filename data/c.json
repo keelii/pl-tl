@@ -1,0 +1,78 @@
+{
+  "id": "c",
+  "name": "C",
+  "color": "#a8b9cc",
+  "category": "系统语言",
+  "creator": "Dennis Ritchie (Bell Labs)",
+  "born": 1972,
+  "website": "https://www.open-std.org/jtc1/sc22/wg14/",
+  "description": "1972 年诞生于贝尔实验室、为重写 UNIX 而创造的系统编程语言。语法精简、贴近硬件又保持可移植性，理念是「信任程序员」。它是操作系统、嵌入式与几乎所有现代语言运行时的地基。",
+  "releases": [
+    {
+      "version": "K&R C",
+      "date": "1978-02",
+      "summary": "《The C Programming Language》出版，十年事实标准就此确立。",
+      "features": [
+        { "name": "K&R 事实标准 (The K&R Book)", "description": "在标准化之前，这本薄薄的语言圣经就是规格说明，「K&R C」成为各方言的公约数，也贡献了著名的 Hello, World 范例。" },
+        { "name": "精简类型系统 (Compact Type System)", "description": "结构体、指针算术、自增与复合赋值等构件齐备；函数无原型、无 const 与 void，隐式 int 遍地，处处体现极简主义。" },
+        { "name": "与 UNIX 共生 (Co-evolution with UNIX)", "description": "UNIX 内核大部分以 C 重写，证明操作系统可以脱离汇编编写，语言与系统互相成就，可移植性从此成为 C 的基因。" }
+      ]
+    },
+    {
+      "version": "C89",
+      "date": "1989-12",
+      "summary": "ANSI 标准化完成，语言首次统一。",
+      "features": [
+        { "name": "函数原型 (Function Prototypes)", "description": "声明携带参数类型，函数调用从此有编译期检查，一改 K&R 时代的裸奔状态，程序可靠性大增。" },
+        { "name": "标准库 (The Standard Library)", "description": "stdio.h、stdlib.h、string.h 等一批标准头文件与函数被正式定义，跨平台 C 程序有了共同底座。" },
+        { "name": "新关键字 (void, const, enum)", "description": "void 支持无返回值与通用指针，const 表达不可变，enum 提供具名常量，语言表意能力显著增强。" },
+        { "name": "国际化 (ISO/IEC 9899:1990)", "description": "次年 ANSI 标准几乎原样被 ISO 采纳为国际标准，故常并称 C89/C90，各方言实现自此向标准看齐。" }
+      ]
+    },
+    {
+      "version": "C99",
+      "date": "1999-12",
+      "summary": "面向新千年的修订：更灵活、更强的数值计算能力。",
+      "features": [
+        { "name": "变长数组 (Variable-Length Arrays)", "description": "数组长度可由运行期表达式决定（int a[n]），栈上分配的动态大小数组进入语言核心。" },
+        { "name": "long long 与 stdint.h (long long & <stdint.h>)", "description": "正式纳入 64 位整型，标准化定宽整型与格式化宏，数值处理与跨平台代码有了可靠依据。" },
+        { "name": "// 行注释与内联函数 (Line Comments & inline)", "description": "C++ 的两项便利被引入：单行注释与 inline 关键字，紧贴主流开发习惯。" },
+        { "name": "混合声明与弹性数组成员 (Mixed Declarations & Flexible Array Members)", "description": "声明可与语句交错出现，结构体末尾可声明不占尺寸的数组，既方便又实用。" },
+        { "name": "复数支持 (_Complex)", "description": "内建复数浮点类型与 <complex.h>，配合类型通用数学函数 <tgmath.h>，数值计算短板被补齐。" }
+      ]
+    },
+    {
+      "version": "C11",
+      "date": "2011-12",
+      "summary": "补上多线程与内存模型，回应现代硬件。",
+      "features": [
+        { "name": "多线程与原子操作 (Threads & Atomics)", "description": "<threads.h> 提供线程 API，<stdatomic.h> 提供原子类型与操作，并首次定义了 C 的内存模型，并发 C 代码终于有了规范依据。" },
+        { "name": "线程局部存储 (_Thread_local)", "description": "线程私有变量成为语言特性，配合新增的 TLS 支持，多线程程序的全局状态管理规范化。" },
+        { "name": "_Generic 泛型选择 (Generic Selection)", "description": "编译期按表达式类型选择分支，类型通用宏可不再依赖内建魔法，为库作者带来泛型能力。" },
+        { "name": "匿名结构与联合 (Anonymous Structs & Unions)", "description": "成员可不具名直接访问，嵌套数据结构的书写与访问大幅简化。" },
+        { "name": "对齐控制与安全接口 (_Alignas & Annex K)", "description": "_Alignas/_Alignof 处理硬件对齐需求；新增边界检查接口（Annex K），并移除臭名昭著的 gets 函数。" }
+      ]
+    },
+    {
+      "version": "C17",
+      "date": "2018-06",
+      "summary": "纯缺陷修正版，未引入新特性。",
+      "features": [
+        { "name": "纯技术勘误 (Defect Fixes Only)", "description": "ISO/IEC 9899:2018 只修正 C11 已知缺陷、澄清歧义措辞，不添加任何语言特性，__STDC_VERSION__ 更新为 201710L。" },
+        { "name": "为 C23 铺路 (Preparation for C23)", "description": "作为大版本前的清扫性发布，为下一轮大规模语言更新蓄力。" }
+      ]
+    },
+    {
+      "version": "C23",
+      "date": "2024-10",
+      "summary": "十二年最大更新，语法现代化批量补齐。",
+      "features": [
+        { "name": "bool 关键字化 (bool, true, false Keywords)", "description": "_Bool 升格为真正的 bool 关键字，true/false 不再依赖 stdbool.h 宏，日常代码书写更自然。" },
+        { "name": "constexpr 与 typeof (constexpr & typeof)", "description": "对象级 constexpr 进入 C，编译期常量表达更直接；typeof 随 GCC 扩展转正，泛型宏更易编写。" },
+        { "name": "#embed 指令 (The #embed Directive)", "description": "预处理期直接把二进制资源嵌入源码，图片、字体等资源的编译期打包不再需要脆弱的第三方方案。" },
+        { "name": "标准化属性 (Standardized Attributes)", "description": "[[deprecated]]、[[nodiscard]]、[[fallthrough]] 等属性语法标准化，取代各家编译器的扩展写法。" },
+        { "name": "二进制字面量与数字分隔符 (Binary Literals & Digit Separators)", "description": "0b1010 与 1'000'000 进入语言，位掩码与长数字的可读性问题得到解决。" }
+      ]
+    }
+  ]
+}

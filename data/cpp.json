@@ -1,0 +1,100 @@
+{
+  "id": "cpp",
+  "name": "C++",
+  "color": "#00599c",
+  "category": "系统语言",
+  "creator": "Bjarne Stroustrup",
+  "born": 1985,
+  "website": "https://isocpp.org",
+  "description": "以「零开销抽象」为信条的多范式系统语言，由 Bjarne Stroustrup 自 1979 年的「带类的 C」演进而来。既提供面向对象、泛型与模板元编程的强大表达力，又不放弃 C 级别的性能控制，广泛用于游戏引擎、浏览器、数据库与高频交易等性能敏感领域。",
+  "releases": [
+    {
+      "version": "Cfront 时代",
+      "date": "1985-10",
+      "summary": "首个商用编译器 Cfront 发布，「带类的 C」成为一门语言。",
+      "features": [
+        { "name": "Cfront 编译器 (Cfront)", "description": "以 C 为目标语言转译 C++ 代码的策略让这门新语言迅速在任意有 C 编译器的平台上可用，1985 年 10 月的首个商用发行版是 C++ 的元年标志。" },
+        { "name": "核心面向对象构件 (Core Object Orientation)", "description": "类、继承与虚函数、运算符重载、构造/析构函数、new/delete 与访问控制齐备，静态类型 OOP 的基本盘就此奠定。" },
+        { "name": "多继承与模板 (Multiple Inheritance & Templates)", "description": "Cfront 2.0（1989）加入多重继承，Cfront 3.0（1991）加入模板——后者最终成长为 C++ 最强大的泛型与元编程武器。" }
+      ]
+    },
+    {
+      "version": "C++98",
+      "date": "1998-09",
+      "summary": "首个 ISO 标准，STL 入编，语言大一统。",
+      "features": [
+        { "name": "STL 入编 (Standard Template Library)", "description": "Stepanov 的容器、迭代器与算法体系成为标准库基石，「泛型编程」从实验室成果变为工业标准。" },
+        { "name": "命名空间与新关键字 (Namespaces & New Keywords)", "description": "namespace 解决命名冲突，bool、explicit、mutable、reinterpret_cast 等关键字让类型与转换的表达更精确。" },
+        { "name": "异常与 RTTI (Exceptions & RTTI)", "description": "try/catch 异常机制与 dynamic_cast/typeid 运行期类型信息标准化，错误处理有了统一框架。" },
+        { "name": "string 与 iostream (Strings & Streams)", "description": "std::string 与流式 I/O 进入标准库，C 字符串与 printf 之外的现代选择就此固定下来。" }
+      ]
+    },
+    {
+      "version": "C++03",
+      "date": "2003-10",
+      "summary": "技术勘误小版本，TR1 扩展同期孕育。",
+      "features": [
+        { "name": "技术勘误 (Technical Corrigendum)", "description": "修正 C++98 的措辞与缺陷（如值初始化语义澄清），语言几乎无新特性，是标准的第一次维护性更新。" },
+        { "name": "TR1 库扩展 (Technical Report 1)", "description": "std::tr1 引入 shared_ptr、function、regex、tuple 等扩展，虽非正式标准，却是 C++11 标准库的预演与试验场。" }
+      ]
+    },
+    {
+      "version": "C++11",
+      "date": "2011-09",
+      "summary": "从 C++0x 到 C++11：现代 C++ 的分水岭。",
+      "features": [
+        { "name": "auto 与范围 for (auto & Range-Based for)", "description": "类型推导与简洁遍历让代码量骤减，「又臭又长」的旧式 C++ 书写体验开始逆转。" },
+        { "name": "Lambda 表达式 (Lambda Expressions)", "description": "匿名闭包进入语言，回调、谓词与并发任务的书写发生质变，C++ 终于有了函数式的手感。" },
+        { "name": "移动语义与右值引用 (Move Semantics & Rvalue References)", "description": "资源所有权可转移，容器与字符串免于深拷贝，性能与 unique_ptr 的所有权表达皆源于此。" },
+        { "name": "智能指针 (Smart Pointers)", "description": "unique_ptr/shared_ptr/weak_ptr 取代被废弃的 auto_ptr，RAII 垫上最后一块拼图，内存泄漏时代谢幕。" },
+        { "name": "constexpr、可变参数模板与并发 (constexpr, Variadic Templates & <thread>)", "description": "编译期计算、递归式变参模板与标准线程库三大件，为元编程与原生并发同时铺路。" }
+      ]
+    },
+    {
+      "version": "C++14",
+      "date": "2014-12",
+      "summary": "C++11 的打磨与补全，三年准时跟进。",
+      "features": [
+        { "name": "泛型 Lambda (Generic Lambdas)", "description": "auto 参数让 Lambda 成为模板，配合返回类型推导，函数式写法更加顺手。" },
+        { "name": "放宽的 constexpr (Relaxed constexpr)", "description": "编译期函数支持循环与分支，编译期编程从玩具走向实用。" },
+        { "name": "变量模板 (Variable Templates)", "description": "参数化的变量定义（如 pi<T>），是常量泛型表达与 later concepts 体系的基础构件。" },
+        { "name": "标准库小补 (Library Extras)", "description": "make_unique 补齐所有权工具箱空缺，exchange、integer_sequence、共享互斥量等一批实用件随行。" }
+      ]
+    },
+    {
+      "version": "C++17",
+      "date": "2017-12",
+      "summary": "实用主义更新，日常开发体验大增。",
+      "features": [
+        { "name": "结构化绑定 (Structured Bindings)", "description": "auto [k, v] = pair 一行解构多返回值与元组，_pair.first 式的访问写法开始退场。" },
+        { "name": "if constexpr 与折叠表达式 (if constexpr & Fold Expressions)", "description": "编译期条件编译让模板代码大幅简化；折叠表达式以一行算式折叠参数包，变参元编程更轻盈。" },
+        { "name": "词汇类型 (optional, variant, string_view)", "description": "optional 表达可空、variant 表达带标签联合、string_view 零拷贝切片，三件套成为现代 C++ 接口设计的常用词。" },
+        { "name": "类模板参数推导 (CTAD)", "description": "std::lock_guard lk(m) 无需再写模板参数，构造现场自动推导，模板类型书写负担减轻。" },
+        { "name": "并行算法 (Parallel Algorithms)", "description": "标准算法接受执行策略，一行调用即可并行化，多核利用进入标准库时代。" }
+      ]
+    },
+    {
+      "version": "C++20",
+      "date": "2020-12",
+      "summary": "「四大件」齐至，四十年最大变革。",
+      "features": [
+        { "name": "概念 (Concepts)", "description": "对模板参数进行命名约束，错误信息从天书变为可读诊断，泛型代码的门槛与体验同时改善，是三十年 Templates 体系的补完。" },
+        { "name": "Ranges 库 (Ranges)", "description": "基于概念约束的惰性管道式算法库，ranges::views::filter | transform 让 C++ 拥有现代集合处理语法。" },
+        { "name": "协程 (Coroutines)", "description": "co_await/co_yield/co_return 语言级协程原语落地，生成器与异步框架有了统一的底层机制。" },
+        { "name": "模块 (Modules)", "description": "import 替代头文件包含，编译隔离与构建提速的百年问题迎来官方解法（生态普及仍在进行中）。" },
+        { "name": "三路比较与 std::format (Spaceship Operator & std::format)", "description": "<=> 一次定义全部比较关系；std::format 带来类型安全的 Python 风格格式化，还伴随指定初始化器等语法补齐。" }
+      ]
+    },
+    {
+      "version": "C++23",
+      "date": "2024-10",
+      "summary": "标准库持续现代化，语言小步快跑。",
+      "features": [
+        { "name": "std::expected (std::expected)", "description": "表达「值或错误」的词汇类型转正，错误处理在异常码与异常之间有了惯用的第三选项。" },
+        { "name": "std::print (std::print)", "description": "标准库直接提供格式化输出，printf 的安全隐患与 iostream 的冗长同时被绕开。" },
+        { "name": "显式对象参数 (Deducing this)", "description": "成员函数可显式声明 this 参数，重载与完美转发不再需要 cv 限定符四份样板，是多年诉求的落地。" },
+        { "name": "标准库大扩充 (Library Expansion)", "description": "mdspan 多维视图、std::generator 协程生成器、flat_map、stacktrace 与 ranges::to 等一批新件进入标准，覆盖面持续加宽。" }
+      ]
+    }
+  ]
+}

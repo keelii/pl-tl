@@ -1,0 +1,146 @@
+{
+  "id": "perl",
+  "name": "Perl",
+  "color": "#39457e",
+  "category": "脚本语言",
+  "creator": "Larry Wall",
+  "born": 1987,
+  "website": "https://www.perl.org",
+  "description": "Larry Wall 为文本处理与系统管理创造的通用脚本语言，以内建正则表达式和「不只一种方法做到它」(TMTOWTDI) 的哲学著称，号称「瑞士军刀」。曾是 CGI 时代 Web 开发与 Unix 系统管理的绝对主力，CPAN 海量模块生态影响深远；近年以子程序签名、内建 class 语法等特性走向现代 Perl。",
+  "releases": [
+    {
+      "version": "1.0",
+      "date": "1987-12-18",
+      "summary": "Larry Wall 发布 Perl 1.0，为写报表而生的「实用提取与报告语言」。",
+      "features": [
+        { "name": "胶水语言定位 (Glue Language)", "description": "融合 C 的表达力与 sed/awk/sh 的便捷性，为把文本报表任务从拼装外部工具中解放出来而生。" },
+        { "name": "内建正则 (Built-in Regular Expressions)", "description": "m//、s///、tr/// 直接进入语言核心，模式匹配无需调用外部程序。" },
+        { "name": "自由软件分发 (Free Distribution)", "description": "经 comp.sources.misc 以自由许可发布，迅速成为 Unix 系统管理员工具箱的标配。" }
+      ]
+    },
+    {
+      "version": "2.0",
+      "date": "1988-06",
+      "summary": "正则引擎重写，语言核心与用户社区同步扩张。",
+      "features": [
+        { "name": "正则引擎重写 (Rewritten Regex Engine)", "description": "模式匹配引擎全面重写，为此后三十余年的正则演进奠定代码基础。" },
+        { "name": "社区成型 (Growing Community)", "description": "USENET 上的用户与贡献者开始聚集，Perl 逐步走出单人项目、迈向社区驱动。" }
+      ]
+    },
+    {
+      "version": "4.0",
+      "date": "1991-03",
+      "summary": "与《Programming Perl》骆驼书相伴的 4.x 时代。",
+      "features": [
+        { "name": "骆驼书 (Programming Perl)", "description": "1991 年出版的《Programming Perl》成为语言权威文档，骆驼从此成为 Perl 的图腾。" },
+        { "name": "长寿的 4.036 (The 4.036 Era)", "description": "4.036 成为 4.x 最终版并被长期维护，大量系统在此版本驻留多年。" }
+      ]
+    },
+    {
+      "version": "5.0",
+      "date": "1994-10",
+      "summary": "近乎全盘重写：词法作用域、引用、模块与对象模型登场。",
+      "features": [
+        { "name": "引用与复杂数据结构 (References)", "description": "引用机制让数组的数组、哈希的哈希成为可能，4.x 的扁平命名空间成为历史。" },
+        { "name": "my 与词法作用域 (Lexical Scope)", "description": "my 声明引入块级词法作用域与闭包，全局变量不再是唯一选择。" },
+        { "name": "模块系统与 bless (Modules & OOP)", "description": "包机制升级为模块系统，use 加载配合 bless 赋能，面向对象 Perl 由此起步。" },
+        { "name": "CPAN 前夜 (The CPAN Era)", "description": "模块机制催生次年上线的 CPAN，它日后成为 Perl 最大的护城河与各语言包管理器的参照物。" }
+      ]
+    },
+    {
+      "version": "5.6",
+      "date": "2000-03",
+      "summary": "首度引入 Unicode；同年社区宣告 Perl 6 计划，开启漫长的双线时代。",
+      "features": [
+        { "name": "Unicode 支持 (Unicode Support)", "description": "字符串模型首次引入 UTF-8 处理能力，多语言文本处理迈出第一步。" },
+        { "name": "warnings 与 our (Lexical Warnings & our)", "description": "use warnings 取代命令行 -w 成为主流做法，our 声明让包变量的使用显式化。" },
+        { "name": "实验性线程 (Experimental Threads)", "description": "第一代线程模型以实验特性引入，为后来的 ithreads 积累教训。" }
+      ]
+    },
+    {
+      "version": "5.8",
+      "date": "2002-07",
+      "summary": "稳定与多语言的代名词——5.8 系列被维护近七年。",
+      "features": [
+        { "name": "ithreads (Interpreter Threads)", "description": "基于解释器克隆与显式共享的新线程模型取代旧方案，成为此后多年唯一的官方并行方式。" },
+        { "name": "Unicode 成熟 (Mature Unicode)", "description": "Encode 模块与完善的编码转换让 Perl 成为可靠的国际化文本处理平台。" },
+        { "name": "企业级长寿 (The Long-lived 5.8.x)", "description": "5.8 系列持续维护至 2008 年（5.8.9），长期作为企业生产环境的默认选择。" }
+      ]
+    },
+    {
+      "version": "5.10",
+      "date": "2007-12-18",
+      "summary": "Perl 诞生二十周年整发布的一批现代语法，反向移植自 Perl 6 设计。",
+      "features": [
+        { "name": "given/when 与智能匹配 (given/when & Smart Match ~~)", "description": "switch 风格的 given/when 搭配 ~~ 智能匹配运算符登场；这组特性后因语义争议在 5.4x 年代被移除。" },
+        { "name": "say (say Function)", "description": "自带换行的 say 从此成为脚本打印的最爱。" },
+        { "name": "defined-or 运算符 // (Logical Defined-or)", "description": "$x // $default 只对 undef 兜底，与 || 的「假值兜底」不再混淆。" },
+        { "name": "state 变量 (state Variables)", "description": "带持久化的局部变量进入语言，闭包计数器不再需要外部变量。" }
+      ]
+    },
+    {
+      "version": "5.20",
+      "date": "2014-05",
+      "summary": "实验性子程序签名到来，二十年的传参样板迎来转机。",
+      "features": [
+        { "name": "子程序签名 (Subroutine Signatures, Experimental)", "description": "sub foo ($x, $y) { } 结束 @_ 手动取参的传统，历经实验阶段后最终在 5.36 转正。" },
+        { "name": "后缀解引用 (Postfix Dereference)", "description": "$ref->@*、$ref->%* 的书写方式以实验特性引入，解引用链条更加直观。" }
+      ]
+    },
+    {
+      "version": "5.26",
+      "date": "2017-05",
+      "summary": "安全默认与缩进 heredoc：面向现代代码卫生的更新。",
+      "features": [
+        { "name": "移除 @INC 中的当前目录 (Removing '.' from @INC)", "description": "默认不再从当前目录加载模块，堵住长期存在的攻击面，同时迫使社区清理大量部署脚本。" },
+        { "name": "缩进 here-doc (Indented Here-docs)", "description": "<<~EOT 允许结束符与正文按缩进对齐，heredoc 终于可以在代码里正常缩进。" }
+      ]
+    },
+    {
+      "version": "5.32",
+      "date": "2020-06",
+      "summary": "isa 运算符与链式比较落地。",
+      "features": [
+        { "name": "isa 运算符 (isa Operator)", "description": "$obj isa Some::Class 直接判断对象类属，取代 ref 加 Scalar::Util::blessed 的组合拳。" },
+        { "name": "链式比较 (Chained Comparisons)", "description": "if ($x < $y <= $z) 可以按数学直觉书写，不再需要拆开判断。" }
+      ]
+    },
+    {
+      "version": "5.36",
+      "date": "2022-05",
+      "summary": "签名转正、use v5.36 默认集确立，「现代 Perl」基线成型。",
+      "features": [
+        { "name": "签名转正 (Signatures Non-experimental)", "description": "自 5.20 引入历经八年实验，子程序签名正式可用，老派 @_ 取参风格进入可替代阶段。" },
+        { "name": "use v5.36 (Feature Bundle)", "description": "默认开启 strict、warnings、say 与签名，同时默认禁止间接方法调用，样板代码大幅缩短。" },
+        { "name": "builtin 命名空间 (builtin Namespace)", "description": "true、created_as_ref 等一批内置函数进入新的 builtin:: 空间，核心函数供给走向版本化。" }
+      ]
+    },
+    {
+      "version": "5.38",
+      "date": "2023-07-02",
+      "summary": "面向对象语法进入核心：class/field/method 成为内建能力。",
+      "features": [
+        { "name": "内建 class 语法 (Core OOP: class/field/method)", "description": "源自 Corinna 提案的现代对象模型进入核心，字段与方法成为语言成分，不再依赖手写 bless（实验阶段）。" },
+        { "name": "对象基础设施 (Object Infrastructure)", "description": "field 初始化与 ADJUST 块构成完整的字段化对象模型，Moose/Moo 时代的样板代码有了官方替代路径。" }
+      ]
+    },
+    {
+      "version": "5.40",
+      "date": "2024-06",
+      "summary": "内建对象系统与 builtin 函数集持续完善。",
+      "features": [
+        { "name": "类功能增强 (Class Enhancements)", "description": "字段获得 :reader 等自动访问器能力，__CLASS__ 令牌补齐元编程所需。" },
+        { "name": "builtin 扩充 (builtin Expansion)", "description": "export_lexically、inf/nan 等新内置函数加入 builtin::，核心工具箱稳步扩充。" }
+      ]
+    },
+    {
+      "version": "5.42",
+      "date": "2025-07",
+      "summary": "年度节奏延续，内建对象语法与核心特性集继续演进。",
+      "features": [
+        { "name": "年度版本节奏 (Annual Cadence)", "description": "延续 5.36 以来一年一个大版本的节奏，稳定演进、按期交付成为新常态。" },
+        { "name": "内建 class 持续演进 (class Feature Evolution)", "description": "class 语法在 5.38/5.40 基础上继续打磨，核心对象能力与 builtin 函数集逐步走向非实验化。" }
+      ]
+    }
+  ]
+}

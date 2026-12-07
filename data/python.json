@@ -1,0 +1,167 @@
+{
+  "id": "python",
+  "name": "Python",
+  "color": "#3776ab",
+  "category": "脚本语言",
+  "creator": "Guido van Rossum",
+  "born": 1991,
+  "website": "https://www.python.org",
+  "description": "一门强调可读性与开发效率的通用脚本语言。凭借庞大的标准库和科学计算、数据科学、Web 开发、自动化等领域的丰富生态，成为当今最流行的编程语言之一。",
+  "releases": [
+    {
+      "version": "1.0",
+      "date": "1991-02",
+      "summary": "首个公开发行版，奠定了语言的核心形态。",
+      "features": [
+        { "name": "核心语言形态 (Core Language)", "description": "已具备类与异常处理、模块系统、动态类型等核心构件，以字节码虚拟机执行，确立了此后三十余年的语言基调。" },
+        { "name": "函数式构件 (Functional Constructs)", "description": "lambda、map、filter、reduce 等函数式工具从 1.0 起就是标准库的一部分，深受 ABC 与 Lisp 影响。" }
+      ]
+    },
+    {
+      "version": "2.0",
+      "date": "2000-10-16",
+      "summary": "进入 2.x 时代，语言走向成熟。",
+      "features": [
+        { "name": "列表推导式 (List Comprehensions)", "description": "引入从函数式语言借鉴的推导式语法，用一行表达式完成映射与过滤，成为 Python 最具辨识度的语法之一。" },
+        { "name": "Unicode 支持 (Unicode Support)", "description": "新增 unicode 类型用于处理非 ASCII 文本，为日后 3.x 全面转向 Unicode 铺路。" },
+        { "name": "引用计数循环垃圾回收 (Cycle-Detecting GC)", "description": "在引用计数之外补充了检测循环引用的垃圾回收器，解决互相引用对象无法释放的问题。" }
+      ]
+    },
+    {
+      "version": "2.2",
+      "date": "2001-12-21",
+      "summary": "统一类型与类，引入迭代器协议。",
+      "features": [
+        { "name": "迭代器 (Iterators, PEP 234)", "description": "引入迭代器协议（iter/next），for 循环不再依赖序列下标，为整个语言走向惰性求值打下基础。" },
+        { "name": "生成器 (Generators, PEP 255)", "description": "yield 语句让函数可以暂停执行、逐步产出值，用同步语法写出惰性序列。" },
+        { "name": "新式类 (New-Style Classes, PEP 252/253)", "description": "统一了内置类型与用户类（type/class 统一），并引入描述符机制，property、classmethod、super 都建立在其上。" }
+      ]
+    },
+    {
+      "version": "2.4",
+      "date": "2004-11-30",
+      "summary": "引入装饰器语法，元编程能力大增。",
+      "features": [
+        { "name": "装饰器 (Decorators, PEP 318)", "description": "@decorator 语法糖让包装函数可以声明式地叠加在函数定义上，成为框架与 AOP 式代码组织的基石。" },
+        { "name": "生成器表达式 (Generator Expressions, PEP 289)", "description": "sum(x*x for x in nums) 这样的小括号惰性推导写法，省内存且更贴近自然语言。" }
+      ]
+    },
+    {
+      "version": "2.5",
+      "date": "2006-09-19",
+      "summary": "引入 with 语句，资源管理有了标准写法。",
+      "features": [
+        { "name": "with 语句 (The with Statement, PEP 343)", "description": "基于上下文管理器协议（__enter__/__exit__）的语句块，确保文件、锁等资源无论是否异常都能正确释放。" },
+        { "name": "条件表达式 (Conditional Expressions, PEP 308)", "description": "三元表达式 x if cond else y 终于落地，结束多年的语法之争。" }
+      ]
+    },
+    {
+      "version": "2.7",
+      "date": "2010-07-03",
+      "summary": "Python 2 的最后一个版本，此后与 3.x 并存十年。",
+      "features": [
+        { "name": "Python 2 终章 (End of the 2.x Line)", "description": "此后 2.x 不再接受新特性，2020-01-01 正式停止维护，社区完成向 Python 3 的漫长迁移。" },
+        { "name": "向 3.x 的桥接特性 (2-to-3 Bridge Features)", "description": "引入字典/集合推导式、__future__ 导入的 print 函数等与 3.x 对齐的语法，降低迁移成本。" }
+      ]
+    },
+    {
+      "version": "3.0",
+      "date": "2008-12-03",
+      "summary": "不兼容重构：Python 3 诞生。",
+      "features": [
+        { "name": "Unicode 默认 (Unicode by Default)", "description": "str 全面改为 Unicode 文本，原字节串变为独立的 bytes 类型，从根上修正 2.x 的文本/字节混用问题。" },
+        { "name": "print 成为函数 (print as a Function)", "description": "语句变函数，最著名也最有争议的破坏性变更，成为两代 Python 的分水岭符号。" },
+        { "name": "真除法与迭代器默认 (True Division / Iterators Everywhere)", "description": "/ 恒为浮点除法，// 为整除；range 返回惰性对象，map/filter 返回迭代器，语言整体去列表化。" }
+      ]
+    },
+    {
+      "version": "3.5",
+      "date": "2015-09-13",
+      "summary": "原生异步语法与类型系统同期落地。",
+      "features": [
+        { "name": "async/await (PEP 492)", "description": "async def 与 await 成为语言级语法（基于生成器的协程转正），asyncio 生态从此起飞。" },
+        { "name": "类型注解 (Type Hints, PEP 484)", "description": "引入 typing 模块与函数注解规范，Python 获得官方的渐进类型系统，mypy 等检查器随之兴起。" },
+        { "name": "矩阵乘法运算符 @ (PEP 465)", "description": "为 numpy 等数值计算社区新增专用中缀运算符 @，矩阵乘法不再需要 .dot() 方法调用。" }
+      ]
+    },
+    {
+      "version": "3.6",
+      "date": "2016-12-23",
+      "summary": "f-string 与诸多语法打磨，社区公认的高产版本。",
+      "features": [
+        { "name": "f-string (Formatted String Literals, PEP 498)", "description": "f\"{name=:.2f}\" 直接在字符串字面量内嵌表达式，可读性和性能都远超 %-格式化与 format()，迅速成为事实标准。" },
+        { "name": "变量注解 (Variable Annotations, PEP 526)", "description": "count: int = 0 的写法让类型注解覆盖到变量声明，类型系统进一步完善。" },
+        { "name": "异步生成器与推导式 (async generators, PEP 525/530)", "description": "生成器与推导式可以配合 async/await 使用，异步数据管道成为可能。" }
+      ]
+    },
+    {
+      "version": "3.8",
+      "date": "2019-10-14",
+      "summary": "海象运算符等争议特性的版本。",
+      "features": [
+        { "name": "海象运算符 := (Walrus Operator, PEP 572)", "description": "在表达式内部完成赋值，如 if (n := len(data)) > 10:，减少重复求值；Guido 因此提案辞去 BDFL。" },
+        { "name": "仅位置参数 (Positional-Only Parameters, PEP 570)", "description": "函数签名支持 / 语法禁止参数按名传递，方便为内置函数式 API 命名参数。" },
+        { "name": "协议类型 (typing.Protocol, PEP 544)", "description": "引入结构化子类型（静态鸭子类型），类型检查不再要求显式继承。" }
+      ]
+    },
+    {
+      "version": "3.9",
+      "date": "2020-10-05",
+      "summary": "字典合并运算符与标准库泛型化。",
+      "features": [
+        { "name": "字典合并运算符 (Dict Merge Operator, PEP 584)", "description": "d1 | d2 与 |= 让字典合并终于有了一等语法，取代 {**a, **b} 的写法。" },
+        { "name": "标准库泛型 (Generic Standard Collections, PEP 585)", "description": "list[int]、dict[str, int] 可以直接作为注解使用，不再需要 typing.List 等包装。" }
+      ]
+    },
+    {
+      "version": "3.10",
+      "date": "2021-10-04",
+      "summary": "结构化模式匹配——Python 等了多年的 switch。",
+      "features": [
+        { "name": "结构化模式匹配 (Structural Pattern Matching, PEP 634)", "description": "match/case 语句支持对任意嵌套结构（序列、映射、类实例）做解构式匹配，远超传统 switch 的能力。" },
+        { "name": "联合类型 X | Y (Union Types, PEP 604)", "description": "int | None 取代 Optional[int]，注解写法进一步轻量化。" },
+        { "name": "更精确的错误信息 (Better Error Messages)", "description": "基于新 PEG 解析器（PEP 617），错误提示能精确指出未闭合的括号与出错位置，体验大幅提升。" }
+      ]
+    },
+    {
+      "version": "3.11",
+      "date": "2022-10-24",
+      "summary": "Faster CPython 计划首战：解释器提速 10%~60%。",
+      "features": [
+        { "name": "解释器提速 (Faster CPython)", "description": " specializing 解释器（PEP 659）让纯 Python 代码快 10%~60%，官方确立「每次版本快 1.5 倍」的五年目标。" },
+        { "name": "异常组 (Exception Groups, PEP 654)", "description": "except* 语法与 ExceptionGroup 支持并发场景下成组抛出与捕获多个异常，配合 asyncio.TaskGroup 使用。" },
+        { "name": "tomllib (PEP 680)", "description": "标准库内置 TOML 只读解析，pyproject.toml 生态终于不再依赖第三方库读取。" }
+      ]
+    },
+    {
+      "version": "3.12",
+      "date": "2023-10-02",
+      "summary": "类型参数语法革新，f-string 转正。",
+      "features": [
+        { "name": "类型参数语法 (Type Parameter Syntax, PEP 695)", "description": "class Foo[T]: 与 def f[T](x: T) 的新写法，泛型声明不再需要 TypeVar 样板代码。" },
+        { "name": "f-string 形式化 (Formalized f-strings, PEP 701)", "description": "f-string 由独立解析器处理，支持嵌套同类引号、多行表达式与任意注释，多年限制一并解除。" },
+        { "name": "perf 分析器支持 (PEP 669)", "description": "新增低开销的监控 API，与 Linux perf 无缝对接，Python 代码第一次可以被系统级 profiler 直接采样。" }
+      ]
+    },
+    {
+      "version": "3.13",
+      "date": "2024-10-07",
+      "summary": "面向未来：实验性 JIT 与自由线程构建。",
+      "features": [
+        { "name": "实验性 JIT 编译器 (Experimental JIT, PEP 744)", "description": "全新 copy-and-patch JIT 把字节码在运行时编译为机器码，为后续版本的性能路线打下地基。" },
+        { "name": "自由线程构建 (Free-Threaded Build, PEP 703)", "description": "官方发布移除 GIL 的实验性构建，用细粒度锁真正并行执行多线程，多核利用迎来转机。" },
+        { "name": "全新交互式 REPL (New Interactive REPL)", "description": "基于 PyPy 的 REPL 重写：多行编辑、彩色回显、F1 帮助、F2 历史浏览器，开箱体验现代化。" }
+      ]
+    },
+    {
+      "version": "3.14",
+      "date": "2025-10-07",
+      "summary": "自由线程进入官方支持阶段，模板字符串登场。",
+      "features": [
+        { "name": "自由线程正式支持 (Free-Threading Phase II, PEP 779)", "description": "no-GIL 构建从实验性升级为官方支持（PEP 703 Phase II），并行 Python 迈出关键一步。" },
+        { "name": "模板字符串 t-string (Template Strings, PEP 750)", "description": "t\"...\" 语法产出延迟渲染的模板对象，是 f-string 的安全泛化，为模板引擎与安全插值留出空间。" },
+        { "name": "延迟注解求值 (Deferred Annotations, PEP 649/749)", "description": "注解默认惰性求值，__future__ 的 annotations 终于转正，前向引用不再需要字符串写法。" }
+      ]
+    }
+  ]
+}

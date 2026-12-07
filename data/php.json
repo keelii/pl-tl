@@ -1,0 +1,172 @@
+{
+  "id": "php",
+  "name": "PHP",
+  "color": "#777bb4",
+  "category": "脚本语言",
+  "creator": "Rasmus Lerdorf",
+  "born": 1995,
+  "website": "https://www.php.net",
+  "description": "为 Web 而生的服务器端脚本语言，可以嵌入 HTML，部署简单、上手极快。从个人主页工具进化为拥有 JIT 与现代类型系统的语言，WordPress 等应用让它长期支撑着互联网上大多数网站。",
+  "releases": [
+    {
+      "version": "3.0",
+      "date": "1998-06",
+      "summary": "新核心团队重写引擎并正式定名 PHP。",
+      "features": [
+        { "name": "全面重写 (Complete Rewrite)", "description": "Andi Gutmans 与 Zeev Suraski 重写解释器，修正 PHP/FI 2.0 的大量底层缺陷，语言核心首次达到工程化水准。" },
+        { "name": "正式定名 (PHP: Hypertext Preprocessor)", "description": "递归缩写 PHP 取代 Personal Home Page Tools 的旧称，标志着从个人工具到正式语言的转身。" },
+        { "name": "可扩展架构 (Extensible Architecture)", "description": "扩展以模块形式接入核心的架构成型，此后数据库、协议等能力疆域几乎全靠扩展拓展。" },
+        { "name": "初步面向对象 (Basic OOP)", "description": "类与继承语法首次出现，为 5.0 时代的完整对象模型埋下伏笔。" }
+      ]
+    },
+    {
+      "version": "4.0",
+      "date": "2000-05",
+      "summary": "Zend 引擎成为核心，PHP 走向规模化。",
+      "features": [
+        { "name": "Zend 引擎 (Zend Engine)", "description": "新一代执行引擎成为 PHP 核心，两位作者创立 Zend 公司，性能与稳定性大增，PHP 进入商业化 Web 时代。" },
+        { "name": "会话支持 (Sessions)", "description": "session 系列函数进入核心，有状态 Web 应用开发从此标准化。" },
+        { "name": "输出缓冲 (Output Buffering)", "description": "ob_* 系列函数允许先渲染后发送响应头，模板与缓存场景有了正规解法。" }
+      ]
+    },
+    {
+      "version": "5.0",
+      "date": "2004-07-13",
+      "summary": "Zend Engine 2 带来完整对象模型。",
+      "features": [
+        { "name": "Zend Engine 2 (Zend Engine 2)", "description": "全新引擎带来真正的对象句柄语义——对象默认按引用传递，赋值不再隐式拷贝。" },
+        { "name": "完整面向对象模型 (Full OOP Model)", "description": "private/protected/public、static、abstract、final、接口、类常量与 __construct/__destruct 魔术方法一应俱全。" },
+        { "name": "异常处理 (Exceptions)", "description": "try/catch/throw 与 SPL 异常体系进入语言核心。" },
+        { "name": "反射 API (Reflection)", "description": "运行时内省类与对象，为下一代的框架与依赖注入生态铺路。" }
+      ]
+    },
+    {
+      "version": "5.3",
+      "date": "2009-06-30",
+      "summary": "命名空间与闭包，现代化的转折点。",
+      "features": [
+        { "name": "命名空间 (Namespaces)", "description": "日益庞大的代码库终于有了防冲突的隔离机制，是 Composer 生态与 PSR 标准的先决条件。" },
+        { "name": "闭包 (Closures)", "description": "匿名函数成为一等公民，use 子句按需捕获外层变量，回调式 API 写法大幅简化。" },
+        { "name": "后期静态绑定 (Late Static Binding)", "description": "static:: 让继承体系中的静态调用可以被覆写，框架的模板方法套路大幅简化。" }
+      ]
+    },
+    {
+      "version": "5.4",
+      "date": "2012-03-01",
+      "summary": "Traits 与短数组语法。",
+      "features": [
+        { "name": "Traits (Traits)", "description": "单继承语言中横向复用实现的标准答案，框架中大量混入能力由此实现。" },
+        { "name": "短数组语法 (Short Array Syntax)", "description": "[1, 2, 3] 替代 array(1, 2, 3)，书写负担减半。" },
+        { "name": "内置 Web 服务器 (Built-in Web Server)", "description": "php -S 一行命令启动开发服务器，本地调试不再依赖 Apache/Nginx。" }
+      ]
+    },
+    {
+      "version": "5.5",
+      "date": "2013-06-20",
+      "summary": "生成器与 OPcache。",
+      "features": [
+        { "name": "生成器 (Generators)", "description": "yield 让函数可以逐步产出值，遍历大数据流不必一次性载入内存。" },
+        { "name": "try/finally (finally)", "description": "资源清理终于有了兜底语法。" },
+        { "name": "密码哈希 API (Password Hashing API)", "description": "password_hash 与 password_verify 内置最佳实践，开发者不再自己拼加盐哈希。" },
+        { "name": "OPcache (Zend OPcache)", "description": "字节码缓存进入官方发行版，生产环境默认即享编译结果复用。" }
+      ]
+    },
+    {
+      "version": "5.6",
+      "date": "2014-08",
+      "summary": "变长参数与运算符增强，5.x 收官在望。",
+      "features": [
+        { "name": "变长参数与参数解包 (Variadic Functions and Argument Unpacking)", "description": "function f(...$args) 定义可变参数，f(...$arr) 把数组展开为实参，函数签名表达力补齐。" },
+        { "name": "指数运算符 (**)", "description": "2 ** 10 成为语言级运算符。" },
+        { "name": "常量标量表达式 (Constant Scalar Expressions)", "description": "const 与默认值支持表达式运算，声明处可以写算式。" }
+      ]
+    },
+    {
+      "version": "7.0",
+      "date": "2015-12-03",
+      "summary": "Zend Engine 3 性能翻倍，重获社区信心。",
+      "features": [
+        { "name": "Zend Engine 3 (Zend Engine 3)", "description": "核心数据结构（哈希表等）全面重写，实际应用普遍提速一倍，「PHP 7 快 2 倍」成为标志性口号。" },
+        { "name": "标量类型声明 (Scalar Type Declarations)", "description": "参数可以声明 int、string、bool 等标量类型，配合 declare(strict_types=1) 启用严格校验。" },
+        { "name": "返回类型声明 (Return Type Declarations)", "description": "函数签名补齐另一半类型信息，类型体系自此完整起步。" },
+        { "name": "匿名类与新运算符 (Anonymous Classes, ?? and <=>)", "description": "即席定义一次性类；?? 空合并与 <=> 组合比较运算符落地。" }
+      ]
+    },
+    {
+      "version": "7.4",
+      "date": "2019-11-28",
+      "summary": "类型化属性与箭头函数，为 8.0 蓄力。",
+      "features": [
+        { "name": "类型化属性 (Typed Properties)", "description": "类属性可以声明类型，类型信息终于覆盖到对象状态本身。" },
+        { "name": "箭头函数 (Arrow Functions)", "description": "fn($x) => $x * 2 的单行闭包，自动按值捕获外层变量。" },
+        { "name": "预加载 (Preloading)", "description": "启动时把常用类编译并缓存进内存，框架冷启动成本显著降低。" },
+        { "name": "空合并赋值 (??=)", "description": "null 时才赋值的便捷写法，默认值初始化样板清零。" }
+      ]
+    },
+    {
+      "version": "8.0",
+      "date": "2020-11-26",
+      "summary": "JIT、注解与 match，现代语法大爆炸。",
+      "features": [
+        { "name": "JIT 编译器 (JIT Compilation)", "description": "Zend 引擎加入 tracing JIT，CPU 密集场景收益明显；Web 常规场景仍以 OPcache 缓存为主。" },
+        { "name": "命名参数 (Named Arguments)", "description": "f(name: ...) 按名传参，跳过成串默认参数的同时调用即文档。" },
+        { "name": "构造器提升 (Constructor Promotion)", "description": "构造参数自动成为同名属性，控制器/DTO 类的样板代码减半。" },
+        { "name": "match 表达式 (match Expression)", "description": "严格比较、可作表达式、无穿透的 switch 替代品。" },
+        { "name": "注解 (Attributes)", "description": "#[Attr] 原生元数据取代文档注释解析，框架注解机制走向正统。" }
+      ]
+    },
+    {
+      "version": "8.1",
+      "date": "2021-11-25",
+      "summary": "枚举与 Fiber，类型系统持续完善。",
+      "features": [
+        { "name": "枚举 (Enums)", "description": "完整的枚举支持纯枚举与回退枚举、可实现接口，建模封闭集合的现代答案。" },
+        { "name": "只读属性 (readonly Properties)", "description": "初始化一次后不可修改，不可变值对象有了语言级支撑。" },
+        { "name": "Fiber (Fibers)", "description": "用户态协程原语，非对称协程控制流切换，Revolt 与异步生态的新地基。" },
+        { "name": "交叉类型 (Intersection Types)", "description": "A & B 要求同时满足多个约束，依赖注入场景的表达更精确。" }
+      ]
+    },
+    {
+      "version": "8.2",
+      "date": "2022-12-08",
+      "summary": "只读类与动态属性弃用。",
+      "features": [
+        { "name": "只读类 (readonly Classes)", "description": "一行 readonly class 把整个类的属性变成不可变值对象。" },
+        { "name": "动态属性弃用 (Deprecation of Dynamic Properties)", "description": "未声明的属性不再被静默创建，历史陋习进入正式淘汰流程。" },
+        { "name": "DNF 类型 (Disjunctive Normal Form Types)", "description": "(A & B) | C 任意组合的类型约束，类型表达力补齐最后一块拼图。" }
+      ]
+    },
+    {
+      "version": "8.3",
+      "date": "2023-11-23",
+      "summary": "类型化类常量与 #[\\Override]。",
+      "features": [
+        { "name": "类型化类常量 (Typed Class Constants)", "description": "常量获得类型标注，继承时校验兼容性，泛型化类常量提前受益。" },
+        { "name": "#[\\Override] 注解 (#[\\Override] Attribute)", "description": "显式声明覆写父类方法，父类改名时由编译器兜底报错。" },
+        { "name": "json_validate (json_validate)", "description": "轻量校验 JSON 合法性，无需反序列化整个字符串。" },
+        { "name": "Random 扩展 (Random\\Randomizer)", "description": "可注入种子、可复现的面向对象随机数 API，测试与安全场景双双受益。" }
+      ]
+    },
+    {
+      "version": "8.4",
+      "date": "2024-11-21",
+      "summary": "属性钩子与非对称可见性。",
+      "features": [
+        { "name": "属性钩子 (Property Hooks)", "description": "属性的 get/set 可以直接挂载行为，getter/setter 样板代码宣告终结。" },
+        { "name": "非对称可见性 (Asymmetric Visibility)", "description": "public private(set) 一行声明写入私有、读取公开的不对称约束。" },
+        { "name": "无括号 new (new Without Parentheses)", "description": "new Foo->bar() 链式调用不再需要多余括号。" },
+        { "name": "惰性对象 (Lazy Objects)", "description": "反射 API 创建按需初始化的代理对象，依赖注入容器初始化重对象的利器。" }
+      ]
+    },
+    {
+      "version": "8.5",
+      "date": "2025-11",
+      "summary": "管道运算符登台。",
+      "features": [
+        { "name": "管道运算符 (Pipe Operator |>)", "description": "$value |> trim |> htmlspecialchars 把左侧求值结果作为单个实参传给右侧，函数式数据流水线成为一等语法。" },
+        { "name": "clone with (clone with)", "description": "clone $obj with {...} 在克隆时覆写指定属性，不可变对象的「更新」有了标准写法。" },
+        { "name": "array_first 与 array_last (array_first and array_last)", "description": "安全获取数组首尾元素的内置函数，替代 empty 检查加下标访问的样板组合。" }
+      ]
+    }
+  ]
+}

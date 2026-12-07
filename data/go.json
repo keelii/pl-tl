@@ -1,0 +1,113 @@
+{
+  "id": "go",
+  "name": "Go",
+  "color": "#00add8",
+  "category": "系统语言",
+  "creator": "Robert Griesemer, Rob Pike, Ken Thompson (Google)",
+  "born": 2009,
+  "website": "https://go.dev",
+  "description": "Google 出品的并发优先系统语言，主打「少即是多」。语言级 goroutine 与 channel 让并发服务的编写极为自然，编译快、部署简单、工具链一体化。凭借 Docker 与 Kubernetes 等项目成为云计算与基础设施领域的事实标准。",
+  "releases": [
+    {
+      "version": "1.0",
+      "date": "2012-03-28",
+      "summary": "首个稳定版本发布，立下兼容性承诺。",
+      "features": [
+        { "name": "Go 1 兼容性承诺 (Go 1 Compatibility Promise)", "description": "官方承诺 Go 1 之上的代码在后续版本持续可编译运行，生态得以在稳定地基上积累，这是 Go 工程化成功的根本前提。" },
+        { "name": "goroutine 与 channel (Goroutines & Channels)", "description": "以 CSP 模型为核心的轻量级并发：go 关键字启动并发单元，channel 传递数据而非共享内存，「不要通过共享内存来通信」成为格言。" },
+        { "name": "一体化工具链 (Integrated Tooling)", "description": "单一 go 命令覆盖构建、测试、文档，gofmt 统一了全天下的代码格式，语言争论少一件、协作顺畅一分。" }
+      ]
+    },
+    {
+      "version": "1.5",
+      "date": "2015-08",
+      "summary": "编译器与运行时完成自举，GC 并发化。",
+      "features": [
+        { "name": "自举 (Self-Hosted Compiler)", "description": "运行时与编译器从 C 迁移到 Go 自身完成自举，「Go 用 Go 写」自此成立，贡献者门槛大降。" },
+        { "name": "并发垃圾回收 (Concurrent GC)", "description": "GC 与程序并发执行，目标把暂停时间压到 10 毫秒以下，为 Go 进军网络服务扫清主要障碍。" },
+        { "name": "GOMAXPROCS 默认多核 (Multi-Core GOMAXPROCS)", "description": "默认值改为 CPU 核数，多核并行开箱即用，不再需要手工设置。" }
+      ]
+    },
+    {
+      "version": "1.11",
+      "date": "2018-08",
+      "summary": "Go Modules 登场，告别 GOPATH 时代。",
+      "features": [
+        { "name": "Go Modules (Go Modules)", "description": "带版本号与校验的依赖管理机制落地（初期需 GO111MODULE 开启），代码摆脱 GOPATH 目录束缚，可复现构建成为标准。" },
+        { "name": "WebAssembly 目标 (WebAssembly Port)", "description": "GOOS=js GOARCH=wasm 一举把 Go 带进浏览器，语言版图跨出服务端。" }
+      ]
+    },
+    {
+      "version": "1.13",
+      "date": "2019-09",
+      "summary": "错误包装落地，包管理基建成形。",
+      "features": [
+        { "name": "错误链包装 (Error Wrapping)", "description": "fmt.Errorf 的 %w 动词配合 errors.Is/As/Unwrap 建立标准错误链协议，Go 2 错误值设计提案的首批成果落地。" },
+        { "name": "模块镜像与校验数据库 (Module Mirror & Checksum DB)", "description": "proxy.golang.org 与 sum.golang.org 成为默认服务，依赖拉取提速且可校验，供应链安全有了公共底座。" }
+      ]
+    },
+    {
+      "version": "1.18",
+      "date": "2022-03-15",
+      "summary": "泛型终于到来，十年悬案落定。",
+      "features": [
+        { "name": "泛型 (Generics)", "description": "类型参数与 any/comparable 约束历经十年设计与反复终于发布，是 Go 1 以来最大的语言变更，类型安全的容器与算法库成为可能。" },
+        { "name": "原生模糊测试 (Native Fuzzing)", "description": "go test -fuzz 开箱即用，标准工具链内建持续探索输入空间的测试能力。" },
+        { "name": "工作区模式 (Workspace Mode)", "description": "go.work 支持多模块本地协同开发，多仓库联调不再依赖 replace 技巧。" }
+      ]
+    },
+    {
+      "version": "1.21",
+      "date": "2023-08-08",
+      "summary": "内置函数扩充与 PGO，进入性能深耕。",
+      "features": [
+        { "name": "min/max/clear 内置函数 (Built-in min, max, clear)", "description": "三项高频操作成为语言内置，泛型落地后无需再自写工具函数。" },
+        { "name": "性能引导优化 (Profile-Guided Optimization)", "description": "PGO 正式可用，基于生产剖析数据反馈优化热点代码，CPU 密集负载可获可观提升。" },
+        { "name": "结构化日志 log/slog (Structured Logging)", "description": "标准库内建高性能结构化日志，日志格式之争有了官方默认答案。" },
+        { "name": "WASI 预览 (WASI Preview)", "description": "GOOS=wasip1 预览支持，Go 程序面向服务端 WebAssembly 迈出第一步。" }
+      ]
+    },
+    {
+      "version": "1.22",
+      "date": "2024-02-06",
+      "summary": "修正循环变量作用域，历史遗留终章。",
+      "features": [
+        { "name": "循环变量每轮新建 (Per-Iteration Loop Variables)", "description": "for 循环变量改为每次迭代新变量，闭包捕获踩了十几年的经典坑从语言层面铲除，是社区多年呼声的兑现。" },
+        { "name": "整数范围遍历 (Range Over Int)", "description": "for i := range 10 直观表达 n 次循环，与切片遍历语法统一。" },
+        { "name": "增强的 HTTP 路由 (Enhanced net/http Routing)", "description": "标准库 ServeMux 支持方法与通配符模式（GET /users/{id}），简单服务不再必须引入第三方路由框架。" },
+        { "name": "math/rand/v2 (math/rand/v2)", "description": "首个 v2 标准库 API，修正旧接口设计缺陷并为算法升级留出演进空间。" }
+      ]
+    },
+    {
+      "version": "1.23",
+      "date": "2024-08-13",
+      "summary": "自定义迭代器，for-range 全面泛化。",
+      "features": [
+        { "name": "迭代器函数 (Iterator Functions, range-over-func)", "description": "for range 可遍历任意实现迭代协议的函数，配合新 iter 包（iter.Seq），自定义容器与惰性序列获得一等遍历能力。" },
+        { "name": "可垃圾回收的 Timer (Garbage-Collectible Timers)", "description": "不再被引用的 Timer/Ticker 可被回收，长生命周期服务中的常见泄漏源被消除。" },
+        { "name": "unique 包 (unique Package)", "description": "官方字符串与值驻留（interning）工具，高频重复值的内存与比较开销一并优化。" }
+      ]
+    },
+    {
+      "version": "1.24",
+      "date": "2025-02-25",
+      "summary": "泛型别名与 Swiss Tables，运行时换芯。",
+      "features": [
+        { "name": "泛型类型别名 (Generic Type Aliases)", "description": "别名可以指向泛型类型并保留部分参数，大型泛型库的重构与迁移灵活性补齐。" },
+        { "name": "Swiss Tables (Swiss Tables Maps)", "description": "内建 map 的运行时实现换用 Swiss Tables，各项操作的 CPU 与内存表现全面提升，业务代码零改动受益。" },
+        { "name": "go.mod tool 指令 (tool Directives)", "description": "工具依赖正式进入 go.mod 管理，stringer 等开发工具的版本锁定告别 shell 脚本。" }
+      ]
+    },
+    {
+      "version": "1.25",
+      "date": "2025-08-12",
+      "summary": "容器感知与 Green Tea GC 实验。",
+      "features": [
+        { "name": "容器感知 GOMAXPROCS (Container-Aware GOMAXPROCS)", "description": "默认感知 cgroup CPU 配额，容器中的 Go 进程不再按宿主机核数超额调度，云环境利用率更真实。" },
+        { "name": "testing/synctest 转正 (testing/synctest)", "description": "虚拟时间气泡内并发测试确定性执行，网络与超时逻辑的测试不必再真的等待真实时间。" },
+        { "name": "Green Tea GC 实验 (Green Tea Garbage Collector)", "description": "新一代 GC 实验开关（GOEXPERIMENT=greenteagc）面向高核数与小对象场景优化，GC 演进的下一站预告。" },
+        { "name": "encoding/json/v2 实验 (encoding/json/v2 Experiment)", "description": "JSON 包二十年来首次整体重构进入实验阶段，性能、API 语义与错误信息全面现代化。" }
+      ]
+    }
+  ]
+}

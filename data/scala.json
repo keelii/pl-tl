@@ -1,0 +1,101 @@
+{
+  "id": "scala",
+  "name": "Scala",
+  "color": "#dc322f",
+  "category": "托管语言",
+  "creator": "Martin Odersky",
+  "born": 2004,
+  "website": "https://www.scala-lang.org",
+  "description": "运行于 JVM 之上、深度融合面向对象与函数式编程的强类型语言。以富有表达力的类型系统和「从纯 OO 到纯 FP 自由滑动」的设计著称，既是 Spark、Kafka、Akka 等大数据与分布式基础设施的实现语言，也在后端服务领域广泛使用。",
+  "releases": [
+    {
+      "version": "2.0",
+      "date": "2006-03",
+      "summary": "第二个大版本，语言核心形态定型。",
+      "features": [
+        { "name": "OO 与函数式的统一 (Unification of OO and FP)", "description": "case class、模式匹配、高阶函数、闭包、泛型与类型推断、隐式转换等标志性构件全部就位，确立了「一门可伸缩语言」的基本盘。" },
+        { "name": "XML 字面量 (XML Literals)", "description": "XML 可以直接内嵌在代码中作为一等表达式，体现了当时对 DSL 与数据导向编程的探索。" },
+        { "name": ".NET 后端 (.NET Backend)", "description": "编译器同时面向 JVM 与 .NET CLR 两个平台（.NET 支持后来在 2.11 中移除），多平台野心自早期便有。" }
+      ]
+    },
+    {
+      "version": "2.8",
+      "date": "2010-07",
+      "summary": "集合库全面重构，日常 API 大幅现代化。",
+      "features": [
+        { "name": "新集合库 (Collections Redesign)", "description": "统一的构建器与 CanBuildFrom 机制让所有集合获得一致的 map/filter 等变换接口，泛型变换不再丢失具体集合类型，成为此后近十年标准库的骨架。" },
+        { "name": "命名参数与默认参数 (Named and Default Arguments)", "description": "方法调用可按名传参并省略带默认值的参数，API 设计与调用体验显著改善。" },
+        { "name": "包对象 (Package Objects)", "description": "让包本身可以携带成员定义，顶层工具函数与隐式转换有了正式的安放之所。" }
+      ]
+    },
+    {
+      "version": "2.9",
+      "date": "2011-05",
+      "summary": "并行计算进入标准库。",
+      "features": [
+        { "name": "并行集合 (Parallel Collections)", "description": "ParVector、ParArray 等并行集合把 map/filter 等运算自动分配到多核，以极低的改造成本兑现了 Scala 对并发抽象的承诺。" },
+        { "name": "REPL 与性能改进 (REPL and Performance Improvements)", "description": "REPL 补全与交互体验重写，编译与运行时性能同步提升。" }
+      ]
+    },
+    {
+      "version": "2.10",
+      "date": "2013-01",
+      "summary": "元编程与异步基础设施的关键版本。",
+      "features": [
+        { "name": "字符串插值 (String Interpolation)", "description": "s\"...\"、f\"...\" 等插值器让字符串构造摆脱冗长的拼接与格式化调用。" },
+        { "name": "值类与隐式类 (Value Classes and Implicit Classes)", "description": "值类（AnyVal 子类）提供零分配的轻量包装，隐式类让现有类型的语法扩展更简洁。" },
+        { "name": "宏 (Macros, Experimental)", "description": "以实验特性引入编译期元编程，可直接访问编译器 API，孕育了 Paradise、Better Monadic For 等大量编译插件。" },
+        { "name": "Futures 与 Promises (Futures and Promises)", "description": "scala.concurrent 引入标准的 Future/Promise 抽象，异步编程终于有了统一模型，为后来的 Reactive 运动（与 Akka）奠定基础。" }
+      ]
+    },
+    {
+      "version": "2.12",
+      "date": "2016-11",
+      "summary": "全面拥抱 Java 8。",
+      "features": [
+        { "name": "Java 8 互操作 (Java 8 Interoperability)", "description": "Lambda 编译为 JVM 的 invokedynamic 指令而非匿名类，trait 编译为带默认方法的接口，与 Java 8 生态真正双向无缝。" },
+        { "name": "SAM 转换 (SAM Conversion)", "description": "单抽象方法（Single Abstract Method）类型的 Java 接口可以直接用 lambda 字面量实现，调用 Java 流式 API 不再需要样板。" }
+      ]
+    },
+    {
+      "version": "2.13",
+      "date": "2019-06",
+      "summary": "2.x 线的收官重构。",
+      "features": [
+        { "name": "集合库再重构 (Collections Redesign, Again)", "description": "移除 CanBuildFrom 换成更可预测的 BuildFrom，View 提供显式惰性求值，接口层级简化、性能提升，为 2.x 与 3.x 共享的集合库定型。" },
+        { "name": "Java 互操作转换 (JavaConverters)", "description": "全新的 java.util 集合转换 API 取代旧 JavaConverters，与 Java 生态的边界处理更清晰。" }
+      ]
+    },
+    {
+      "version": "3.0",
+      "date": "2021-05",
+      "summary": "Scala 3 发布：语言史上最大的一次重构。",
+      "features": [
+        { "name": "given 与 using (given/using)", "description": "隐式机制全面重构：given 实例与 using 参数取代 implicit val/def/参数，意图表达与编译器解析规则都更清晰，是 Scala 3 最核心的变革。" },
+        { "name": "枚举 (Enums)", "description": "一等枚举同时覆盖简单枚举与代数数据类型（ADT），取代了以往 case object 的组合拳写法。" },
+        { "name": "联合与交集类型 (Union and Intersection Types)", "description": "A | B 与 A & B 进入类型系统，无需定义专门的 trait 即可表达类型集合运算。" },
+        { "name": "扩展方法 (Extension Methods)", "description": "取代隐式类，为现有类型添加方法的语法一目了然。" },
+        { "name": "顶层定义与新语法 (Top-level Definitions and Optional Braces)", "description": "@main、顶层方法与变量免去 object 包裹，基于缩进的可选花括号语法让 Scala 首次拥有了现代轻量外观。" }
+      ]
+    },
+    {
+      "version": "3.3",
+      "date": "2023-05",
+      "summary": "首个长期支持版本（LTS）。",
+      "features": [
+        { "name": "LTS 策略 (Long-Term Support)", "description": "3.3 进入与 2.13 同级的维护节奏，此后 3.4、3.5 等快速版本的创新在 3.3.x 线上以二进制兼容方式合入，生产用户有了明确的升级锚点。" },
+        { "name": "二进制兼容承诺 (Backward Binary Compatibility)", "description": "整个 Scala 3 系列保持向后二进制兼容，依赖不同小版本的库可以安全混用，生态碎片化风险被制度性消除。" }
+      ]
+    },
+    {
+      "version": "3.7",
+      "date": "2025-06",
+      "summary": "语言实验能力与 JVM 互操作并进。",
+      "features": [
+        { "name": "命名元组预览 (Named Tuples, Preview)", "description": "(name = \"Scala\", age = 20) 形式的结构化记录，无需定义类即可获得带字段名的数据，是 Scala 未来数据抽象方向的首秀。" },
+        { "name": "捕获检查预览 (Capture Checking, Preview)", "description": "静态追踪能力（capability）的所有权与生命周期，为资源管理与副作用控制提供类型级保障，延续 direct style 的长期路线。" },
+        { "name": "Java 互操作增强 (Improved Java Interop)", "description": "编译器持续跟进最新版 JDK 的语言与运行时特性，Scala 代码消费 Java 22+ 生态更顺滑。" }
+      ]
+    }
+  ]
+}

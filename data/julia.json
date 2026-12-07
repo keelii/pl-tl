@@ -1,0 +1,116 @@
+{
+  "id": "julia",
+  "name": "Julia",
+  "color": "#9558b2",
+  "category": "数据科学",
+  "creator": "Jeff Bezanson, Stefan Karpinski, Viral Shah, Alan Edelman",
+  "born": 2012,
+  "website": "https://julialang.org",
+  "description": "为科学计算而生的动态语言：以多重派发为中心抽象，配合 LLVM 即时编译逼近 C 的性能，目标是终结「原型用 Python、生产用 C++ 重写」的双语言问题。微分方程、优化、机器学习等领域的包生态活跃，广泛用于数据分析、数值模拟与高性能计算。",
+  "releases": [
+    {
+      "version": "0.1",
+      "date": "2012-02",
+      "summary": "与「Why We Created Julia」宣言一同公开的首个版本，向双语言问题宣战。",
+      "features": [
+        { "name": "多重派发 (Multiple Dispatch)", "description": "方法选择由全部参数的运行时类型共同决定，而非依附于单一对象的类层级，这一机制成为 Julia 一切抽象的中心。" },
+        { "name": "基于 LLVM 的 JIT 编译 (LLVM-based JIT)", "description": "动态语言的交互体验与本地机器码性能并存，MATLAB/Python 用户终于不必为了性能换语言重写。" },
+        { "name": "用户类型与内建类型等价 (User Types on Equal Footing)", "description": "没有「内建类型更快」的差别待遇，自定义类型与 Int 一样快，语言层面杜绝了二等公民。" }
+      ]
+    },
+    {
+      "version": "0.4",
+      "date": "2015-10",
+      "summary": "语言成形期的重要节点：官方文档系统与调用重载落地。",
+      "features": [
+        { "name": "文档系统 (Documentation System)", "description": "三引号文档字符串内建于语言，配合 Documenter.jl 生成文档站，文档成为语言公民而非事后补品。" },
+        { "name": "调用重载 (Call Overloading)", "description": "任意类型可重载 () 运算符成为可调用对象（仿函数），自定义类型得以像函数一样使用。" }
+      ]
+    },
+    {
+      "version": "0.6",
+      "date": "2017-06",
+      "summary": "1.0 前最后的「长寿版」：语法体系定型，包生态在 0.6 上长期驻留。",
+      "features": [
+        { "name": "where 语法 (where Syntax)", "description": "Vector{T} where T 统一了类型参数的书写，取代旧的 f{T}(x::T) 方法签名写法。" },
+        { "name": "struct / mutable struct 关键字 (struct Keywords)", "description": "类型定义关键字更名：immutable 改为 struct、type 改为 mutable struct，不可变性成为默认心智模型。" },
+        { "name": "编译器成熟与生态驻留 (Compiler Maturity)", "description": "0.6 的稳定让大量包长期停留在这一版本，直到 1.0 冻结 API 后才完成大迁徙。" }
+      ]
+    },
+    {
+      "version": "1.0",
+      "date": "2018-08-08",
+      "summary": "语言与标准库 API 冻结，Julia 进入 1.x 兼容时代；提供弃用警告的过渡版 0.7 同日发布。",
+      "features": [
+        { "name": "API 稳定性承诺 (1.0 Stability)", "description": "官方承诺 1.x 内语言与 Base 不做破坏性变更，科学计算代码可长期复用，这是 Julia 走向生产环境的关键门槛。" },
+        { "name": "全新包管理器 (Pkg3)", "description": "Project.toml/Manifest.toml 声明环境与精确依赖，包的安装与版本管理首次有了官方标准答案。" },
+        { "name": "missing (Missing Values)", "description": "三值逻辑的 missing 取代 DataFrames 时代的 NA，与 nothing 明确分工，统计缺失值正式进入语言。" },
+        { "name": "命名元组 (NamedTuples)", "description": "(a=1, b=2) 轻量记录结构成为语言类型，取代大量用 Dict 模拟标签结构的场景。" }
+      ]
+    },
+    {
+      "version": "1.3",
+      "date": "2019-11",
+      "summary": "可组合多任务运行时落地，Julia 的并行故事焕然一新。",
+      "features": [
+        { "name": "可组合多线程任务 (Composable Multithreading)", "description": "Threads.@spawn 与无栈 Task 让并发单元像普通值一样组合、传递与等待，任务编排不再依赖回调。" },
+        { "name": "Channel 通信 (Channels)", "description": "带缓冲的 Channel 提供生产者-消费者原语，多任务间的数据流管道成为惯用法。" }
+      ]
+    },
+    {
+      "version": "1.5",
+      "date": "2020-08",
+      "summary": "语法打磨与健壮性提升的过渡版本。",
+      "features": [
+        { "name": "@ccall 宏 (@ccall Macro)", "description": "C 函数调用有了指针风格更清晰的宏语法，与 ccall 函数相比参数与类型一目了然。" },
+        { "name": "深度递归不再崩溃 (StackOverflowError)", "description": "栈溢出从段错误变成可捕获的 StackOverflowError，一次失控递归不再让整个进程崩溃。" }
+      ]
+    },
+    {
+      "version": "1.6 (LTS)",
+      "date": "2021-03",
+      "summary": "首个长期支持版本：此后三年与最新版并行维护，成为包生态的兼容基线。",
+      "features": [
+        { "name": "长期支持 (Long-Term Support)", "description": "官方首次设立 LTS 制度，1.6 与最新版并行维护直到 1.10 接棒，CI 与生产环境有了明确锚点。" },
+        { "name": "加载延迟改善 (Latency Improvements)", "description": "1.6 系列显著降低包加载与首次调用延迟，配合预编译缓存机制，「Julia 启动慢」的抱怨开始缓解。" }
+      ]
+    },
+    {
+      "version": "1.9",
+      "date": "2023-05",
+      "summary": "编译延迟的决战版本：包加载时间骤降一个数量级。",
+      "features": [
+        { "name": "原生代码缓存 (Native Code Caching)", "description": "预编译产物保存完整的本地机器码并按依赖图复用，加载重包不再现场重编译，首次调用时间大幅下降。" },
+        { "name": "并行预编译 (Parallel Precompilation)", "description": "依赖树并行预编译，安装与更新上百个包的等待时间从小时级降到分钟级。" },
+        { "name": "包扩展 (Package Extensions)", "description": "弱依赖机制让包按需挂载条件代码：装了某个下游包就自动扩展支持，无需引入重型硬依赖。" }
+      ]
+    },
+    {
+      "version": "1.10",
+      "date": "2023-12",
+      "summary": "接任 1.6 的新长期支持版本，启动与运行时性能持续精进。",
+      "features": [
+        { "name": "接任 LTS (New LTS)", "description": "1.10 成为新的长期支持版本，1.6 完成使命退役，包生态的兼容基线整体升级。" },
+        { "name": "启动时间优化 (Startup Time)", "description": "运行时加载与初始化显著提速，REPL 冷启动与脚本场景的体验明显改善。" }
+      ]
+    },
+    {
+      "version": "1.11",
+      "date": "2024-10",
+      "summary": "运行时重构版本：内存管理与分析工具链升级。",
+      "features": [
+        { "name": "堆快照与内存分析 (Heap Snapshots)", "description": "官方支持生成与分析堆快照，配合 IDE 可视化，定位内存泄漏终于有标准工具链。" },
+        { "name": "分配器与运行时重构 (Runtime Refactor)", "description": "数组底层转向新的 Memory 类型，运行时代码现代化，为后续的并行 GC 与新并行运行时铺路。" }
+      ]
+    },
+    {
+      "version": "1.12",
+      "date": "2025",
+      "summary": "新并行运行时全面落地，多线程与调度器进入新阶段。",
+      "features": [
+        { "name": "新并行运行时 (New Parallel Runtime)", "description": "延续 1.11 的重构，任务调度、线程池与世界时代 (world age) 机制为多线程下安全的方法重定义铺平道路。" },
+        { "name": "静态编译推进 (Static Compilation)", "description": "juliac 等面向独立可执行文件的静态编译方案持续推进，Julia 程序的分发不再强依赖完整运行时。" }
+      ]
+    }
+  ]
+}
