@@ -12,6 +12,9 @@
   "ext": ["php"],
   "website": "https://www.php.net",
   "description": "为 Web 而生的服务器端脚本语言，可以嵌入 HTML，部署简单、上手极快。从个人主页工具进化为拥有 JIT 与现代类型系统的语言，WordPress 等应用让它长期支撑着互联网上大多数网站。",
+  "origins": [
+    {"date":"1994","text":"Rasmus Lerdorf 为自己的个人主页写了一套 CGI 工具集，即 PHP 的前身（Personal Home Page Tools）。"}
+  ],
   "releases": [
     {
       "version": "3.0",

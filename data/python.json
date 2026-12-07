@@ -12,6 +12,9 @@
   "ext": ["py"],
   "website": "https://www.python.org",
   "description": "一门强调可读性与开发效率的通用脚本语言。凭借庞大的标准库和科学计算、数据科学、Web 开发、自动化等领域的丰富生态，成为当今最流行的编程语言之一。",
+  "origins": [
+    {"date":"1989-12","text":"Guido van Rossum 在 CWI 度圣诞假期时，作为兴趣项目开始编写 Python 解释器——他后来称之为「a hobby programming project」。"}
+  ],
   "releases": [
     {
       "version": "1.0",
@@ -61,15 +64,6 @@
       ]
     },
     {
-      "version": "2.7",
-      "date": "2010-07-03",
-      "summary": "Python 2 的最后一个版本，此后与 3.x 并存十年。",
-      "features": [
-        { "name": "Python 2 终章 (End of the 2.x Line)", "description": "此后 2.x 不再接受新特性，2020-01-01 正式停止维护，社区完成向 Python 3 的漫长迁移。" },
-        { "name": "向 3.x 的桥接特性 (2-to-3 Bridge Features)", "description": "引入字典/集合推导式、__future__ 导入的 print 函数等与 3.x 对齐的语法，降低迁移成本。" }
-      ]
-    },
-    {
       "version": "3.0",
       "date": "2008-12-03",
       "summary": "不兼容重构：Python 3 诞生。",
@@ -77,6 +71,15 @@
         { "name": "Unicode 默认 (Unicode by Default)", "description": "str 全面改为 Unicode 文本，原字节串变为独立的 bytes 类型，从根上修正 2.x 的文本/字节混用问题。" },
         { "name": "print 成为函数 (print as a Function)", "description": "语句变函数，最著名也最有争议的破坏性变更，成为两代 Python 的分水岭符号。" },
         { "name": "真除法与迭代器默认 (True Division / Iterators Everywhere)", "description": "/ 恒为浮点除法，// 为整除；range 返回惰性对象，map/filter 返回迭代器，语言整体去列表化。" }
+      ]
+    },
+    {
+      "version": "2.7",
+      "date": "2010-07-03",
+      "summary": "Python 2 的最后一个版本，此后与 3.x 并存十年。",
+      "features": [
+        { "name": "Python 2 终章 (End of the 2.x Line)", "description": "此后 2.x 不再接受新特性，2020-01-01 正式停止维护，社区完成向 Python 3 的漫长迁移。" },
+        { "name": "向 3.x 的桥接特性 (2-to-3 Bridge Features)", "description": "引入字典/集合推导式、__future__ 导入的 print 函数等与 3.x 对齐的语法，降低迁移成本。" }
       ]
     },
     {

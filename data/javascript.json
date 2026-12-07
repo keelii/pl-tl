@@ -12,6 +12,9 @@
   "ext": ["js","mjs"],
   "website": "https://developer.mozilla.org/docs/Web/JavaScript",
   "description": "为浏览器而生的动态语言，以 ECMAScript 标准演进。从 10 天赶工的脚本语言成长为世界上部署最广的编程语言，如今通过 Node.js、Deno 等运行时横跨前后端与边缘计算。",
+  "origins": [
+    {"date":"1995-05","text":"Brendan Eich 加入 Netscape，在十天内写出 Mocha 原型——它后来更名为 LiveScript、最终定名 JavaScript。"}
+  ],
   "releases": [
     {
       "version": "ES1",

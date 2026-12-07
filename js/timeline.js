@@ -181,6 +181,11 @@
         drawPersonMark(lang, person, 'born', person.born, cy + PEOPLE_DY, W, g);
         drawPersonMark(lang, person, 'died', person.died, cy + PEOPLE_DY, W, g);
       });
+
+      // 起源事件 ✦：首发之前的故事（置于泳道线上方，与版本圆点错开）
+      (lang.origins || []).forEach(function (o) {
+        drawOriginMark(lang, o, cy - PEOPLE_DY, W, g);
+      });
     });
 
     if (!visible.length) {
@@ -237,6 +242,35 @@
 
   function hideTip() {
     tooltip.classList.remove('show');
+  }
+
+  /* ---------- 起源事件点 ✦ ---------- */
+  function drawOriginMark(lang, origin, y, W, parent) {
+    var x = yearToX(parseYear(origin.date), W);
+    if (x < LABEL_W + PAD.left - 8 || x > W - PAD.right + 8) return;
+    // 小星形：五角外接/内接圆交替的十个顶点
+    var r1 = 5.2, r2 = 2.2, pts = [];
+    for (var i = 0; i < 10; i++) {
+      var r = i % 2 === 0 ? r1 : r2;
+      var a = -Math.PI / 2 + i * Math.PI / 5;
+      pts.push((x + r * Math.cos(a)).toFixed(2) + ',' + (y + r * Math.sin(a)).toFixed(2));
+    }
+    var node = el('path', {
+      d: 'M ' + pts.join(' L ') + ' Z',
+      class: 'person-mark origin-mark',
+      fill: lang.color,
+      stroke: 'var(--card)',
+      'stroke-width': 1,
+    }, parent);
+    node.addEventListener('pointerenter', function (ev) {
+      tooltip.innerHTML =
+        '<strong>' + esc(lang.name) + ' · 起源 ✦</strong>' +
+        '<span class="tooltip-date">' + esc(origin.date) + '</span>' +
+        '<span class="tooltip-story">' + esc(origin.text) + '</span>';
+      tooltip.classList.add('show');
+      positionTip(ev.target);
+    });
+    node.addEventListener('pointerleave', hideTip);
   }
 
   /* ---------- 创始人纪念点 ---------- */
@@ -405,6 +439,11 @@
           if (d < range.min) range.min = d;
           if (d > range.max) range.max = d;
         }
+      });
+      (l.origins || []).forEach(function (o) {   // 起源事件同理：可缩小/平移看到，不撑大默认视图
+        var y = parseYear(o.date);
+        if (y < range.min) range.min = y;
+        if (y > range.max) range.max = y;
       });
     });
   }

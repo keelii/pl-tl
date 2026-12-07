@@ -77,9 +77,9 @@
     {
       "version": "0.13",
       "date": "2024-06",
-      "summary": "全新 std.Io 接口进入主干，新 I/O 时代开启。",
+      "summary": "时间驱动节奏下的第二个小版本；新 std.Io 接口此间在主干开发推进，尚未随稳定版提供。",
       "features": [
-        { "name": "std.Io 接口 (New I/O Interfaces)", "description": "新的 std.Io.Reader/Writer 类型开始取代旧的泛型 io 接口，读取、写入与格式化 API 迈向统一。" },
+        { "name": "std.Io 进入主干开发 (std.Io Landing in Main)", "description": "新的 std.Io.Reader/Writer 在主干上推进——这是开发进展而非稳定版能力，直到 0.15 才完成全面接管、成为唯一方式。" },
         { "name": "快节奏小版本 (Faster Minor Releases)", "description": "0.12 与 0.13 之间仅隔两个月，版本节奏加快，碎片化变更更快触达用户。" }
       ]
     },

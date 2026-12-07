@@ -12,6 +12,9 @@
   "ext": ["cs"],
   "website": "https://dotnet.microsoft.com/languages/csharp",
   "description": "运行于 .NET 之上的强类型托管语言，由 Turbo Pascal 与 Delphi 之父 Anders Hejlsberg 主导设计。兼具面向对象与函数式风格，从 LINQ 到 async/await 持续引领语言设计风潮，是企业后端、桌面应用与游戏开发（Unity）的主力语言。",
+  "origins": [
+    {"date":"1999","text":"微软内部代号 Cool 的项目开始成形——Anders Hejlsberg 的团队为 .NET 平台打造这门新语言，2000 年更名为 C#。"}
+  ],
   "releases": [
     {
       "version": "1.0",

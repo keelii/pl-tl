@@ -8,6 +8,9 @@
   "ext": ["hs"],
   "website": "https://www.haskell.org",
   "description": "以纯函数式、惰性求值与强静态类型为信条的学院派旗舰语言。类型类、单子等核心抽象深刻影响了 Rust、Swift、Scala 3 等现代语言的设计；从编译器与形式验证到金融工业，均有严肃的生产应用。",
+  "origins": [
+    {"date":"1987-09","text":"波特兰函数式编程研讨会（FPCA 87）上，与会者决定成立委员会，把当时纷乱的惰性函数式语言统一为一门开放标准。"}
+  ],
   "releases": [
     {
       "version": "Haskell 1.0",

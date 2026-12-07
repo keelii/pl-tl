@@ -153,6 +153,23 @@
     nav.hidden = false;
   }
 
+  /* 起源卡片：首发之前的故事 */
+  function renderOrigins(lang) {
+    if (!lang.origins || !lang.origins.length) return;
+    var html = lang.origins.map(function (o) {
+      return '<p class="origin-item"><span class="origin-date">' + esc(o.date) + '</span>' +
+        esc(o.text) + '</p>';
+    }).join('');
+    var div = document.createElement('div');
+    div.className = 'origin-card';
+    div.style.setProperty('--lang-color', lang.color);
+    div.innerHTML = '<h2 class="topic-nav-title">起源 ✦</h2>' + html;
+    var nav = document.getElementById('topic-nav');
+    // 插在特性模块之前；若无特性模块则直接放 releases 前
+    var anchor = nav && !nav.hidden ? nav : releasesEl;
+    anchor.parentNode.insertBefore(div, anchor);
+  }
+
   /* 给命中主题的特性加「特性对比」链接 */
   function linkTopics(lang) {
     return TOPICS.load().then(function (topics) {
@@ -190,6 +207,7 @@
       .then(function (lang) {
         document.title = lang.name + ' 版本时间线 · PL-TL';
         renderHeader(lang);
+        renderOrigins(lang);
         renderReleases(lang);
         indexPromise.then(function (index) { populateSwitcher(index, lang.id); });
         linkTopics(lang);

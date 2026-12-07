@@ -1,5 +1,6 @@
 {
-  "updated": "2026-12-07",
+  "generated": "2026-12-07",
+  "verified": "2026-12-07",
   "languages": [
     {
       "id": "c",
@@ -20,6 +21,12 @@
           "name": "Dennis Ritchie",
           "born": "1941-09-09",
           "died": "2011-10-12"
+        }
+      ],
+      "origins": [
+        {
+          "date": "1971",
+          "text": "Ken Thompson 的 B 语言在 PDP-11 移植中力不从心，Dennis Ritchie 为重写 UNIX 而将其演进为「新 B」（NB），即 C 的前身。"
         }
       ],
       "releases": [
@@ -68,6 +75,12 @@
           "name": "Brad Cox",
           "born": "1944",
           "died": "2021"
+        }
+      ],
+      "origins": [
+        {
+          "date": "1981",
+          "text": "Brad Cox 在 ITT 开始研究：能否把 Smalltalk 的对象与消息机制嫁接到 C 上——这项研究成了 Objective-C。"
         }
       ],
       "releases": [
@@ -135,6 +148,12 @@
           "born": "1950-12-30"
         }
       ],
+      "origins": [
+        {
+          "date": "1979",
+          "text": "Bjarne Stroustrup 在贝尔实验室开始「带类的 C」（C with Classes）——他在剑桥的博士研究延续成了 C++ 的起点。"
+        }
+      ],
       "releases": [
         {
           "version": "Cfront 时代",
@@ -188,6 +207,12 @@
         {
           "name": "Larry Wall",
           "born": "1954-09-27"
+        }
+      ],
+      "origins": [
+        {
+          "date": "1987",
+          "text": "Larry Wall 在为一个缺陷报告系统写报告工具时，觉得现有工具都不顺手，索性写一门「胶水」语言——同年 12 月 18 日发布 Perl 1.0。"
         }
       ],
       "releases": [
@@ -263,6 +288,12 @@
         "hs"
       ],
       "people": [],
+      "origins": [
+        {
+          "date": "1987-09",
+          "text": "波特兰函数式编程研讨会（FPCA 87）上，与会者决定成立委员会，把当时纷乱的惰性函数式语言统一为一门开放标准。"
+        }
+      ],
       "releases": [
         {
           "version": "Haskell 1.0",
@@ -321,6 +352,12 @@
           "born": "1956-01-31"
         }
       ],
+      "origins": [
+        {
+          "date": "1989-12",
+          "text": "Guido van Rossum 在 CWI 度圣诞假期时，作为兴趣项目开始编写 Python 解释器——他后来称之为「a hobby programming project」。"
+        }
+      ],
       "releases": [
         {
           "version": "1.0",
@@ -343,12 +380,12 @@
           "date": "2006-09-19"
         },
         {
-          "version": "2.7",
-          "date": "2010-07-03"
-        },
-        {
           "version": "3.0",
           "date": "2008-12-03"
+        },
+        {
+          "version": "2.7",
+          "date": "2010-07-03"
         },
         {
           "version": "3.5",
@@ -402,6 +439,12 @@
         "lua"
       ],
       "people": [],
+      "origins": [
+        {
+          "date": "1993",
+          "text": "PUC-Rio 的 Tecgraf 团队在为 Petrobras 做项目时，把此前的 SOL 与 DEL 两种语言合并，创造出 Lua——名字意为葡语「月亮」。"
+        }
+      ],
       "releases": [
         {
           "version": "1.0",
@@ -451,6 +494,12 @@
         "r"
       ],
       "people": [],
+      "origins": [
+        {
+          "date": "1993",
+          "text": "Ross Ihaka 与 Robert Gentleman 在奥克兰大学开始实现这门 S 语言的 GNU 方言，R 之名来自两人名字的首字母。"
+        }
+      ],
       "releases": [
         {
           "version": "1.0",
@@ -511,6 +560,12 @@
         {
           "name": "James Gosling",
           "born": "1955-05-19"
+        }
+      ],
+      "origins": [
+        {
+          "date": "1991-06",
+          "text": "Sun 启动 Green Project：Gosling、Sheridan、Naughton 为机顶盒等嵌入式设备开发新语言，最初以窗外橡树命名为 Oak。"
         }
       ],
       "releases": [
@@ -586,6 +641,12 @@
         {
           "name": "Brendan Eich",
           "born": "1961-07-04"
+        }
+      ],
+      "origins": [
+        {
+          "date": "1995-05",
+          "text": "Brendan Eich 加入 Netscape，在十天内写出 Mocha 原型——它后来更名为 LiveScript、最终定名 JavaScript。"
         }
       ],
       "releases": [
@@ -664,6 +725,12 @@
         {
           "name": "Rasmus Lerdorf",
           "born": "1968-11-22"
+        }
+      ],
+      "origins": [
+        {
+          "date": "1994",
+          "text": "Rasmus Lerdorf 为自己的个人主页写了一套 CGI 工具集，即 PHP 的前身（Personal Home Page Tools）。"
         }
       ],
       "releases": [
@@ -749,6 +816,12 @@
           "born": "1965-04-14"
         }
       ],
+      "origins": [
+        {
+          "date": "1993-02-24",
+          "text": "松本行弘开始开发 Ruby：想要一门「比 Perl 更强大、比 Python 更面向对象」的脚本语言。这一天被 Matz 视为 Ruby 的诞生日。"
+        }
+      ],
       "releases": [
         {
           "version": "1.0",
@@ -821,6 +894,12 @@
         {
           "name": "Anders Hejlsberg",
           "born": "1960"
+        }
+      ],
+      "origins": [
+        {
+          "date": "1999",
+          "text": "微软内部代号 Cool 的项目开始成形——Anders Hejlsberg 的团队为 .NET 平台打造这门新语言，2000 年更名为 C#。"
         }
       ],
       "releases": [
@@ -899,6 +978,12 @@
           "born": "1958"
         }
       ],
+      "origins": [
+        {
+          "date": "2001",
+          "text": "Martin Odersky 在洛桑联邦理工学院（EPFL）开始设计 Scala——「scalable language」之意，试图统一面向对象与函数式。"
+        }
+      ],
       "releases": [
         {
           "version": "2.0",
@@ -954,6 +1039,12 @@
         "edn"
       ],
       "people": [],
+      "origins": [
+        {
+          "date": "2005",
+          "text": "Rich Hickey 花了约两年时间独立设计这门 Lisp 方言，2007 年才对外发布——期间他写下的音频/视频处理代码孕育了它。"
+        }
+      ],
       "releases": [
         {
           "version": "1.0",
@@ -1016,6 +1107,12 @@
           "born": "1943-02-04"
         }
       ],
+      "origins": [
+        {
+          "date": "2007-09",
+          "text": "Griesemer、Pike、Thompson 在 Google 等待一次漫长的 C++ 编译时，在白板上勾勒出一门新语言的构想，随后以 20% 时间立项。"
+        }
+      ],
       "releases": [
         {
           "version": "1.0",
@@ -1051,7 +1148,7 @@
         },
         {
           "version": "1.24",
-          "date": "2025-02-25"
+          "date": "2025-02-11"
         },
         {
           "version": "1.25",
@@ -1073,6 +1170,16 @@
         "rs"
       ],
       "people": [],
+      "origins": [
+        {
+          "date": "2006",
+          "text": "Graydon Hoare 作为个人项目开始设计 Rust，动机是忍受不了软件因内存错误而腐坏。"
+        },
+        {
+          "date": "2009",
+          "text": "Mozilla 开始赞助 Rust 的开发，项目从个人爱好走向组织支持。"
+        }
+      ],
       "releases": [
         {
           "version": "1.0",
@@ -1126,6 +1233,7 @@
         "dart"
       ],
       "people": [],
+      "origins": [],
       "releases": [
         {
           "version": "1.0",
@@ -1200,6 +1308,12 @@
         "exs"
       ],
       "people": [],
+      "origins": [
+        {
+          "date": "2011",
+          "text": "Rails 核心团队的 José Valim 在探索 Ruby 并发瓶颈时，决定为 Erlang VM 打造一门更现代的语言。"
+        }
+      ],
       "releases": [
         {
           "version": "1.0",
@@ -1266,6 +1380,12 @@
         "kts"
       ],
       "people": [],
+      "origins": [
+        {
+          "date": "2010",
+          "text": "JetBrains 立项开发 Kotlin，目标是解决自身产品线对 Java 的长期不满，2011 年 7 月才对外公布。"
+        }
+      ],
       "releases": [
         {
           "version": "1.0",
@@ -1334,6 +1454,7 @@
         "jl"
       ],
       "people": [],
+      "origins": [],
       "releases": [
         {
           "version": "0.1",
@@ -1398,6 +1519,12 @@
         {
           "name": "Anders Hejlsberg",
           "born": "1960"
+        }
+      ],
+      "origins": [
+        {
+          "date": "2010",
+          "text": "Anders Hejlsberg 的团队在微软内部启动这个「给 JavaScript 加类型」的项目，内部打磨近两年后于 2012 年公开。"
         }
       ],
       "releases": [
@@ -1472,6 +1599,12 @@
         "swift"
       ],
       "people": [],
+      "origins": [
+        {
+          "date": "2010",
+          "text": "LLVM 之父 Chris Lattner 在苹果内部启动 Swift 设计，先以个人项目孵化近四年才公开。"
+        }
+      ],
       "releases": [
         {
           "version": "1.0",
@@ -1525,6 +1658,7 @@
         "zig"
       ],
       "people": [],
+      "origins": [],
       "releases": [
         {
           "version": "0.1",
@@ -1540,11 +1674,11 @@
         },
         {
           "version": "0.9",
-          "date": "2021-11"
+          "date": "2021-12"
         },
         {
           "version": "0.10",
-          "date": "2022-08"
+          "date": "2022-10"
         },
         {
           "version": "0.11",

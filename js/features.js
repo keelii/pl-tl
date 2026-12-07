@@ -95,12 +95,13 @@
           };
         }
         map[langId].lines = c.lines || null;
+        map[langId].verified = c.verified || null;
       } else {
         map[langId] = {
           langId: langId, langName: meta.name, color: meta.color,
           version: c.since || '', date: c.date || '',
           featureName: null, description: null,
-          lines: c.lines || null, fromData: false
+          lines: c.lines || null, verified: c.verified || null, fromData: false
         };
       }
     });
@@ -145,6 +146,9 @@
       ? '<pre class="code"><code>' + esc(e.lines.join('\n')) + '</code></pre>'
       : '';
     var badge = isPinned ? '<span class="pin-badge">当前语言</span>' : '';
+    var verified = e.verified
+      ? '<span class="code-verified">示例写法验证于 ' + esc(e.verified) + '（特性首次支持：' + esc(e.version || e.since || '—') + '）</span>'
+      : '';
     return '<li class="topic-entry' + (isPinned ? ' pinned' : '') + '" style="--lang-color:' + esc(e.color) + '">' +
       '<div class="topic-entry-head">' +
       '<span class="lang-dot"></span>' +
@@ -152,7 +156,7 @@
       badge +
       (meta ? '<span class="topic-version">' + esc(meta) + '</span>' : '') +
       '</div>' +
-      desc + code +
+      desc + code + verified +
       '</li>';
   }
 

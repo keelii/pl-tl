@@ -12,6 +12,9 @@
   "ext": ["m","mm"],
   "website": "https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/",
   "description": "在 C 语言之上嫁接 Smalltalk 式消息传递的面向对象扩展，以 @interface/@implementation 声明和方括号消息语法为标志。设计哲学是给 C 加上尽可能薄的对象层：完全兼容 C，把动态派发交给运行时。从 NeXTSTEP 一脉相承演化为 Cocoa，长期作为 macOS 与 iOS 原生开发的主力语言，深刻影响 Swift 的设计。",
+  "origins": [
+    {"date":"1981","text":"Brad Cox 在 ITT 开始研究：能否把 Smalltalk 的对象与消息机制嫁接到 C 上——这项研究成了 Objective-C。"}
+  ],
   "releases": [
     {
       "version": "1.0",

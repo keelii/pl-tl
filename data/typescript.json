@@ -12,6 +12,9 @@
   "ext": ["ts","tsx"],
   "website": "https://www.typescriptlang.org",
   "description": "JavaScript 的类型化超集，编译为纯 JavaScript 执行，由 C# 与 Turbo Pascal 之父 Anders Hejlsberg 主导设计。以渐进式静态类型帮助大型项目在开发期捕获错误，同时完整跟随 ECMAScript 标准演进；如今已是大型 Web 前端与 Node.js 工程的事实标准。",
+  "origins": [
+    {"date":"2010","text":"Anders Hejlsberg 的团队在微软内部启动这个「给 JavaScript 加类型」的项目，内部打磨近两年后于 2012 年公开。"}
+  ],
   "releases": [
     {
       "version": "0.8",

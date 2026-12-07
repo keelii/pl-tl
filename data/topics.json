@@ -5,25 +5,197 @@
       "name": "闭包",
       "nameEn": "Closures",
       "summary": "闭包是捕获了其词法环境变量的函数值：函数作为一等公民四处传递的同时，仍能引用定义处的作用域。它是回调、延迟计算与函数式风格的基础构件，也是各语言演进中反复出现的主题。",
-      "aliases": ["闭包", "lambda", "lambdas", "箭头函数", "匿名方法", "匿名函数", "anonymous function", "anonymous method", "function expression", "函数字面量", "内部类", "inner class"],
+      "aliases": [
+        "闭包",
+        "lambda",
+        "lambdas",
+        "箭头函数",
+        "匿名方法",
+        "匿名函数",
+        "anonymous function",
+        "anonymous method",
+        "function expression",
+        "函数字面量",
+        "内部类",
+        "inner class"
+      ],
       "code": {
-        "python": { "since": "2.2", "date": "2001-12-21", "lines": ["def make_counter():", "    n = 0", "    def inc():", "        nonlocal n", "        n += 1", "        return n", "    return inc"] },
-        "javascript": { "since": "ES2015", "date": "2015-06", "lines": ["let n = 0;", "const inc = () => ++n;", "", "inc(); // 1"] },
-        "rust": { "since": "1.0", "date": "2015-05-15", "lines": ["let mut n = 0;", "let mut inc = || {", "    n += 1;", "    n", "};", "inc(); // 1"] },
-        "java": { "since": "8", "date": "2014-03-18", "lines": ["Supplier<Integer> counter() {", "    int[] n = {0};", "    return () -> ++n[0];", "}"] },
-        "csharp": { "since": "2.0", "date": "2005-11-07", "lines": ["Func<int> Counter() {", "    int n = 0;", "    return () => ++n;", "}"] },
-        "go": { "since": "1.0", "date": "2012-03-28", "lines": ["func counter() func() int {", "    n := 0", "    return func() int {", "        n++", "        return n", "    }", "}"] },
-        "cpp": { "since": "C++11", "date": "2011-09", "lines": ["int n = 0;", "auto inc = [n]() mutable { return ++n; };"] },
-        "ruby": { "since": "1.0", "date": "1996-12-25", "lines": ["n = 0", "inc = -> { n += 1 }", "", "inc.call # => 1"] },
-        "swift": { "since": "1.0", "date": "2014-09-09", "lines": ["func counter() -> () -> Int {", "    var n = 0", "    return { n += 1; return n }", "}"] },
-        "haskell": { "since": "1.0", "date": "1990-04", "lines": ["-- 函数天生是柯里化的闭包", "add :: Int -> Int -> Int", "add x y = x + y", "", "add10 = add 10"] },
-        "dart": { "since": "1.0", "date": "2013-11", "lines": ["var n = 0;", "final inc = () => ++n;"] },
-        "julia": { "since": "0.1", "date": "2012-02", "lines": ["let n = 0", "    global inc = () -> (n += 1)", "end", "", "inc() # 1"] },
-        "elixir": { "since": "1.0", "date": "2014-09", "lines": ["n = 10", "double = fn x -> x * n end", "", "double.(4) # => 40"] },
-        "clojure": { "since": "1.0", "date": "2009-05", "lines": ["(defn make-counter []", "  (let [n (atom 0)]", "    #(swap! n inc)))"] },
-        "php": { "since": "5.3", "date": "2009-06-30", "lines": ["$counter = function () {", "    $n = 0;", "    return function () use (&$n) {", "        return ++$n;", "    };", "};"] },
-        "kotlin": { "since": "1.0", "date": "2016-02-15", "lines": ["fun counter(): () -> Int {", "    var n = 0", "    return { n++; n }", "}"] },
-        "perl": { "since": "5.0", "date": "1994-10", "lines": ["sub make_counter {", "    my $n = 0;", "    return sub { ++$n };", "}", "my $next = make_counter();", "$next->(); # 1"] }
+        "python": {
+          "since": "2.2",
+          "date": "2001-12-21",
+          "lines": [
+            "def make_adder(n):",
+            "    def add(x):",
+            "        return x + n   # 捕获外层变量",
+            "    return add"
+          ]
+        },
+        "javascript": {
+          "since": "ES2015",
+          "date": "2015-06",
+          "lines": [
+            "let n = 0;",
+            "const inc = () => ++n;",
+            "",
+            "inc(); // 1"
+          ]
+        },
+        "rust": {
+          "since": "1.0",
+          "date": "2015-05-15",
+          "lines": [
+            "let mut n = 0;",
+            "let mut inc = || {",
+            "    n += 1;",
+            "    n",
+            "};",
+            "inc(); // 1"
+          ]
+        },
+        "java": {
+          "since": "8",
+          "date": "2014-03-18",
+          "lines": [
+            "Supplier<Integer> counter() {",
+            "    int[] n = {0};",
+            "    return () -> ++n[0];",
+            "}"
+          ]
+        },
+        "csharp": {
+          "since": "2.0",
+          "date": "2005-11-07",
+          "lines": [
+            "Func<int> Counter() {",
+            "    int n = 0;",
+            "    return delegate { return ++n; };  // 2.0 匿名方法",
+            "}"
+          ]
+        },
+        "go": {
+          "since": "1.0",
+          "date": "2012-03-28",
+          "lines": [
+            "func counter() func() int {",
+            "    n := 0",
+            "    return func() int {",
+            "        n++",
+            "        return n",
+            "    }",
+            "}"
+          ]
+        },
+        "cpp": {
+          "since": "C++11",
+          "date": "2011-09",
+          "lines": [
+            "int n = 0;",
+            "auto inc = [n]() mutable { return ++n; };"
+          ]
+        },
+        "ruby": {
+          "since": "1.0",
+          "date": "1996-12-25",
+          "lines": [
+            "n = 0",
+            "inc = lambda { n += 1 }  # -> 字面量是 1.9 语法",
+            "",
+            "inc.call # => 1"
+          ]
+        },
+        "swift": {
+          "since": "1.0",
+          "date": "2014-09-09",
+          "lines": [
+            "func counter() -> () -> Int {",
+            "    var n = 0",
+            "    return { n += 1; return n }",
+            "}"
+          ]
+        },
+        "haskell": {
+          "since": "1.0",
+          "date": "1990-04",
+          "lines": [
+            "-- 函数天生是柯里化的闭包",
+            "add :: Int -> Int -> Int",
+            "add x y = x + y",
+            "",
+            "add10 = add 10"
+          ]
+        },
+        "dart": {
+          "since": "1.0",
+          "date": "2013-11",
+          "lines": [
+            "var n = 0;",
+            "final inc = () => ++n;"
+          ]
+        },
+        "julia": {
+          "since": "0.1",
+          "date": "2012-02",
+          "lines": [
+            "let n = 0",
+            "    global inc = () -> (n += 1)",
+            "end",
+            "",
+            "inc() # 1"
+          ]
+        },
+        "elixir": {
+          "since": "1.0",
+          "date": "2014-09",
+          "lines": [
+            "n = 10",
+            "double = fn x -> x * n end",
+            "",
+            "double.(4) # => 40"
+          ]
+        },
+        "clojure": {
+          "since": "1.0",
+          "date": "2009-05",
+          "lines": [
+            "(defn make-counter []",
+            "  (let [n (atom 0)]",
+            "    #(swap! n inc)))"
+          ]
+        },
+        "php": {
+          "since": "5.3",
+          "date": "2009-06-30",
+          "lines": [
+            "$counter = function () {",
+            "    $n = 0;",
+            "    return function () use (&$n) {",
+            "        return ++$n;",
+            "    };",
+            "};"
+          ]
+        },
+        "kotlin": {
+          "since": "1.0",
+          "date": "2016-02-15",
+          "lines": [
+            "fun counter(): () -> Int {",
+            "    var n = 0",
+            "    return { n++; n }",
+            "}"
+          ]
+        },
+        "perl": {
+          "since": "5.0",
+          "date": "1994-10",
+          "lines": [
+            "sub make_counter {",
+            "    my $n = 0;",
+            "    return sub { ++$n };",
+            "}",
+            "my $next = make_counter();",
+            "$next->(); # 1"
+          ]
+        }
       }
     },
     {
@@ -31,19 +203,103 @@
       "name": "泛型",
       "nameEn": "Generics",
       "summary": "泛型让类型成为参数：容器与算法一次定义、按类型安全地复用。C++ 模板在编译期单态化，JVM/C# 在运行时具化并保留类型信息，Go/Rust/Swift 用约束描述类型需要的能力——同一目标，多种取舍。",
-      "aliases": ["泛型", "类型参数", "type parameters", "generics", "generic", "templates"],
+      "aliases": [
+        "泛型",
+        "类型参数",
+        "type parameters",
+        "generics",
+        "generic",
+        "templates"
+      ],
       "code": {
-        "cpp": { "since": "Cfront 3.0", "date": "1991", "lines": ["template <typename T>", "T max(T a, T b) { return a > b ? a : b; }"] },
-        "java": { "since": "5", "date": "2004-09-30", "lines": ["List<String> names = new ArrayList<>();"] },
-        "csharp": { "since": "2.0", "date": "2005-11-07", "lines": ["List<int> nums = new();"] },
-        "go": { "since": "1.18", "date": "2022-03-15", "lines": ["func First[T any](xs []T) T {", "    return xs[0]", "}"] },
-        "rust": { "since": "1.0", "date": "2015-05-15", "lines": ["fn max<T: Ord>(a: T, b: T) -> T {", "    if a > b { a } else { b }", "}"] },
-        "typescript": { "since": "0.9", "date": "2013-06", "lines": ["function first<T>(xs: T[]): T {", "    return xs[0];", "}"] },
-        "swift": { "since": "1.0", "date": "2014-09-09", "lines": ["func first<T>(_ xs: [T]) -> T { xs[0] }"] },
-        "kotlin": { "since": "1.0", "date": "2016-02-15", "lines": ["fun <T> first(xs: List<T>): T = xs[0]"] },
-        "haskell": { "since": "1.0", "date": "1990-04", "lines": ["-- 参数化多态：类型变量由推断得到", "first :: [a] -> a", "first (x:_) = x"] },
-        "scala": { "since": "1.0", "date": "2004", "lines": ["def first[T](xs: List[T]): T = xs.head"] },
-        "dart": { "since": "1.0", "date": "2013-11", "lines": ["T first<T>(List<T> xs) => xs.first;"] }
+        "cpp": {
+          "since": "Cfront 3.0",
+          "date": "1991",
+          "lines": [
+            "template <class T>  // typename 是 C++98 关键字",
+            "T max(T a, T b) { return a > b ? a : b; }"
+          ]
+        },
+        "java": {
+          "since": "5",
+          "date": "2004-09-30",
+          "lines": [
+            "// 菱形 <> 是 Java 7 的，5 需写全类型",
+            "List<String> names = new ArrayList<String>();"
+          ]
+        },
+        "csharp": {
+          "since": "2.0",
+          "date": "2005-11-07",
+          "lines": [
+            "// 目标类型 new() 是 C# 9 的，2.0 需写全",
+            "List<int> nums = new List<int>();"
+          ]
+        },
+        "go": {
+          "since": "1.18",
+          "date": "2022-03-15",
+          "lines": [
+            "func First[T any](xs []T) T {",
+            "    return xs[0]",
+            "}"
+          ]
+        },
+        "rust": {
+          "since": "1.0",
+          "date": "2015-05-15",
+          "lines": [
+            "fn max<T: Ord>(a: T, b: T) -> T {",
+            "    if a > b { a } else { b }",
+            "}"
+          ]
+        },
+        "typescript": {
+          "since": "0.9",
+          "date": "2013-06",
+          "lines": [
+            "function first<T>(xs: T[]): T {",
+            "    return xs[0];",
+            "}"
+          ]
+        },
+        "swift": {
+          "since": "1.0",
+          "date": "2014-09-09",
+          "lines": [
+            "func first<T>(_ xs: [T]) -> T { xs[0] }"
+          ]
+        },
+        "kotlin": {
+          "since": "1.0",
+          "date": "2016-02-15",
+          "lines": [
+            "fun <T> first(xs: List<T>): T = xs[0]"
+          ]
+        },
+        "haskell": {
+          "since": "1.0",
+          "date": "1990-04",
+          "lines": [
+            "-- 参数化多态：类型变量由推断得到",
+            "first :: [a] -> a",
+            "first (x:_) = x"
+          ]
+        },
+        "scala": {
+          "since": "1.0",
+          "date": "2004",
+          "lines": [
+            "def first[T](xs: List[T]): T = xs.head"
+          ]
+        },
+        "dart": {
+          "since": "1.0",
+          "date": "2013-11",
+          "lines": [
+            "T first<T>(List<T> xs) => xs.first;"
+          ]
+        }
       }
     },
     {
@@ -51,16 +307,82 @@
       "name": "async/await",
       "nameEn": "Async / Await",
       "summary": "async/await 用同步的书写风格表达异步计算：编译器把函数变换为状态机，await 处即挂起点。由 C# 5.0 首创，此后十年席卷 JavaScript、Python、Rust、Swift、Kotlin 与 C++。",
-      "aliases": ["async", "await", "async/await", "异步"],
+      "aliases": [
+        "async",
+        "await",
+        "async/await",
+        "异步"
+      ],
       "code": {
-        "csharp": { "since": "5.0", "date": "2012-08-15", "lines": ["var html = await client.GetStringAsync(url);"] },
-        "javascript": { "since": "ES2017", "date": "2017-06", "lines": ["const res = await fetch(url);", "const data = await res.json();"] },
-        "python": { "since": "3.5", "date": "2015-09-13", "lines": ["async def fetch_all(urls):", "    async with session.get(urls[0]) as resp:", "        return await resp.text()"] },
-        "rust": { "since": "1.39", "date": "2019-11-07", "lines": ["async fn fetch(url: &str) -> Result<String> {", "    client.get(url).send().await?.text().await", "}"] },
-        "swift": { "since": "5.5", "date": "2021-09-20", "lines": ["let (data, _) = try await URLSession.shared", "    .data(from: url)"] },
-        "kotlin": { "since": "1.1", "date": "2017-03", "lines": ["val user = withContext(Dispatchers.IO) {", "    api.getUser(id)", "}"] },
-        "cpp": { "since": "C++20", "date": "2020-12", "lines": ["// 协程：co_await 处即挂起点", "auto data = co_await socket.read();"] },
-        "dart": { "since": "1.9", "date": "2016-03", "lines": ["final data = await http.read(Uri.parse(url));"] }
+        "csharp": {
+          "since": "5.0",
+          "date": "2012-08-15",
+          "lines": [
+            "var html = await client.GetStringAsync(url);"
+          ]
+        },
+        "javascript": {
+          "since": "ES2017",
+          "date": "2017-06",
+          "lines": [
+            "// 顶层 await 是 ES2022，ES2017 需在 async 函数内",
+            "async function load(url) {",
+            "    const res = await fetch(url);",
+            "    return await res.json();",
+            "}"
+          ]
+        },
+        "python": {
+          "since": "3.5",
+          "date": "2015-09-13",
+          "lines": [
+            "// async with 是 3.7 的，3.5 只有 async def / await",
+            "async def fetch(url):",
+            "    data = await download(url)",
+            "    return data"
+          ]
+        },
+        "rust": {
+          "since": "1.39",
+          "date": "2019-11-07",
+          "lines": [
+            "async fn fetch(url: &str) -> Result<String> {",
+            "    client.get(url).send().await?.text().await",
+            "}"
+          ]
+        },
+        "swift": {
+          "since": "5.5",
+          "date": "2021-09-20",
+          "lines": [
+            "let (data, _) = try await URLSession.shared",
+            "    .data(from: url)"
+          ]
+        },
+        "kotlin": {
+          "since": "1.1",
+          "date": "2017-03",
+          "lines": [
+            "val user = withContext(Dispatchers.IO) {",
+            "    api.getUser(id)",
+            "}"
+          ]
+        },
+        "cpp": {
+          "since": "C++20",
+          "date": "2020-12",
+          "lines": [
+            "// 协程：co_await 处即挂起点",
+            "auto data = co_await socket.read();"
+          ]
+        },
+        "dart": {
+          "since": "1.9",
+          "date": "2016-03",
+          "lines": [
+            "final data = await http.read(Uri.parse(url));"
+          ]
+        }
       }
     },
     {
@@ -68,17 +390,110 @@
       "name": "协程与生成器",
       "nameEn": "Coroutines & Generators",
       "summary": "协程与生成器是可暂停/恢复的函数：yield 处交出控制权，下次进入时从暂停点继续。生成器产出惰性序列，协程支撑协作式并发；从 Lua 的 stackful 协程到 goroutine，各语言对「可暂停的执行体」给出了不同答案。",
-      "aliases": ["协程", "生成器", "yield", "迭代器", "fiber", "generator", "generators", "coroutine", "coroutines", "iterator"],
+      "aliases": [
+        "协程",
+        "生成器",
+        "yield",
+        "迭代器",
+        "fiber",
+        "generator",
+        "generators",
+        "coroutine",
+        "coroutines",
+        "iterator"
+      ],
       "code": {
-        "python": { "since": "2.2", "date": "2001-12-21", "lines": ["def countdown(n):", "    while n > 0:", "        yield n", "        n -= 1"] },
-        "csharp": { "since": "2.0", "date": "2005-11-07", "lines": ["IEnumerable<int> Countdown(int n) {", "    while (n > 0) yield return n--;", "}"] },
-        "javascript": { "since": "ES2015", "date": "2015-06", "lines": ["function* countdown(n) {", "    while (n > 0) yield n--;", "}"] },
-        "php": { "since": "5.5", "date": "2013-06-20", "lines": ["function countdown(int $n): Generator {", "    while ($n > 0) yield $n--;", "}"] },
-        "lua": { "since": "5.0", "date": "2003-04", "lines": ["local co = coroutine.create(function()", "    coroutine.yield(1)", "    coroutine.yield(2)", "end)", "", "coroutine.resume(co) -- 1"] },
-        "go": { "since": "1.0", "date": "2012-03-28", "lines": ["ch := make(chan int)", "go func() { ch <- compute() }()", "result := <-ch"] },
-        "ruby": { "since": "1.9", "date": "2007-12", "lines": ["fiber = Fiber.new do", "  Fiber.yield 1", "  Fiber.yield 2", "end", "", "fiber.resume # => 1"] },
-        "julia": { "since": "0.1", "date": "2012-02", "lines": ["function producer(c::Channel)", "    for i in 1:3", "        put!(c, i)", "    end", "end"] },
-        "kotlin": { "since": "1.0", "date": "2016-02-15", "lines": ["val naturals = sequence {", "    var i = 1", "    while (true) yield(i++)", "}"] }
+        "python": {
+          "since": "2.2",
+          "date": "2001-12-21",
+          "lines": [
+            "def countdown(n):",
+            "    while n > 0:",
+            "        yield n",
+            "        n -= 1"
+          ]
+        },
+        "csharp": {
+          "since": "2.0",
+          "date": "2005-11-07",
+          "lines": [
+            "IEnumerable<int> Countdown(int n) {",
+            "    while (n > 0) yield return n--;",
+            "}"
+          ]
+        },
+        "javascript": {
+          "since": "ES2015",
+          "date": "2015-06",
+          "lines": [
+            "function* countdown(n) {",
+            "    while (n > 0) yield n--;",
+            "}"
+          ]
+        },
+        "php": {
+          "since": "5.5",
+          "date": "2013-06-20",
+          "lines": [
+            "// 参数类型声明是 7.0 的，5.5 不用",
+            "function countdown($n) {",
+            "    while ($n > 0) yield $n--;",
+            "}"
+          ]
+        },
+        "lua": {
+          "since": "5.0",
+          "date": "2003-04",
+          "lines": [
+            "local co = coroutine.create(function()",
+            "    coroutine.yield(1)",
+            "    coroutine.yield(2)",
+            "end)",
+            "",
+            "coroutine.resume(co) -- 1"
+          ]
+        },
+        "go": {
+          "since": "1.0",
+          "date": "2012-03-28",
+          "lines": [
+            "ch := make(chan int)",
+            "go func() { ch <- compute() }()",
+            "result := <-ch"
+          ]
+        },
+        "ruby": {
+          "since": "1.9",
+          "date": "2007-12",
+          "lines": [
+            "fiber = Fiber.new do",
+            "  Fiber.yield 1",
+            "  Fiber.yield 2",
+            "end",
+            "",
+            "fiber.resume # => 1"
+          ]
+        },
+        "julia": {
+          "since": "0.1",
+          "date": "2012-02",
+          "lines": [
+            "// Channel(func) 是 1.3 的 API，0.1 用 Task",
+            "t = Task(() -> sum(1:100))",
+            "schedule(t)",
+            "wait(t)  # 协作式调度"
+          ]
+        },
+        "kotlin": {
+          "since": "1.0",
+          "date": "2016-02-15",
+          "lines": [
+            "val naturals = sequence {",
+            "    var i = 1",
+            "    while (true) yield(i++)",
+            "}"
+          ]
+        }
       }
     },
     {
@@ -86,18 +501,114 @@
       "name": "模式匹配",
       "nameEn": "Pattern Matching",
       "summary": "模式匹配按数据的结构进行分支与解构，而非一连串 if-else：检查形状的同时取出组成部分。它是函数式语言的核心机制，近十年陆续进入主流语言。",
-      "aliases": ["模式匹配", "match", "pattern matching", "解构"],
+      "aliases": [
+        "模式匹配",
+        "match",
+        "pattern matching",
+        "解构"
+      ],
       "code": {
-        "haskell": { "since": "1.0", "date": "1990-04", "lines": ["len :: [a] -> Int", "len []     = 0", "len (_:xs) = 1 + len xs"] },
-        "rust": { "since": "1.0", "date": "2015-05-15", "lines": ["match msg {", "    Some(Message::Quit) => break,", "    Message::Move { x, y } => go(x, y),", "    None => retry(),", "}"] },
-        "scala": { "since": "1.0", "date": "2004", "lines": ["xs match", "  case Nil       => 0", "  case head :: _ => head"] },
-        "python": { "since": "3.10", "date": "2021-10-04", "lines": ["match point:", "    case (0, 0):", "        print('原点')", "    case (x, 0):", "        print(f'x 轴 {x}')"] },
-        "csharp": { "since": "7.0", "date": "2017-03-07", "lines": ["if (obj is int n and > 0) {", "    Console.WriteLine($\"正整数 {n}\");", "}"] },
-        "swift": { "since": "1.0", "date": "2014-09-09", "lines": ["switch shape {", "case .circle(let r):", "    return .pi * r * r", "case .rect(let w, let h):", "    return w * h", "}"] },
-        "elixir": { "since": "1.0", "date": "2014-09", "lines": ["case user do", "  %{role: :admin} -> :full_access", "  _ -> :read_only", "end"] },
-        "ruby": { "since": "2.7", "date": "2019-12-25", "lines": ["case config", "in {name: String, port: Integer}", "  :ok", "end"] },
-        "clojure": { "since": "1.0", "date": "2009-05", "lines": ["(let [{:keys [name port]} config]", "  name)"] },
-        "kotlin": { "since": "1.0", "date": "2016-02-15", "lines": ["when (shape) {", "    is Circle -> shape.r", "    is Rect -> shape.w", "}"] }
+        "haskell": {
+          "since": "1.0",
+          "date": "1990-04",
+          "lines": [
+            "len :: [a] -> Int",
+            "len []     = 0",
+            "len (_:xs) = 1 + len xs"
+          ]
+        },
+        "rust": {
+          "since": "1.0",
+          "date": "2015-05-15",
+          "lines": [
+            "match msg {",
+            "    Some(Message::Quit) => break,",
+            "    Message::Move { x, y } => go(x, y),",
+            "    None => retry(),",
+            "}"
+          ]
+        },
+        "scala": {
+          "since": "1.0",
+          "date": "2004",
+          "lines": [
+            "xs match {",
+            "  case Nil       => 0",
+            "  case head :: _ => head",
+            "}"
+          ]
+        },
+        "python": {
+          "since": "3.10",
+          "date": "2021-10-04",
+          "lines": [
+            "match point:",
+            "    case (0, 0):",
+            "        print('原点')",
+            "    case (x, 0):",
+            "        print(f'x 轴 {x}')"
+          ]
+        },
+        "csharp": {
+          "since": "7.0",
+          "date": "2017-03-07",
+          "lines": [
+            "// and 模式是 C# 9 的，7.0 只有声明模式",
+            "if (obj is int n) {",
+            "    Console.WriteLine($\"整数 {n}\");",
+            "}"
+          ]
+        },
+        "swift": {
+          "since": "1.0",
+          "date": "2014-09-09",
+          "lines": [
+            "switch shape {",
+            "case .circle(let r):",
+            "    return .pi * r * r",
+            "case .rect(let w, let h):",
+            "    return w * h",
+            "}"
+          ]
+        },
+        "elixir": {
+          "since": "1.0",
+          "date": "2014-09",
+          "lines": [
+            "case user do",
+            "  %{role: :admin} -> :full_access",
+            "  _ -> :read_only",
+            "end"
+          ]
+        },
+        "ruby": {
+          "since": "2.7",
+          "date": "2019-12-25",
+          "lines": [
+            "case config",
+            "in {name: String, port: Integer}",
+            "  :ok",
+            "end"
+          ]
+        },
+        "clojure": {
+          "since": "1.0",
+          "date": "2009-05",
+          "lines": [
+            "(let [{:keys [name port]} config]",
+            "  name)"
+          ]
+        },
+        "kotlin": {
+          "since": "1.0",
+          "date": "2016-02-15",
+          "lines": [
+            "when (shape) {",
+            "    is Circle -> shape.r",
+            "    is Rect -> shape.w",
+            "}"
+          ]
+        }
       }
     },
     {
@@ -105,20 +616,118 @@
       "name": "空安全",
       "nameEn": "Null Safety",
       "summary": "空安全用类型系统回答「这个值可能不存在吗」：可能缺失的值必须显式建模（Optional/?/Maybe），访问前必须处理。从 Tony Hoare 自嘲的「十亿美元错误」出发，各语言交出了可选类型、可空引用标注与安全访问运算符等不同答卷。",
-      "aliases": ["空安全", "null safety", "可空引用", "可空类型", "nullable", "optional chaining", "可选链", "空值合并", "空值检查", "nullish", "可选类型"],
+      "aliases": [
+        "空安全",
+        "null safety",
+        "可空引用",
+        "可空类型",
+        "nullable",
+        "optional chaining",
+        "可选链",
+        "空值合并",
+        "空值检查",
+        "nullish",
+        "可选类型"
+      ],
       "code": {
-        "kotlin": { "since": "1.0", "date": "2016-02-15", "lines": ["val name: String? = null", "val len = name?.length ?: 0"] },
-        "swift": { "since": "1.0", "date": "2014-09-09", "lines": ["let name: String? = nil", "let len = name?.count ?? 0"] },
-        "rust": { "since": "1.0", "date": "2015-05-15", "lines": ["let name: Option<&str> = None;", "let len = name.map(str::len).unwrap_or(0);"] },
-        "typescript": { "since": "2.0", "date": "2016-09", "lines": ["// --strictNullChecks 下 name 可能缺席", "const len = name?.length ?? 0;"] },
-        "csharp": { "since": "8.0", "date": "2019-09-23", "lines": ["string? name = null;", "int len = name?.Length ?? 0;"] },
-        "dart": { "since": "2.12", "date": "2021-03", "lines": ["String? name;", "final len = name?.length ?? 0;"] },
-        "javascript": { "since": "ES2020", "date": "2020-06", "lines": ["const len = name?.length ?? 0;"] },
-        "php": { "since": "8.0", "date": "2020-11-26", "lines": ["$len = $user?->name?->length() ?? 0;"] },
-        "haskell": { "since": "1.0", "date": "1990-04", "lines": ["data Maybe a = Nothing | Just a", "", "-- 不存在 null：缺失必须显式建模"] },
-        "scala": { "since": "1.0", "date": "2004", "lines": ["val name: Option[String] = None", "val len = name.map(_.length).getOrElse(0)"] },
-        "java": { "since": "8", "date": "2014-03-18", "lines": ["Optional<String> name = Optional.ofNullable(get());", "int len = name.map(String::length).orElse(0);"] },
-        "cpp": { "since": "C++17", "date": "2017-12", "lines": ["std::optional<std::string> name;", "auto len = name.transform(&std::string::size).value_or(0);"] }
+        "kotlin": {
+          "since": "1.0",
+          "date": "2016-02-15",
+          "lines": [
+            "val name: String? = null",
+            "val len = name?.length ?: 0"
+          ]
+        },
+        "swift": {
+          "since": "1.0",
+          "date": "2014-09-09",
+          "lines": [
+            "let name: String? = nil",
+            "let len = name?.count ?? 0"
+          ]
+        },
+        "rust": {
+          "since": "1.0",
+          "date": "2015-05-15",
+          "lines": [
+            "let name: Option<&str> = None;",
+            "let len = name.map(str::len).unwrap_or(0);"
+          ]
+        },
+        "typescript": {
+          "since": "2.0",
+          "date": "2016-09",
+          "lines": [
+            "// ?. 与 ?? 是 3.7/ES2020 的，2.0 用三元",
+            "// --strictNullChecks 下 name 可能缺席",
+            "const len = name ? name.length : 0;"
+          ]
+        },
+        "csharp": {
+          "since": "8.0",
+          "date": "2019-09-23",
+          "lines": [
+            "string? name = null;",
+            "int len = name?.Length ?? 0;"
+          ]
+        },
+        "dart": {
+          "since": "2.12",
+          "date": "2021-03",
+          "lines": [
+            "String? name;",
+            "final len = name?.length ?? 0;"
+          ]
+        },
+        "javascript": {
+          "since": "ES2020",
+          "date": "2020-06",
+          "lines": [
+            "const len = name?.length ?? 0;"
+          ]
+        },
+        "php": {
+          "since": "8.0",
+          "date": "2020-11-26",
+          "lines": [
+            "$len = $user?->name?->length() ?? 0;"
+          ]
+        },
+        "haskell": {
+          "since": "1.0",
+          "date": "1990-04",
+          "lines": [
+            "data Maybe a = Nothing | Just a",
+            "",
+            "-- 不存在 null：缺失必须显式建模"
+          ]
+        },
+        "scala": {
+          "since": "1.0",
+          "date": "2004",
+          "lines": [
+            "val name: Option[String] = None",
+            "val len = name.map(_.length).getOrElse(0)"
+          ]
+        },
+        "java": {
+          "since": "8",
+          "date": "2014-03-18",
+          "lines": [
+            "Optional<String> name = Optional.ofNullable(get());",
+            "int len = name.map(String::length).orElse(0);"
+          ]
+        },
+        "cpp": {
+          "since": "C++17",
+          "date": "2017-12",
+          "lines": [
+            "std::optional<std::string> name;",
+            "",
+            "// transform 是 C++23 的，C++17 用运算符",
+            "auto len = name ? name->size() : 0;"
+          ]
+        }
       }
     },
     {
@@ -126,18 +735,91 @@
       "name": "类型推断",
       "nameEn": "Type Inference",
       "summary": "类型推断让编译器从上下文推导类型：少写类型标注，保留静态检查。Haskell 的 Hindley-Milner 是完全推断的理论标杆；C++/Java/C# 以局部推断的克制形态落地；Go/Rust/Swift/Kotlin 则把推断作为默认体验。",
-      "aliases": ["类型推断", "type inference", "var", "auto 与范围"],
+      "aliases": [
+        "类型推断",
+        "type inference",
+        "var",
+        "auto 与范围"
+      ],
       "code": {
-        "haskell": { "since": "1.0", "date": "1990-04", "lines": ["-- Hindley-Milner 完整推断", "compose f g x = f (g x)", "-- 推断为 (b -> c) -> (a -> b) -> a -> c"] },
-        "cpp": { "since": "C++11", "date": "2011-09", "lines": ["auto x = 1 + 2;", "for (auto& item : items) { /* ... */ }"] },
-        "csharp": { "since": "3.0", "date": "2007-11-19", "lines": ["var xs = new List<int>();"] },
-        "java": { "since": "10", "date": "2018-03-20", "lines": ["var names = new ArrayList<String>();"] },
-        "go": { "since": "1.0", "date": "2012-03-28", "lines": ["n := 42", "p := struct{ x, y int }{1, 2}"] },
-        "rust": { "since": "1.0", "date": "2015-05-15", "lines": ["let xs = vec![1, 2, 3];", "let m = xs.iter().max();"] },
-        "kotlin": { "since": "1.0", "date": "2016-02-15", "lines": ["val xs = listOf(1, 2, 3)", "val doubled = xs.map { it * 2 }"] },
-        "swift": { "since": "1.0", "date": "2014-09-09", "lines": ["let xs = [1, 2, 3]", "let doubled = xs.map { $0 * 2 }"] },
-        "scala": { "since": "1.0", "date": "2004", "lines": ["val xs = List(1, 2, 3)", "val doubled = xs.map(_ * 2)"] },
-        "typescript": { "since": "0.8", "date": "2012-10", "lines": ["const xs = [1, 2, 3]; // number[]"] }
+        "haskell": {
+          "since": "1.0",
+          "date": "1990-04",
+          "lines": [
+            "-- Hindley-Milner 完整推断",
+            "compose f g x = f (g x)",
+            "-- 推断为 (b -> c) -> (a -> b) -> a -> c"
+          ]
+        },
+        "cpp": {
+          "since": "C++11",
+          "date": "2011-09",
+          "lines": [
+            "auto x = 1 + 2;",
+            "for (auto& item : items) { /* ... */ }"
+          ]
+        },
+        "csharp": {
+          "since": "3.0",
+          "date": "2007-11-19",
+          "lines": [
+            "var xs = new List<int>();"
+          ]
+        },
+        "java": {
+          "since": "10",
+          "date": "2018-03-20",
+          "lines": [
+            "var names = new ArrayList<String>();"
+          ]
+        },
+        "go": {
+          "since": "1.0",
+          "date": "2012-03-28",
+          "lines": [
+            "n := 42",
+            "p := struct{ x, y int }{1, 2}"
+          ]
+        },
+        "rust": {
+          "since": "1.0",
+          "date": "2015-05-15",
+          "lines": [
+            "let xs = vec![1, 2, 3];",
+            "let m = xs.iter().max();"
+          ]
+        },
+        "kotlin": {
+          "since": "1.0",
+          "date": "2016-02-15",
+          "lines": [
+            "val xs = listOf(1, 2, 3)",
+            "val doubled = xs.map { it * 2 }"
+          ]
+        },
+        "swift": {
+          "since": "1.0",
+          "date": "2014-09-09",
+          "lines": [
+            "let xs = [1, 2, 3]",
+            "let doubled = xs.map { $0 * 2 }"
+          ]
+        },
+        "scala": {
+          "since": "1.0",
+          "date": "2004",
+          "lines": [
+            "val xs = List(1, 2, 3)",
+            "val doubled = xs.map(_ * 2)"
+          ]
+        },
+        "typescript": {
+          "since": "0.8",
+          "date": "2012-10",
+          "lines": [
+            "const xs = [1, 2, 3]; // number[]"
+          ]
+        }
       }
     },
     {
@@ -145,18 +827,122 @@
       "name": "Trait 与默认方法",
       "nameEn": "Traits & Default Methods",
       "summary": "Trait 与默认方法提供无继承的多态抽象：类型声明自己满足哪个契约，接口/协议还能携带默认实现。Haskell 类型类是共同鼻祖，Rust trait、Swift 协议扩展、Java/C# 默认接口方法各自落地。",
-      "aliases": ["trait", "traits", "协议扩展", "protocol extension", "默认接口", "default interface", "default method", "默认方法", "type class", "类型类", "协议类型", "defprotocol"],
+      "aliases": [
+        "trait",
+        "traits",
+        "协议扩展",
+        "protocol extension",
+        "默认接口",
+        "default interface",
+        "default method",
+        "默认方法",
+        "type class",
+        "类型类",
+        "协议类型",
+        "defprotocol"
+      ],
       "code": {
-        "haskell": { "since": "1.0", "date": "1990-04", "lines": ["class Eq a where", "  (==) :: a -> a -> Bool"] },
-        "rust": { "since": "1.0", "date": "2015-05-15", "lines": ["trait Greet {", "    fn hi(&self) -> String { \"hi\".into() }", "}", "", "impl Greet for Cat {}"] },
-        "swift": { "since": "2.0", "date": "2015-09", "lines": ["protocol Greet {", "    func hi() -> String", "}", "", "extension Greet {", "    func hi() -> String { \"hello\" }", "}"] },
-        "java": { "since": "8", "date": "2014-03-18", "lines": ["interface Greet {", "    default String hi() { return \"hi\"; }", "}"] },
-        "csharp": { "since": "8.0", "date": "2019-09-23", "lines": ["interface IGreet {", "    string Hi() => \"hi\";", "}"] },
-        "scala": { "since": "1.0", "date": "2004", "lines": ["trait Greet {", "    def hi: String = \"hi\"", "}"] },
-        "kotlin": { "since": "1.0", "date": "2016-02-15", "lines": ["interface Greet {", "    fun hi(): String = \"hi\"", "}"] },
-        "elixir": { "since": "1.2", "date": "2016-01", "lines": ["defprotocol Size do", "  @doc \"求大小\"", "  def size(data)", "end"] },
-        "clojure": { "since": "1.2", "date": "2010-08", "lines": ["(defprotocol Shape (area [this]))", "", "(defrecord Circle [r])", "", "(extend-protocol Shape", "  Circle", "  (area [c] (* 3.14 (:r c) (:r c))))"] },
-        "go": { "since": "1.0", "date": "2012-03-28", "lines": ["type Greet interface { Hi() string }", "", "// 实现了 Hi() 的类型即自动满足 Greet", "func hello[T Greet](x T) string { return x.Hi() }"] }
+        "haskell": {
+          "since": "1.0",
+          "date": "1990-04",
+          "lines": [
+            "class Eq a where",
+            "  (==) :: a -> a -> Bool"
+          ]
+        },
+        "rust": {
+          "since": "1.0",
+          "date": "2015-05-15",
+          "lines": [
+            "trait Greet {",
+            "    fn hi(&self) -> String { \"hi\".into() }",
+            "}",
+            "",
+            "impl Greet for Cat {}"
+          ]
+        },
+        "swift": {
+          "since": "2.0",
+          "date": "2015-09",
+          "lines": [
+            "protocol Greet {",
+            "    func hi() -> String",
+            "}",
+            "",
+            "extension Greet {",
+            "    func hi() -> String { \"hello\" }",
+            "}"
+          ]
+        },
+        "java": {
+          "since": "8",
+          "date": "2014-03-18",
+          "lines": [
+            "interface Greet {",
+            "    default String hi() { return \"hi\"; }",
+            "}"
+          ]
+        },
+        "csharp": {
+          "since": "8.0",
+          "date": "2019-09-23",
+          "lines": [
+            "interface IGreet {",
+            "    string Hi() => \"hi\";",
+            "}"
+          ]
+        },
+        "scala": {
+          "since": "1.0",
+          "date": "2004",
+          "lines": [
+            "trait Greet {",
+            "    def hi: String = \"hi\"",
+            "}"
+          ]
+        },
+        "kotlin": {
+          "since": "1.0",
+          "date": "2016-02-15",
+          "lines": [
+            "interface Greet {",
+            "    fun hi(): String = \"hi\"",
+            "}"
+          ]
+        },
+        "elixir": {
+          "since": "1.2",
+          "date": "2016-01",
+          "lines": [
+            "defprotocol Size do",
+            "  @doc \"求大小\"",
+            "  def size(data)",
+            "end"
+          ]
+        },
+        "clojure": {
+          "since": "1.2",
+          "date": "2010-08",
+          "lines": [
+            "(defprotocol Shape (area [this]))",
+            "",
+            "(defrecord Circle [r])",
+            "",
+            "(extend-protocol Shape",
+            "  Circle",
+            "  (area [c] (* 3.14 (:r c) (:r c))))"
+          ]
+        },
+        "go": {
+          "since": "1.0",
+          "date": "2012-03-28",
+          "lines": [
+            "type Greet interface { Hi() string }",
+            "",
+            "// 实现了 Hi() 的类型即自动满足 Greet",
+            "func hello(x Greet) string { return x.Hi() }"
+          ]
+        }
       }
     },
     {
@@ -164,17 +950,91 @@
       "name": "枚举与代数数据类型",
       "nameEn": "Enums & Algebraic Data Types",
       "summary": "枚举与代数数据类型（ADT）用「和类型」精确建模互斥的取值：每个变体可携带不同的数据，配合模式匹配实现穷尽分支。C 时代的整型枚举是其最朴素的形态，Swift/Rust/Haskell 的 enum/data 则是完整体。",
-      "aliases": ["枚举", "sealed", "密封", "代数数据", "union types"],
+      "aliases": [
+        "枚举",
+        "sealed",
+        "密封",
+        "代数数据",
+        "union types"
+      ],
       "code": {
-        "c": { "since": "C89", "date": "1989-12", "lines": ["enum Color { RED, GREEN, BLUE };"] },
-        "cpp": { "since": "C++11", "date": "2011-09", "lines": ["enum class Color { Red, Green, Blue };"] },
-        "java": { "since": "5", "date": "2004-09-30", "lines": ["enum Status { OK, ERROR }"] },
-        "rust": { "since": "1.0", "date": "2015-05-15", "lines": ["enum Shape {", "    Circle { r: f64 },", "    Rect { w: f64, h: f64 },", "}"] },
-        "swift": { "since": "1.0", "date": "2014-09-09", "lines": ["enum Shape {", "    case circle(r: Double)", "    case rect(w: Double, h: Double)", "}"] },
-        "haskell": { "since": "1.0", "date": "1990-04", "lines": ["data Shape", "  = Circle Double", "  | Rect Double Double", "  deriving (Show)"] },
-        "kotlin": { "since": "1.5", "date": "2021-05", "lines": ["sealed interface Shape", "data class Circle(val r: Double) : Shape", "data class Rect(val w: Double, val h: Double) : Shape"] },
-        "scala": { "since": "3.0", "date": "2021-05", "lines": ["enum Shape:", "  case Circle(r: Double)", "  case Rect(w: Double, h: Double)"] },
-        "typescript": { "since": "1.4", "date": "2015-01", "lines": ["type Shape =", "  | { kind: 'circle'; r: number }", "  | { kind: 'rect'; w: number; h: number };"] }
+        "c": {
+          "since": "C89",
+          "date": "1989-12",
+          "lines": [
+            "enum Color { RED, GREEN, BLUE };"
+          ]
+        },
+        "cpp": {
+          "since": "C++11",
+          "date": "2011-09",
+          "lines": [
+            "enum class Color { Red, Green, Blue };"
+          ]
+        },
+        "java": {
+          "since": "5",
+          "date": "2004-09-30",
+          "lines": [
+            "enum Status { OK, ERROR }"
+          ]
+        },
+        "rust": {
+          "since": "1.0",
+          "date": "2015-05-15",
+          "lines": [
+            "enum Shape {",
+            "    Circle { r: f64 },",
+            "    Rect { w: f64, h: f64 },",
+            "}"
+          ]
+        },
+        "swift": {
+          "since": "1.0",
+          "date": "2014-09-09",
+          "lines": [
+            "enum Shape {",
+            "    case circle(r: Double)",
+            "    case rect(w: Double, h: Double)",
+            "}"
+          ]
+        },
+        "haskell": {
+          "since": "1.0",
+          "date": "1990-04",
+          "lines": [
+            "data Shape",
+            "  = Circle Double",
+            "  | Rect Double Double",
+            "  deriving (Show)"
+          ]
+        },
+        "kotlin": {
+          "since": "1.5",
+          "date": "2021-05",
+          "lines": [
+            "sealed interface Shape",
+            "data class Circle(val r: Double) : Shape",
+            "data class Rect(val w: Double, val h: Double) : Shape"
+          ]
+        },
+        "scala": {
+          "since": "3.0",
+          "date": "2021-05",
+          "lines": [
+            "enum Shape:",
+            "  case Circle(r: Double)",
+            "  case Rect(w: Double, h: Double)"
+          ]
+        },
+        "typescript": {
+          "since": "1.4",
+          "date": "2015-01",
+          "lines": [
+            "// 字面量类型是 2.0 的，1.4 的联合",
+            "type NumberOrString = number | string;"
+          ]
+        }
       }
     },
     {
@@ -182,16 +1042,91 @@
       "name": "宏与元编程",
       "nameEn": "Macros & Metaprogramming",
       "summary": "宏在编译期生成与变换代码：普通函数变换值，宏变换程序本身。从 C 预处理的文本替换，到 Lisp 系的 quote/unquote，再到 Rust 的模式宏与 Swift 的 attached macro，表达力与卫生性逐级演进。",
-      "aliases": ["宏", "macro", "macros", "元编程", "metaprogramming", "defmacro"],
+      "aliases": [
+        "宏",
+        "macro",
+        "macros",
+        "元编程",
+        "metaprogramming",
+        "defmacro"
+      ],
       "code": {
-        "clojure": { "since": "1.0", "date": "2009-05", "lines": ["(defmacro unless [test body]", "  `(if ~test nil ~body))", "", "(unless false (println \"hi\"))"] },
-        "elixir": { "since": "1.0", "date": "2014-09", "lines": ["defmodule M do", "  defmacro unless(test, do: body) do", "    quote do", "      if unquote(test), do: nil, else: unquote(body)", "    end", "  end", "end"] },
-        "rust": { "since": "1.0", "date": "2015-05-15", "lines": ["macro_rules! squares {", "    ($($x:expr),*) => { vec![$($x * $x),*] };", "}", "", "squares![1, 2, 3]; // [1, 4, 9]"] },
-        "julia": { "since": "0.1", "date": "2012-02", "lines": ["macro twice(x)", "    return :($x + $x)", "end", "", "@twice(21) # 42"] },
-        "scala": { "since": "3.0", "date": "2021-05", "lines": ["// inline 与宏：编译期展开", "inline def twice(x: Double): Double = x + x"] },
-        "cpp": { "since": "K&R C", "date": "1978-02", "lines": ["#define MAX(a, b) ((a) > (b) ? (a) : (b))"] },
-        "swift": { "since": "5.9", "date": "2023-09-18", "lines": ["// attached macro：编译期生成代码", "#expect(sum(1, 2) == 3)"] },
-        "haskell": { "since": "Template Haskell", "date": "2002", "lines": ["-- Template Haskell", "makeLenses ''Config"] }
+        "clojure": {
+          "since": "1.0",
+          "date": "2009-05",
+          "lines": [
+            "(defmacro unless [test body]",
+            "  `(if ~test nil ~body))",
+            "",
+            "(unless false (println \"hi\"))"
+          ]
+        },
+        "elixir": {
+          "since": "1.0",
+          "date": "2014-09",
+          "lines": [
+            "defmodule M do",
+            "  defmacro unless(test, do: body) do",
+            "    quote do",
+            "      if unquote(test), do: nil, else: unquote(body)",
+            "    end",
+            "  end",
+            "end"
+          ]
+        },
+        "rust": {
+          "since": "1.0",
+          "date": "2015-05-15",
+          "lines": [
+            "macro_rules! squares {",
+            "    ($($x:expr),*) => { vec![$($x * $x),*] };",
+            "}",
+            "",
+            "squares![1, 2, 3]; // [1, 4, 9]"
+          ]
+        },
+        "julia": {
+          "since": "0.1",
+          "date": "2012-02",
+          "lines": [
+            "macro twice(x)",
+            "    return :($x + $x)",
+            "end",
+            "",
+            "@twice(21) # 42"
+          ]
+        },
+        "scala": {
+          "since": "3.0",
+          "date": "2021-05",
+          "lines": [
+            "// inline 与宏：编译期展开",
+            "inline def twice(x: Double): Double = x + x"
+          ]
+        },
+        "cpp": {
+          "since": "K&R C",
+          "date": "1978-02",
+          "lines": [
+            "#define MAX(a, b) ((a) > (b) ? (a) : (b))"
+          ]
+        },
+        "swift": {
+          "since": "5.9",
+          "date": "2023-09-18",
+          "lines": [
+            "// attached macro：编译期生成代码",
+            "#expect(sum(1, 2) == 3)"
+          ]
+        },
+        "haskell": {
+          "since": "Template Haskell",
+          "date": "2002",
+          "lines": [
+            "-- Template Haskell",
+            "makeLenses ''Config"
+          ]
+        }
       }
     },
     {
@@ -199,17 +1134,88 @@
       "name": "运算符重载",
       "nameEn": "Operator Overloading",
       "summary": "运算符重载让自定义类型复用中缀运算符的语法：+ - * / 对向量、矩阵、分数等类型获得自然的数学记法。各语言在「自由度 vs 可读性」上的取舍各不相同，Java/Dart 的克制与 Scala/Julia 的开放是两个极端。",
-      "aliases": ["运算符重载", "操作符重载", "operator overloading"],
+      "aliases": [
+        "运算符重载",
+        "操作符重载",
+        "operator overloading"
+      ],
       "code": {
-        "cpp": { "since": "Cfront 时代", "date": "1985-10", "lines": ["Vec operator+(const Vec& a, const Vec& b) {", "    return {a.x + b.x, a.y + b.y};", "}"] },
-        "python": { "since": "1.0", "date": "1991-02", "lines": ["def __add__(self, other):", "    return Vec(self.x + other.x, self.y + other.y)"] },
-        "rust": { "since": "1.0", "date": "2015-05-15", "lines": ["impl std::ops::Add for Vec2 {", "    type Output = Vec2;", "    fn add(self, o: Vec2) -> Vec2 { Vec2(self.0 + o.0, self.1 + o.1) }", "}"] },
-        "scala": { "since": "1.0", "date": "2004", "lines": ["def +(other: Vec) =", "    Vec(x + other.x, y + other.y)"] },
-        "kotlin": { "since": "1.0", "date": "2016-02-15", "lines": ["operator fun plus(other: Vec) =", "    Vec(x + other.x, y + other.y)"] },
-        "haskell": { "since": "1.0", "date": "1990-04", "lines": ["instance Num Vec where", "  (Vec x1 y1) + (Vec x2 y2) = Vec (x1 + x2) (y1 + y2)"] },
-        "julia": { "since": "0.1", "date": "2012-02", "lines": ["import Base: +", "+(a::Vec, b::Vec) = Vec(a.x + b.x, a.y + b.y)"] },
-        "ruby": { "since": "1.0", "date": "1996-12-25", "lines": ["def +(other)", "  Vec.new(x + other.x, y + other.y)", "end"] },
-        "dart": { "since": "1.0", "date": "2013-11", "lines": ["Vec operator +(Vec other) =>", "    Vec(x + other.x, y + other.y);"] }
+        "cpp": {
+          "since": "Cfront 时代",
+          "date": "1985-10",
+          "lines": [
+            "Vec operator+(const Vec& a, const Vec& b) {",
+            "    return {a.x + b.x, a.y + b.y};",
+            "}"
+          ]
+        },
+        "python": {
+          "since": "1.0",
+          "date": "1991-02",
+          "lines": [
+            "def __add__(self, other):",
+            "    return Vec(self.x + other.x, self.y + other.y)"
+          ]
+        },
+        "rust": {
+          "since": "1.0",
+          "date": "2015-05-15",
+          "lines": [
+            "impl std::ops::Add for Vec2 {",
+            "    type Output = Vec2;",
+            "    fn add(self, o: Vec2) -> Vec2 { Vec2(self.0 + o.0, self.1 + o.1) }",
+            "}"
+          ]
+        },
+        "scala": {
+          "since": "1.0",
+          "date": "2004",
+          "lines": [
+            "def +(other: Vec) =",
+            "    Vec(x + other.x, y + other.y)"
+          ]
+        },
+        "kotlin": {
+          "since": "1.0",
+          "date": "2016-02-15",
+          "lines": [
+            "operator fun plus(other: Vec) =",
+            "    Vec(x + other.x, y + other.y)"
+          ]
+        },
+        "haskell": {
+          "since": "1.0",
+          "date": "1990-04",
+          "lines": [
+            "instance Num Vec where",
+            "  (Vec x1 y1) + (Vec x2 y2) = Vec (x1 + x2) (y1 + y2)"
+          ]
+        },
+        "julia": {
+          "since": "0.1",
+          "date": "2012-02",
+          "lines": [
+            "import Base: +",
+            "+(a::Vec, b::Vec) = Vec(a.x + b.x, a.y + b.y)"
+          ]
+        },
+        "ruby": {
+          "since": "1.0",
+          "date": "1996-12-25",
+          "lines": [
+            "def +(other)",
+            "  Vec.new(x + other.x, y + other.y)",
+            "end"
+          ]
+        },
+        "dart": {
+          "since": "1.0",
+          "date": "2013-11",
+          "lines": [
+            "Vec operator +(Vec other) =>",
+            "    Vec(x + other.x, y + other.y);"
+          ]
+        }
       }
     },
     {
@@ -217,15 +1223,68 @@
       "name": "JIT 编译",
       "nameEn": "Just-In-Time Compilation",
       "summary": "JIT 编译在运行时把热点代码编译为机器码，兼具解释器的启动速度与静态编译的峰值性能。Python 3.13、PHP 8、Ruby YJIT 先后引入，而 Java、JavaScript、Julia、C# 则生而构建于 JIT 之上。",
-      "aliases": ["JIT", "即时编译"],
+      "aliases": [
+        "JIT",
+        "即时编译"
+      ],
       "code": {
-        "python": { "since": "3.13", "date": "2024-10-07", "lines": ["# 3.13：构建时启用实验性 JIT", "$ ./configure --enable-experimental-jit"] },
-        "php": { "since": "8.0", "date": "2020-11-26", "lines": ["; php.ini", "opcache.jit_buffer_size=100M", "opcache.jit=tracing"] },
-        "ruby": { "since": "2.6", "date": "2018-12-25", "lines": ["# 3.2+：环境变量开启 YJIT", "$ RUBY_YJIT_ENABLE=1 ruby app.rb"] },
-        "julia": { "since": "0.1", "date": "2012-02", "lines": ["# 查看即时编译产物", "julia> @code_llvm sort([3, 1, 2])"] },
-        "javascript": { "since": "V8 (2008)", "date": "2008-09", "lines": ["$ node --trace-opt app.js", "# 观察 V8 优化编译热点"] },
-        "java": { "since": "HotSpot (Java 1.3)", "date": "2000-05", "lines": ["$ java -XX:+PrintCompilation App", "# 观察 HotSpot 的即时编译日志"] },
-        "csharp": { "since": "1.0", "date": "2002-02-13", "lines": ["# .NET 分层 JIT 默认开启", "$ DOTNET_TieredCompilation=1 dotnet app"] }
+        "python": {
+          "since": "3.13",
+          "date": "2024-10-07",
+          "lines": [
+            "# 3.13：构建时启用实验性 JIT",
+            "$ ./configure --enable-experimental-jit"
+          ]
+        },
+        "php": {
+          "since": "8.0",
+          "date": "2020-11-26",
+          "lines": [
+            "; php.ini",
+            "opcache.jit_buffer_size=100M",
+            "opcache.jit=tracing"
+          ]
+        },
+        "ruby": {
+          "since": "2.6",
+          "date": "2018-12-25",
+          "lines": [
+            "# 3.2+：环境变量开启 YJIT",
+            "$ RUBY_YJIT_ENABLE=1 ruby app.rb"
+          ]
+        },
+        "julia": {
+          "since": "0.1",
+          "date": "2012-02",
+          "lines": [
+            "# 查看即时编译产物",
+            "julia> @code_llvm sort([3, 1, 2])"
+          ]
+        },
+        "javascript": {
+          "since": "V8 (2008)",
+          "date": "2008-09",
+          "lines": [
+            "$ node --trace-opt app.js",
+            "# 观察 V8 优化编译热点"
+          ]
+        },
+        "java": {
+          "since": "HotSpot (Java 1.3)",
+          "date": "2000-05",
+          "lines": [
+            "$ java -XX:+PrintCompilation App",
+            "# 观察 HotSpot 的即时编译日志"
+          ]
+        },
+        "csharp": {
+          "since": "1.0",
+          "date": "2002-02-13",
+          "lines": [
+            "# .NET 分层 JIT 默认开启",
+            "$ DOTNET_TieredCompilation=1 dotnet app"
+          ]
+        }
       }
     },
     {
@@ -233,13 +1292,61 @@
       "name": "惰性求值",
       "nameEn": "Lazy Evaluation",
       "summary": "值只有在真正被用到时才计算：定义不求值，取值才触发。Haskell 把惰性作为默认语义，Clojure/Elixir/Scala 则以惰性序列/Stream 的形式提供按需计算。",
-      "aliases": ["惰性求值", "惰性序列", "惰性枚举", "lazy evaluation"],
+      "aliases": [
+        "惰性求值",
+        "惰性序列",
+        "惰性枚举",
+        "lazy evaluation"
+      ],
       "code": {
-        "haskell": { "since": "1.0", "date": "1990-04", "lines": ["-- 无限列表：取多少算多少", "nats = [0..]", "", "take 5 nats -- [0,1,2,3,4]"] },
-        "clojure": { "since": "1.0", "date": "2009-05", "lines": [";; 惰性无限序列", "(take 5 (range))", ";; => (0 1 2 3 4)"] },
-        "elixir": { "since": "1.0", "date": "2014-09", "lines": ["stream = 1..100_000 |> Stream.map(&(&1 * 2))", "", "stream |> Enum.take(3) # [2, 4, 6]"] },
-        "scala": { "since": "2.13", "date": "2019-06", "lines": ["val nats: LazyList[Int] = LazyList.from(0)", "nats.take(5).toList // List(0, 1, 2, 3, 4)", "", "lazy val x = expensive() // 首次访问才求值"] },
-        "ruby": { "since": "1.9", "date": "2007-12", "lines": ["# Enumerator::Lazy 链上按需计算", "(1..Float::INFINITY).lazy", "  .map { |i| i * 2 }", "  .first(3) # => [2, 4, 6]"] }
+        "haskell": {
+          "since": "1.0",
+          "date": "1990-04",
+          "lines": [
+            "-- 无限列表：取多少算多少",
+            "nats = [0..]",
+            "",
+            "take 5 nats -- [0,1,2,3,4]"
+          ]
+        },
+        "clojure": {
+          "since": "1.0",
+          "date": "2009-05",
+          "lines": [
+            ";; 惰性无限序列",
+            "(take 5 (range))",
+            ";; => (0 1 2 3 4)"
+          ]
+        },
+        "elixir": {
+          "since": "1.0",
+          "date": "2014-09",
+          "lines": [
+            "stream = 1..100_000 |> Stream.map(&(&1 * 2))",
+            "",
+            "stream |> Enum.take(3) # [2, 4, 6]"
+          ]
+        },
+        "scala": {
+          "since": "2.13",
+          "date": "2019-06",
+          "lines": [
+            "val nats: LazyList[Int] = LazyList.from(0)",
+            "nats.take(5).toList // List(0, 1, 2, 3, 4)",
+            "",
+            "lazy val x = expensive() // 首次访问才求值"
+          ]
+        },
+        "ruby": {
+          "since": "1.9",
+          "date": "2007-12",
+          "lines": [
+            "# Enumerator::Lazy 链上按需计算",
+            "(1..Float::INFINITY).lazy",
+            "  .map { |i| i * 2 }",
+            "  .first(3) # => [2, 4, 6]"
+          ]
+        }
       }
     },
     {
@@ -247,10 +1354,34 @@
       "name": "Actor 模型",
       "nameEn": "Actor Model",
       "summary": "并发的基本单位是 Actor：拥有私有状态的轻量进程，彼此只通过异步消息通信，不共享内存。这是 BEAM/Erlang 一脉语言容错并发的根基，Ruby 3 也以 Ractor 引入了类似模型。",
-      "aliases": ["actor", "actors", "ractor", "actor 模型"],
+      "aliases": [
+        "actor",
+        "actors",
+        "ractor",
+        "actor 模型"
+      ],
       "code": {
-        "elixir": { "since": "1.0", "date": "2014-09", "lines": ["parent = self()", "spawn(fn -> send(parent, {:ok, 42}) end)", "", "receive do", "  {:ok, v} -> v", "end # => 42"] },
-        "ruby": { "since": "3.0", "date": "2020-12-25", "lines": ["r = Ractor.new { Ractor.receive }", "r.send(:hi)", "r.take # => :hi"] }
+        "elixir": {
+          "since": "1.0",
+          "date": "2014-09",
+          "lines": [
+            "parent = self()",
+            "spawn(fn -> send(parent, {:ok, 42}) end)",
+            "",
+            "receive do",
+            "  {:ok, v} -> v",
+            "end # => 42"
+          ]
+        },
+        "ruby": {
+          "since": "3.0",
+          "date": "2020-12-25",
+          "lines": [
+            "r = Ractor.new { Ractor.receive }",
+            "r.send(:hi)",
+            "r.take # => :hi"
+          ]
+        }
       }
     },
     {
@@ -258,10 +1389,32 @@
       "name": "多重派发",
       "nameEn": "Multiple Dispatch",
       "summary": "方法按全部参数的运行时类型组合选择，而非仅由接收者单方面决定。Julia 的核心设计：函数不属于任何类，行为由参数组合决定——科学计算库因此可以自由重载内置运算。",
-      "aliases": ["多重派发", "multiple dispatch", "multimethod"],
+      "aliases": [
+        "多重派发",
+        "multiple dispatch",
+        "multimethod"
+      ],
       "code": {
-        "julia": { "since": "0.1", "date": "2012-02", "lines": ["meet(a::Cat, b::Dog) = \"chase!\"", "meet(a::Dog, b::Cat) = \"bark!\"", "", "meet(Cat(), Dog()) # \"chase!\""] },
-        "clojure": { "since": "1.0", "date": "2009-05", "lines": ["(defmulti meet (fn [a b] [(type a) (type b)]))", "(defmethod meet [Cat Dog] [a b] :chase)", "", "(meet (->Cat) (->Dog)) ; => :chase"] }
+        "julia": {
+          "since": "0.1",
+          "date": "2012-02",
+          "lines": [
+            "meet(a::Cat, b::Dog) = \"chase!\"",
+            "meet(a::Dog, b::Cat) = \"bark!\"",
+            "",
+            "meet(Cat(), Dog()) # \"chase!\""
+          ]
+        },
+        "clojure": {
+          "since": "1.0",
+          "date": "2009-05",
+          "lines": [
+            "(defmulti meet (fn [a b] [(type a) (type b)]))",
+            "(defmethod meet [Cat Dog] [a b] :chase)",
+            "",
+            "(meet (->Cat) (->Dog)) ; => :chase"
+          ]
+        }
       }
     },
     {
@@ -269,10 +1422,31 @@
       "name": "数组编程",
       "nameEn": "Array Programming",
       "summary": "以整个数组/向量为操作单位，循环隐含在运算符里——APL 一脉的思想。R 与 Julia 的科学计算底色：向量化表达贴近数学记法，也便于底层优化。",
-      "aliases": ["数组编程", "向量化", "vectorized", "array programming"],
+      "aliases": [
+        "数组编程",
+        "向量化",
+        "vectorized",
+        "array programming"
+      ],
       "code": {
-        "r": { "since": "1.0", "date": "2000-02-29", "lines": ["xs <- c(1, 2, 3, 4)", "log(xs)          # 整列求对数", "sum(xs[xs > 2])  # 条件聚合"] },
-        "julia": { "since": "0.1", "date": "2012-02", "lines": ["xs = [1, 2, 3, 4]", "log.(xs)         # 广播：逐元素", "sum(xs[xs .> 2]) # 条件聚合"] }
+        "r": {
+          "since": "1.0",
+          "date": "2000-02-29",
+          "lines": [
+            "xs <- c(1, 2, 3, 4)",
+            "log(xs)          # 整列求对数",
+            "sum(xs[xs > 2])  # 条件聚合"
+          ]
+        },
+        "julia": {
+          "since": "0.1",
+          "date": "2012-02",
+          "lines": [
+            "xs = [1, 2, 3, 4]",
+            "log.(xs)         # 广播：逐元素",
+            "sum(xs[xs .> 2]) # 条件聚合"
+          ]
+        }
       }
     },
     {
@@ -280,9 +1454,21 @@
       "name": "可嵌入",
       "nameEn": "Embeddable",
       "summary": "解释器小到可以嵌进任何宿主程序：宿主语言提供 C API，Lua 提供脚本层。这是 Lua 的立身之本——游戏、Redis、Nginx/OpenResty 里的扩展语言都是它。",
-      "aliases": ["可嵌入", "embeddable", "嵌入式脚本"],
+      "aliases": [
+        "可嵌入",
+        "embeddable",
+        "嵌入式脚本"
+      ],
       "code": {
-        "lua": { "since": "1.0", "date": "1993-07", "lines": ["/* 宿主 C 程序内嵌 Lua 解释器 */", "lua_State *L = luaL_newstate();", "luaL_dofile(L, \"script.lua\");"] }
+        "lua": {
+          "since": "5.0",
+          "date": "2003-04",
+          "lines": [
+            "/* 宿主 C 程序内嵌 Lua（5.x C API） */",
+            "lua_State *L = luaL_newstate();",
+            "luaL_dofile(L, \"script.lua\");"
+          ]
+        }
       }
     },
     {
@@ -290,9 +1476,25 @@
       "name": "单线程",
       "nameEn": "Single-Threaded Event Loop",
       "summary": "一门语言一个线程：JavaScript 的执行模型是单线程事件循环，并发靠异步任务排队而非多线程——免锁，但任何阻塞都会冻结整个程序。",
-      "aliases": ["单线程", "single-threaded", "事件循环", "event loop"],
+      "aliases": [
+        "单线程",
+        "single-threaded",
+        "事件循环",
+        "event loop"
+      ],
       "code": {
-        "javascript": { "since": "ES1", "date": "1997-06", "lines": ["// 一个线程，一个调用栈", "console.log('a');", "setTimeout(() => console.log('c'), 0);", "console.log('b');", "// 输出：a b c"] }
+        "javascript": {
+          "since": "ES1",
+          "date": "1997-06",
+          "lines": [
+            "// 一个线程，一个调用栈",
+            "console.log('a');",
+            "setTimeout(() => console.log('c'), 0);",
+            "console.log('b');",
+            "// 输出：a b c"
+          ],
+          "verified": "ES2015"
+        }
       }
     }
   ]

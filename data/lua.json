@@ -8,6 +8,9 @@
   "ext": ["lua"],
   "website": "https://www.lua.org",
   "description": "诞生于巴西 PUC-Rio 的轻量级嵌入式脚本语言，以「简单、小巧、可嵌入」为信条。完整解释器仅数百 KB，以 table 为核心数据结构、以极简 C API 服务宿主程序，是游戏、Redis、nginx/OpenResty 等系统事实上的扩展语言。",
+  "origins": [
+    {"date":"1993","text":"PUC-Rio 的 Tecgraf 团队在为 Petrobras 做项目时，把此前的 SOL 与 DEL 两种语言合并，创造出 Lua——名字意为葡语「月亮」。"}
+  ],
   "releases": [
     {
       "version": "1.0",

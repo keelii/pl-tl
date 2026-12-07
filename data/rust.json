@@ -8,6 +8,10 @@
   "ext": ["rs"],
   "website": "https://www.rust-lang.org",
   "description": "以「内存安全、零开销抽象、无畏并发」为信条的系统编程语言。所有权与借用检查器在编译期消除数据竞争与悬垂指针，同时保持与 C/C++ 相当的性能，连续多年成为 Stack Overflow 调查中最受喜爱的语言。",
+  "origins": [
+    {"date":"2006","text":"Graydon Hoare 作为个人项目开始设计 Rust，动机是忍受不了软件因内存错误而腐坏。"},
+    {"date":"2009","text":"Mozilla 开始赞助 Rust 的开发，项目从个人爱好走向组织支持。"}
+  ],
   "releases": [
     {
       "version": "1.0",
