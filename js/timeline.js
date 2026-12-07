@@ -142,14 +142,15 @@
       // 基线（虚线）
       el('line', { x1: plotLeft, y1: cy, x2: plotRight, y2: cy, class: 'lane-base' }, g);
 
-      // 左侧语言名（可点击进入详情）
-      var labelG = el('g', { class: 'lane-label', role: 'link', tabindex: 0 }, g);
+      // 左侧语言名（真实 <a> 链接，利于 SEO 与无障碍）
+      var anchor = el('a', { href: 'language/' + encodeURIComponent(lang.id) + '/' }, g);
+      var labelG = el('g', { class: 'lane-label' }, anchor);
       el('circle', { cx: 16, cy: cy, r: 5, fill: lang.color }, labelG);
       var text = el('text', { x: 30, y: cy + 4 }, labelG);
       text.textContent = lang.name;
-      labelG.addEventListener('click', function () { go(lang.id, null); });
-      labelG.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(lang.id, null); }
+      labelG.addEventListener('click', function (e) {
+        e.preventDefault();   // 拖拽后的误触不跳转，正常点击由 <a> 处理
+        if (dragMovedPx < CLICK_SLOP) go(lang.id, null);
       });
 
       // 版本圆点 + 版本号标签（与相邻标签重叠时自动省略）
@@ -195,7 +196,7 @@
   }
 
   function go(langId, version) {
-    var url = 'language.html?lang=' + encodeURIComponent(langId);
+    var url = 'language/' + encodeURIComponent(langId) + '/';
     if (version) url += '#v' + encodeURIComponent(version);
     location.href = url;
   }

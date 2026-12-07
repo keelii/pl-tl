@@ -115,7 +115,7 @@
   /* ---------- 渲染 ---------- */
   function cardHtml(topic) {
     var count = buildEntries(topic).length;
-    return '<a class="topic-card" href="features.html?topic=' + encodeURIComponent(topic.id) + '">' +
+    return '<a class="topic-card" href="features/' + encodeURIComponent(topic.id) + '/">' +
       '<h2>' + esc(topic.name) + '<span class="en">' + esc(topic.nameEn) + '</span></h2>' +
       '<p>' + esc(topic.summary) + '</p>' +
       '<span class="count">' + count + ' 种语言</span>' +
@@ -137,7 +137,7 @@
   }
 
   function entryHtml(e, isPinned) {
-    var href = 'language.html?lang=' + encodeURIComponent(e.langId) +
+    var href = 'language/' + encodeURIComponent(e.langId) + '/' +
       (e.fromData && e.version ? '#v' + encodeURIComponent(e.version) : '');
     var version = e.version || '';
     var meta = [version, e.date].filter(Boolean).join(' · ');
@@ -206,7 +206,7 @@
         searchEl.addEventListener('input', renderIndex);
 
         var params = new URLSearchParams(location.search);
-        var topicId = params.get('topic');
+        var topicId = params.get('topic') || window.PL_TOPIC;
         if (!topicId) { renderIndex(); return; }
 
         var topic = null;

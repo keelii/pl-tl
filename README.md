@@ -10,11 +10,22 @@
 ├── index.html        总览页：横向多泳道时间线（缩放/拖拽/筛选/按扩展名搜索）
 ├── language.html     详情页：单语言垂直时间线（?lang=<id>）
 ├── features.html     特性页：特性索引 + 单特性跨语言对比（?topic=<id>，含代码片段）
+├── language/<id>/    预渲染静态语言页（SEO：独立 title/description/canonical/JSON-LD）
+├── features/<id>/    预渲染静态特性页
+├── sitemap.xml       由 tools/prerender.mjs 生成
+├── robots.txt
 ├── css/style.css     全站样式（含深色模式）
 ├── js/               timeline.js / detail.js / features.js / topics.js（特性匹配）/ theme.js
 ├── data/             每种语言一个 JSON；index.json 由脚本生成；topics.json 为特性主题
-└── tools/            build-index.mjs（生成索引）
+└── tools/            build-index.mjs（生成索引+校验）/ prerender.mjs（SEO 预渲染+sitemap）
 ```
+
+## SEO
+
+- `tools/prerender.mjs` 为 24 种语言、18 个特性主题生成静态路径页（`/language/python/`、`/features/closure/`），每页独立 title / description / OG / canonical / JSON-LD（语言页含 SoftwareSourceCode + 作者），带 noscript 兜底；同时生成 sitemap.xml 与 robots.txt
+- 全站 `<base href="/">` 统一资源解析；查询参数版（`language.html?lang=`）保留兼容
+- 预渲染页通过 `window.PL_LANG` / `window.PL_TOPIC` 告知应用初始状态，JS 加载后接管渲染
+- 新增/修改数据后：`node tools/build-index.mjs && node tools/prerender.mjs`
 
 ## 本地预览
 

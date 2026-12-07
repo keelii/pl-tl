@@ -94,7 +94,7 @@
       switcherEl.appendChild(opt);
     });
     switcherEl.addEventListener('change', function () {
-      location.href = 'language.html?lang=' + encodeURIComponent(switcherEl.value);
+      location.href = 'language/' + encodeURIComponent(switcherEl.value) + '/';
     });
   }
 
@@ -146,8 +146,8 @@
     nav.style.setProperty('--lang-color', lang.color);
     nav.innerHTML = '<h2 class="topic-nav-title">特性</h2>' +
       matched.map(function (t) {
-        return '<a class="topic-chip" href="features.html?topic=' + encodeURIComponent(t.id) +
-          '&lang=' + encodeURIComponent(lang.id) +
+        return '<a class="topic-chip" href="features/' + encodeURIComponent(t.id) +
+          '/?lang=' + encodeURIComponent(lang.id) +
           '" title="' + esc(t.summary) + '">' + esc(t.name) + '</a>';
       }).join('');
     nav.hidden = false;
@@ -185,8 +185,8 @@
           if (TOPICS.match(topics[j], name)) {
             var a = document.createElement('a');
             a.className = 'topic-link';
-            a.href = 'features.html?topic=' + encodeURIComponent(topics[j].id) +
-              '&lang=' + encodeURIComponent(lang.id);
+            a.href = 'features/' + encodeURIComponent(topics[j].id) +
+              '/?lang=' + encodeURIComponent(lang.id);
             a.textContent = '↗ 特性对比';
             li.appendChild(a);
             break;
@@ -199,7 +199,7 @@
   /* ---------- 初始化 ---------- */
   function init() {
     var params = new URLSearchParams(location.search);
-    var langId = params.get('lang') || 'python';
+    var langId = params.get('lang') || window.PL_LANG || 'python';
 
     var indexPromise = fetchJSON('data/index.json').catch(function () { return null; });
 
