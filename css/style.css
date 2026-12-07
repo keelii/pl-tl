@@ -246,12 +246,14 @@ html[data-theme="dark"] .chip.active { color: #10131b; }
   white-space: normal;
 }
 
-/* ---------- 详情页 ---------- */
-.detail { max-width: 860px; margin: 0 auto; padding: 26px 20px 90px; }
+/* ---------- 内容页统一容器（语言 / 特性）---------- */
+.page { max-width: 860px; margin: 0 auto; padding: 26px 20px 26px; }
 
 .back { display: inline-block; font-size: 13.5px; color: var(--fg-muted); margin-bottom: 6px; }
 
-.lang-header { margin: 14px 0 34px; }
+/* ---------- 语言详情页 ---------- */
+
+.lang-header { margin: 14px 0 28px; }
 .lang-header .name {
   display: flex;
   align-items: center;
@@ -324,10 +326,10 @@ html[data-theme="dark"] .chip.active { color: #10131b; }
 
 .summary { margin: 8px 0 0; color: var(--fg-muted); }
 
-.features { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
-.features li { border-left: 3px solid var(--lang-color, var(--accent)); padding: 1px 0 1px 14px; }
-.features strong { font-size: 14px; }
-.features p { margin: 3px 0 0; color: var(--fg-muted); font-size: 13.5px; line-height: 1.7; }
+.feature-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
+.feature-list li { border-left: 3px solid var(--lang-color, var(--accent)); padding: 1px 0 1px 14px; }
+.feature-list strong { font-size: 14px; }
+.feature-list p { margin: 3px 0 0; color: var(--fg-muted); font-size: 13.5px; line-height: 1.7; }
 
 /* 锚点定位高亮 */
 .release.flash .release-card { border-color: var(--lang-color, var(--accent)); }
@@ -345,10 +347,8 @@ html[data-theme="dark"] .chip.active { color: #10131b; }
 .error code { font-family: var(--mono); color: var(--fg); }
 
 /* ---------- 特性对比 ---------- */
-.features { margin: 0 auto; padding: 26px 20px 26px; }
-
-.features-head { margin: 14px 0 22px; }
-.features-head h1 { margin: 0 0 6px; font-size: 28px; }
+.features-head { margin: 14px 0 28px; }
+.features-head h1 { margin: 0 0 6px; font-size: 30px; }
 .features-head .muted { margin: 0 0 16px; color: var(--fg-muted); }
 .topic-search { display: block; width: 100%; max-width: 380px; padding: 8px 12px; }
 
@@ -377,8 +377,7 @@ html[data-theme="dark"] .chip.active { color: #10131b; }
 
 .empty-note { grid-column: 1 / -1; color: var(--fg-faint); padding: 30px 0; text-align: center; }
 
-.topic-title { margin: 14px 0 4px; font-size: 30px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.topic-title .en { font-size: 15px; color: var(--fg-faint); font-weight: 500; }
+.topic-title { margin: 14px 0 4px; font-size: 30px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }.topic-title .en { font-size: 15px; color: var(--fg-faint); font-weight: 500; }
 .topic-summary { color: var(--fg-muted); max-width: 72ch; line-height: 1.75; margin: 8px 0 4px; }
 .topic-count-line { color: var(--fg-faint); font-size: 13px; margin: 0 0 26px; }
 
@@ -499,7 +498,7 @@ pre.code code {
   .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
   .timeline-wrap { margin: 8px 8px 0; }
   .detail { padding: 20px 14px 70px; }
-  .features { padding: 20px 14px 70px; }
+  .page { padding: 20px 14px 70px; }
   .features-head h1, .topic-title { font-size: 24px; }
   .topic-cards { grid-template-columns: 1fr; }
   .lang-header .name { font-size: 27px; }

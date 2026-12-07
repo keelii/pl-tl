@@ -77,7 +77,7 @@
         '<div class="release-card">' +
         '  <header><h2>' + esc(rel.version) + '</h2><time>' + esc(rel.date) + '</time></header>' +
         (rel.summary ? '<p class="summary">' + esc(rel.summary) + '</p>' : '') +
-        (features ? '<ul class="features">' + features + '</ul>' : '') +
+        (features ? '<ul class="feature-list">' + features + '</ul>' : '') +
         '</div>';
       frag.appendChild(art);
     });
@@ -175,7 +175,7 @@
     return TOPICS.load().then(function (topics) {
       if (!topics.length) return;
       renderTopicNav(lang, topics);
-      var lis = releasesEl.querySelectorAll('.features li');
+      var lis = releasesEl.querySelectorAll('.feature-list li');
       for (var i = 0; i < lis.length; i++) {
         var li = lis[i];
         var strong = li.querySelector('strong');

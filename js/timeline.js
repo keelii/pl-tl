@@ -83,12 +83,8 @@
   function computeTicks() {
     var span = view.end - view.start;
     var step, mode;
-    if (span > 40)       { step = 10;    mode = 'year'; }
-    else if (span > 16)  { step = 5;     mode = 'year'; }
-    else if (span > 7)   { step = 2;     mode = 'year'; }
-    else if (span > 3.2) { step = 1;     mode = 'year'; }
-    else if (span > 1.4) { step = 0.5;   mode = 'half'; }
-    else if (span > 0.7) { step = 0.25;  mode = 'quarter'; }
+    if (span > 1.4)       { step = 1;       mode = 'year'; }     // 按年刻度（标签放不下时自动隔年显示）
+    else if (span > 0.7)  { step = 0.25;    mode = 'quarter'; }
     else                 { step = 1 / 12; mode = 'month'; }
 
     var ticks = [];
@@ -121,11 +117,17 @@
     var plotLeft = LABEL_W + PAD.left;
     var plotRight = W - PAD.right;
 
-    // 时间轴刻度与网格
+    // 时间轴刻度与网格：按年画线，标签在放不下时自动稀疏
+    var lastLabelX = -Infinity;
     computeTicks().forEach(function (tick) {
       var x = yearToX(tick.t, W);
       if (x < plotLeft - 0.5 || x > plotRight + 0.5) return;
       el('line', { x1: x, y1: PAD.top - 10, x2: x, y2: H - PAD.bottom, class: 'grid' }, svg);
+      // 标签避让：整 10 年优先保留，其余年份与前一标签距离不足则省略
+      var isDecade = tick.t % 10 === 0;
+      if (!isDecade && x - lastLabelX < 32) return;
+      if (isDecade && x - lastLabelX < 26) return;
+      lastLabelX = x;
       var label = el('text', { x: x, y: 19, class: 'axis-label', 'text-anchor': 'middle' }, svg);
       label.textContent = tick.label;
     });
