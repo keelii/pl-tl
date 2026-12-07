@@ -81,6 +81,9 @@ button {
   padding: 5px 12px;
   cursor: pointer;
   transition: border-color .12s ease, background .12s ease, color .12s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 button:hover { border-color: var(--accent); color: var(--accent); }
 
@@ -169,7 +172,7 @@ html[data-theme="dark"] .chip.active { color: #10131b; }
 
 .zoom-controls { display: flex; gap: 6px; }
 .zoom-controls #zoom-in,
-.zoom-controls #zoom-out { width: 34px; font-size: 15px; padding: 4px 0; }
+.zoom-controls #zoom-out { width: 34px; font-size: 15px; }
 
 /* ---------- 时间线总览 ---------- */
 .timeline-wrap {
@@ -272,7 +275,7 @@ html[data-theme="dark"] .chip.active { color: #10131b; }
   font-size: 13.5px;
   color: var(--fg-muted);
 }
-.lang-desc { margin: 14px 0 0; max-width: 72ch; color: var(--fg-muted); line-height: 1.75; }
+.lang-desc { margin: 14px 0 14px; max-width: 72ch; color: var(--fg-muted); line-height: 1.75; }
 
 /* 版本垂直时间线 */
 .releases { position: relative; }
@@ -342,7 +345,7 @@ html[data-theme="dark"] .chip.active { color: #10131b; }
 .error code { font-family: var(--mono); color: var(--fg); }
 
 /* ---------- 特性对比 ---------- */
-.features { max-width: 860px; margin: 0 auto; padding: 26px 20px 90px; }
+.features { margin: 0 auto; padding: 26px 20px 26px; }
 
 .features-head { margin: 14px 0 22px; }
 .features-head h1 { margin: 0 0 6px; font-size: 28px; }
