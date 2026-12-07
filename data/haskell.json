@@ -2,9 +2,10 @@
   "id": "haskell",
   "name": "Haskell",
   "color": "#5e5086",
-  "category": "函数式",
+  "categories": ["静态类型","编译型","函数式"],
   "creator": "Haskell 委员会",
   "born": 1990,
+  "ext": ["hs"],
   "website": "https://www.haskell.org",
   "description": "以纯函数式、惰性求值与强静态类型为信条的学院派旗舰语言。类型类、单子等核心抽象深刻影响了 Rust、Swift、Scala 3 等现代语言的设计；从编译器与形式验证到金融工业，均有严肃的生产应用。",
   "releases": [

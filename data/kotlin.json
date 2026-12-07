@@ -2,9 +2,10 @@
   "id": "kotlin",
   "name": "Kotlin",
   "color": "#7f52ff",
-  "category": "托管语言",
+  "categories": ["静态类型","编译型","面向对象"],
   "creator": "JetBrains",
   "born": 2011,
+  "ext": ["kt","kts"],
   "website": "https://kotlinlang.org",
   "description": "JetBrains 打造的 JVM 静态类型语言，设计目标是与 Java 100% 互操作的同时更简洁、更安全。空安全、协程与跨平台能力是核心卖点；2017 年成为 Android 官方开发语言，2019 年升级为 Android 首选语言，并通过 Kotlin Multiplatform 扩展到 iOS、桌面、Web 与原生平台。",
   "releases": [

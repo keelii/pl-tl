@@ -2,9 +2,14 @@
   "id": "go",
   "name": "Go",
   "color": "#00add8",
-  "category": "系统语言",
+  "categories": ["静态类型","编译型","系统语言"],
   "creator": "Robert Griesemer, Rob Pike, Ken Thompson (Google)",
+  "people": [
+    {"name":"Ken Thompson","born":"1943-02-04"}
+  ],
+
   "born": 2009,
+  "ext": ["go"],
   "website": "https://go.dev",
   "description": "Google 出品的并发优先系统语言，主打「少即是多」。语言级 goroutine 与 channel 让并发服务的编写极为自然，编译快、部署简单、工具链一体化。凭借 Docker 与 Kubernetes 等项目成为云计算与基础设施领域的事实标准。",
   "releases": [

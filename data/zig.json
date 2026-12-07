@@ -2,9 +2,10 @@
   "id": "zig",
   "name": "Zig",
   "color": "#f7a41d",
-  "category": "系统语言",
+  "categories": ["静态类型","编译型","系统语言"],
   "creator": "Andrew Kelley",
   "born": 2016,
+  "ext": ["zig"],
   "website": "https://ziglang.org",
   "description": "定位「更好的 C」的系统语言：手动内存管理与显式分配器、无隐式控制流、以 comptime 编译期求值取代宏系统，交叉编译开箱即用。坚持在 0.x 阶段以激进的破坏性变更换取长期正确性，自举编译器、包管理器与全新 I/O 接口已相继落地。适合系统编程、CLI 工具与替代 C/C++ 的场景，至今未发布 1.0。",
   "releases": [

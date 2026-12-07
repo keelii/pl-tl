@@ -2,9 +2,10 @@
   "id": "swift",
   "name": "Swift",
   "color": "#f05138",
-  "category": "系统语言",
+  "categories": ["静态类型","编译型"],
   "creator": "Chris Lattner (Apple)",
   "born": 2014,
+  "ext": ["swift"],
   "website": "https://www.swift.org",
   "description": "Apple 推出的现代系统语言，由 LLVM 之父 Chris Lattner 发起。以安全、表达力与性能并重为理念，凭借 Optional、值类型与自动引用计数消除整类错误，是 Apple 全平台应用与服务端开发的新基石，开源后亦向 Linux 等平台扩展。",
   "releases": [

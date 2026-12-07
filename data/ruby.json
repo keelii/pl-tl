@@ -2,9 +2,14 @@
   "id": "ruby",
   "name": "Ruby",
   "color": "#cc342d",
-  "category": "脚本语言",
+  "categories": ["动态类型","解释型","脚本语言","面向对象"],
   "creator": "Yukihiro \"Matz\" Matsumoto",
+  "people": [
+    {"name":"Yukihiro Matsumoto","born":"1965-04-14"}
+  ],
+
   "born": 1995,
+  "ext": ["rb"],
   "website": "https://www.ruby-lang.org",
   "description": "一门为「程序员的快乐」设计的纯面向对象动态语言，一切皆对象，块与迭代器是其灵魂。语法优雅表达力强，因 Ruby on Rails 框架在 Web 领域广为人知；近年通过 YJIT、Ractor 与类型工具持续刷新性能与工程化能力。",
   "releases": [

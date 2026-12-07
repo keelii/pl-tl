@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 const DATA_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'data');
 
 const files = readdirSync(DATA_DIR)
-  .filter((f) => f.endsWith('.json') && f !== 'index.json')
+  .filter((f) => f.endsWith('.json') && f !== 'index.json' && f !== 'topics.json')
   .sort();
 
 const languages = [];
@@ -26,7 +26,7 @@ for (const file of files) {
     errors.push(`${file}: JSON 解析失败 — ${e.message}`);
     continue;
   }
-  const missing = ['id', 'name', 'color', 'category', 'born', 'releases'].filter((k) => data[k] === undefined);
+  const missing = ['id', 'name', 'color', 'categories', 'born', 'releases'].filter((k) => data[k] === undefined);
   if (missing.length) {
     errors.push(`${file}: 缺少字段 ${missing.join(', ')}`);
     continue;
@@ -35,8 +35,14 @@ for (const file of files) {
     id: data.id,
     name: data.name,
     color: data.color,
-    category: data.category,
+    categories: Array.isArray(data.categories) ? data.categories : [],
     born: data.born,
+    ext: Array.isArray(data.ext) ? data.ext : [],
+    people: (Array.isArray(data.people) ? data.people : []).map((p) => ({
+      name: p.name,
+      born: p.born,
+      died: p.died,
+    })),
     releases: data.releases.map((r) => ({ version: r.version, date: r.date })),
   });
 }

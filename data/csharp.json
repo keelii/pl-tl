@@ -2,9 +2,14 @@
   "id": "csharp",
   "name": "C#",
   "color": "#512bd4",
-  "category": "托管语言",
+  "categories": ["静态类型","编译型","面向对象"],
   "creator": "Anders Hejlsberg (Microsoft)",
+  "people": [
+    {"name":"Anders Hejlsberg","born":"1960"}
+  ],
+
   "born": 2000,
+  "ext": ["cs"],
   "website": "https://dotnet.microsoft.com/languages/csharp",
   "description": "运行于 .NET 之上的强类型托管语言，由 Turbo Pascal 与 Delphi 之父 Anders Hejlsberg 主导设计。兼具面向对象与函数式风格，从 LINQ 到 async/await 持续引领语言设计风潮，是企业后端、桌面应用与游戏开发（Unity）的主力语言。",
   "releases": [

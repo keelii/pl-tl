@@ -2,9 +2,14 @@
   "id": "javascript",
   "name": "JavaScript",
   "color": "#f7df1e",
-  "category": "Web 开发",
+  "categories": ["动态类型","解释型","脚本语言"],
   "creator": "Brendan Eich (Netscape)",
+  "people": [
+    {"name":"Brendan Eich","born":"1961-07-04"}
+  ],
+
   "born": 1995,
+  "ext": ["js","mjs"],
   "website": "https://developer.mozilla.org/docs/Web/JavaScript",
   "description": "为浏览器而生的动态语言，以 ECMAScript 标准演进。从 10 天赶工的脚本语言成长为世界上部署最广的编程语言，如今通过 Node.js、Deno 等运行时横跨前后端与边缘计算。",
   "releases": [

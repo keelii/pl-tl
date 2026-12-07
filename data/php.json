@@ -2,9 +2,14 @@
   "id": "php",
   "name": "PHP",
   "color": "#777bb4",
-  "category": "脚本语言",
+  "categories": ["动态类型","解释型","脚本语言"],
   "creator": "Rasmus Lerdorf",
+  "people": [
+    {"name":"Rasmus Lerdorf","born":"1968-11-22"}
+  ],
+
   "born": 1995,
+  "ext": ["php"],
   "website": "https://www.php.net",
   "description": "为 Web 而生的服务器端脚本语言，可以嵌入 HTML，部署简单、上手极快。从个人主页工具进化为拥有 JIT 与现代类型系统的语言，WordPress 等应用让它长期支撑着互联网上大多数网站。",
   "releases": [

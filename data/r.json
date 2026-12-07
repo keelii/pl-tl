@@ -2,9 +2,10 @@
   "id": "r",
   "name": "R",
   "color": "#276dc3",
-  "category": "数据科学",
+  "categories": ["动态类型","解释型","脚本语言"],
   "creator": "Ross Ihaka, Robert Gentleman",
   "born": 1993,
+  "ext": ["r"],
   "website": "https://www.r-project.org",
   "description": "面向统计计算与图形绘制的自由开源语言，S 语言的 GNU 实现。向量优先的语义、公式建模的接口与 CRAN 上两万多个统计软件包使其统治学术统计与数据科学领域，ggplot2 与 tidyverse 更是定义了现代数据可视化的语法范式。",
   "releases": [

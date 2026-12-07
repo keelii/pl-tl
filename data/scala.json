@@ -2,9 +2,14 @@
   "id": "scala",
   "name": "Scala",
   "color": "#dc322f",
-  "category": "托管语言",
+  "categories": ["静态类型","编译型","函数式","面向对象"],
   "creator": "Martin Odersky",
+  "people": [
+    {"name":"Martin Odersky","born":"1958"}
+  ],
+
   "born": 2004,
+  "ext": ["scala","sc"],
   "website": "https://www.scala-lang.org",
   "description": "运行于 JVM 之上、深度融合面向对象与函数式编程的强类型语言。以富有表达力的类型系统和「从纯 OO 到纯 FP 自由滑动」的设计著称，既是 Spark、Kafka、Akka 等大数据与分布式基础设施的实现语言，也在后端服务领域广泛使用。",
   "releases": [

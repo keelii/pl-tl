@@ -2,9 +2,10 @@
   "id": "rust",
   "name": "Rust",
   "color": "#dea584",
-  "category": "系统语言",
+  "categories": ["静态类型","编译型","系统语言"],
   "creator": "Graydon Hoare (Mozilla)",
   "born": 2010,
+  "ext": ["rs"],
   "website": "https://www.rust-lang.org",
   "description": "以「内存安全、零开销抽象、无畏并发」为信条的系统编程语言。所有权与借用检查器在编译期消除数据竞争与悬垂指针，同时保持与 C/C++ 相当的性能，连续多年成为 Stack Overflow 调查中最受喜爱的语言。",
   "releases": [

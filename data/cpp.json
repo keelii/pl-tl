@@ -2,9 +2,14 @@
   "id": "cpp",
   "name": "C++",
   "color": "#00599c",
-  "category": "系统语言",
+  "categories": ["静态类型","编译型","系统语言","面向对象"],
   "creator": "Bjarne Stroustrup",
+  "people": [
+    {"name":"Bjarne Stroustrup","born":"1950-12-30"}
+  ],
+
   "born": 1985,
+  "ext": ["cpp","cc","hpp"],
   "website": "https://isocpp.org",
   "description": "以「零开销抽象」为信条的多范式系统语言，由 Bjarne Stroustrup 自 1979 年的「带类的 C」演进而来。既提供面向对象、泛型与模板元编程的强大表达力，又不放弃 C 级别的性能控制，广泛用于游戏引擎、浏览器、数据库与高频交易等性能敏感领域。",
   "releases": [

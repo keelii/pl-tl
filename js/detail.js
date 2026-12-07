@@ -33,8 +33,20 @@
   function renderHeader(lang) {
     headerEl.style.setProperty('--lang-color', lang.color);
     var meta = [];
-    if (lang.creator) meta.push('<span>创造者：' + esc(lang.creator) + '</span>');
+    if (lang.creator) {
+      var span = '';
+      if (lang.people && lang.people.length) {   // 创始人生卒年（有据可查时）
+        var p = lang.people[0];
+        var b = p.born ? String(p.born).slice(0, 4) : '';
+        var d = p.died ? String(p.died).slice(0, 4) : '';
+        if (b) span = '（' + b + (d ? '–' + d : '–') + '）';
+      }
+      meta.push('<span>创造者：' + esc(lang.creator) + span + '</span>');
+    }
     if (lang.born) meta.push('<span>诞生：' + esc(String(lang.born)) + '</span>');
+    if (lang.ext && lang.ext.length) {
+      meta.push('<span>扩展名：' + lang.ext.map(function (e) { return '.' + esc(e); }).join(' ') + '</span>');
+    }
     if (lang.website) {
       meta.push('<a href="' + esc(lang.website) + '" target="_blank" rel="noopener">官网 ↗</a>');
     }
@@ -115,6 +127,58 @@
       '<a class="back" href="index.html">← 返回总览</a></div>';
   }
 
+  /* 特性模块：汇总本语言命中的特性主题，链到特性对比页 */
+  function renderTopicNav(lang, topics) {
+    var nav = document.getElementById('topic-nav');
+    if (!nav) return;
+    var matched = topics.filter(function (t) {
+      if (t.code && t.code[lang.id]) return true;   // 该语言有代码片段
+      if (!lang.releases) return false;
+      for (var i = 0; i < lang.releases.length; i++) {
+        var fs = lang.releases[i].features || [];
+        for (var j = 0; j < fs.length; j++) {
+          if (TOPICS.match(t, fs[j].name)) return true;   // 特性名命中主题
+        }
+      }
+      return false;
+    });
+    if (!matched.length) return;
+    nav.style.setProperty('--lang-color', lang.color);
+    nav.innerHTML = '<h2 class="topic-nav-title">特性</h2>' +
+      matched.map(function (t) {
+        return '<a class="topic-chip" href="features.html?topic=' + encodeURIComponent(t.id) +
+          '&lang=' + encodeURIComponent(lang.id) +
+          '" title="' + esc(t.summary) + '">' + esc(t.name) + '</a>';
+      }).join('');
+    nav.hidden = false;
+  }
+
+  /* 给命中主题的特性加「特性对比」链接 */
+  function linkTopics(lang) {
+    return TOPICS.load().then(function (topics) {
+      if (!topics.length) return;
+      renderTopicNav(lang, topics);
+      var lis = releasesEl.querySelectorAll('.features li');
+      for (var i = 0; i < lis.length; i++) {
+        var li = lis[i];
+        var strong = li.querySelector('strong');
+        if (!strong) continue;
+        var name = strong.textContent;
+        for (var j = 0; j < topics.length; j++) {
+          if (TOPICS.match(topics[j], name)) {
+            var a = document.createElement('a');
+            a.className = 'topic-link';
+            a.href = 'features.html?topic=' + encodeURIComponent(topics[j].id) +
+              '&lang=' + encodeURIComponent(lang.id);
+            a.textContent = '↗ 特性对比';
+            li.appendChild(a);
+            break;
+          }
+        }
+      }
+    }).catch(function () {});
+  }
+
   /* ---------- 初始化 ---------- */
   function init() {
     var params = new URLSearchParams(location.search);
@@ -128,6 +192,7 @@
         renderHeader(lang);
         renderReleases(lang);
         indexPromise.then(function (index) { populateSwitcher(index, lang.id); });
+        linkTopics(lang);
         // 等布局稳定后再定位锚点（rAF 被暂停时由超时兜底）
         afterPaint(scrollToAnchor);
       })

@@ -2,9 +2,10 @@
   "id": "clojure",
   "name": "Clojure",
   "color": "#5881d8",
-  "category": "托管语言",
+  "categories": ["动态类型","编译型","函数式"],
   "creator": "Rich Hickey",
   "born": 2007,
+  "ext": ["clj","cljc","edn"],
   "website": "https://clojure.org",
   "description": "运行于 JVM 之上的现代 Lisp 方言，以函数式编程、不可变数据与「简单胜于复杂」的哲学著称。结构共享的持久数据结构、 Lisp 宏带来的同像性以及与 Java 的无缝互操作，使其在数据处理与大型系统（Nubank、Netflix 等）中被广泛采用。",
   "releases": [

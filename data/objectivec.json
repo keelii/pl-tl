@@ -2,9 +2,14 @@
   "id": "objectivec",
   "name": "Objective-C",
   "color": "#438eff",
-  "category": "系统语言",
+  "categories": ["静态类型","编译型","面向对象"],
   "creator": "Brad Cox, Tom Love",
+  "people": [
+    {"name":"Brad Cox","born":"1944","died":"2021"}
+  ],
+
   "born": 1984,
+  "ext": ["m","mm"],
   "website": "https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/",
   "description": "在 C 语言之上嫁接 Smalltalk 式消息传递的面向对象扩展，以 @interface/@implementation 声明和方括号消息语法为标志。设计哲学是给 C 加上尽可能薄的对象层：完全兼容 C，把动态派发交给运行时。从 NeXTSTEP 一脉相承演化为 Cocoa，长期作为 macOS 与 iOS 原生开发的主力语言，深刻影响 Swift 的设计。",
   "releases": [

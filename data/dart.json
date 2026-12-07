@@ -2,9 +2,10 @@
   "id": "dart",
   "name": "Dart",
   "color": "#0175c2",
-  "category": "Web 开发",
+  "categories": ["静态类型","编译型","面向对象"],
   "creator": "Lars Bak, Kasper Lund (Google)",
   "born": 2011,
+  "ext": ["dart"],
   "website": "https://dart.dev",
   "description": "Google 推出的客户端优先语言，拥有健全的类型系统与可预测的高性能。它是 Flutter 框架的官方语言，也是 Fuchsia 系统的基石；一套代码可编译到移动端、桌面、WebAssembly 与后端，以流畅 UI 与高效开发为核心目标。",
   "releases": [

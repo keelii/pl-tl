@@ -2,9 +2,10 @@
   "id": "lua",
   "name": "Lua",
   "color": "#2c2d72",
-  "category": "脚本语言",
+  "categories": ["动态类型","解释型","脚本语言"],
   "creator": "Roberto Ierusalimschy 等 (PUC-Rio)",
   "born": 1993,
+  "ext": ["lua"],
   "website": "https://www.lua.org",
   "description": "诞生于巴西 PUC-Rio 的轻量级嵌入式脚本语言，以「简单、小巧、可嵌入」为信条。完整解释器仅数百 KB，以 table 为核心数据结构、以极简 C API 服务宿主程序，是游戏、Redis、nginx/OpenResty 等系统事实上的扩展语言。",
   "releases": [

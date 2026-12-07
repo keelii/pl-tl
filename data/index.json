@@ -1,12 +1,27 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "languages": [
     {
       "id": "c",
       "name": "C",
       "color": "#a8b9cc",
-      "category": "系统语言",
+      "categories": [
+        "静态类型",
+        "编译型",
+        "系统语言"
+      ],
       "born": 1972,
+      "ext": [
+        "c",
+        "h"
+      ],
+      "people": [
+        {
+          "name": "Dennis Ritchie",
+          "born": "1941-09-09",
+          "died": "2011-10-12"
+        }
+      ],
       "releases": [
         {
           "version": "K&R C",
@@ -38,8 +53,23 @@
       "id": "objectivec",
       "name": "Objective-C",
       "color": "#438eff",
-      "category": "系统语言",
+      "categories": [
+        "静态类型",
+        "编译型",
+        "面向对象"
+      ],
       "born": 1984,
+      "ext": [
+        "m",
+        "mm"
+      ],
+      "people": [
+        {
+          "name": "Brad Cox",
+          "born": "1944",
+          "died": "2021"
+        }
+      ],
       "releases": [
         {
           "version": "1.0",
@@ -87,8 +117,24 @@
       "id": "cpp",
       "name": "C++",
       "color": "#00599c",
-      "category": "系统语言",
+      "categories": [
+        "静态类型",
+        "编译型",
+        "系统语言",
+        "面向对象"
+      ],
       "born": 1985,
+      "ext": [
+        "cpp",
+        "cc",
+        "hpp"
+      ],
+      "people": [
+        {
+          "name": "Bjarne Stroustrup",
+          "born": "1950-12-30"
+        }
+      ],
       "releases": [
         {
           "version": "Cfront 时代",
@@ -128,8 +174,22 @@
       "id": "perl",
       "name": "Perl",
       "color": "#39457e",
-      "category": "脚本语言",
+      "categories": [
+        "动态类型",
+        "解释型",
+        "脚本语言"
+      ],
       "born": 1987,
+      "ext": [
+        "pl",
+        "pm"
+      ],
+      "people": [
+        {
+          "name": "Larry Wall",
+          "born": "1954-09-27"
+        }
+      ],
       "releases": [
         {
           "version": "1.0",
@@ -193,8 +253,16 @@
       "id": "haskell",
       "name": "Haskell",
       "color": "#5e5086",
-      "category": "函数式",
+      "categories": [
+        "静态类型",
+        "编译型",
+        "函数式"
+      ],
       "born": 1990,
+      "ext": [
+        "hs"
+      ],
+      "people": [],
       "releases": [
         {
           "version": "Haskell 1.0",
@@ -238,8 +306,21 @@
       "id": "python",
       "name": "Python",
       "color": "#3776ab",
-      "category": "脚本语言",
+      "categories": [
+        "动态类型",
+        "解释型",
+        "脚本语言"
+      ],
       "born": 1991,
+      "ext": [
+        "py"
+      ],
+      "people": [
+        {
+          "name": "Guido van Rossum",
+          "born": "1956-01-31"
+        }
+      ],
       "releases": [
         {
           "version": "1.0",
@@ -311,8 +392,16 @@
       "id": "lua",
       "name": "Lua",
       "color": "#2c2d72",
-      "category": "脚本语言",
+      "categories": [
+        "动态类型",
+        "解释型",
+        "脚本语言"
+      ],
       "born": 1993,
+      "ext": [
+        "lua"
+      ],
+      "people": [],
       "releases": [
         {
           "version": "1.0",
@@ -352,8 +441,16 @@
       "id": "r",
       "name": "R",
       "color": "#276dc3",
-      "category": "数据科学",
+      "categories": [
+        "动态类型",
+        "解释型",
+        "脚本语言"
+      ],
       "born": 1993,
+      "ext": [
+        "r"
+      ],
+      "people": [],
       "releases": [
         {
           "version": "1.0",
@@ -401,8 +498,21 @@
       "id": "java",
       "name": "Java",
       "color": "#f89820",
-      "category": "托管语言",
+      "categories": [
+        "静态类型",
+        "编译型",
+        "面向对象"
+      ],
       "born": 1995,
+      "ext": [
+        "java"
+      ],
+      "people": [
+        {
+          "name": "James Gosling",
+          "born": "1955-05-19"
+        }
+      ],
       "releases": [
         {
           "version": "1.0",
@@ -462,8 +572,22 @@
       "id": "javascript",
       "name": "JavaScript",
       "color": "#f7df1e",
-      "category": "Web 开发",
+      "categories": [
+        "动态类型",
+        "解释型",
+        "脚本语言"
+      ],
       "born": 1995,
+      "ext": [
+        "js",
+        "mjs"
+      ],
+      "people": [
+        {
+          "name": "Brendan Eich",
+          "born": "1961-07-04"
+        }
+      ],
       "releases": [
         {
           "version": "ES1",
@@ -527,8 +651,21 @@
       "id": "php",
       "name": "PHP",
       "color": "#777bb4",
-      "category": "脚本语言",
+      "categories": [
+        "动态类型",
+        "解释型",
+        "脚本语言"
+      ],
       "born": 1995,
+      "ext": [
+        "php"
+      ],
+      "people": [
+        {
+          "name": "Rasmus Lerdorf",
+          "born": "1968-11-22"
+        }
+      ],
       "releases": [
         {
           "version": "3.0",
@@ -596,8 +733,22 @@
       "id": "ruby",
       "name": "Ruby",
       "color": "#cc342d",
-      "category": "脚本语言",
+      "categories": [
+        "动态类型",
+        "解释型",
+        "脚本语言",
+        "面向对象"
+      ],
       "born": 1995,
+      "ext": [
+        "rb"
+      ],
+      "people": [
+        {
+          "name": "Yukihiro Matsumoto",
+          "born": "1965-04-14"
+        }
+      ],
       "releases": [
         {
           "version": "1.0",
@@ -657,8 +808,21 @@
       "id": "csharp",
       "name": "C#",
       "color": "#512bd4",
-      "category": "托管语言",
+      "categories": [
+        "静态类型",
+        "编译型",
+        "面向对象"
+      ],
       "born": 2000,
+      "ext": [
+        "cs"
+      ],
+      "people": [
+        {
+          "name": "Anders Hejlsberg",
+          "born": "1960"
+        }
+      ],
       "releases": [
         {
           "version": "1.0",
@@ -718,8 +882,23 @@
       "id": "scala",
       "name": "Scala",
       "color": "#dc322f",
-      "category": "托管语言",
+      "categories": [
+        "静态类型",
+        "编译型",
+        "函数式",
+        "面向对象"
+      ],
       "born": 2004,
+      "ext": [
+        "scala",
+        "sc"
+      ],
+      "people": [
+        {
+          "name": "Martin Odersky",
+          "born": "1958"
+        }
+      ],
       "releases": [
         {
           "version": "2.0",
@@ -763,8 +942,18 @@
       "id": "clojure",
       "name": "Clojure",
       "color": "#5881d8",
-      "category": "托管语言",
+      "categories": [
+        "动态类型",
+        "编译型",
+        "函数式"
+      ],
       "born": 2007,
+      "ext": [
+        "clj",
+        "cljc",
+        "edn"
+      ],
+      "people": [],
       "releases": [
         {
           "version": "1.0",
@@ -812,8 +1001,21 @@
       "id": "go",
       "name": "Go",
       "color": "#00add8",
-      "category": "系统语言",
+      "categories": [
+        "静态类型",
+        "编译型",
+        "系统语言"
+      ],
       "born": 2009,
+      "ext": [
+        "go"
+      ],
+      "people": [
+        {
+          "name": "Ken Thompson",
+          "born": "1943-02-04"
+        }
+      ],
       "releases": [
         {
           "version": "1.0",
@@ -861,8 +1063,16 @@
       "id": "rust",
       "name": "Rust",
       "color": "#dea584",
-      "category": "系统语言",
+      "categories": [
+        "静态类型",
+        "编译型",
+        "系统语言"
+      ],
       "born": 2010,
+      "ext": [
+        "rs"
+      ],
+      "people": [],
       "releases": [
         {
           "version": "1.0",
@@ -906,8 +1116,16 @@
       "id": "dart",
       "name": "Dart",
       "color": "#0175c2",
-      "category": "Web 开发",
+      "categories": [
+        "静态类型",
+        "编译型",
+        "面向对象"
+      ],
       "born": 2011,
+      "ext": [
+        "dart"
+      ],
+      "people": [],
       "releases": [
         {
           "version": "1.0",
@@ -971,8 +1189,17 @@
       "id": "elixir",
       "name": "Elixir",
       "color": "#6e4a7e",
-      "category": "函数式",
+      "categories": [
+        "动态类型",
+        "编译型",
+        "函数式"
+      ],
       "born": 2011,
+      "ext": [
+        "ex",
+        "exs"
+      ],
+      "people": [],
       "releases": [
         {
           "version": "1.0",
@@ -1028,8 +1255,17 @@
       "id": "kotlin",
       "name": "Kotlin",
       "color": "#7f52ff",
-      "category": "托管语言",
+      "categories": [
+        "静态类型",
+        "编译型",
+        "面向对象"
+      ],
       "born": 2011,
+      "ext": [
+        "kt",
+        "kts"
+      ],
+      "people": [],
       "releases": [
         {
           "version": "1.0",
@@ -1089,8 +1325,15 @@
       "id": "julia",
       "name": "Julia",
       "color": "#9558b2",
-      "category": "数据科学",
+      "categories": [
+        "动态类型",
+        "编译型"
+      ],
       "born": 2012,
+      "ext": [
+        "jl"
+      ],
+      "people": [],
       "releases": [
         {
           "version": "0.1",
@@ -1142,8 +1385,21 @@
       "id": "typescript",
       "name": "TypeScript",
       "color": "#3178c6",
-      "category": "Web 开发",
+      "categories": [
+        "静态类型",
+        "编译型"
+      ],
       "born": 2012,
+      "ext": [
+        "ts",
+        "tsx"
+      ],
+      "people": [
+        {
+          "name": "Anders Hejlsberg",
+          "born": "1960"
+        }
+      ],
       "releases": [
         {
           "version": "0.8",
@@ -1207,8 +1463,15 @@
       "id": "swift",
       "name": "Swift",
       "color": "#f05138",
-      "category": "系统语言",
+      "categories": [
+        "静态类型",
+        "编译型"
+      ],
       "born": 2014,
+      "ext": [
+        "swift"
+      ],
+      "people": [],
       "releases": [
         {
           "version": "1.0",
@@ -1252,8 +1515,16 @@
       "id": "zig",
       "name": "Zig",
       "color": "#f7a41d",
-      "category": "系统语言",
+      "categories": [
+        "静态类型",
+        "编译型",
+        "系统语言"
+      ],
       "born": 2016,
+      "ext": [
+        "zig"
+      ],
+      "people": [],
       "releases": [
         {
           "version": "0.1",

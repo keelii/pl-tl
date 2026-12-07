@@ -2,9 +2,10 @@
   "id": "elixir",
   "name": "Elixir",
   "color": "#6e4a7e",
-  "category": "函数式",
+  "categories": ["动态类型","编译型","函数式"],
   "creator": "José Valim",
   "born": 2011,
+  "ext": ["ex","exs"],
   "website": "https://elixir-lang.org",
   "description": "构建于 Erlang 虚拟机（BEAM）之上的动态函数式语言，用 Ruby 般亲和的语法封装 Erlang 的并发与容错能力。不可变数据、Actor 模型与监督树使其成为高并发 Web 与实时系统的利器，Phoenix、LiveView 与 Nx/机器学习生态让它持续保持活力。",
   "releases": [

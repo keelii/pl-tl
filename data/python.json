@@ -2,9 +2,14 @@
   "id": "python",
   "name": "Python",
   "color": "#3776ab",
-  "category": "脚本语言",
+  "categories": ["动态类型","解释型","脚本语言"],
   "creator": "Guido van Rossum",
+  "people": [
+    {"name":"Guido van Rossum","born":"1956-01-31"}
+  ],
+
   "born": 1991,
+  "ext": ["py"],
   "website": "https://www.python.org",
   "description": "一门强调可读性与开发效率的通用脚本语言。凭借庞大的标准库和科学计算、数据科学、Web 开发、自动化等领域的丰富生态，成为当今最流行的编程语言之一。",
   "releases": [

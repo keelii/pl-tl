@@ -2,9 +2,14 @@
   "id": "java",
   "name": "Java",
   "color": "#f89820",
-  "category": "托管语言",
+  "categories": ["静态类型","编译型","面向对象"],
   "creator": "James Gosling (Sun Microsystems)",
+  "people": [
+    {"name":"James Gosling","born":"1955-05-19"}
+  ],
+
   "born": 1995,
+  "ext": ["java"],
   "website": "https://www.java.com",
   "description": "一门以「一次编写、到处运行」为纲领的通用托管语言。凭借 JVM 字节码与自动垃圾回收实现跨平台，语言本身稳健克制、向后兼容至上。长期统治企业后端服务、大数据与 Android 开发等领域。",
   "releases": [

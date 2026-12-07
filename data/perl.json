@@ -2,9 +2,14 @@
   "id": "perl",
   "name": "Perl",
   "color": "#39457e",
-  "category": "脚本语言",
+  "categories": ["动态类型","解释型","脚本语言"],
   "creator": "Larry Wall",
+  "people": [
+    {"name":"Larry Wall","born":"1954-09-27"}
+  ],
+
   "born": 1987,
+  "ext": ["pl","pm"],
   "website": "https://www.perl.org",
   "description": "Larry Wall 为文本处理与系统管理创造的通用脚本语言，以内建正则表达式和「不只一种方法做到它」(TMTOWTDI) 的哲学著称，号称「瑞士军刀」。曾是 CGI 时代 Web 开发与 Unix 系统管理的绝对主力，CPAN 海量模块生态影响深远；近年以子程序签名、内建 class 语法等特性走向现代 Perl。",
   "releases": [

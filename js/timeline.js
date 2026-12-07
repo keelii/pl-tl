@@ -13,9 +13,17 @@
   var PAD = { top: 34, right: 36, bottom: 22, left: 18 };
   var LANE_H = 46;                                    // 单条泳道高度
   var DOT_R = 5.5;                                    // 版本圆点半径
+  var PEOPLE_DY = 11.5;                               // 创始人纪念点在泳道线下方的偏移
   var MIN_SPAN = 0.6;                                 // 最小可视跨度（年，约 7 个月）
   var RANGE_PAD = 3;                                  // 数据范围外的缓冲（年）
   var CLICK_SLOP = 5;                                 // 拖拽多少像素内仍算点击
+
+  // 筛选 chips 的固定顺序：类型系统 → 执行模型 → 定位 → 范式
+  // （更细粒度的语言特征放在特性主题 topics.json 中）
+  var CATEGORY_ORDER = [
+    '静态类型', '动态类型', '编译型', '解释型', '脚本语言', '系统语言',
+    '函数式', '面向对象',
+  ];
 
   /* ---------- DOM ---------- */
   var svg = document.getElementById('timeline');
@@ -29,7 +37,8 @@
   var langs = [];                 // 全部语言
   var visible = [];               // 过滤后的语言
   var view = null;                // 当前可视范围 { start, end }（十进制年）
-  var range = { min: Infinity, max: -Infinity };
+  var range = { min: Infinity, max: -Infinity };        // 可视边界：版本 + 创始人生卒点（允许平移缩放到）
+  var releaseRange = { min: Infinity, max: -Infinity }; // 仅版本发布：默认视图聚焦于此
   var activeCategory = '全部';
   var searchTerm = '';
   var drag = null;                // 拖拽状态
@@ -166,6 +175,12 @@
           vt.textContent = rel.version;
         }
       });
+
+      // 创始人纪念点：诞生 ◇ / 逝世 †（泳道线下方，与版本圆点错开）
+      (lang.people || []).forEach(function (person) {
+        drawPersonMark(lang, person, 'born', person.born, cy + PEOPLE_DY, W, g);
+        drawPersonMark(lang, person, 'died', person.died, cy + PEOPLE_DY, W, g);
+      });
     });
 
     if (!visible.length) {
@@ -181,15 +196,9 @@
   }
 
   /* ---------- Tooltip ---------- */
-  function showTip(lang, rel, node) {
+  function positionTip(node) {
     var rect = node.getBoundingClientRect();
     var wrapRect = wrap.getBoundingClientRect();
-    tooltip.innerHTML =
-      '<strong>' + esc(lang.name) + ' ' + esc(rel.version) + '</strong>' +
-      '<span class="tooltip-date">' + esc(rel.date) + '</span>' +
-      '<span class="tooltip-hint">点击查看特性详情 →</span>';
-    tooltip.classList.add('show');
-
     var tw = tooltip.offsetWidth;
     var th = tooltip.offsetHeight;
     var x = rect.left - wrapRect.left + rect.width / 2 - tw / 2;
@@ -199,8 +208,54 @@
     tooltip.style.transform = 'translate(' + x + 'px,' + y + 'px)';
   }
 
+  function showTip(lang, rel, node) {
+    tooltip.innerHTML =
+      '<strong>' + esc(lang.name) + ' ' + esc(rel.version) + '</strong>' +
+      '<span class="tooltip-date">' + esc(rel.date) + '</span>' +
+      '<span class="tooltip-hint">点击查看特性详情 →</span>';
+    tooltip.classList.add('show');
+    positionTip(node);
+  }
+
+  function showPersonTip(lang, person, kind, node) {
+    var detail;
+    if (kind === 'born') {
+      detail = '诞生 ' + person.born;
+    } else {
+      detail = '逝世 ' + person.died;
+      if (person.born) {
+        var age = Number(String(person.died).slice(0, 4)) - Number(String(person.born).slice(0, 4));
+        if (!isNaN(age) && age >= 0) detail += ' · 享年 ' + age;
+      }
+    }
+    tooltip.innerHTML =
+      '<strong>' + esc(person.name) + '</strong>' +
+      '<span class="tooltip-date">' + esc(lang.name) + ' 创造者 · ' + detail + '</span>';
+    tooltip.classList.add('show');
+    positionTip(node);
+  }
+
   function hideTip() {
     tooltip.classList.remove('show');
+  }
+
+  /* ---------- 创始人纪念点 ---------- */
+  function drawPersonMark(lang, person, kind, dateStr, y, W, parent) {
+    if (!dateStr) return;
+    var x = yearToX(parseYear(dateStr), W);
+    if (x < LABEL_W + PAD.left - 8 || x > W - PAD.right + 8) return;
+    var node;
+    var s = 4.6;   // 菱形：诞生空心 ◇，逝世实心 ◆
+    node = el('path', {
+      d: 'M ' + x + ' ' + (y - s) + ' L ' + (x + s) + ' ' + y +
+         ' L ' + x + ' ' + (y + s) + ' L ' + (x - s) + ' ' + y + ' Z',
+      class: 'person-mark' + (kind === 'died' ? ' person-died' : ''),
+      fill: kind === 'died' ? lang.color : 'var(--card)',
+      stroke: lang.color,
+      'stroke-width': 1.8,
+    }, parent);
+    node.addEventListener('pointerenter', function (ev) { showPersonTip(lang, person, kind, ev.target); });
+    node.addEventListener('pointerleave', hideTip);
   }
 
   /* ---------- 缩放与平移 ---------- */
@@ -243,8 +298,9 @@
   document.getElementById('zoom-reset').addEventListener('click', fitAll);
 
   function fitAll() {
-    var pad = Math.max((range.max - range.min) * 0.02, 0.5);
-    view = { start: range.min - pad, end: range.max + pad };
+    // 默认视图聚焦版本发布时间线；创始人生卒点通过缩小/平移可见
+    var pad = Math.max((releaseRange.max - releaseRange.min) * 0.02, 0.5);
+    view = { start: releaseRange.min - pad, end: releaseRange.max + pad };
     render();
   }
 
@@ -284,10 +340,13 @@
   /* ---------- 筛选 ---------- */
   function applyFilter() {
     var term = searchTerm.toLowerCase();
+    var extTerm = term.charAt(0) === '.' ? term.slice(1) : term;   // 支持 ".py" 写法
     visible = langs.filter(function (l) {
-      if (activeCategory !== '全部' && l.category !== activeCategory) return false;
-      if (term && l.name.toLowerCase().indexOf(term) < 0 && l.id.indexOf(term) < 0) return false;
-      return true;
+      if (activeCategory !== '全部' && (l.categories || []).indexOf(activeCategory) < 0) return false;
+      if (!term) return true;
+      if (l.name.toLowerCase().indexOf(term) >= 0) return true;
+      if (l.id.indexOf(term) >= 0) return true;
+      return (l.ext || []).indexOf(extTerm) >= 0;   // 按扩展名精确匹配（py / rs / m）
     });
     var count = visible.reduce(function (n, l) { return n + l.releases.length; }, 0);
     statsEl.textContent = visible.length + ' 种语言 · ' + count + ' 个版本';
@@ -295,10 +354,17 @@
   }
 
   function buildChips() {
-    var cats = ['全部'];
+    var seen = {};
     langs.forEach(function (l) {
-      if (cats.indexOf(l.category) < 0) cats.push(l.category);
+      (l.categories || []).forEach(function (c) { seen[c] = true; });
     });
+    var cats = ['全部'].concat(Object.keys(seen).sort(function (a, b) {
+      var ia = CATEGORY_ORDER.indexOf(a);
+      var ib = CATEGORY_ORDER.indexOf(b);
+      if (ia < 0) ia = CATEGORY_ORDER.length;
+      if (ib < 0) ib = CATEGORY_ORDER.length;
+      return ia - ib;
+    }));
     chipsEl.replaceChildren.apply(chipsEl, cats.map(function (c) {
       var b = document.createElement('button');
       b.type = 'button';
@@ -325,6 +391,20 @@
         var y = parseYear(r.date);
         if (y < range.min) range.min = y;
         if (y > range.max) range.max = y;
+        if (y < releaseRange.min) releaseRange.min = y;
+        if (y > releaseRange.max) releaseRange.max = y;
+      });
+      (l.people || []).forEach(function (p) {   // 创始人生卒点仅扩大可视边界，不影响默认视图
+        if (p.born) {
+          var b = parseYear(p.born);
+          if (b < range.min) range.min = b;
+          if (b > range.max) range.max = b;
+        }
+        if (p.died) {
+          var d = parseYear(p.died);
+          if (d < range.min) range.min = d;
+          if (d > range.max) range.max = d;
+        }
       });
     });
   }
