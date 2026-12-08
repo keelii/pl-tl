@@ -17,6 +17,7 @@
   var MIN_SPAN = 0.6;                                 // 最小可视跨度（年，约 7 个月）
   var RANGE_PAD = 3;                                  // 数据范围外的缓冲（年）
   var CLICK_SLOP = 5;                                 // 拖拽多少像素内仍算点击
+  var CAN_HOVER = window.matchMedia('(hover: hover)').matches;   // 桌面有 hover，触屏没有
 
   // 筛选 chips 的固定顺序：类型系统 → 执行模型 → 定位 → 范式
   // （更细粒度的语言特征放在特性主题 topics.json 中）
@@ -163,9 +164,11 @@
         var dot = el('circle', { cx: x, cy: cy, r: DOT_R, fill: lang.color, class: 'dot', tabindex: 0 }, g);
         dot.addEventListener('pointerenter', function (ev) { showTip(lang, rel, ev.target); });
         dot.addEventListener('pointerleave', function () { if (!tooltip.contains(document.activeElement)) hideTip(); });
-        // 点击（含触屏）只展示 tooltip，跳转由 tooltip 内链接承担
+        // 桌面：hover 已可预览 tooltip，点击直达详情；触屏：点击先展示 tooltip，链接再跳转
         dot.addEventListener('click', function () {
-          if (dragMovedPx < CLICK_SLOP) { showTip(lang, rel, dot); }
+          if (dragMovedPx >= CLICK_SLOP) return;
+          if (CAN_HOVER) go(lang.id, rel.version);
+          else showTip(lang, rel, dot);
         });
         dot.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(lang.id, rel.version); }
