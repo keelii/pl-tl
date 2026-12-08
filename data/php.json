@@ -19,6 +19,7 @@
     {
       "version": "3.0",
       "date": "1998-06",
+      "tag": "全面重写",
       "summary": "新核心团队重写引擎并正式定名 PHP。",
       "features": [
         { "name": "全面重写 (Complete Rewrite)", "description": "Andi Gutmans 与 Zeev Suraski 重写解释器，修正 PHP/FI 2.0 的大量底层缺陷，语言核心首次达到工程化水准。" },
@@ -30,6 +31,7 @@
     {
       "version": "4.0",
       "date": "2000-05",
+      "tag": "Zend 引擎",
       "summary": "Zend 引擎成为核心，PHP 走向规模化。",
       "features": [
         { "name": "Zend 引擎 (Zend Engine)", "description": "新一代执行引擎成为 PHP 核心，两位作者创立 Zend 公司，性能与稳定性大增，PHP 进入商业化 Web 时代。" },
@@ -40,6 +42,7 @@
     {
       "version": "5.0",
       "date": "2004-07-13",
+      "tag": "面向对象",
       "summary": "Zend Engine 2 带来完整对象模型。",
       "features": [
         { "name": "Zend Engine 2 (Zend Engine 2)", "description": "全新引擎带来真正的对象句柄语义——对象默认按引用传递，赋值不再隐式拷贝。" },
@@ -51,6 +54,7 @@
     {
       "version": "5.3",
       "date": "2009-06-30",
+      "tag": "命名空间",
       "summary": "命名空间与闭包，现代化的转折点。",
       "features": [
         { "name": "命名空间 (Namespaces)", "description": "日益庞大的代码库终于有了防冲突的隔离机制，是 Composer 生态与 PSR 标准的先决条件。" },
@@ -61,6 +65,7 @@
     {
       "version": "5.4",
       "date": "2012-03-01",
+      "tag": "Traits",
       "summary": "Traits 与短数组语法。",
       "features": [
         { "name": "Traits (Traits)", "description": "单继承语言中横向复用实现的标准答案，框架中大量混入能力由此实现。" },
@@ -71,6 +76,7 @@
     {
       "version": "5.5",
       "date": "2013-06-20",
+      "tag": "生成器",
       "summary": "生成器与 OPcache。",
       "features": [
         { "name": "生成器 (Generators)", "description": "yield 让函数可以逐步产出值，遍历大数据流不必一次性载入内存。" },
@@ -82,6 +88,7 @@
     {
       "version": "5.6",
       "date": "2014-08",
+      "tag": "变长参数",
       "summary": "变长参数与运算符增强，5.x 收官在望。",
       "features": [
         { "name": "变长参数与参数解包 (Variadic Functions and Argument Unpacking)", "description": "function f(...$args) 定义可变参数，f(...$arr) 把数组展开为实参，函数签名表达力补齐。" },
@@ -92,6 +99,7 @@
     {
       "version": "7.0",
       "date": "2015-12-03",
+      "tag": "性能翻倍",
       "summary": "Zend Engine 3 性能翻倍，重获社区信心。",
       "features": [
         { "name": "Zend Engine 3 (Zend Engine 3)", "description": "核心数据结构（哈希表等）全面重写，实际应用普遍提速一倍，「PHP 7 快 2 倍」成为标志性口号。" },
@@ -103,6 +111,7 @@
     {
       "version": "7.4",
       "date": "2019-11-28",
+      "tag": "类型化属性",
       "summary": "类型化属性与箭头函数，为 8.0 蓄力。",
       "features": [
         { "name": "类型化属性 (Typed Properties)", "description": "类属性可以声明类型，类型信息终于覆盖到对象状态本身。" },
@@ -114,6 +123,7 @@
     {
       "version": "8.0",
       "date": "2020-11-26",
+      "tag": "JIT",
       "summary": "JIT、注解与 match，现代语法大爆炸。",
       "features": [
         { "name": "JIT 编译器 (JIT Compilation)", "description": "Zend 引擎加入 tracing JIT，CPU 密集场景收益明显；Web 常规场景仍以 OPcache 缓存为主。" },
@@ -126,6 +136,7 @@
     {
       "version": "8.1",
       "date": "2021-11-25",
+      "tag": "枚举",
       "summary": "枚举与 Fiber，类型系统持续完善。",
       "features": [
         { "name": "枚举 (Enums)", "description": "完整的枚举支持纯枚举与回退枚举、可实现接口，建模封闭集合的现代答案。" },
@@ -137,6 +148,7 @@
     {
       "version": "8.2",
       "date": "2022-12-08",
+      "tag": "只读类",
       "summary": "只读类与动态属性弃用。",
       "features": [
         { "name": "只读类 (readonly Classes)", "description": "一行 readonly class 把整个类的属性变成不可变值对象。" },
@@ -147,6 +159,7 @@
     {
       "version": "8.3",
       "date": "2023-11-23",
+      "tag": "类型化常量",
       "summary": "类型化类常量与 #[\\Override]。",
       "features": [
         { "name": "类型化类常量 (Typed Class Constants)", "description": "常量获得类型标注，继承时校验兼容性，泛型化类常量提前受益。" },
@@ -158,6 +171,7 @@
     {
       "version": "8.4",
       "date": "2024-11-21",
+      "tag": "属性钩子",
       "summary": "属性钩子与非对称可见性。",
       "features": [
         { "name": "属性钩子 (Property Hooks)", "description": "属性的 get/set 可以直接挂载行为，getter/setter 样板代码宣告终结。" },
@@ -169,6 +183,7 @@
     {
       "version": "8.5",
       "date": "2025-11",
+      "tag": "管道运算符",
       "summary": "管道运算符登台。",
       "features": [
         { "name": "管道运算符 (Pipe Operator |>)", "description": "$value |> trim |> htmlspecialchars 把左侧求值结果作为单个实参传给右侧，函数式数据流水线成为一等语法。" },

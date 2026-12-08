@@ -19,6 +19,7 @@
     {
       "version": "1.0",
       "date": "2002-02-13",
+      "tag": "属性与事件",
       "summary": "随 .NET Framework 1.0 与 Visual Studio .NET 首发亮相。",
       "features": [
         { "name": "属性与事件 (Properties & Events)", "description": "get/set 访问器把字段与逻辑封装统一在声明中，事件与委托一起构成组件化编程的基本词汇，彻底告别 Java 式 getter/setter 样板。" },
@@ -29,6 +30,7 @@
     {
       "version": "2.0",
       "date": "2005-11-07",
+      "tag": "泛型",
       "summary": "泛型落地，类型系统迈出关键一步。",
       "features": [
         { "name": "泛型 (Generics)", "description": "CLR 级具化泛型（非擦除）在运行期保留类型信息，性能无损且比 Java 擦除式泛型更完备，List<T> 取代成片的强转集合。" },
@@ -40,6 +42,7 @@
     {
       "version": "3.0",
       "date": "2007-11-19",
+      "tag": "LINQ",
       "summary": "LINQ 登场，语言集成查询改变一切。",
       "features": [
         { "name": "LINQ (Language Integrated Query)", "description": "对集合、数据库、XML 用统一的查询语法操作，查询成为语言的一部分，数据访问范式被重写，是 C# 历史上最深远的一次设计。" },
@@ -52,6 +55,7 @@
     {
       "version": "4.0",
       "date": "2010-04-12",
+      "tag": "dynamic",
       "summary": "dynamic 与互操作能力增强。",
       "features": [
         { "name": "动态绑定 (Dynamic Binding)", "description": "dynamic 类型把绑定推迟到运行期，与 IronPython、COM 对象等动态环境交互不再需要成片反射代码。" },
@@ -62,6 +66,7 @@
     {
       "version": "5.0",
       "date": "2012-08-15",
+      "tag": "async/await",
       "summary": "async/await 引爆异步编程革命。",
       "features": [
         { "name": "async/await (Async/Await)", "description": "编译器把异步代码改写为状态机，以同步书写获得异步性能，回调地狱被连根拔除，此语法随后被几乎所有主流语言效仿。" },
@@ -71,6 +76,7 @@
     {
       "version": "6.0",
       "date": "2015-07-20",
+      "tag": "字符串插值",
       "summary": "语法全面打磨，开发体验焕新。",
       "features": [
         { "name": "字符串插值 (String Interpolation)", "description": "$\"Hello {name}\" 取代成串的 Format 占位符，C# 最常用特性之一。" },
@@ -82,6 +88,7 @@
     {
       "version": "7.0",
       "date": "2017-03-07",
+      "tag": "模式匹配",
       "summary": "元组与模式匹配，函数式风潮渐起。",
       "features": [
         { "name": "元组与解构 (Tuples & Deconstruction)", "description": "(int x, int y) 值元组与 var (x, y) = p 解构，多值返回不必再定义专门类型。" },
@@ -93,6 +100,7 @@
     {
       "version": "8.0",
       "date": "2019-09-23",
+      "tag": "可空引用类型",
       "summary": "可空引用类型直面「十亿美元错误」。",
       "features": [
         { "name": "可空引用类型 (Nullable Reference Types)", "description": "string? 与流分析在编译期警告可能的 null 解引用，三十年悬而未决的空引用问题获得渐进式解法，是 C# 最大的类型系统革新。" },
@@ -105,6 +113,7 @@
     {
       "version": "9.0",
       "date": "2020-11-10",
+      "tag": "record",
       "summary": "record 与顶层语句，现代 C# 成型。",
       "features": [
         { "name": "record 记录类型 (Records)", "description": "一行声明基于值的不可变引用类型，自动生成相等比较与 with 克隆语法，DTO 样板代码全面谢幕。" },
@@ -116,6 +125,7 @@
     {
       "version": "10",
       "date": "2021-11-08",
+      "tag": "全局 using",
       "summary": "样板代码削减，生产力导向。",
       "features": [
         { "name": "全局 using 与文件范围命名空间 (Global Usings & File-Scoped Namespaces)", "description": "using 收敛为一次全局声明；namespace Foo; 一行免掉一层缩进，每个文件瘦身两截。" },
@@ -127,6 +137,7 @@
     {
       "version": "11",
       "date": "2022-11-08",
+      "tag": "泛型数学",
       "summary": "泛型数学与原始字符串，性能与表达力并进。",
       "features": [
         { "name": "原始字符串字面量 (Raw String Literals)", "description": "\"\"\"...\"\"\" 三引号原样保留内容，正则、JSON、路径中的转义噩梦终结。" },
@@ -138,6 +149,7 @@
     {
       "version": "12",
       "date": "2023-11-14",
+      "tag": "主构造函数",
       "summary": "主构造函数与集合表达式。",
       "features": [
         { "name": "主构造函数 (Primary Constructors)", "description": "class Point(int x, int y) 的声明式构造参数直接用于全类，构造器样板再减一层。" },
@@ -149,6 +161,7 @@
     {
       "version": "13",
       "date": "2024-11-12",
+      "tag": "params 集合",
       "summary": "params 集合与新型 lock。",
       "features": [
         { "name": "params 集合 (params Collections)", "description": "params 不再局限于数组，Span<T>、IEnumerable<T> 等皆可接收可变参数，热路径免分配成为可能。" },

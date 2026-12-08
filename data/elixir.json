@@ -15,6 +15,7 @@
     {
       "version": "1.0",
       "date": "2014-09",
+      "tag": "管道操作符",
       "summary": "首个稳定版：语言与生态同时成形。",
       "features": [
         { "name": "语言核心 (Core Language)", "description": "模式匹配、不可变数据、高阶函数与文档化约定齐备，Ruby 风格的亲和外观与 Erlang 的函数式内核合而为一。" },
@@ -27,6 +28,7 @@
     {
       "version": "1.2",
       "date": "2016-01",
+      "tag": "with",
       "summary": "语言人体工学的第一轮打磨。",
       "features": [
         { "name": "with 特殊形式 (with Special Form)", "description": "with 串联合并可选项的子句，用线性结构表达「成功才继续」的链式逻辑，多步匹配从此不再陷入嵌套 case。" },
@@ -36,6 +38,7 @@
     {
       "version": "1.3",
       "date": "2016-06",
+      "tag": "时间类型",
       "summary": "时间类型进入标准库。",
       "features": [
         { "name": "日期时间类型 (Date, Time, DateTime)", "description": "Date、Time、NaiveDateTime、DateTime 四类时间类型落地，时间处理从 Erlang 元组裸奔时代进入结构化时代。" },
@@ -46,6 +49,7 @@
     {
       "version": "1.5",
       "date": "2017-07",
+      "tag": "IEx 增强",
       "summary": "开发者体验的大版本。",
       "features": [
         { "name": "IEx 自动补全 (IEx Autocomplete)", "description": "表达式内部、局部变量与函数的全方位补全让 IEx 从简单 shell 升级为探索式开发环境。" },
@@ -55,6 +59,7 @@
     {
       "version": "1.9",
       "date": "2019-06",
+      "tag": "mix release",
       "summary": "发布流程并入语言核心。",
       "features": [
         { "name": "mix release (mix release)", "description": "自包含发布产物（release）的构建能力进入 Mix 核心，不再依赖第三方工具即可产出可直接部署的完整系统，运维故事彻底补全。" },
@@ -73,6 +78,7 @@
     {
       "version": "1.13",
       "date": "2021-12",
+      "tag": "dbg",
       "summary": "调试体验的标志性改进。",
       "features": [
         { "name": "dbg 宏 (dbg)", "description": "管道友好的调试宏直观展示求值过程与数据流，println 调试终于有了一等公民的形态。" },
@@ -109,6 +115,7 @@
     {
       "version": "1.17",
       "date": "2024-06",
+      "tag": "集合论类型",
       "summary": "类型系统第一阶段正式亮相。",
       "features": [
         { "name": "集合论类型第一阶段 (Set-theoretic Types, Phase 1)", "description": "基于集合论语义的渐进类型系统落地：编译器从模式与守卫中推断类型，对标准库标注类型并对明显错误发出警告，是 Elixir 十年来最大的语言变革。" },
@@ -118,6 +125,7 @@
     {
       "version": "1.18",
       "date": "2025-01",
+      "tag": "自定义类型",
       "summary": "类型系统第二阶段：用户定义类型。",
       "features": [
         { "name": "集合论类型第二阶段 (Set-theoretic Types, Phase 2)", "description": "模块内可定义自己的类型并在函数签名中使用，类型检查能力从标准库扩展到应用代码，渐进式类型系统迈出关键一步。" },

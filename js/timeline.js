@@ -162,20 +162,27 @@
         if (x < plotLeft - DOT_R || x > plotRight + DOT_R) return;
         var dot = el('circle', { cx: x, cy: cy, r: DOT_R, fill: lang.color, class: 'dot', tabindex: 0 }, g);
         dot.addEventListener('pointerenter', function (ev) { showTip(lang, rel, ev.target); });
-        dot.addEventListener('pointerleave', hideTip);
+        dot.addEventListener('pointerleave', function () { if (!tooltip.contains(document.activeElement)) hideTip(); });
+        // 点击（含触屏）只展示 tooltip，跳转由 tooltip 内链接承担
         dot.addEventListener('click', function () {
-          if (dragMovedPx < CLICK_SLOP) go(lang.id, rel.version);
+          if (dragMovedPx < CLICK_SLOP) { showTip(lang, rel, dot); }
         });
         dot.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(lang.id, rel.version); }
         });
 
-        // 版本号：估算文字宽度，仅在放得下时显示
-        var half = rel.version.length * 5.6 / 2 + DOT_R;
+        // 版本号 + 特性关键词：估算文字宽度，仅在放得下时显示（tag 用淡色小字）
+        var tagText = rel.tag || '';
+        var half = (rel.version.length * 5.6 + (tagText ? (tagText.length * 6 + 6) : 0)) / 2 + DOT_R;
         if (x - half > lastLabelRight + 4 && x + half < plotRight - 4) {
           lastLabelRight = x + half;
           var vt = el('text', { x: x, y: cy - DOT_R - 3.5, class: 'version-label', 'text-anchor': 'middle' }, g);
-          vt.textContent = rel.version;
+          var tspan = el('tspan', {}, vt);
+          tspan.textContent = rel.version;
+          if (tagText) {
+            var tt2 = el('tspan', { class: 'version-tag', dx: 4 }, vt);
+            tt2.textContent = tagText;
+          }
         }
       });
 
@@ -204,6 +211,8 @@
   }
 
   /* ---------- Tooltip ---------- */
+  var activeLink = null;   // 当前 tooltip 内的跳转链接（点它才跳转）
+
   function positionTip(node) {
     var rect = node.getBoundingClientRect();
     var wrapRect = wrap.getBoundingClientRect();
@@ -217,10 +226,12 @@
   }
 
   function showTip(lang, rel, node) {
+    activeLink = 'language/' + encodeURIComponent(lang.id) +
+      '/#v' + encodeURIComponent(rel.version);
     tooltip.innerHTML =
       '<strong>' + esc(lang.name) + ' ' + esc(rel.version) + '</strong>' +
-      '<span class="tooltip-date">' + esc(rel.date) + '</span>' +
-      '<span class="tooltip-hint">点击查看特性详情 →</span>';
+      '<span class="tooltip-date">' + esc(rel.date) + (rel.tag ? ' · ' + esc(rel.tag) : '') + '</span>' +
+      (activeLink ? '<a class="tooltip-link" href="' + esc(activeLink) + '">查看特性详情 →</a>' : '');
     tooltip.classList.add('show');
     positionTip(node);
   }
@@ -236,6 +247,7 @@
         if (!isNaN(age) && age >= 0) detail += ' · 享年 ' + age;
       }
     }
+    activeLink = null;
     tooltip.innerHTML =
       '<strong>' + esc(person.name) + '</strong>' +
       '<span class="tooltip-date">' + esc(lang.name) + ' 创造者 · ' + detail + '</span>';
@@ -245,6 +257,7 @@
 
   function hideTip() {
     tooltip.classList.remove('show');
+    activeLink = null;
   }
 
   /* ---------- 起源事件点 ✦ ---------- */
@@ -270,10 +283,21 @@
         '<strong>' + esc(lang.name) + ' · 起源 ✦</strong>' +
         '<span class="tooltip-date">' + esc(origin.date) + '</span>' +
         '<span class="tooltip-story">' + esc(origin.text) + '</span>';
+      activeLink = null;
       tooltip.classList.add('show');
       positionTip(ev.target);
     });
-    node.addEventListener('pointerleave', hideTip);
+    node.addEventListener('pointerleave', function () { if (!tooltip.contains(document.activeElement)) hideTip(); });
+    node.addEventListener('click', function () {
+      if (dragMovedPx >= CLICK_SLOP) return;
+      tooltip.innerHTML =
+        '<strong>' + esc(lang.name) + ' · 起源 ✦</strong>' +
+        '<span class="tooltip-date">' + esc(origin.date) + '</span>' +
+        '<span class="tooltip-story">' + esc(origin.text) + '</span>';
+      activeLink = null;
+      tooltip.classList.add('show');
+      positionTip(node);
+    });
   }
 
   /* ---------- 创始人纪念点 ---------- */
@@ -292,7 +316,10 @@
       'stroke-width': 1.8,
     }, parent);
     node.addEventListener('pointerenter', function (ev) { showPersonTip(lang, person, kind, ev.target); });
-    node.addEventListener('pointerleave', hideTip);
+    node.addEventListener('pointerleave', function () { if (!tooltip.contains(document.activeElement)) hideTip(); });
+    node.addEventListener('click', function () {
+      if (dragMovedPx < CLICK_SLOP) showPersonTip(lang, person, kind, node);
+    });
   }
 
   /* ---------- 缩放与平移 ---------- */
@@ -419,6 +446,11 @@
   searchEl.addEventListener('input', function () {
     searchTerm = searchEl.value.trim();
     applyFilter();
+  });
+
+  /* 点空白处 / 拖拽时关闭 tooltip（tooltip 内部点击不冒泡到这） */
+  document.addEventListener('click', function (e) {
+    if (!tooltip.contains(e.target)) hideTip();
   });
 
   /* ---------- 初始化 ---------- */

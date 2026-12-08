@@ -19,6 +19,7 @@
     {
       "version": "0.8",
       "date": "2012-10",
+      "tag": "静态类型",
       "summary": "首个版本在 Goto 大会发布，JavaScript 的类型化超集面世。",
       "features": [
         { "name": "静态类型超集 (Typed Superset of JavaScript)", "description": "在 JavaScript 之上叠加可选的静态类型、接口与模块，编译输出纯 JS；任何合法的 JS 代码都是合法的 TS 代码，存量项目可以零成本渐进迁移。" },
@@ -29,6 +30,7 @@
     {
       "version": "0.9",
       "date": "2013-06",
+      "tag": "泛型",
       "summary": "编译器大幅重写，补齐泛型这一关键拼图。",
       "features": [
         { "name": "泛型 (Generics)", "description": "引入泛型类型与泛型函数，类型系统表达力大幅提升，容器与可复用抽象从此可以被精确描述。" },
@@ -38,6 +40,7 @@
     {
       "version": "1.0",
       "date": "2014-04",
+      "tag": "生产可用",
       "summary": "首个正式版，语言与工具链达到生产可用。",
       "features": [
         { "name": "生产可用 (Production Ready)", "description": "第一个稳定版本，语言核心与编译器 API 趋于稳定，微软内外的大型项目开始认真评估采用。" },
@@ -48,6 +51,7 @@
     {
       "version": "1.4",
       "date": "2015-01",
+      "tag": "联合类型",
       "summary": "联合类型落地，类型系统迎来关键扩展。",
       "features": [
         { "name": "联合类型 (Union Types)", "description": "string | number 式的组合类型成为一等公民，是日后空值建模与可辨识联合的基石，也是 TS 类型系统的灵魂特性之一。" },
@@ -58,6 +62,7 @@
     {
       "version": "1.5",
       "date": "2015-07",
+      "tag": "ES6 模块",
       "summary": "全面拥抱 ES6：模块、装饰器与 tsconfig 一同到来。",
       "features": [
         { "name": "ES6 模块 (ES6 Modules)", "description": "原生支持 import/export 模块语法，并可以按需编译输出 CommonJS、AMD、UMD 等多种模块格式。" },
@@ -68,6 +73,7 @@
     {
       "version": "2.0",
       "date": "2016-09",
+      "tag": "空值检查",
       "summary": "严格空值检查让 null 错误在编译期被拦截。",
       "features": [
         { "name": "严格空值检查 (Strict Null Checks)", "description": "null 与 undefined 不再隐式兼容任意类型，「十亿美元的错误」从类型层面被拦截，是 TS 历史上最重要的版本分水岭之一。" },
@@ -79,6 +85,7 @@
     {
       "version": "2.8",
       "date": "2018-03",
+      "tag": "条件类型",
       "summary": "条件类型与 infer 开启类型元编程。",
       "features": [
         { "name": "条件类型 (Conditional Types)", "description": "T extends U ? X : Y 让类型层面的逻辑分支成为可能，是 TS 类型元编程的里程碑。" },
@@ -89,6 +96,7 @@
     {
       "version": "3.0",
       "date": "2018-07",
+      "tag": "项目引用",
       "summary": "项目引用与 unknown 类型，面向大型代码库。",
       "features": [
         { "name": "项目引用 (Project References)", "description": "大仓库可以拆分为互相引用的子项目并支持增量构建，monorepo 工程化体验发生质变。" },
@@ -99,6 +107,7 @@
     {
       "version": "3.7",
       "date": "2019-11",
+      "tag": "可选链",
       "summary": "可选链与空值合并与 JS 标准同步落地。",
       "features": [
         { "name": "可选链与空值合并 (Optional Chaining and Nullish Coalescing)", "description": "?. 与 ?? 落地；TS 深度参与这些语法的标准化过程，发布几乎与提案定稿同步。" },
@@ -109,6 +118,7 @@
     {
       "version": "4.0",
       "date": "2020-08",
+      "tag": "可变元组",
       "summary": "可变元组类型让函数组合获得精确类型。",
       "features": [
         { "name": "可变元组类型 (Variadic Tuple Types)", "description": "[...T, ...U] 让元组可以拼接、切割与映射，curry、compose 等高阶模式的类型表达力发生质变。" },
@@ -119,6 +129,7 @@
     {
       "version": "4.1",
       "date": "2020-11",
+      "tag": "模板字面量",
       "summary": "模板字面量类型打开字符串类型编程的大门。",
       "features": [
         { "name": "模板字面量类型 (Template Literal Types)", "description": "字符串字面量类型获得模板语法，可以拼接、替换与模式匹配字符串，路由、事件名等字符串层 API 终于可以精确建模。" },
@@ -129,6 +140,7 @@
     {
       "version": "5.0",
       "date": "2023-03",
+      "tag": "装饰器",
       "summary": "标准化装饰器与 const 类型参数落地。",
       "features": [
         { "name": "标准化装饰器 (Standard Decorators)", "description": "与 TC39 Stage 3 提案对齐的装饰器落地，与旧实验性装饰器不兼容，框架生态随后逐步迁移。" },
@@ -139,6 +151,7 @@
     {
       "version": "5.2",
       "date": "2023-08",
+      "tag": "using 声明",
       "summary": "using 声明支持自动资源管理。",
       "features": [
         { "name": "using 声明 (using Declarations)", "description": "支持 Explicit Resource Management 提案，基于 Symbol.dispose 的释放模式让文件、锁等资源在作用域结束时自动清理。" },
@@ -148,6 +161,7 @@
     {
       "version": "5.5",
       "date": "2024-06",
+      "tag": "类型谓词",
       "summary": "推断类型谓词改善日常编码体验。",
       "features": [
         { "name": "推断类型谓词 (Inferred Type Predicates)", "description": "filter 等回调中的收窄逻辑自动推断为 is 谓词，arr.filter(x => x != null) 之后终于不再丢失类型。" },

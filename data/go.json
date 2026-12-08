@@ -19,6 +19,7 @@
     {
       "version": "1.0",
       "date": "2012-03-28",
+      "tag": "goroutine",
       "summary": "首个稳定版本发布，立下兼容性承诺。",
       "features": [
         { "name": "Go 1 兼容性承诺 (Go 1 Compatibility Promise)", "description": "官方承诺 Go 1 之上的代码在后续版本持续可编译运行，生态得以在稳定地基上积累，这是 Go 工程化成功的根本前提。" },
@@ -29,6 +30,7 @@
     {
       "version": "1.5",
       "date": "2015-08",
+      "tag": "自举",
       "summary": "编译器与运行时完成自举，GC 并发化。",
       "features": [
         { "name": "自举 (Self-Hosted Compiler)", "description": "运行时与编译器从 C 迁移到 Go 自身完成自举，「Go 用 Go 写」自此成立，贡献者门槛大降。" },
@@ -39,6 +41,7 @@
     {
       "version": "1.11",
       "date": "2018-08",
+      "tag": "Go Modules",
       "summary": "Go Modules 登场，告别 GOPATH 时代。",
       "features": [
         { "name": "Go Modules (Go Modules)", "description": "带版本号与校验的依赖管理机制落地（初期需 GO111MODULE 开启），代码摆脱 GOPATH 目录束缚，可复现构建成为标准。" },
@@ -48,6 +51,7 @@
     {
       "version": "1.13",
       "date": "2019-09",
+      "tag": "错误包装",
       "summary": "错误包装落地，包管理基建成形。",
       "features": [
         { "name": "错误链包装 (Error Wrapping)", "description": "fmt.Errorf 的 %w 动词配合 errors.Is/As/Unwrap 建立标准错误链协议，Go 2 错误值设计提案的首批成果落地。" },
@@ -57,6 +61,7 @@
     {
       "version": "1.18",
       "date": "2022-03-15",
+      "tag": "泛型",
       "summary": "泛型终于到来，十年悬案落定。",
       "features": [
         { "name": "泛型 (Generics)", "description": "类型参数与 any/comparable 约束历经十年设计与反复终于发布，是 Go 1 以来最大的语言变更，类型安全的容器与算法库成为可能。" },
@@ -67,6 +72,7 @@
     {
       "version": "1.21",
       "date": "2023-08-08",
+      "tag": "PGO",
       "summary": "内置函数扩充与 PGO，进入性能深耕。",
       "features": [
         { "name": "min/max/clear 内置函数 (Built-in min, max, clear)", "description": "三项高频操作成为语言内置，泛型落地后无需再自写工具函数。" },
@@ -78,6 +84,7 @@
     {
       "version": "1.22",
       "date": "2024-02-06",
+      "tag": "循环变量",
       "summary": "修正循环变量作用域，历史遗留终章。",
       "features": [
         { "name": "循环变量每轮新建 (Per-Iteration Loop Variables)", "description": "for 循环变量改为每次迭代新变量，闭包捕获踩了十几年的经典坑从语言层面铲除，是社区多年呼声的兑现。" },
@@ -89,6 +96,7 @@
     {
       "version": "1.23",
       "date": "2024-08-13",
+      "tag": "迭代器函数",
       "summary": "自定义迭代器，for-range 全面泛化。",
       "features": [
         { "name": "迭代器函数 (Iterator Functions, range-over-func)", "description": "for range 可遍历任意实现迭代协议的函数，配合新 iter 包（iter.Seq），自定义容器与惰性序列获得一等遍历能力。" },
@@ -99,6 +107,7 @@
     {
       "version": "1.24",
       "date": "2025-02-11",
+      "tag": "Swiss Tables",
       "summary": "泛型别名与 Swiss Tables，运行时换芯。",
       "features": [
         { "name": "泛型类型别名 (Generic Type Aliases)", "description": "别名可以指向泛型类型并保留部分参数，大型泛型库的重构与迁移灵活性补齐。" },
@@ -109,6 +118,7 @@
     {
       "version": "1.25",
       "date": "2025-08-12",
+      "tag": "容器感知",
       "summary": "容器感知与 Green Tea GC 实验。",
       "features": [
         { "name": "容器感知 GOMAXPROCS (Container-Aware GOMAXPROCS)", "description": "默认感知 cgroup CPU 配额，容器中的 Go 进程不再按宿主机核数超额调度，云环境利用率更真实。" },

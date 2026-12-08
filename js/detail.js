@@ -75,7 +75,9 @@
       art.innerHTML =
         '<span class="release-dot"></span>' +
         '<div class="release-card">' +
-        '  <header><h2>' + esc(rel.version) + '</h2><time>' + esc(rel.date) + '</time></header>' +
+        '  <header><h2>' + esc(rel.version) + '</h2>' +
+        (rel.tag ? '<span class="release-tag">' + esc(rel.tag) + '</span>' : '') +
+        '<time>' + esc(rel.date) + '</time></header>' +
         (rel.summary ? '<p class="summary">' + esc(rel.summary) + '</p>' : '') +
         (features ? '<ul class="feature-list">' + features + '</ul>' : '') +
         '</div>';

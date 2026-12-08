@@ -19,6 +19,7 @@
     {
       "version": "Cfront 时代",
       "date": "1985-10",
+      "tag": "面向对象",
       "summary": "首个商用编译器 Cfront 发布，「带类的 C」成为一门语言。",
       "features": [
         { "name": "Cfront 编译器 (Cfront)", "description": "以 C 为目标语言转译 C++ 代码的策略让这门新语言迅速在任意有 C 编译器的平台上可用，1985 年 10 月的首个商用发行版是 C++ 的元年标志。" },
@@ -29,6 +30,7 @@
     {
       "version": "C++98",
       "date": "1998-09",
+      "tag": "STL",
       "summary": "首个 ISO 标准，STL 入编，语言大一统。",
       "features": [
         { "name": "STL 入编 (Standard Template Library)", "description": "Stepanov 的容器、迭代器与算法体系成为标准库基石，「泛型编程」从实验室成果变为工业标准。" },
@@ -49,6 +51,7 @@
     {
       "version": "C++11",
       "date": "2011-09",
+      "tag": "现代 C++",
       "summary": "从 C++0x 到 C++11：现代 C++ 的分水岭。",
       "features": [
         { "name": "auto 与范围 for (auto & Range-Based for)", "description": "类型推导与简洁遍历让代码量骤减，「又臭又长」的旧式 C++ 书写体验开始逆转。" },
@@ -61,6 +64,7 @@
     {
       "version": "C++14",
       "date": "2014-12",
+      "tag": "泛型 lambda",
       "summary": "C++11 的打磨与补全，三年准时跟进。",
       "features": [
         { "name": "泛型 Lambda (Generic Lambdas)", "description": "auto 参数让 Lambda 成为模板，配合返回类型推导，函数式写法更加顺手。" },
@@ -72,6 +76,7 @@
     {
       "version": "C++17",
       "date": "2017-12",
+      "tag": "结构化绑定",
       "summary": "实用主义更新，日常开发体验大增。",
       "features": [
         { "name": "结构化绑定 (Structured Bindings)", "description": "auto [k, v] = pair 一行解构多返回值与元组，_pair.first 式的访问写法开始退场。" },
@@ -84,6 +89,7 @@
     {
       "version": "C++20",
       "date": "2020-12",
+      "tag": "Concepts",
       "summary": "「四大件」齐至，四十年最大变革。",
       "features": [
         { "name": "概念 (Concepts)", "description": "对模板参数进行命名约束，错误信息从天书变为可读诊断，泛型代码的门槛与体验同时改善，是三十年 Templates 体系的补完。" },
@@ -96,6 +102,7 @@
     {
       "version": "C++23",
       "date": "2024-10",
+      "tag": "std::expected",
       "summary": "标准库持续现代化，语言小步快跑。",
       "features": [
         { "name": "std::expected (std::expected)", "description": "表达「值或错误」的词汇类型转正，错误处理在异常码与异常之间有了惯用的第三选项。" },

@@ -19,6 +19,7 @@
     {
       "version": "1.0",
       "date": "1996-12-25",
+      "tag": "纯面向对象",
       "summary": "圣诞夜首发，Ruby 正式走向世界。",
       "features": [
         { "name": "核心语言形态 (Core Language)", "description": "纯面向对象——整数与 nil 也是对象；块与迭代器、模块 mixin、动态类型、异常处理与垃圾回收一应俱全。" },
@@ -28,6 +29,7 @@
     {
       "version": "1.8",
       "date": "2003-08",
+      "tag": "Rails",
       "summary": "支撑 Rails 崛起的时代版本，系列维护近十年。",
       "features": [
         { "name": "Rails 时代基石 (The Rails Era)", "description": "2004 年 Ruby on Rails 横空出世，1.8 系列随之成为 Web 2.0 时代的明星组合，并被 Mac OS X Tiger 预装。" },
@@ -37,6 +39,7 @@
     {
       "version": "1.9",
       "date": "2007-12-25",
+      "tag": "YARV",
       "summary": "YARV 虚拟机带来数倍提速，语言进入现代形态。",
       "features": [
         { "name": "YARV 虚拟机 (YARV)", "description": "解释器换成字节码虚拟机，执行速度成倍提升，是 Ruby 性能史的分水岭。" },
@@ -48,6 +51,7 @@
     {
       "version": "2.0",
       "date": "2013-02-24",
+      "tag": "关键字参数",
       "summary": "二十周年纪念版：关键字参数与 prepend。",
       "features": [
         { "name": "关键字参数 (Keyword Arguments)", "description": "def foo(key: default) 的具名参数成为语言级特性，此前靠哈希模拟的惯例正式转正。" },
@@ -60,6 +64,7 @@
     {
       "version": "2.1",
       "date": "2013-12-25",
+      "tag": "分代 GC",
       "summary": "分代垃圾回收，性能新时代开启。",
       "features": [
         { "name": "分代垃圾回收 (Generational GC)", "description": "RGenGC 引入分代收集，长生命周期对象不再被反复扫描，Web 请求吞吐显著提升。" },
@@ -70,6 +75,7 @@
     {
       "version": "2.3",
       "date": "2015-12-25",
+      "tag": "安全导航",
       "summary": "安全导航符与 did_you_mean，开发者体验导向的版本。",
       "features": [
         { "name": "安全导航运算符 (Safe Navigation Operator &.)", "description": "obj&.foo 与 C#、Swift 的 ?. 一致，nil 链式调用不再炸裂。" },
@@ -81,6 +87,7 @@
     {
       "version": "2.6",
       "date": "2018-12-25",
+      "tag": "MJIT",
       "summary": "首个 JIT 编译器 MJIT 亮相。",
       "features": [
         { "name": "MJIT 编译器 (MJIT, experimental)", "description": "官方首个 JIT 编译器登场，开启 Ruby 3 性能路线图的落地阶段。" },
@@ -91,6 +98,7 @@
     {
       "version": "2.7",
       "date": "2019-12-25",
+      "tag": "模式匹配",
       "summary": "模式匹配预演与 GC 压缩，3.0 前的过渡版本。",
       "features": [
         { "name": "模式匹配 (Pattern Matching, experimental)", "description": "case/in 结构化匹配首次亮相，数组、哈希与对象都可以作为模式进行解构。" },
@@ -102,6 +110,7 @@
     {
       "version": "3.0",
       "date": "2020-12-25",
+      "tag": "Ractor",
       "summary": "并行（Ractor）、类型（RBS）与性能三大方向同时落地。",
       "features": [
         { "name": "Ractor (Ractor, experimental)", "description": "Actor 风格的并行执行模型，以不共享可变状态的方式绕开 GVL，实现真正的多核并行。" },
@@ -113,6 +122,7 @@
     {
       "version": "3.2",
       "date": "2022-12-25",
+      "tag": "YJIT",
       "summary": "YJIT 生产可用，WebAssembly 目标登场。",
       "features": [
         { "name": "YJIT (YJIT)", "description": "Shopify 团队贡献的 JIT 编译器达到生产可用，Rails 官方基准最高提速约 1.4 倍。" },
@@ -124,6 +134,7 @@
     {
       "version": "3.3",
       "date": "2023-12-25",
+      "tag": "Prism",
       "summary": "Prism 解析器与 M:N 线程调度器落地。",
       "features": [
         { "name": "Prism 解析器 (Prism Parser)", "description": "全新维护友好、容错更强的解析器随版本发行并达到生产可用，为 LSP、RuboCop 等工具链生态提供坚实底座。" },
@@ -135,6 +146,7 @@
     {
       "version": "3.4",
       "date": "2024-12-25",
+      "tag": "it",
       "summary": "it 块参数与 Prism 默认化。",
       "features": [
         { "name": "it 块参数 (it)", "description": "无名块参数有了官方写法，[1, 2, 3].map { it * 2 } 不再需要竖线参数样板。" },
@@ -145,6 +157,7 @@
     {
       "version": "3.5",
       "date": "2025-12-25",
+      "tag": "唯一解析器",
       "summary": "Prism 成为唯一解析器。",
       "features": [
         { "name": "Prism 成为唯一解析器 (Prism as the Sole Parser)", "description": "旧 parse.y 解析器正式移除，Prism 全面接管 Ruby 的语法解析。" },

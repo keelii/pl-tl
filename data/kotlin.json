@@ -15,6 +15,7 @@
     {
       "version": "1.0",
       "date": "2016-02-15",
+      "tag": "空安全",
       "summary": "首个稳定版：简洁、安全、与 Java 完全互操作。",
       "features": [
         { "name": "Java 互操作 (Java Interoperability)", "description": "与 Java 100% 互操作，可以混用任何既有 Java 库与框架，存量 JVM 项目可以逐文件渐进迁移。" },
@@ -27,6 +28,7 @@
     {
       "version": "1.1",
       "date": "2017-03",
+      "tag": "协程",
       "summary": "协程以实验特性登场，异步编程范式开启。",
       "features": [
         { "name": "协程 (Coroutines, experimental)", "description": "suspend 函数以库的形式实现轻量级异步，无需回调与线程开销，是 Kotlin 后续结构化并发模型的基石。" },
@@ -37,6 +39,7 @@
     {
       "version": "1.2",
       "date": "2017-11",
+      "tag": "多平台",
       "summary": "多平台项目首次亮相，一套代码跑 JVM 与 JS。",
       "features": [
         { "name": "多平台项目 (Multiplatform Projects, experimental)", "description": "同一份公共代码可以编译到 JVM 与 JS 平台，为 Kotlin 跨平台生态（后来扩展到 Native）铺下地基。" },
@@ -46,6 +49,7 @@
     {
       "version": "1.3",
       "date": "2018-10",
+      "tag": "结构化并发",
       "summary": "协程转正，结构化并发模型确立。",
       "features": [
         { "name": "协程转正 (Stable Coroutines)", "description": "语言特性与 kotlinx.coroutines 1.0 正式发布，结构化并发（协程作用域与取消传播）成为 Kotlin 并发的组织原则。" },
@@ -56,6 +60,7 @@
     {
       "version": "1.4",
       "date": "2020-08",
+      "tag": "SAM 转换",
       "summary": "SAM 转换与显式 API 模式，语言体验持续打磨。",
       "features": [
         { "name": "Kotlin 接口的 SAM 转换 (SAM Conversion for Kotlin Interfaces)", "description": "Kotlin 自己的单抽象方法接口也可以用 lambda 传参，Java 库风格 API 在 Kotlin 中同样顺手。" },
@@ -66,6 +71,7 @@
     {
       "version": "1.5",
       "date": "2021-05",
+      "tag": "密封接口",
       "summary": "拥抱 JVM 新特性：密封接口与 records 互操作。",
       "features": [
         { "name": "密封接口 (Sealed Interfaces)", "description": "密封层级可以跨越类与接口组合表达，受限继承的建模自由度大增。" },
@@ -76,6 +82,7 @@
     {
       "version": "1.6",
       "date": "2021-11",
+      "tag": "K2 计划",
       "summary": "K2 编译器计划公布，详尽 when 检查启动。",
       "features": [
         { "name": "详尽 when 检查 (Exhaustive when Checks)", "description": "对枚举、密封与布尔 when 语句的漏分支开始给出警告，并在 1.7 升级为错误，语句与表达式的语义走向统一。" },
@@ -86,6 +93,7 @@
     {
       "version": "1.7",
       "date": "2022-06",
+      "tag": "内存管理器",
       "summary": "构建器推断转正，全新 Native 内存管理器成为默认。",
       "features": [
         { "name": "稳定的构建器推断 (Stable Builder Inference)", "description": "泛型构建器（如 buildList）中的类型推导大幅改善，类型安全 DSL 的编写体验显著提升。" },
@@ -96,6 +104,7 @@
     {
       "version": "1.8",
       "date": "2023-01",
+      "tag": "K2 Beta",
       "summary": "新编译器 K2 在 JVM 目标上进入 Beta。",
       "features": [
         { "name": "K2 编译器 Beta (K2 Compiler in Beta)", "description": "重写的新编译器前端在 JVM 目标进入 Beta 阶段，全新的架构为更快的编译与更好的诊断铺路。" },
@@ -105,6 +114,7 @@
     {
       "version": "1.9",
       "date": "2023-07",
+      "tag": "K2 全平台",
       "summary": "K2 Beta 覆盖全部平台，为 2.0 铺路。",
       "features": [
         { "name": "data object 转正 (Stable Data Objects)", "description": "object 声明也获得数据语义的 toString，密封层级的错误信息与打印调试更友好。" },
@@ -115,6 +125,7 @@
     {
       "version": "2.0",
       "date": "2024-05",
+      "tag": "K2 编译器",
       "summary": "K2 编译器时代正式开启。",
       "features": [
         { "name": "K2 编译器转正 (Stable K2 Compiler)", "description": "全新编译器前端正式成为默认：智能转换更激进、错误信息更清晰、编译速度显著提升，语言语义保持不变。" },
@@ -125,6 +136,7 @@
     {
       "version": "2.1",
       "date": "2024-11",
+      "tag": "守卫条件",
       "summary": "when 守卫条件转正，多美元字符串插值预览。",
       "features": [
         { "name": "守卫条件转正 (Stable Guard Conditions)", "description": "when 分支的 if 守卫正式可用，匹配与条件判定彻底解耦。" },
@@ -134,6 +146,7 @@
     {
       "version": "2.2",
       "date": "2025-06",
+      "tag": "上下文参数",
       "summary": "上下文参数实验性登场，隐式依赖传递翻新。",
       "features": [
         { "name": "上下文参数 (Context Parameters, experimental)", "description": "作为上下文接收者（context receivers）的演进方案，隐式上下文依赖有了更清晰、更可控的传递形态。" },

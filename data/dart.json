@@ -12,6 +12,7 @@
     {
       "version": "1.0",
       "date": "2013-11",
+      "tag": "稳定 SDK",
       "summary": "首个稳定版 SDK 发布。",
       "features": [
         { "name": "稳定版 SDK (Stable SDK)", "description": "语言、核心库与工具链（分析器、pub 包管理、dart2js 编译器）首次达到 1.0 稳定承诺。" },
@@ -22,6 +23,7 @@
     {
       "version": "2.0",
       "date": "2018-08",
+      "tag": "健全类型",
       "summary": "类型系统彻底重做为健全强类型。",
       "features": [
         { "name": "健全类型系统 (Sound Type System)", "description": "类型系统重做为静态健全（sound & strong）：泛型默认协变且运行时可校验，非健全的可选类型模式被移除，类型即保障。" },
@@ -31,6 +33,7 @@
     {
       "version": "2.3",
       "date": "2019-05",
+      "tag": "展开运算符",
       "summary": "面向 UI 的集合语法：展开运算符与集合 if。",
       "features": [
         { "name": "展开运算符 (Spread Operator)", "description": "...list 把子项直接嵌入集合字面量，嵌套的 UI 结构可以一行表达，声明式 UI 代码大幅简化。" },
@@ -40,6 +43,7 @@
     {
       "version": "2.5",
       "date": "2019-09",
+      "tag": "dart:ffi",
       "summary": "dart:ffi 预览开启原生互操作。",
       "features": [
         { "name": "dart:ffi 预览 (dart:ffi Preview)", "description": "直接调用 C/C++ 原生库的机制首次提供预览，为后来的平台插件与 Rust、Go 互操作打下基础。" },
@@ -49,6 +53,7 @@
     {
       "version": "2.12",
       "date": "2021-03",
+      "tag": "空安全",
       "summary": "空安全正式落地，生态随 Flutter 2.0 整体迁移。",
       "features": [
         { "name": "空安全 (Null Safety)", "description": "健全的空安全转正：类型默认非空，可空类型显式标注并强制安全处理，空引用错误被消灭在编译期。" },
@@ -58,6 +63,7 @@
     {
       "version": "2.14",
       "date": "2021-09",
+      "tag": "Apple Silicon",
       "summary": "Apple Silicon 原生支持与 FFI 增强。",
       "features": [
         { "name": "Apple Silicon 支持 (Apple Silicon Support)", "description": "SDK 提供原生 arm64 二进制，Mac 上的构建与开发速度显著提升。" },
@@ -67,6 +73,7 @@
     {
       "version": "2.15",
       "date": "2021-12",
+      "tag": "构造器引用",
       "summary": "构造器引用与 isolate 组。",
       "features": [
         { "name": "构造器引用 (Constructor Tear-Offs)", "description": "List.filled 这样的构造器可以直接作为函数值传递，泛型方法的实例化能力同步增强。" },
@@ -76,6 +83,7 @@
     {
       "version": "2.17",
       "date": "2022-05",
+      "tag": "增强枚举",
       "summary": "增强枚举与 super 参数。",
       "features": [
         { "name": "增强枚举 (Enhanced Enums)", "description": "枚举可以带字段、构造器与方法，与普通类几乎同构，建模能力对齐主流语言。" },
@@ -85,6 +93,7 @@
     {
       "version": "2.19",
       "date": "2023-01",
+      "tag": "Records",
       "summary": "Dart 3 新语言特性首次以实验形式亮相。",
       "features": [
         { "name": "Records 预览 (Records, experimental)", "description": "语言级的记录/元组类型首次可用，函数返回多个值成为可能。" },
@@ -94,6 +103,7 @@
     {
       "version": "3.0",
       "date": "2023-05",
+      "tag": "模式匹配",
       "summary": "Records、patterns 与类修饰符，健全的 Dart 3 时代。",
       "features": [
         { "name": "Records (Records)", "description": "一等记录类型落地，多返回值一步到位，元组式的轻量数据建模成为惯用法。" },
@@ -105,6 +115,7 @@
     {
       "version": "3.2",
       "date": "2023-11",
+      "tag": "WasmGC",
       "summary": "WasmGC 编译目标进入预览。",
       "features": [
         { "name": "WebAssembly 预览 (WasmGC Preview)", "description": "基于 WasmGC 的 Web 编译目标进入预览阶段，Dart 值对象直接映射为 GC 引用，摆脱 JS 胶水层。" },
@@ -114,6 +125,7 @@
     {
       "version": "3.3",
       "date": "2024-02",
+      "tag": "扩展类型",
       "summary": "扩展类型转正。",
       "features": [
         { "name": "扩展类型 (Extension Types)", "description": "编译期零开销的包装类型转正，替代此前的 inline class 实验，为 JS/Wasm 互操作与零成本抽象服务。" },
@@ -123,6 +135,7 @@
     {
       "version": "3.5",
       "date": "2024-08",
+      "tag": "Wasm 转正",
       "summary": "WebAssembly 支持进入稳定阶段。",
       "features": [
         { "name": "WebAssembly 转正 (WebAssembly Stable)", "description": "与 Flutter 3.24 一道，Wasm 编译目标进入稳定阶段，Web 应用的性能上限显著抬升。" },
@@ -132,6 +145,7 @@
     {
       "version": "3.6",
       "date": "2024-12",
+      "tag": "数字分隔符",
       "summary": "数字分隔符等语言细节补全。",
       "features": [
         { "name": "数字分隔符 (Digit Separators)", "description": "1_000_000 下划线分隔提高大数可读性，历经多年提案终于落地。" },

@@ -12,6 +12,7 @@
     {
       "version": "0.1",
       "date": "2012-02",
+      "tag": "多重派发",
       "summary": "与「Why We Created Julia」宣言一同公开的首个版本，向双语言问题宣战。",
       "features": [
         { "name": "多重派发 (Multiple Dispatch)", "description": "方法选择由全部参数的运行时类型共同决定，而非依附于单一对象的类层级，这一机制成为 Julia 一切抽象的中心。" },
@@ -22,6 +23,7 @@
     {
       "version": "0.4",
       "date": "2015-10",
+      "tag": "文档系统",
       "summary": "语言成形期的重要节点：官方文档系统与调用重载落地。",
       "features": [
         { "name": "文档系统 (Documentation System)", "description": "三引号文档字符串内建于语言，配合 Documenter.jl 生成文档站，文档成为语言公民而非事后补品。" },
@@ -31,6 +33,7 @@
     {
       "version": "0.6",
       "date": "2017-06",
+      "tag": "语法定型",
       "summary": "1.0 前最后的「长寿版」：语法体系定型，包生态在 0.6 上长期驻留。",
       "features": [
         { "name": "where 语法 (where Syntax)", "description": "Vector{T} where T 统一了类型参数的书写，取代旧的 f{T}(x::T) 方法签名写法。" },
@@ -41,6 +44,7 @@
     {
       "version": "1.0",
       "date": "2018-08-08",
+      "tag": "API 冻结",
       "summary": "语言与标准库 API 冻结，Julia 进入 1.x 兼容时代；提供弃用警告的过渡版 0.7 同日发布。",
       "features": [
         { "name": "API 稳定性承诺 (1.0 Stability)", "description": "官方承诺 1.x 内语言与 Base 不做破坏性变更，科学计算代码可长期复用，这是 Julia 走向生产环境的关键门槛。" },
@@ -52,6 +56,7 @@
     {
       "version": "1.3",
       "date": "2019-11",
+      "tag": "多线程",
       "summary": "可组合多任务运行时落地，Julia 的并行故事焕然一新。",
       "features": [
         { "name": "可组合多线程任务 (Composable Multithreading)", "description": "Threads.@spawn 与无栈 Task 让并发单元像普通值一样组合、传递与等待，任务编排不再依赖回调。" },
@@ -70,6 +75,7 @@
     {
       "version": "1.6 (LTS)",
       "date": "2021-03",
+      "tag": "LTS",
       "summary": "首个长期支持版本：此后三年与最新版并行维护，成为包生态的兼容基线。",
       "features": [
         { "name": "长期支持 (Long-Term Support)", "description": "官方首次设立 LTS 制度，1.6 与最新版并行维护直到 1.10 接棒，CI 与生产环境有了明确锚点。" },
@@ -79,6 +85,7 @@
     {
       "version": "1.9",
       "date": "2023-05",
+      "tag": "编译缓存",
       "summary": "编译延迟的决战版本：包加载时间骤降一个数量级。",
       "features": [
         { "name": "原生代码缓存 (Native Code Caching)", "description": "预编译产物保存完整的本地机器码并按依赖图复用，加载重包不再现场重编译，首次调用时间大幅下降。" },
@@ -89,6 +96,7 @@
     {
       "version": "1.10",
       "date": "2023-12",
+      "tag": "新 LTS",
       "summary": "接任 1.6 的新长期支持版本，启动与运行时性能持续精进。",
       "features": [
         { "name": "接任 LTS (New LTS)", "description": "1.10 成为新的长期支持版本，1.6 完成使命退役，包生态的兼容基线整体升级。" },
@@ -98,6 +106,7 @@
     {
       "version": "1.11",
       "date": "2024-10",
+      "tag": "运行时重构",
       "summary": "运行时重构版本：内存管理与分析工具链升级。",
       "features": [
         { "name": "堆快照与内存分析 (Heap Snapshots)", "description": "官方支持生成与分析堆快照，配合 IDE 可视化，定位内存泄漏终于有标准工具链。" },
@@ -107,6 +116,7 @@
     {
       "version": "1.12",
       "date": "2025",
+      "tag": "并行运行时",
       "summary": "新并行运行时全面落地，多线程与调度器进入新阶段。",
       "features": [
         { "name": "新并行运行时 (New Parallel Runtime)", "description": "延续 1.11 的重构，任务调度、线程池与世界时代 (world age) 机制为多线程下安全的方法重定义铺平道路。" },

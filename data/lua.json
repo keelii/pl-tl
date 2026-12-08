@@ -15,6 +15,7 @@
     {
       "version": "1.0",
       "date": "1993-07",
+      "tag": "嵌入式",
       "summary": "首个版本：为 Petrobras 定制的工程数据描述与脚本语言。",
       "features": [
         { "name": "语言诞生 (Birth of Lua)", "description": "为满足巴西石油公司 Petrobras 的定制需求而生，从 SOL 与 del 的经验中演化而来，从第一天起就定位为宿主程序的嵌入式扩展语言而非独立运行时。" },
@@ -24,6 +25,7 @@
     {
       "version": "3.0",
       "date": "1997-07",
+      "tag": "标签方法",
       "summary": "标签方法落地，语义可定制时代开启。",
       "features": [
         { "name": "标签方法 (Tag Methods)", "description": "取代此前过于宽泛的 fallback 机制，按值的标签拦截算术、比较与索引行为，让宿主程序可以把 Lua 定制成领域专属语言，是 5.0 元方法体系的直系前身。" },
@@ -33,6 +35,7 @@
     {
       "version": "4.0",
       "date": "2000-11",
+      "tag": "for 循环",
       "summary": "控制流与现实编程的补全。",
       "features": [
         { "name": "for 循环 (for Statement)", "description": "数值型 for 循环进入语言，配合已有的 while/repeat，基本控制流结构终于齐备，Lua 开始摆脱纯配置语言的定位。" },
@@ -42,6 +45,7 @@
     {
       "version": "5.0",
       "date": "2003-04",
+      "tag": "元表",
       "summary": "现代 Lua 的奠基之作。",
       "features": [
         { "name": "元表与元方法 (Metatables and Metamethods)", "description": "取代标签方法的统一元机制，__index、__add 等元方法让运算符重载、OO 与代理结构各归其位，是此后二十年 Lua 扩展性的基石。" },
@@ -53,6 +57,7 @@
     {
       "version": "5.1",
       "date": "2006-02",
+      "tag": "require",
       "summary": "模块体系成型，生态爆发前夜。",
       "features": [
         { "name": "require 与模块系统 (require and Modules)", "description": "标准化的 require 加载机制与 package 表确立模块规范，LuaRocks 生态与无数嵌入式系统的扩展体系都以此为基础。" },
@@ -63,6 +68,7 @@
     {
       "version": "5.2",
       "date": "2011-12",
+      "tag": "_ENV",
       "summary": "词法环境的重构与goto的归来。",
       "features": [
         { "name": "_ENV 环境模型 (_ENV)", "description": "全局环境本身成为名为 _ENV 的局部 upvalue，setfenv 被更干净的词法环境机制取代，沙箱与隔离的实现从黑客技巧变为标准做法。" },
@@ -73,6 +79,7 @@
     {
       "version": "5.3",
       "date": "2015-01",
+      "tag": "整数类型",
       "summary": "整数类型落地，数字模型现代化。",
       "features": [
         { "name": "整数子类型 (Integer Subtype)", "description": "64 位整数与浮点数正式分离为两种数字类型，自动转换规则明确，位运算与索引语义的精度问题从根源解决。" },
@@ -83,6 +90,7 @@
     {
       "version": "5.4",
       "date": "2020-06",
+      "tag": "分代 GC",
       "summary": "垃圾回收与变量语义的再次进化。",
       "features": [
         { "name": "分代垃圾回收 (Generational GC)", "description": "继增量 GC 之后提供分代模式，针对「多数对象朝生夕死」的典型负载进一步降低回收开销。" },

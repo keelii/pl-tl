@@ -15,6 +15,7 @@
     {
       "version": "1.0",
       "date": "2014-09-09",
+      "tag": "Optional",
       "summary": "1.0 版随 Xcode 6 GM 发布，Apple 平台语言新篇开启。",
       "features": [
         { "name": "Optional 类型 (Optionals)", "description": "可能缺席的值必须显式标注 ?，解包前无法使用，「nil 指向错误」这类崩溃在编译期被拦截，是 Swift 安全性的第一支柱。" },
@@ -26,6 +27,7 @@
     {
       "version": "2.0",
       "date": "2015-09",
+      "tag": "协议扩展",
       "summary": "错误处理与协议扩展，同年宣布开源。",
       "features": [
         { "name": "错误处理 (Error Handling)", "description": "throws 函数配合 try/do/catch 的错误传播模型确立，可失败的路径在签名中显式可见，与 Optional 一起构成错误处理的双轨。" },
@@ -37,6 +39,7 @@
     {
       "version": "3.0",
       "date": "2016-09",
+      "tag": "大改名",
       "summary": "Swift Evolution 与 API 大改名，社区化定型。",
       "features": [
         { "name": "Swift Evolution (Swift Evolution Process)", "description": "公开提案评审流程确立，语言变更经由 SE 提案与社区讨论驱动，Swift 从 Apple 的语言走向社区的语言。" },
@@ -47,6 +50,7 @@
     {
       "version": "4.0",
       "date": "2017-09",
+      "tag": "Codable",
       "summary": "Codable 与所有权，API 稳定性起步。",
       "features": [
         { "name": "Codable (Codable)", "description": "一行声明即可在 JSON 等格式与类型间自动编解码，序列化样板代码全面谢幕，是标准库设计的标杆之作。" },
@@ -58,6 +62,7 @@
     {
       "version": "5.0",
       "date": "2019-03-25",
+      "tag": "ABI 稳定",
       "summary": "ABI 稳定，Swift 迈入成熟。",
       "features": [
         { "name": "ABI 稳定 (ABI Stability)", "description": "二进制接口冻结，编译产物与运行时解耦，Swift 运行时随操作系统分发，App 体积与框架兼容性同时受益，Swift 基础设施的关键基石。" },
@@ -68,6 +73,7 @@
     {
       "version": "5.5",
       "date": "2021-09-20",
+      "tag": "async/await",
       "summary": "async/await 与 actor，并发范式革新。",
       "features": [
         { "name": "async/await (async/await)", "description": "结构化异步成为语言级语法，函数可标记 async、调用处以 await 挂起，回调金字塔被彻底铲平。" },
@@ -79,6 +85,7 @@
     {
       "version": "5.7",
       "date": "2022-09",
+      "tag": "正则表达式",
       "summary": "正则表达式与泛型易用性双升级。",
       "features": [
         { "name": "正则表达式 (Regex Literals & RegexBuilder)", "description": "语言级正则字面量配合类型安全的 RegexBuilder DSL，运行时引擎统一各方言，正则从字符串魔法变为编译期可验证的值。" },
@@ -89,6 +96,7 @@
     {
       "version": "5.9",
       "date": "2023-09-18",
+      "tag": "宏系统",
       "summary": "宏与参数包，元编程与泛型双突破。",
       "features": [
         { "name": "宏 (Macros)", "description": "基于 SwiftSyntax 的编译期宏体系落地，@attached/@freestanding 宏可生成声明与代码，样板代码消灭者正式入伍（Swift 6 起进入默认可用）。" },
@@ -99,6 +107,7 @@
     {
       "version": "6.0",
       "date": "2024-09-16",
+      "tag": "数据竞争安全",
       "summary": "编译期数据竞争安全，Swift 6 语言模式。",
       "features": [
         { "name": "数据竞争安全 (Compile-Time Data Race Safety)", "description": "Swift 6 语言模式全面启用 Sendable 检查与区域隔离分析，并发错误在编译期报错，多年并发投资的收官之作；升级渐进可选，旧模式仍可运行。" },

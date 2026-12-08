@@ -19,6 +19,7 @@
     {
       "version": "1.0",
       "date": "1996-01-23",
+      "tag": "跨平台",
       "summary": "JDK 1.0 发布，Java 语言与 JVM 正式面世。",
       "features": [
         { "name": "一次编写，到处运行 (Write Once, Run Anywhere)", "description": "源代码编译为平台无关的字节码，由各平台上的 JVM 解释与 JIT 执行，成为跨平台开发的代名词。" },
@@ -29,6 +30,7 @@
     {
       "version": "1.1",
       "date": "1997-02-19",
+      "tag": "JDBC",
       "summary": "内部类与 JDBC 加入，向企业应用发力。",
       "features": [
         { "name": "内部类 (Inner Classes)", "description": "嵌套类与匿名内部类首次引入，让基于回调的事件编程变得可行，也为后来的闭包与 Lambda 埋下伏笔。" },
@@ -39,6 +41,7 @@
     {
       "version": "1.2",
       "date": "1998-12-08",
+      "tag": "集合框架",
       "summary": "更名 Java 2，平台三分，Swing 与集合框架成型。",
       "features": [
         { "name": "平台三分 (J2SE / J2EE / J2ME)", "description": "平台重组为桌面（J2SE）、企业（J2EE）、移动与嵌入式（J2ME）三个版本，共享语言核心，生态分工从此明确。" },
@@ -49,6 +52,7 @@
     {
       "version": "1.4",
       "date": "2002-02-06",
+      "tag": "NIO",
       "summary": "assert 与 NIO 双线增强，语言与 I/O 同步进化。",
       "features": [
         { "name": "assert 断言 (assert Keyword)", "description": "Java 首次新增关键字，支持按需启用的断言检查，为防御式编程与测试提供语言级工具。" },
@@ -59,6 +63,7 @@
     {
       "version": "5",
       "date": "2004-09-30",
+      "tag": "泛型",
       "summary": "语言史上最大一跃：泛型、枚举、注解齐至。",
       "features": [
         { "name": "泛型 (Generics)", "description": "类型参数让集合类型安全；采用类型擦除实现以兼容旧字节码，通配符支持型变，深刻影响了后来所有 JVM 语言。" },
@@ -71,6 +76,7 @@
     {
       "version": "8",
       "date": "2014-03-18",
+      "tag": "lambda",
       "summary": "Lambda 时代降临，Java 拥抱函数式编程。",
       "features": [
         { "name": "Lambda 表达式 (Lambda Expressions)", "description": "多年等待终落地，函数成为一等公民；衍生出函数式接口与 @FunctionalInterface 约定，集合遍历风格彻底改变。" },
@@ -83,6 +89,7 @@
     {
       "version": "9",
       "date": "2017-09-21",
+      "tag": "模块化",
       "summary": "模块化落地，Java 走上快节奏发布列车。",
       "features": [
         { "name": "模块系统 (Module System, Project Jigsaw)", "description": "module-info.java 显式声明依赖与导出，JDK 自身完成模块化，并支持 jlink 裁剪出精简运行时。" },
@@ -94,6 +101,7 @@
     {
       "version": "10",
       "date": "2018-03-20",
+      "tag": "var",
       "summary": "var 推断与时间驱动发布节奏确立。",
       "features": [
         { "name": "var 局部变量推断 (Local-Variable Type Inference)", "description": "var 让冗长的局部变量声明瘦身；仅限局部变量，静态类型语义不变，是克制版的类型推断。" },
@@ -104,6 +112,7 @@
     {
       "version": "11",
       "date": "2018-09-25",
+      "tag": "HttpClient",
       "summary": "首个现代 LTS，Java 8 之后的落点。",
       "features": [
         { "name": "标准 HTTP 客户端 (Standard HTTP Client)", "description": "内置 HttpClient 转正，原生支持 HTTP/2 与 WebSocket，同步异步双模式，取代老旧的 HttpURLConnection。" },
@@ -115,6 +124,7 @@
     {
       "version": "16",
       "date": "2021-03-16",
+      "tag": "record",
       "summary": "record 与 instanceof 模式匹配转正。",
       "features": [
         { "name": "record 记录类 (Records)", "description": "一行声明不可变数据载体，自动生成 equals/hashCode/toString 与紧凑构造器，消灭成片样板代码。" },
@@ -125,6 +135,7 @@
     {
       "version": "17",
       "date": "2021-09-14",
+      "tag": "密封类",
       "summary": "LTS：密封类落地，平台内部封装收紧。",
       "features": [
         { "name": "密封类 (Sealed Classes)", "description": "sealed 接口/类精确控制实现者集合，代数数据类型建模成为可能，与 record、模式匹配构成三件套。" },
@@ -136,6 +147,7 @@
     {
       "version": "21",
       "date": "2023-09-19",
+      "tag": "虚拟线程",
       "summary": "LTS：虚拟线程终至，并发范式革新。",
       "features": [
         { "name": "虚拟线程 (Virtual Threads, Project Loom)", "description": "JVM 调度的轻量级线程让百万级并发成为可能，阻塞式代码写法 + 高吞吐，服务端并发模型迎来换代。" },
@@ -147,6 +159,7 @@
     {
       "version": "25",
       "date": "2025-09-16",
+      "tag": "紧凑源文件",
       "summary": "LTS：面向入门与并发的现代化更新。",
       "features": [
         { "name": "紧凑源文件与实例 main (Compact Source Files & Instance Main Methods)", "description": "main 不必 static、不必 String[] 参数，单文件即可运行，初学者第一行代码的门槛大幅降低。" },

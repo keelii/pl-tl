@@ -15,6 +15,7 @@
     {
       "version": "1.0",
       "date": "2000-02-29",
+      "tag": "首个稳定版",
       "summary": "闰日发布的首个正式稳定版。",
       "features": [
         { "name": "首个正式版 (Official 1.0 Release)", "description": "由 Ihaka 与 Gentleman 1993 年起步的实验项目经过七年演化正式宣告稳定，发布日期恰逢四年一遇的闰日，成为语言史上的一桩趣谈。" },
@@ -25,6 +26,7 @@
     {
       "version": "2.0",
       "date": "2004-10",
+      "tag": "惰性加载",
       "summary": "性能基础与包生态的规模扩张。",
       "features": [
         { "name": "惰性加载 (Lazy Loading)", "description": "包与数据集改为惰性加载，附加包不再在启动时全量载入，内存占用大幅下降，CRAN 包数量的指数增长有了可承载的技术基础。" },
@@ -34,6 +36,7 @@
     {
       "version": "3.0",
       "date": "2013-04",
+      "tag": "长向量",
       "summary": "面向大数据时代的版本跨越。",
       "features": [
         { "name": "长向量 (Long Vectors)", "description": "向量元素上限从 2^31 提升到 2^52，内存够用时十亿级观测的数据集不再被索引类型卡死，R 向大数据时代的第一次正式回应。" },
@@ -43,6 +46,7 @@
     {
       "version": "3.5",
       "date": "2018-04",
+      "tag": "ALTREP",
       "summary": "ALTREP：向量表示的抽象革命。",
       "features": [
         { "name": "ALTREP (Alternative Representations)", "description": "允许向量以替代形式存在：序列向量无需物化、字符串延迟转换、稀疏结构按需展开，大量常见操作的内存与时间开销出现数量级下降。" },
@@ -52,6 +56,7 @@
     {
       "version": "4.0",
       "date": "2020-04",
+      "tag": "stringsAsFactors",
       "summary": "标志性默认行为的翻转。",
       "features": [
         { "name": "stringsAsFactors 默认关闭 (stringsAsFactors = FALSE)", "description": "延续二十余年的「字符串自动转因子」默认行为被推翻，数据导入的直觉性显著改善，是 R 历史上最著名的一次默认值变革。" },
@@ -61,6 +66,7 @@
     {
       "version": "4.1",
       "date": "2021-05",
+      "tag": "原生管道",
       "summary": "base R 迎来管道与匿名函数。",
       "features": [
         { "name": "原生管道操作符 (Native Pipe Operator |>)", "description": "基础 R 引入 |> 管道运算符，嵌套调用可以摊平为线性数据流，无需依赖 magrittr 即可获得 tidyverse 风格的表达力。" },
@@ -70,6 +76,7 @@
     {
       "version": "4.2",
       "date": "2022-04",
+      "tag": "平台现代化",
       "summary": "平台现代化的关键一跃。",
       "features": [
         { "name": "Windows 转向 UCRT 与 UTF-8 (UCRT and UTF-8 on Windows)", "description": "Windows 构建转向 UCRT 运行时并以 UTF-8 为原生编码，中文等非 ASCII 文本在 Windows 上的乱码顽疾从根源上被治理。" },
@@ -80,6 +87,7 @@
     {
       "version": "4.3",
       "date": "2023-04",
+      "tag": "Unicode",
       "summary": "文本与语言语义的持续收紧。",
       "features": [
         { "name": "Unicode 文本语义 (Unicode Text Semantics)", "description": "字符串比较与大小写转换等基础文本操作在更多平台遵循 Unicode 标准，非 ASCII 数据的行为跨平台一致。" },

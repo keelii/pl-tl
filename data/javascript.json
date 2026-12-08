@@ -19,6 +19,7 @@
     {
       "version": "ES1",
       "date": "1997-06",
+      "tag": "标准化",
       "summary": "首个 ECMAScript 标准，语言规范化起点。",
       "features": [
         { "name": "语言标准化 (Standardization)", "description": "Netscape 的 LiveScript/JScript 提交 Ecma 国际组织标准化，避免浏览器各自为政的方言分裂。" },
@@ -28,6 +29,7 @@
     {
       "version": "ES3",
       "date": "1999-12",
+      "tag": "正则表达式",
       "summary": "经典基线版本，IE 时代的实际标准。",
       "features": [
         { "name": "正则表达式 (Regular Expressions)", "description": "内置 RegExp 与 perl 风格语法，文本处理能力大幅增强，此版本统治了 2000 年代前中期的浏览器。" },
@@ -38,6 +40,7 @@
     {
       "version": "ES5",
       "date": "2009-12",
+      "tag": "严格模式",
       "summary": "十年停滞后的小步重启，strict mode 深远影响。",
       "features": [
         { "name": "严格模式 (Strict Mode)", "description": "\"use strict\" 关闭静默错误与历史怪癖，为未来版本的破坏性清理提供试验场。" },
@@ -48,6 +51,7 @@
     {
       "version": "ES2015",
       "date": "2015-06",
+      "tag": "let/const",
       "summary": "史上最重要的一版：语言进入年更节奏。",
       "features": [
         { "name": "let/const 与块级作用域 (let/const)", "description": "块级作用域与不可重绑定声明终结了 var 提升带来的经典 bug，新代码从此不再写 var。" },
@@ -61,6 +65,7 @@
     {
       "version": "ES2016",
       "date": "2016-06",
+      "tag": "指数运算符",
       "summary": "年更节奏下最小的版本，两个新特性。",
       "features": [
         { "name": "指数运算符 ** (Exponentiation Operator)", "description": "x ** 2 取代 Math.pow，中缀幂运算符进入语言。" },
@@ -70,6 +75,7 @@
     {
       "version": "ES2017",
       "date": "2017-06",
+      "tag": "async/await",
       "summary": "async/await 落地，异步编程范式定型。",
       "features": [
         { "name": "async/await", "description": "用同步风格写异步代码的终极形态，Promise 的语法级封装，成为此后所有语言竞相模仿的范式。" },
@@ -81,6 +87,7 @@
     {
       "version": "ES2018",
       "date": "2018-06",
+      "tag": "异步迭代",
       "summary": "异步迭代与对象展开。",
       "features": [
         { "name": "异步迭代 (for await...of)", "description": "异步可迭代协议与 for await 循环，流式数据源（HTTP 响应、数据库游标）获得自然语法。" },
@@ -92,6 +99,7 @@
     {
       "version": "ES2019",
       "date": "2019-06",
+      "tag": "flat/flatMap",
       "summary": "以打磨既有 API 为主的温和版本。",
       "features": [
         { "name": "可选 catch 绑定 (Optional Catch Binding)", "description": "try {} catch {} 省略未使用的错误参数，减少噪音。" },
@@ -103,6 +111,7 @@
     {
       "version": "ES2020",
       "date": "2020-06",
+      "tag": "可选链",
       "summary": "现代 JS 语法三件套：?.、??、BigInt。",
       "features": [
         { "name": "可选链 ?. (Optional Chaining)", "description": "obj?.a?.b 深层属性安全访问，与 && 链相比语义精确且短路更聪明，日常使用频率最高的新语法之一。" },
@@ -115,6 +124,7 @@
     {
       "version": "ES2021",
       "date": "2021-06",
+      "tag": "逻辑赋值",
       "summary": "逻辑赋值运算符等小而美的升级。",
       "features": [
         { "name": "逻辑赋值运算符 (Logical Assignment Operators)", "description": "||=、&&=、??= 组合赋值，条件初始化与回填写法更简洁。" },
@@ -126,6 +136,7 @@
     {
       "version": "ES2022",
       "date": "2022-06",
+      "tag": "私有字段",
       "summary": "类私有成员与顶层 await。",
       "features": [
         { "name": "类私有字段 #x (Private Class Members)", "description": "#field 私有实例字段与方法、静态初始化块，封装性终于不靠约定。" },
@@ -137,6 +148,7 @@
     {
       "version": "ES2023",
       "date": "2023-06",
+      "tag": "不可变数组",
       "summary": "数组变更的不可变版本。",
       "features": [
         { "name": "改变副本的数组方法 (Change Array by Copy)", "description": "toSorted/toReversed/toSpliced/with 返回新数组而不是原地修改，函数式风格与 React 等不可变数据范式受益。" },
@@ -147,6 +159,7 @@
     {
       "version": "ES2024",
       "date": "2024-06",
+      "tag": "groupBy",
       "summary": "分组、正则与缓冲区能力升级。",
       "features": [
         { "name": "Object.groupBy / Map.groupBy", "description": "数据分组的一等方法，Lodash groupBy 的场景标准化。" },
@@ -158,6 +171,7 @@
     {
       "version": "ES2025",
       "date": "2025-06",
+      "tag": "迭代器方法",
       "summary": "迭代器方法与 Set 集合运算。",
       "features": [
         { "name": "迭代器辅助方法 (Iterator Helpers)", "description": "map/filter/take/drop 等链式方法进入所有迭代器，惰性流水线操作成为原生能力。" },

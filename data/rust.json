@@ -16,6 +16,7 @@
     {
       "version": "1.0",
       "date": "2015-05-15",
+      "tag": "所有权",
       "summary": "首个稳定版：语言、标准库与生态的稳定性承诺同时生效。",
       "features": [
         { "name": "稳定性承诺 (Stability Guarantee)", "description": "「不做破坏性变更」成为官方契约：今天编译通过的代码，未来版本同样通过，企业采用的最大心理门槛被移除。" },
@@ -26,6 +27,7 @@
     {
       "version": "1.26",
       "date": "2018-05-10",
+      "tag": "impl Trait",
       "summary": "impl Trait 与一揽子人体工学改进。",
       "features": [
         { "name": "返回位置 impl Trait (impl Trait in Return Position)", "description": "fn make() -> impl Iterator 让闭包与惰性迭代器无需写出完整类型，抽象零成本的承诺落到实处。" },
@@ -36,6 +38,7 @@
     {
       "version": "1.31",
       "date": "2018-12-06",
+      "tag": "Edition 2018",
       "summary": "Rust 2018 edition 发布，模块系统重做。",
       "features": [
         { "name": "Rust 2018 Edition (Edition 2018)", "description": "引入「版本（edition）」机制：语言可以演进而不破坏旧代码，新旧 edition 的 crate 可以无缝互相依赖。" },
@@ -46,6 +49,7 @@
     {
       "version": "1.39",
       "date": "2019-11-07",
+      "tag": "async",
       "summary": "async/await 稳定，异步 Rust 生态爆发。",
       "features": [
         { "name": "async/await (Async/Await)", "description": "async fn、.await 与 Future trait 正式稳定，用同步代码风格写出零成本的状态机式异步逻辑，tokio 等运行时生态随之起飞。" }
@@ -54,6 +58,7 @@
     {
       "version": "1.56",
       "date": "2021-10-21",
+      "tag": "Edition 2021",
       "summary": "Rust 2021 edition：数组迭代、闭包捕获与统一前缀。",
       "features": [
         { "name": "Rust 2021 Edition", "description": "第三版语言版本，一系列小而关键的变更一次性落地，老代码可无痛迁移。" },
@@ -64,6 +69,7 @@
     {
       "version": "1.58",
       "date": "2022-01-13",
+      "tag": "格式化捕获",
       "summary": "格式化字符串按名捕获，日常人体工学显著提升。",
       "features": [
         { "name": "内联格式化捕获 (Captured Identifiers in Format Strings)", "description": "println!(\"{name}\") 直接按名捕获局部变量，省去每个参数的位置编号，噪音大幅减少。" }
@@ -72,6 +78,7 @@
     {
       "version": "1.65",
       "date": "2022-11-03",
+      "tag": "GATs",
       "summary": "let-else 与泛型关联类型双双稳定。",
       "features": [
         { "name": "let-else 语法 (let-else Statements)", "description": "let Some(x) = opt else { return; } 集中处理解构失败分支，金字塔式嵌套 if-let 终结者。" },
@@ -81,6 +88,7 @@
     {
       "version": "1.75",
       "date": "2023-12-28",
+      "tag": "async trait",
       "summary": "trait 中的异步函数稳定，异步抽象的最后一块拼图。",
       "features": [
         { "name": "trait 中的 async fn (async fn in Traits, RPITIT)", "description": "async fn 终于可以出现在 trait 定义与实现中，dyn 兼容的返回位置 impl Trait 同步落地，异步生态的上层抽象不再需要 async-trait 宏作弊。" }
@@ -89,6 +97,7 @@
     {
       "version": "1.85",
       "date": "2025-02-20",
+      "tag": "Edition 2024",
       "summary": "Rust 2024 edition 发布，异步闭包落地。",
       "features": [
         { "name": "Rust 2024 Edition", "description": "第四版语言版本：流式 API、gen 块实验、API 规范化清理与一系列让 Rust 更简单的小变更。" },

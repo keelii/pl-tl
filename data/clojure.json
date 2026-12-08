@@ -15,6 +15,7 @@
     {
       "version": "1.0",
       "date": "2009-05",
+      "tag": "持久数据结构",
       "summary": "首个正式稳定版，语言的核心模型齐备。",
       "features": [
         { "name": "持久数据结构 (Persistent Data Structures)", "description": "vector、map、set 等核心结构均为结构共享的不可变值，更新操作只产生增量而不复制，让「默认不可变」成为可行的工程选择。" },
@@ -26,6 +27,7 @@
     {
       "version": "1.2",
       "date": "2010-08",
+      "tag": "协议",
       "summary": "协议与类型：性能多态的抽象机制落地。",
       "features": [
         { "name": "协议 (Protocols)", "description": "defprotocol 定义的多态接口不依赖类继承，为已有类型扩展新行为（solve the expression problem），同时保持高性能分派。" },
@@ -36,6 +38,7 @@
     {
       "version": "1.3",
       "date": "2011-09",
+      "tag": "ex-info",
       "summary": "异常与算术语义的规范化。",
       "features": [
         { "name": "ex-info 与 ex-data (ex-info and ex-data)", "description": "标准化的携带结构化数据的异常类型，错误信息从字符串进入数据世界，异常处理与日志分析都更为可靠。" },
@@ -45,6 +48,7 @@
     {
       "version": "1.5",
       "date": "2013-01",
+      "tag": "Reducers",
       "summary": "Reducers 与线程宏，函数式数据处理成型。",
       "features": [
         { "name": "Reducers 库 (Reducers)", "description": "fold 以可组合的 reducing 函数描述变换，与输入表示解耦，为惰性序列之外的并行数据处理开辟道路（transducers 的前身）。" },
@@ -55,6 +59,7 @@
     {
       "version": "1.7",
       "date": "2015-06",
+      "tag": "transducers",
       "summary": "transducers 登场，变换与上下文解耦。",
       "features": [
         { "name": "转换器 (Transducers)", "description": "从 reducing 函数中提炼出与数据源无关的变换算法，同一份 map/filter 逻辑可复用于惰性序列、通道、可变数组乃至流式处理，是 Clojure 抽象能力的代表作。" },
@@ -65,6 +70,7 @@
     {
       "version": "1.8",
       "date": "2016-01",
+      "tag": "直接链接",
       "summary": "性能与运维体验版本。",
       "features": [
         { "name": "直接链接 (Direct Linking)", "description": "编译选项可将 var 间接调用直接链接为方法调用，消除 var 查找开销，关键路径与启动性能显著提升。" },
@@ -75,6 +81,7 @@
     {
       "version": "1.9",
       "date": "2017-12",
+      "tag": "spec",
       "summary": "clojure.spec：数据规格即一等公民。",
       "features": [
         { "name": "clojure.spec", "description": "描述、校验、解构与生成数据的规格库，函数签名与数据结构都可携带机器可读的契约，配合生成式测试从根源提升正确性，是 Clojure 生态近十年最重要的创新。" },
@@ -85,6 +92,7 @@
     {
       "version": "1.10",
       "date": "2019-06",
+      "tag": "错误信息",
       "summary": "错误处理体验的全面翻新。",
       "features": [
         { "name": "错误信息改进 (Improved Error Messages)", "description": "重新设计的错误报告管道按阶段（读取、宏展开、编译）解释错误，Clojure 新手最大的痛点被系统性缓解。" },
@@ -94,6 +102,7 @@
     {
       "version": "1.11",
       "date": "2022-03",
+      "tag": "clojure.math",
       "summary": "标准库的实用主义扩充。",
       "features": [
         { "name": "clojure.math (clojure.math)", "description": "floor、round、sin、log 等数学函数进入标准库，JVM 与 ClojureScript 行为对齐。" },
@@ -104,6 +113,7 @@
     {
       "version": "1.12",
       "date": "2024-09",
+      "tag": "Java 互操作",
       "summary": "Java 互操作再进化。",
       "features": [
         { "name": "Java 方法值 (Qualified Method Values)", "description": "String/.length 这样的限定方法名可以直接作为函数值传递给 map/filter，Java 方法与 Clojure 高阶函数的边界基本消失。" },

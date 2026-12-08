@@ -19,6 +19,7 @@
     {
       "version": "1.0",
       "date": "1984",
+      "tag": "消息传递",
       "summary": "Brad Cox 与 Tom Love 创造 Objective-C，把 Smalltalk 的对象模型嫁接到 C 上。",
       "features": [
         { "name": "消息传递语法 (Message Passing)", "description": "[obj doSomething:arg] 方括号消息语法直接取自 Smalltalk，方法调用是运行时的消息派发而非静态绑定，晚期绑定成为语言的灵魂。" },
@@ -29,6 +30,7 @@
     {
       "version": "NeXTSTEP",
       "date": "1988",
+      "tag": "Interface Builder",
       "summary": "NeXT 取得 Objective-C 授权，把它变成 NeXTSTEP 操作系统与开发框架的核心语言。",
       "features": [
         { "name": "操作系统级绑定 (NeXTSTEP)", "description": "Objective-C 不是孤立语言，而是与 NeXTSTEP 的框架和工具链深度绑定，AppKit 展示了框架驱动开发的范式。" },
@@ -38,6 +40,7 @@
     {
       "version": "OpenStep",
       "date": "1994",
+      "tag": "开放规范",
       "summary": "NeXT 与 Sun 联合发布 OpenStep 开放规范，Objective-C 框架第一次成为跨平台标准。",
       "features": [
         { "name": "开放 API 规范 (OpenStep Specification)", "description": "框架 API 与具体实现解耦，Solaris 等其他系统也可以实现，这份规范日后演化为 Mac OS X 的 Cocoa。" },
@@ -47,6 +50,7 @@
     {
       "version": "Cocoa (Mac OS X)",
       "date": "2001-03-24",
+      "tag": "Objective-C++",
       "summary": "Apple 收购 NeXT 后推出 Mac OS X，Objective-C 成为消费级操作系统的原生开发语言。",
       "features": [
         { "name": "Cocoa 框架 (Cocoa)", "description": "Foundation 与 AppKit 演化为 Cocoa，Objective-C 藉主流操作系统获得前所未有的开发者规模。" },
@@ -56,6 +60,7 @@
     {
       "version": "Objective-C 2.0",
       "date": "2007-10-26",
+      "tag": "@property",
       "summary": "随 Mac OS X 10.5 Leopard 发布的 Objective-C 2.0，是二十余年来语言层最大的一次更新。",
       "features": [
         { "name": "声明式属性 (Declared Properties)", "description": "@property/@synthesize 取代手写 getter/setter 样板代码，点语法访问属性沿用至今。" },
@@ -67,6 +72,7 @@
     {
       "version": "Blocks 与 GCD",
       "date": "2009-08-28",
+      "tag": "GCD",
       "summary": "Snow Leopard 引入 Blocks 闭包与 Grand Central Dispatch（次年随 iOS 4 登陆移动端），Objective-C 全面拥抱多核并发。",
       "features": [
         { "name": "Blocks 闭包 (Blocks)", "description": "^{ ... } 闭包字面量作为 C 级扩展进入语言，栈/堆 block 与 __block 修饰符构成完整的闭包语义。" },
@@ -76,6 +82,7 @@
     {
       "version": "ARC",
       "date": "2011-10",
+      "tag": "ARC",
       "summary": "WWDC 2011 宣布的自动引用计数随 Xcode 4.2 与 iOS 5 落地，手动 retain/release 时代终结。",
       "features": [
         { "name": "自动引用计数 (Automatic Reference Counting)", "description": "编译器在编译期静态插入 retain/release/autorelease，无 GC 暂停、无额外运行时开销，手动内存管理样板从此消失。" },
@@ -86,6 +93,7 @@
     {
       "version": "Modern Objective-C",
       "date": "2012-07",
+      "tag": "字面量",
       "summary": "WWDC 2012 推出的语法现代化改造随 Xcode 4.4 落地，啰嗦的写法成为历史。",
       "features": [
         { "name": "字面量语法 (Literals)", "description": "@42、@(x)、@[a, b]、@{k: v} 直接生成 NSNumber/NSArray/NSDictionary 字面量，装箱代码大幅缩减。" },
@@ -96,6 +104,7 @@
     {
       "version": "Modules",
       "date": "2013-09",
+      "tag": "@import",
       "summary": "Xcode 5 引入 @import 模块机制并全面转向 Clang，工具链进入单编译器时代。",
       "features": [
         { "name": "模块 (Modules, @import)", "description": "预编译的模块化导入取代 #import 的重复头文件解析，编译更快更省内存，无需手动维护 pch。" },
@@ -105,6 +114,7 @@
     {
       "version": "轻量泛型 (Lightweight Generics)",
       "date": "2015-09",
+      "tag": "Nullability",
       "summary": "Xcode 7 为 Objective-C 引入轻量泛型与 Nullability 注解，为与 Swift 互操作铺路。",
       "features": [
         { "name": "轻量泛型 (Lightweight Generics)", "description": "NSArray<NSString *>、NSDictionary<Key, Value> 在声明处表达集合元素类型，桥接 Swift 时自动携带泛型信息。" },

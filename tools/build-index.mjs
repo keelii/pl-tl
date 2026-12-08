@@ -108,7 +108,7 @@ for (const file of files) {
       died: p.died,
     })),
     origins: origins.map((o) => ({ date: o.date, text: o.text })),
-    releases: data.releases.map((r) => ({ version: r.version, date: r.date })),
+    releases: data.releases.map((r) => ({ version: r.version, date: r.date, ...(r.tag ? { tag: r.tag } : {}) })),
   });
 }
 

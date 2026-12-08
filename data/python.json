@@ -19,6 +19,7 @@
     {
       "version": "1.0",
       "date": "1991-02",
+      "tag": "可读性",
       "summary": "首个公开发行版，奠定了语言的核心形态。",
       "features": [
         { "name": "核心语言形态 (Core Language)", "description": "已具备类与异常处理、模块系统、动态类型等核心构件，以字节码虚拟机执行，确立了此后三十余年的语言基调。" },
@@ -28,6 +29,7 @@
     {
       "version": "2.0",
       "date": "2000-10-16",
+      "tag": "列表推导式",
       "summary": "进入 2.x 时代，语言走向成熟。",
       "features": [
         { "name": "列表推导式 (List Comprehensions)", "description": "引入从函数式语言借鉴的推导式语法，用一行表达式完成映射与过滤，成为 Python 最具辨识度的语法之一。" },
@@ -38,6 +40,7 @@
     {
       "version": "2.2",
       "date": "2001-12-21",
+      "tag": "生成器",
       "summary": "统一类型与类，引入迭代器协议。",
       "features": [
         { "name": "迭代器 (Iterators, PEP 234)", "description": "引入迭代器协议（iter/next），for 循环不再依赖序列下标，为整个语言走向惰性求值打下基础。" },
@@ -48,6 +51,7 @@
     {
       "version": "2.4",
       "date": "2004-11-30",
+      "tag": "装饰器",
       "summary": "引入装饰器语法，元编程能力大增。",
       "features": [
         { "name": "装饰器 (Decorators, PEP 318)", "description": "@decorator 语法糖让包装函数可以声明式地叠加在函数定义上，成为框架与 AOP 式代码组织的基石。" },
@@ -57,6 +61,7 @@
     {
       "version": "2.5",
       "date": "2006-09-19",
+      "tag": "with 语句",
       "summary": "引入 with 语句，资源管理有了标准写法。",
       "features": [
         { "name": "with 语句 (The with Statement, PEP 343)", "description": "基于上下文管理器协议（__enter__/__exit__）的语句块，确保文件、锁等资源无论是否异常都能正确释放。" },
@@ -66,6 +71,7 @@
     {
       "version": "3.0",
       "date": "2008-12-03",
+      "tag": "print 函数",
       "summary": "不兼容重构：Python 3 诞生。",
       "features": [
         { "name": "Unicode 默认 (Unicode by Default)", "description": "str 全面改为 Unicode 文本，原字节串变为独立的 bytes 类型，从根上修正 2.x 的文本/字节混用问题。" },
@@ -76,6 +82,7 @@
     {
       "version": "2.7",
       "date": "2010-07-03",
+      "tag": "终章",
       "summary": "Python 2 的最后一个版本，此后与 3.x 并存十年。",
       "features": [
         { "name": "Python 2 终章 (End of the 2.x Line)", "description": "此后 2.x 不再接受新特性，2020-01-01 正式停止维护，社区完成向 Python 3 的漫长迁移。" },
@@ -85,6 +92,7 @@
     {
       "version": "3.5",
       "date": "2015-09-13",
+      "tag": "async/await",
       "summary": "原生异步语法与类型系统同期落地。",
       "features": [
         { "name": "async/await (PEP 492)", "description": "async def 与 await 成为语言级语法（基于生成器的协程转正），asyncio 生态从此起飞。" },
@@ -95,6 +103,7 @@
     {
       "version": "3.6",
       "date": "2016-12-23",
+      "tag": "f-string",
       "summary": "f-string 与诸多语法打磨，社区公认的高产版本。",
       "features": [
         { "name": "f-string (Formatted String Literals, PEP 498)", "description": "f\"{name=:.2f}\" 直接在字符串字面量内嵌表达式，可读性和性能都远超 %-格式化与 format()，迅速成为事实标准。" },
@@ -105,6 +114,7 @@
     {
       "version": "3.8",
       "date": "2019-10-14",
+      "tag": "海象运算符",
       "summary": "海象运算符等争议特性的版本。",
       "features": [
         { "name": "海象运算符 := (Walrus Operator, PEP 572)", "description": "在表达式内部完成赋值，如 if (n := len(data)) > 10:，减少重复求值；Guido 因此提案辞去 BDFL。" },
@@ -115,6 +125,7 @@
     {
       "version": "3.9",
       "date": "2020-10-05",
+      "tag": "字典合并",
       "summary": "字典合并运算符与标准库泛型化。",
       "features": [
         { "name": "字典合并运算符 (Dict Merge Operator, PEP 584)", "description": "d1 | d2 与 |= 让字典合并终于有了一等语法，取代 {**a, **b} 的写法。" },
@@ -124,6 +135,7 @@
     {
       "version": "3.10",
       "date": "2021-10-04",
+      "tag": "模式匹配",
       "summary": "结构化模式匹配——Python 等了多年的 switch。",
       "features": [
         { "name": "结构化模式匹配 (Structural Pattern Matching, PEP 634)", "description": "match/case 语句支持对任意嵌套结构（序列、映射、类实例）做解构式匹配，远超传统 switch 的能力。" },
@@ -134,6 +146,7 @@
     {
       "version": "3.11",
       "date": "2022-10-24",
+      "tag": "提速",
       "summary": "Faster CPython 计划首战：解释器提速 10%~60%。",
       "features": [
         { "name": "解释器提速 (Faster CPython)", "description": " specializing 解释器（PEP 659）让纯 Python 代码快 10%~60%，官方确立「每次版本快 1.5 倍」的五年目标。" },
@@ -144,6 +157,7 @@
     {
       "version": "3.12",
       "date": "2023-10-02",
+      "tag": "类型参数",
       "summary": "类型参数语法革新，f-string 转正。",
       "features": [
         { "name": "类型参数语法 (Type Parameter Syntax, PEP 695)", "description": "class Foo[T]: 与 def f[T](x: T) 的新写法，泛型声明不再需要 TypeVar 样板代码。" },
@@ -154,6 +168,7 @@
     {
       "version": "3.13",
       "date": "2024-10-07",
+      "tag": "JIT",
       "summary": "面向未来：实验性 JIT 与自由线程构建。",
       "features": [
         { "name": "实验性 JIT 编译器 (Experimental JIT, PEP 744)", "description": "全新 copy-and-patch JIT 把字节码在运行时编译为机器码，为后续版本的性能路线打下地基。" },
@@ -164,6 +179,7 @@
     {
       "version": "3.14",
       "date": "2025-10-07",
+      "tag": "自由线程",
       "summary": "自由线程进入官方支持阶段，模板字符串登场。",
       "features": [
         { "name": "自由线程正式支持 (Free-Threading Phase II, PEP 779)", "description": "no-GIL 构建从实验性升级为官方支持（PEP 703 Phase II），并行 Python 迈出关键一步。" },

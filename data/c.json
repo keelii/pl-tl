@@ -19,6 +19,7 @@
     {
       "version": "K&R C",
       "date": "1978-02",
+      "tag": "事实标准",
       "summary": "《The C Programming Language》出版，十年事实标准就此确立。",
       "features": [
         { "name": "K&R 事实标准 (The K&R Book)", "description": "在标准化之前，这本薄薄的语言圣经就是规格说明，「K&R C」成为各方言的公约数，也贡献了著名的 Hello, World 范例。" },
@@ -29,6 +30,7 @@
     {
       "version": "C89",
       "date": "1989-12",
+      "tag": "标准化",
       "summary": "ANSI 标准化完成，语言首次统一。",
       "features": [
         { "name": "函数原型 (Function Prototypes)", "description": "声明携带参数类型，函数调用从此有编译期检查，一改 K&R 时代的裸奔状态，程序可靠性大增。" },
@@ -40,6 +42,7 @@
     {
       "version": "C99",
       "date": "1999-12",
+      "tag": "变长数组",
       "summary": "面向新千年的修订：更灵活、更强的数值计算能力。",
       "features": [
         { "name": "变长数组 (Variable-Length Arrays)", "description": "数组长度可由运行期表达式决定（int a[n]），栈上分配的动态大小数组进入语言核心。" },
@@ -52,6 +55,7 @@
     {
       "version": "C11",
       "date": "2011-12",
+      "tag": "多线程",
       "summary": "补上多线程与内存模型，回应现代硬件。",
       "features": [
         { "name": "多线程与原子操作 (Threads & Atomics)", "description": "<threads.h> 提供线程 API，<stdatomic.h> 提供原子类型与操作，并首次定义了 C 的内存模型，并发 C 代码终于有了规范依据。" },
@@ -73,6 +77,7 @@
     {
       "version": "C23",
       "date": "2024-10",
+      "tag": "#embed",
       "summary": "十二年最大更新，语法现代化批量补齐。",
       "features": [
         { "name": "bool 关键字化 (bool, true, false Keywords)", "description": "_Bool 升格为真正的 bool 关键字，true/false 不再依赖 stdbool.h 宏，日常代码书写更自然。" },
