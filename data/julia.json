@@ -7,6 +7,7 @@
   "born": 2012,
   "ext": ["jl"],
   "website": "https://julialang.org",
+  "governance": "治理：MIT 起源的社区 + JuliaLabs 主导，RFC 在 GitHub 公开讨论。发布机制：0.x 长线摸索后 1.0 冻结语言 API，此后语义化版本（1.x 兼容承诺），1.6/1.10 为长期支持版。",
   "description": "为科学计算而生的动态语言：以多重派发为中心抽象，配合 LLVM 即时编译逼近 C 的性能，目标是终结「原型用 Python、生产用 C++ 重写」的双语言问题。微分方程、优化、机器学习等领域的包生态活跃，广泛用于数据分析、数值模拟与高性能计算。",
   "releases": [
     {

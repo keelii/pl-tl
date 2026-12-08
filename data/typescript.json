@@ -11,6 +11,7 @@
   "born": 2012,
   "ext": ["ts","tsx"],
   "website": "https://www.typescriptlang.org",
+  "governance": "治理：微软主导，无正式标准组织；语言演进在 GitHub 上以提案 issue 与 PR 公开讨论，且以跟进 ECMAScript 与 C# 既有惯例为设计基准。发布机制：约每季一版（5.x 线）；2025 年起 6.x 为 JS 实现过渡线、7.x 为 Go 原生实现版本线。",
   "description": "JavaScript 的类型化超集，编译为纯 JavaScript 执行，由 C# 与 Turbo Pascal 之父 Anders Hejlsberg 主导设计。以渐进式静态类型帮助大型项目在开发期捕获错误，同时完整跟随 ECMAScript 标准演进；如今已是大型 Web 前端与 Node.js 工程的事实标准。",
   "origins": [
     {"date":"2010","text":"Anders Hejlsberg 的团队在微软内部启动这个「给 JavaScript 加类型」的项目，内部打磨近两年后于 2012 年公开。"}
@@ -167,6 +168,36 @@
         { "name": "推断类型谓词 (Inferred Type Predicates)", "description": "filter 等回调中的收窄逻辑自动推断为 is 谓词，arr.filter(x => x != null) 之后终于不再丢失类型。" },
         { "name": "正则表达式语法检查 (Regular Expression Syntax Checking)", "description": "正则字面量在编译期即被校验语法合法性，拼写错误无处遁形。" },
         { "name": "isolatedDeclarations (isolatedDeclarations)", "description": "显式标注类型即可直接发布 .d.ts 的编译模式，加速大型 monorepo 的声明文件生成。" }
+      ]
+    },
+    {
+      "version": "5.7",
+      "date": "2024-11",
+      "tag": "路径重写",
+      "summary": "路径重写让相对导入随文件移动而保持正确。",
+      "features": [
+        { "name": "路径重写 (Path Rewriting)", "description": "编译期把相对导入改写为带扩展名的运行时路径，Node 的 ESM 下无需 --experimental-import-meta-resolve 也能跑编译产物。" },
+        { "name": "--target es2024", "description": "目标基线更新到 ES2024，v flag 正则等特性直接输出。" }
+      ]
+    },
+    {
+      "version": "5.8",
+      "date": "2025-02",
+      "tag": "Node20 模块",
+      "summary": "模块解析对齐 Node 20 的真实行为。",
+      "features": [
+        { "name": "--module node20", "description": "新增 node20 模块目标，require/import 混用与 ESM 解析规则与 Node 实际行为一致，迁移不再靠猜。" },
+        { "name": "粒度一致性检查 (Granular Consistency Checks)", "description": "声明文件生成的内部检查更精细，为原生编译器铺路。" }
+      ]
+    },
+    {
+      "version": "7.0（原生预览）",
+      "date": "2025-03",
+      "tag": "Go 重写",
+      "summary": "微软官宣用 Go 重写编译器：TypeScript 原生编译器（tsgo）预览，速度提升约 10 倍。",
+      "features": [
+        { "name": "10 倍编译提速 (A 10x Faster TypeScript)", "description": "Anders Hejlsberg 发布原生移植的编译器原型，大型代码库全量类型检查从约 1 分钟降到数秒；6.x 为 JS 版本的最后主线，7.x 为原生实现的正式版本线。" },
+        { "name": "行为完全兼容 (Behavioral Parity)", "description": "承诺与既有 JS 版本语义一致：同语言、同类型系统，只是执行引擎换为 Go 并发管线。" }
       ]
     }
   ]

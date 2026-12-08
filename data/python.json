@@ -11,6 +11,7 @@
   "born": 1991,
   "ext": ["py"],
   "website": "https://www.python.org",
+  "governance": "治理：PEP（Python Enhancement Proposal）流程定义语言演进，PEP 8 定代码风格、PEP 1 定流程、PEP 20 之禅；Guido 卸任 BDFL（PEP 13）后由 5 人指导委员会掌舵。发布机制：每年 10 月一个特性版本（PEP 602），由 CPython 团队与 PSF 维护。",
   "description": "一门强调可读性与开发效率的通用脚本语言。凭借庞大的标准库和科学计算、数据科学、Web 开发、自动化等领域的丰富生态，成为当今最流行的编程语言之一。",
   "origins": [
     {"date":"1989-12","text":"Guido van Rossum 在 CWI 度圣诞假期时，作为兴趣项目开始编写 Python 解释器——他后来称之为「a hobby programming project」。"}

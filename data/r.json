@@ -7,6 +7,7 @@
   "born": 1993,
   "ext": ["r"],
   "website": "https://www.r-project.org",
+  "governance": "治理：R Core Team（约 20 人的委员会）维护，变更经 R-devel 邮件列表与 Bugzilla。发布机制：每年 4 月左右一个 x.0 版本，奇数版本为开发线、偶数为稳定线。",
   "description": "面向统计计算与图形绘制的自由开源语言，S 语言的 GNU 实现。向量优先的语义、公式建模的接口与 CRAN 上两万多个统计软件包使其统治学术统计与数据科学领域，ggplot2 与 tidyverse 更是定义了现代数据可视化的语法范式。",
   "origins": [
     {"date":"1993","text":"Ross Ihaka 与 Robert Gentleman 在奥克兰大学开始实现这门 S 语言的 GNU 方言，R 之名来自两人名字的首字母。"}

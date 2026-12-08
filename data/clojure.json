@@ -7,6 +7,7 @@
   "born": 2007,
   "ext": ["clj","cljc","edn"],
   "website": "https://clojure.org",
+  "governance": "治理：Rich Hickey（Cognitect）个人主导，语言变更经 Clojure JIRA/GitHub 讨论，Rich 对设计哲学有最终裁决。发布机制：不定版本节奏，功能极少而精，破坏性变更罕见。",
   "description": "运行于 JVM 之上的现代 Lisp 方言，以函数式编程、不可变数据与「简单胜于复杂」的哲学著称。结构共享的持久数据结构、 Lisp 宏带来的同像性以及与 Java 的无缝互操作，使其在数据处理与大型系统（Nubank、Netflix 等）中被广泛采用。",
   "origins": [
     {"date":"2005","text":"Rich Hickey 花了约两年时间独立设计这门 Lisp 方言，2007 年才对外发布——期间他写下的音频/视频处理代码孕育了它。"}

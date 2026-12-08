@@ -7,6 +7,7 @@
   "born": 2014,
   "ext": ["swift"],
   "website": "https://www.swift.org",
+  "governance": "治理：苹果发起并开源，Swift Evolution（SE 提案，GitHub 公开评审）驱动演进，苹果主导实现。发布机制：与 WWDC 节奏对齐的年度版本（6.0 起与 Xcode 同步）。",
   "description": "Apple 推出的现代系统语言，由 LLVM 之父 Chris Lattner 发起。以安全、表达力与性能并重为理念，凭借 Optional、值类型与自动引用计数消除整类错误，是 Apple 全平台应用与服务端开发的新基石，开源后亦向 Linux 等平台扩展。",
   "origins": [
     {"date":"2010","text":"LLVM 之父 Chris Lattner 在苹果内部启动 Swift 设计，先以个人项目孵化近四年才公开。"}
@@ -113,6 +114,26 @@
         { "name": "数据竞争安全 (Compile-Time Data Race Safety)", "description": "Swift 6 语言模式全面启用 Sendable 检查与区域隔离分析，并发错误在编译期报错，多年并发投资的收官之作；升级渐进可选，旧模式仍可运行。" },
         { "name": "类型化 throws (Typed Throws)", "description": "throws E 明确声明失败类型，调用方可精确处理，错误处理与泛型代码（如 Result 风格）之间不再有类型鸿沟。" },
         { "name": "嵌入式 Swift (Embedded Swift)", "description": "面向无操作系统环境的受限子集持续演进，配合更严格的裁剪能力向 MCU 等嵌入式平台拓展。" }
+      ]
+    },
+    {
+      "version": "6.1",
+      "date": "2025-03",
+      "tag": "人体工学",
+      "summary": "并发与错误处理的人体工学小版本。",
+      "features": [
+        { "name": "包内默认导入 (Internal Imports by Default)", "description": "同包内类型默认互相可见，import 样板显著减少。" },
+        { "name": "工具链改进 (Tooling)", "description": "编译诊断与 Expression Macros 场景持续打磨。" }
+      ]
+    },
+    {
+      "version": "6.2",
+      "date": "2025-09",
+      "tag": "默认隔离",
+      "summary": "并发人体工学：可选的默认 MainActor 隔离。",
+      "features": [
+        { "name": "默认 MainActor 隔离 (Default Actor Isolation)", "description": "模块可声明默认 MainActor 隔离，UI 代码免写 @MainActor 标注，非隔离部分显式 opt-out——数据竞争安全模型的日常可用性大幅提升。" },
+        { "name": "并发人体工学 (Concurrency Ergonomics)", "description": "发送性与隔离检查的可选宽松模式、性能改进，降低 Swift 6 严格模式的迁移摩擦。" }
       ]
     }
   ]
