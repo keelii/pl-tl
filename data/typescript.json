@@ -191,13 +191,36 @@
       ]
     },
     {
-      "version": "7.0（原生预览）",
-      "date": "2025-03",
-      "tag": "Go 重写",
-      "summary": "微软官宣用 Go 重写编译器：TypeScript 原生编译器（tsgo）预览，速度提升约 10 倍。",
+      "version": "5.9",
+      "date": "2025-08-08",
+      "tag": "import defer",
+      "summary": "import defer 与精简的 tsc --init。",
       "features": [
-        { "name": "10 倍编译提速 (A 10x Faster TypeScript)", "description": "Anders Hejlsberg 发布原生移植的编译器原型，大型代码库全量类型检查从约 1 分钟降到数秒；6.x 为 JS 版本的最后主线，7.x 为原生实现的正式版本线。" },
-        { "name": "行为完全兼容 (Behavioral Parity)", "description": "承诺与既有 JS 版本语义一致：同语言、同类型系统，只是执行引擎换为 Go 并发管线。" }
+        { "name": "import defer (Deferred Imports)", "description": "实现 ECMAScript 延迟模块求值提案：import defer * as ns 只在首次访问属性时才执行模块副作用，启动开销可按需摊销。" },
+        { "name": "精简 tsc --init (Leaner --init)", "description": "生成的 tsconfig 默认严格化（nodenext、strict、exactOptionalPropertyTypes 等），新项目开箱即最佳实践。" },
+        { "name": "可展开悬停 (Expandable Hovers, Preview)", "description": "编辑器悬停提示可展开/折叠类型细节，配合可配置的最大悬停长度。" }
+      ]
+    },
+    {
+      "version": "6.0",
+      "date": "2026-03-23",
+      "tag": "桥接版",
+      "summary": "面向 7.0 原生编译器的过渡桥接版：新默认值与弃用清理。",
+      "features": [
+        { "name": "桥接定位 (Bridge to 7.0)", "description": "「TypeScript 6.0 是 5.9 与 7.0 之间的桥」：与 5.9 API 兼容，但把面向未来的破坏性变更与弃用提前落地，弃用项在 7.0 转为硬错误。" },
+        { "name": "新默认值 (New Defaults)", "description": "strict: true、module: esnext、types: []（构建提速 20~50%）、rootDir: . ——六年来的默认值大刷新。" },
+        { "name": "清理退役 (Retirements)", "description": "target: es5、--moduleResolution node10、--baseUrl、AMD/UMD 输出等一批历史选项正式退役，向现代工具链收敛。" }
+      ]
+    },
+    {
+      "version": "7.0",
+      "date": "2026-07-08",
+      "tag": "Go 原生",
+      "summary": "正式发布：Go 重写的原生编译器，全量构建提速 8~12 倍。",
+      "features": [
+        { "name": "原生编译器 (Native Compiler)", "description": "编译器由 JavaScript 重写为 Go：共享内存多线程 + 原生代码，VS Code 全量检查从 125.7 秒降至 10.6 秒（11.9x），内存占用同步下降。" },
+        { "name": "并行构建 (Parallel Builders)", "description": "--builders 并行项目引用构建、--checkers 控制类型检查 worker 数（默认 4），--watch 由 Parcel 文件监视器 Go 移植版重建。" },
+        { "name": "与 6.0 并行共存 (Side-by-Side)", "description": "npm 别名与 @typescript/typescript6（tsc6）支持新旧两版并存；弃用项转为硬错误，程序化 API 待 7.1 补齐。" }
       ]
     }
   ]
