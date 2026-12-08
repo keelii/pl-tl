@@ -7,6 +7,7 @@
   "born": 2010,
   "ext": ["rs"],
   "website": "https://www.rust-lang.org",
+  "governance": "治理：RFC 流程（GitHub 公开评审）+ 核心团队/lang/libs 团队分层治理，非营利 Rust 基金会持有商标与资金。发布机制：每 6 周一版，每 3 年一个 Edition（2015/2018/2021/2024）兼容跃迁。",
   "description": "以「内存安全、零开销抽象、无畏并发」为信条的系统编程语言。所有权与借用检查器在编译期消除数据竞争与悬垂指针，同时保持与 C/C++ 相当的性能，连续多年成为 Stack Overflow 调查中最受喜爱的语言。",
   "origins": [
     {"date":"2006","text":"Graydon Hoare 作为个人项目开始设计 Rust，动机是忍受不了软件因内存错误而腐坏。"},
@@ -103,6 +104,17 @@
         { "name": "Rust 2024 Edition", "description": "第四版语言版本：流式 API、gen 块实验、API 规范化清理与一系列让 Rust 更简单的小变更。" },
         { "name": "异步闭包 (Async Closures)", "description": "async || {} 闭包稳定，配合 2024 edition 的新 trait 求解器，异步回调不再需要装箱或宏包装。" },
         { "name": "gen 块进入实验 (gen Blocks)", "description": "gen { yield x; } 语法在 nightly 开放，未来将取代第三方迭代器宏的标准写法。" }
+      ]
+    },
+    {
+      "version": "1.100",
+      "date": "2026-11-12",
+      "tag": "never type",
+      "summary": "never 类型 ! 十年后稳定，Allocator API 核心落地。",
+      "features": [
+        { "name": "never 类型 ! (The Never Type)", "description": "十年五次尝试后终于稳定：! 可显式命名（如 Result<T, !>），Infallible 成为别名；2015/2018/2021 edition 的回退从 () 切换为 !。" },
+        { "name": "Allocator API (Allocator API)", "description": "Allocator trait 与感知分配器的 Vec/Box 构造器稳定，Allocators 1.0 工程的地基。" },
+        { "name": "DropGuard (core::mem::DropGuard)", "description": "析构时执行闭包的守卫类型，事务式回滚模式的标准件。" }
       ]
     }
   ]

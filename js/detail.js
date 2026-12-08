@@ -53,7 +53,8 @@
     headerEl.innerHTML =
       '<h1 class="name"><span class="lang-dot"></span>' + esc(lang.name) + '</h1>' +
       (meta.length ? '<div class="lang-meta">' + meta.join('') + '</div>' : '') +
-      (lang.description ? '<p class="lang-desc">' + esc(lang.description) + '</p>' : '');
+      (lang.description ? '<p class="lang-desc">' + esc(lang.description) + '</p>' : '') +
+      (lang.governance ? '<p class="lang-governance">' + esc(lang.governance) + '</p>' : '');
   }
 
   function renderReleases(lang) {

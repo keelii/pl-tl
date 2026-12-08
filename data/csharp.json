@@ -11,6 +11,7 @@
   "born": 2000,
   "ext": ["cs"],
   "website": "https://dotnet.microsoft.com/languages/csharp",
+  "governance": "治理：微软主导设计与实现（Roslyn 编译器开源），无独立标准组织（ECMA-334 早期标准已停止演进）。发布机制：2020 年起随 .NET 每年 11 月年度发布（.NET 5→C# 9 起），语言提案在 dotnet/csharplang 仓库公开。",
   "description": "运行于 .NET 之上的强类型托管语言，由 Turbo Pascal 与 Delphi 之父 Anders Hejlsberg 主导设计。兼具面向对象与函数式风格，从 LINQ 到 async/await 持续引领语言设计风潮，是企业后端、桌面应用与游戏开发（Unity）的主力语言。",
   "origins": [
     {"date":"1999","text":"微软内部代号 Cool 的项目开始成形——Anders Hejlsberg 的团队为 .NET 平台打造这门新语言，2000 年更名为 C#。"}
@@ -167,6 +168,17 @@
         { "name": "params 集合 (params Collections)", "description": "params 不再局限于数组，Span<T>、IEnumerable<T> 等皆可接收可变参数，热路径免分配成为可能。" },
         { "name": "新 lock 类型 (System.Threading.Lock)", "description": "专用 Lock 对象配合 lock 语句提供更高效的加锁实现，lock (obj) 语义未变而性能更优。" },
         { "name": "部分属性与事件 (Partial Properties)", "description": "partial 扩展到属性与事件成员，源生成器可为属性生成实现，生成器生态继续扩张。" }
+      ]
+    },
+    {
+      "version": "14",
+      "date": "2025-11",
+      "tag": "field 关键字",
+      "summary": "随 .NET 10 发布：扩展成员与 field 上下文关键字。",
+      "features": [
+        { "name": "扩展成员 (Extension Members)", "description": "全新的 extension 块统一并取代扩展方法语法，可为类型添加静态成员与实例成员（属性、方法），无需继承。" },
+        { "name": "field 上下文关键字 (field Keyword)", "description": "属性访问器内用 field 直接引用编译器生成的后备字段，属性逻辑不再需要手工声明字段。" },
+        { "name": "null 条件赋值 (Null-Conditional Assignment)", "description": "obj?.Prop = value 在 obj 为空时安全跳过赋值，链式调用代码更整洁。" }
       ]
     }
   ]

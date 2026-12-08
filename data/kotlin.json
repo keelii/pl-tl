@@ -7,6 +7,7 @@
   "born": 2011,
   "ext": ["kt","kts"],
   "website": "https://kotlinlang.org",
+  "governance": "治理：JetBrains 主导，Kotlin Evolution and Enhancement Process（KEEP）流程管理提案，Google Android 团队深度参与。发布机制：每年两个特性版（语言/编译器路线图公开），1.x 期间向后兼容承诺极强。",
   "description": "JetBrains 打造的 JVM 静态类型语言，设计目标是与 Java 100% 互操作的同时更简洁、更安全。空安全、协程与跨平台能力是核心卖点；2017 年成为 Android 官方开发语言，2019 年升级为 Android 首选语言，并通过 Kotlin Multiplatform 扩展到 iOS、桌面、Web 与原生平台。",
   "origins": [
     {"date":"2010","text":"JetBrains 立项开发 Kotlin，目标是解决自身产品线对 Java 的长期不满，2011 年 7 月才对外公布。"}
@@ -151,6 +152,17 @@
       "features": [
         { "name": "上下文参数 (Context Parameters, experimental)", "description": "作为上下文接收者（context receivers）的演进方案，隐式上下文依赖有了更清晰、更可控的传递形态。" },
         { "name": "多美元插值转正 (Stable Multi-Dollar Interpolation)", "description": "$$ 字符串插值结束实验阶段正式可用。" }
+      ]
+    },
+    {
+      "version": "2.5",
+      "date": "2026-12-02",
+      "tag": "Wasm 稳定",
+      "summary": "Kotlin/Wasm 稳定、companion 块实验、完整值类。",
+      "features": [
+        { "name": "Kotlin/Wasm 稳定 (Stable Wasm)", "description": "WebAssembly 目标转正：二进制更小、跨目标语义一致，生产可用。" },
+        { "name": "Companion 块与扩展 (Companion Blocks & Extensions)", "description": "不再强制 companion object 样板：静态成员与伴生扩展写法大幅简化（实验）。" },
+        { "name": "完整值类 (Full Value Classes)", "description": "多属性 value class 实验落地，对接 JVM Valhalla。" }
       ]
     }
   ]

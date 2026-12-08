@@ -7,6 +7,7 @@
   "born": 2014,
   "ext": ["swift"],
   "website": "https://www.swift.org",
+  "governance": "治理：苹果发起并开源，Swift Evolution（SE 提案，GitHub 公开评审）驱动演进，苹果主导实现。发布机制：与 WWDC 节奏对齐的年度版本（6.0 起与 Xcode 同步）。",
   "description": "Apple 推出的现代系统语言，由 LLVM 之父 Chris Lattner 发起。以安全、表达力与性能并重为理念，凭借 Optional、值类型与自动引用计数消除整类错误，是 Apple 全平台应用与服务端开发的新基石，开源后亦向 Linux 等平台扩展。",
   "origins": [
     {"date":"2010","text":"LLVM 之父 Chris Lattner 在苹果内部启动 Swift 设计，先以个人项目孵化近四年才公开。"}
@@ -113,6 +114,49 @@
         { "name": "数据竞争安全 (Compile-Time Data Race Safety)", "description": "Swift 6 语言模式全面启用 Sendable 检查与区域隔离分析，并发错误在编译期报错，多年并发投资的收官之作；升级渐进可选，旧模式仍可运行。" },
         { "name": "类型化 throws (Typed Throws)", "description": "throws E 明确声明失败类型，调用方可精确处理，错误处理与泛型代码（如 Result 风格）之间不再有类型鸿沟。" },
         { "name": "嵌入式 Swift (Embedded Swift)", "description": "面向无操作系统环境的受限子集持续演进，配合更严格的裁剪能力向 MCU 等嵌入式平台拓展。" }
+      ]
+    },
+    {
+      "version": "6.1",
+      "date": "2025-03-31",
+      "tag": "人体工学",
+      "summary": "并发与错误处理的人体工学小版本。",
+      "features": [
+        { "name": "包内默认导入 (Internal Imports by Default)", "description": "同包内类型默认互相可见，import 样板显著减少。" },
+        { "name": "工具链改进 (Tooling)", "description": "编译诊断与 Expression Macros 场景持续打磨。" }
+      ]
+    },
+    {
+      "version": "6.2",
+      "date": "2025-09-15",
+      "tag": "并发人体工学",
+      "summary": "让每个 Swift 开发者更高效：易用并发、InlineArray/Span 与 Wasm。",
+      "features": [
+        { "name": "易用并发 (Approachable Concurrency)", "description": "脚本与 UI 目标默认 MainActor 隔离、async 函数在调用方上下文执行、@concurrent 显式并行——数据竞争安全的日常可用性大幅提升。" },
+        { "name": "InlineArray 与 Span (Safe Systems Programming)", "description": "固定大小栈分配数组 InlineArray 与连续内存安全访问的 Span 类型，安全系统编程的新基石；C++ 互操作更安全，严格内存安全检查可选。" },
+        { "name": "WebAssembly 支持 (Wasm)", "description": "官方支持构建面向 Wasm 运行时的客户端与服务端应用。" }
+      ]
+    },
+    {
+      "version": "6.3",
+      "date": "2026-03-24",
+      "tag": "C 互操作",
+      "summary": "C 互操作、Android 官方 SDK 与 Swift Build 预览。",
+      "features": [
+        { "name": "@c 属性 (C Interoperability)", "description": "Swift 函数与枚举可直接暴露给 C 代码，配合 @implementation 在 Swift 中实现 C 头文件声明。" },
+        { "name": "Android 官方 SDK (Official Android SDK)", "description": "首个官方 Android SDK，原生开发并可经 Swift Java 与 Kotlin/Java 应用集成。" },
+        { "name": "性能控制属性 (Performance Attributes)", "description": "@specialize 预特化泛型实现、@inline(always) 保证内联，库作者获得优化工具。" }
+      ]
+    },
+    {
+      "version": "6.4",
+      "date": "2026-09-15",
+      "tag": "统一构建",
+      "summary": "Swift Build 统一构建、Subprocess 1.0、Wasm 提速。",
+      "features": [
+        { "name": "Swift Build 统一构建 (Unified Builds)", "description": "Swift Build 成为 SwiftPM 默认构建引擎，Linux/macOS/Windows 三平台构建一致。" },
+        { "name": "Subprocess 1.0", "description": "基于 Swift 并发的稳定跨平台子进程库。" },
+        { "name": "WebAssembly 提速 (Faster Wasm)", "description": "JavaScriptKit 桥接提速至 40 倍，Wasm SDK 官方分发。" }
       ]
     }
   ]

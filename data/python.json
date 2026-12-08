@@ -11,6 +11,7 @@
   "born": 1991,
   "ext": ["py"],
   "website": "https://www.python.org",
+  "governance": "治理：PEP（Python Enhancement Proposal）流程定义语言演进，PEP 8 定代码风格、PEP 1 定流程、PEP 20 之禅；Guido 卸任 BDFL（PEP 13）后由 5 人指导委员会掌舵。发布机制：每年 10 月一个特性版本（PEP 602），由 CPython 团队与 PSF 维护。",
   "description": "一门强调可读性与开发效率的通用脚本语言。凭借庞大的标准库和科学计算、数据科学、Web 开发、自动化等领域的丰富生态，成为当今最流行的编程语言之一。",
   "origins": [
     {"date":"1989-12","text":"Guido van Rossum 在 CWI 度圣诞假期时，作为兴趣项目开始编写 Python 解释器——他后来称之为「a hobby programming project」。"}
@@ -185,6 +186,17 @@
         { "name": "自由线程正式支持 (Free-Threading Phase II, PEP 779)", "description": "no-GIL 构建从实验性升级为官方支持（PEP 703 Phase II），并行 Python 迈出关键一步。" },
         { "name": "模板字符串 t-string (Template Strings, PEP 750)", "description": "t\"...\" 语法产出延迟渲染的模板对象，是 f-string 的安全泛化，为模板引擎与安全插值留出空间。" },
         { "name": "延迟注解求值 (Deferred Annotations, PEP 649/749)", "description": "注解默认惰性求值，__future__ 的 annotations 终于转正，前向引用不再需要字符串写法。" }
+      ]
+    },
+    {
+      "version": "3.15",
+      "date": "2026-10-09",
+      "tag": "lazy import",
+      "summary": "显式惰性导入、frozendict 内建、UTF-8 默认。",
+      "features": [
+        { "name": "lazy import (PEP 810)", "description": "lazy import json 推迟模块加载到首次使用，启动时间可显著优化，可全局开关。" },
+        { "name": "frozendict (PEP 814)", "description": "内建不可变字典：可哈希、忽略插入序，作为一等类型进入语言。" },
+        { "name": "UTF-8 默认 (PEP 686 落地)", "description": "不指定 encoding 的 I/O 全面默认 UTF-8，与 locale 脱钩。" }
       ]
     }
   ]

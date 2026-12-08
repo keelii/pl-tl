@@ -280,6 +280,15 @@ html[data-theme="dark"] .chip.active { color: #10131b; }
   color: var(--fg-muted);
 }
 .lang-desc { margin: 14px 0 14px; max-width: 72ch; color: var(--fg-muted); line-height: 1.75; }
+.lang-governance {
+  margin: 0 0 4px;
+  max-width: 72ch;
+  color: var(--fg-muted);
+  line-height: 1.75;
+  font-size: 13px;
+  border-top: 1px dashed var(--line);
+  padding-top: 12px;
+}
 
 /* 版本垂直时间线 */
 .releases { position: relative; }

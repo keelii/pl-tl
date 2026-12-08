@@ -11,6 +11,7 @@
   "born": 1972,
   "ext": ["c","h"],
   "website": "https://www.open-std.org/jtc1/sc22/wg14/",
+  "governance": "治理：ISO/IEC JTC1/SC22/WG14 委员会维护 C 语言标准（ISO/IEC 9899）。发布机制：不定周期——C89/C99/C11/C17/C23 分别间隔十年上下，由委员会提案与国家体投票决定。",
   "description": "1972 年诞生于贝尔实验室、为重写 UNIX 而创造的系统编程语言。语法精简、贴近硬件又保持可移植性，理念是「信任程序员」。它是操作系统、嵌入式与几乎所有现代语言运行时的地基。",
   "origins": [
     {"date":"1971","text":"Ken Thompson 的 B 语言在 PDP-11 移植中力不从心，Dennis Ritchie 为重写 UNIX 而将其演进为「新 B」（NB），即 C 的前身。"}

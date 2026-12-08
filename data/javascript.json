@@ -11,6 +11,7 @@
   "born": 1995,
   "ext": ["js","mjs"],
   "website": "https://developer.mozilla.org/docs/Web/JavaScript",
+  "governance": "治理：Ecma 国际 TC39 技术委员会制定 ECMAScript 标准（ECMA-262），提案经 Stage 0~4 五阶段成熟后进入标准。发布机制：自 ES2015 起每年 6 月发布一版，特性按提案到达 Stage 4 为准，各浏览器引擎与 Node.js 自行跟进实现。",
   "description": "为浏览器而生的动态语言，以 ECMAScript 标准演进。从 10 天赶工的脚本语言成长为世界上部署最广的编程语言，如今通过 Node.js、Deno 等运行时横跨前后端与边缘计算。",
   "origins": [
     {"date":"1995-05","text":"Brendan Eich 加入 Netscape，在十天内写出 Mocha 原型——它后来更名为 LiveScript、最终定名 JavaScript。"}

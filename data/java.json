@@ -11,6 +11,7 @@
   "born": 1995,
   "ext": ["java"],
   "website": "https://www.java.com",
+  "governance": "治理：JCP（Java Community Process）下的 JSR/JEP 流程，OpenJDK 社区开发、Oracle 主导。发布机制：2017 年起每半年一版（3 月/9 月），每 6 版一个 LTS（11、17、21、25）。",
   "description": "一门以「一次编写、到处运行」为纲领的通用托管语言。凭借 JVM 字节码与自动垃圾回收实现跨平台，语言本身稳健克制、向后兼容至上。长期统治企业后端服务、大数据与 Android 开发等领域。",
   "origins": [
     {"date":"1991-06","text":"Sun 启动 Green Project：Gosling、Sheridan、Naughton 为机顶盒等嵌入式设备开发新语言，最初以窗外橡树命名为 Oak。"}

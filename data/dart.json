@@ -7,6 +7,7 @@
   "born": 2011,
   "ext": ["dart"],
   "website": "https://dart.dev",
+  "governance": "治理：Google 主导，语言变更经 GitHub 提案与 DEP（Dart Enhancement Process）评审。发布机制：与 Flutter 稳定版同轨发布（季度节奏），3.0 起主版本号随语言级破坏性变更。",
   "description": "Google 推出的客户端优先语言，拥有健全的类型系统与可预测的高性能。它是 Flutter 框架的官方语言，也是 Fuchsia 系统的基石；一套代码可编译到移动端、桌面、WebAssembly 与后端，以流畅 UI 与高效开发为核心目标。",
   "releases": [
     {
@@ -150,6 +151,15 @@
       "features": [
         { "name": "数字分隔符 (Digit Separators)", "description": "1_000_000 下划线分隔提高大数可读性，历经多年提案终于落地。" },
         { "name": "Wasm 支持扩展 (Wasm Expansions)", "description": "Wasm 编译目标增强对 Node.js 等非浏览器运行环境的支持。" }
+      ]
+    },
+    {
+      "version": "3.14",
+      "date": "2026-10",
+      "tag": "季度演进",
+      "summary": "3.7~3.14 与 Flutter 同轨的季度演进（节选收录）。",
+      "features": [
+        { "name": "季度演进 (Quarterly Evolution)", "description": "语言小步迭代、Wasm 与工具链持续打磨；文档自动化迁移（automated SDK migrations）等工程能力增强。" }
       ]
     }
   ]

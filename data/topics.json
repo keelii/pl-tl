@@ -824,9 +824,9 @@
     },
     {
       "id": "traits",
-      "name": "Trait 与默认方法",
-      "nameEn": "Traits & Default Methods",
-      "summary": "Trait 与默认方法提供无继承的多态抽象：类型声明自己满足哪个契约，接口/协议还能携带默认实现。Haskell 类型类是共同鼻祖，Rust trait、Swift 协议扩展、Java/C# 默认接口方法各自落地。",
+      "name": "类型抽象与多态",
+      "nameEn": "Type Abstraction & Polymorphism",
+      "summary": "以类型契约实现无继承的多态：调用方只依赖「能做什么」而非「是什么」。形态各异——Go/Java 的 interface、Rust/Swift 的 trait/protocol、Haskell 的 type class、PHP 的 trait（代码复用变体）——Haskell 类型类是概念上的共同鼻祖。",
       "aliases": [
         "trait",
         "traits",
