@@ -112,6 +112,15 @@
         { "name": "编码与平台统一 (Encoding and Platform Work)", "description": "延续 4.2 以来的编码与平台统一路线，文本处理行为在更多平台上保持一致。" },
         { "name": "年度节奏与生态同步 (Annual Cadence)", "description": "保持「每年四月一个大版本」的稳定节奏，与 CRAN 生态同步演进。" }
       ]
+    },
+    {
+      "version": "4.6",
+      "date": "2026-10-29",
+      "tag": "年度版",
+      "summary": "R 4.6 Diversified Portfolio：年度常规版本。",
+      "features": [
+        { "name": "年度演进 (Annual Evolution)", "description": "延续 4.x 的年度发布节奏的常规版本（4.6.2 为最新补丁）。" }
+      ]
     }
   ]
 }

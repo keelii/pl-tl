@@ -162,6 +162,17 @@
         { "name": "年度版本节奏 (Annual Cadence)", "description": "延续 5.36 以来一年一个大版本的节奏，稳定演进、按期交付成为新常态。" },
         { "name": "内建 class 持续演进 (class Feature Evolution)", "description": "class 语法在 5.38/5.40 基础上继续打磨，核心对象能力与 builtin 函数集逐步走向非实验化。" }
       ]
+    },
+    {
+      "version": "5.44",
+      "date": "2026-07",
+      "tag": "具名参数",
+      "summary": "签名支持具名参数（实验），/xx 正则增强。",
+      "features": [
+        { "name": "具名参数签名 (Named Parameters in Signatures)", "description": "sub f ($x, $y, :$alpha, :$beta) —— 冒号前缀参数按名传递（实验性），Perl 等了多年的调用体验。" },
+        { "name": "增强 /xx 正则 (Enhanced /xx)", "description": "括号字符类可跨行并含注释，复杂正则的可读性补完。" },
+        { "name": "Unicode 17 与新 PRNG", "description": "Unicode 升级到 17.0；随机数种子改用 getentropy()，熵源更可靠。" }
+      ]
     }
   ]
 }

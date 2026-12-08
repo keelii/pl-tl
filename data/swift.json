@@ -118,7 +118,7 @@
     },
     {
       "version": "6.1",
-      "date": "2025-03",
+      "date": "2025-03-31",
       "tag": "人体工学",
       "summary": "并发与错误处理的人体工学小版本。",
       "features": [
@@ -128,12 +128,13 @@
     },
     {
       "version": "6.2",
-      "date": "2025-09",
-      "tag": "默认隔离",
-      "summary": "并发人体工学：可选的默认 MainActor 隔离。",
+      "date": "2025-09-15",
+      "tag": "并发人体工学",
+      "summary": "让每个 Swift 开发者更高效：易用并发、InlineArray/Span 与 Wasm。",
       "features": [
-        { "name": "默认 MainActor 隔离 (Default Actor Isolation)", "description": "模块可声明默认 MainActor 隔离，UI 代码免写 @MainActor 标注，非隔离部分显式 opt-out——数据竞争安全模型的日常可用性大幅提升。" },
-        { "name": "并发人体工学 (Concurrency Ergonomics)", "description": "发送性与隔离检查的可选宽松模式、性能改进，降低 Swift 6 严格模式的迁移摩擦。" }
+        { "name": "易用并发 (Approachable Concurrency)", "description": "脚本与 UI 目标默认 MainActor 隔离、async 函数在调用方上下文执行、@concurrent 显式并行——数据竞争安全的日常可用性大幅提升。" },
+        { "name": "InlineArray 与 Span (Safe Systems Programming)", "description": "固定大小栈分配数组 InlineArray 与连续内存安全访问的 Span 类型，安全系统编程的新基石；C++ 互操作更安全，严格内存安全检查可选。" },
+        { "name": "WebAssembly 支持 (Wasm)", "description": "官方支持构建面向 Wasm 运行时的客户端与服务端应用。" }
       ]
     },
     {
