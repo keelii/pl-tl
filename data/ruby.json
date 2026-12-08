@@ -156,15 +156,14 @@
       ]
     },
     {
-      "version": "3.5",
+      "version": "4.0",
       "date": "2025-12-25",
-      "tag": "唯一解析器",
-      "summary": "Prism 成为唯一解析器。",
+      "tag": "Ruby Box",
+      "summary": "大版本跃迁：Ruby Box 隔离、ZJIT 新一代编译器、Ractor::Port。",
       "features": [
-        { "name": "Prism 成为唯一解析器 (Prism as the Sole Parser)", "description": "旧 parse.y 解析器正式移除，Prism 全面接管 Ruby 的语法解析。" },
-        { "name": "Happy Eyeballs 2.0 (Happy Eyeballs Version 2)", "description": "Socket 库默认实现 IPv6/IPv4 并发连接与快速回退，无需应用层手动处理。" },
-        { "name": "YJIT 与运行时优化 (YJIT and Runtime Improvements)", "description": "编译器优化与内存占用继续改善，性能路线持续推进。" }
-      ]
-    }
+        { "name": "Ruby Box 隔离 (Ruby Box)", "description": "实验性隔离机制（RUBY_BOX=1）：Box 内的 monkey patch、全局变量、类定义与加载的库同主程序隔离——单进程并行多应用、蓝绿部署与未来包 API 的地基。" },
+        { "name": "ZJIT 编译器 (ZJIT)", "description": "YJIT 的下一代 JIT：更大的编译单元与 SSA IR，方法级编译器设计更易外部贡献，目标 4.1 超越 YJIT。" },
+        { "name": "Ractor::Port", "description": "Ractor 间通信的新原语，替代旧消息传递 API——Ractor 摘掉实验帽的前奏。" }
+      ]    }
   ]
 }

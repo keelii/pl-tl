@@ -191,6 +191,17 @@
         { "name": "clone with (clone with)", "description": "clone $obj with {...} 在克隆时覆写指定属性，不可变对象的「更新」有了标准写法。" },
         { "name": "array_first 与 array_last (array_first and array_last)", "description": "安全获取数组首尾元素的内置函数，替代 empty 检查加下标访问的样板组合。" }
       ]
+    },
+    {
+      "version": "8.6",
+      "date": "2026-11-19",
+      "tag": "偏函数应用",
+      "summary": "偏函数应用、Duration 类型、Io\\Poll 轮询 API。",
+      "features": [
+        { "name": "偏函数应用 (Partial Function Application)", "description": "version_compare(?, '8.6', '>=') 以 ? 与 ... 占位生成闭包，函数式管道的关键拼图。" },
+        { "name": "Time\\Duration", "description": "与时区无关的时长类型：纳秒精度、可比较可运算，超时与基准场景的原生表达。" },
+        { "name": "Io\\Poll 轮询 API", "description": "基于 epoll/kqueue 的可扩展 I/O 多路复用，突破 stream_select 的 1024 限制，事件循环库的新地基。" }
+      ]
     }
   ]
 }

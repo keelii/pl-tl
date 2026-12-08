@@ -123,6 +123,15 @@
         { "name": "新并行运行时 (New Parallel Runtime)", "description": "延续 1.11 的重构，任务调度、线程池与世界时代 (world age) 机制为多线程下安全的方法重定义铺平道路。" },
         { "name": "静态编译推进 (Static Compilation)", "description": "juliac 等面向独立可执行文件的静态编译方案持续推进，Julia 程序的分发不再强依赖完整运行时。" }
       ]
+    },
+    {
+      "version": "1.13",
+      "date": "2026-11-13",
+      "tag": "年度版",
+      "summary": "1.12 并行运行时之后的年度版本。",
+      "features": [
+        { "name": "年度演进 (Annual Evolution)", "description": "延续 1.11/1.12 的多线程与运行时现代化路线的稳定版本。" }
+      ]
     }
   ]
 }

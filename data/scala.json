@@ -114,6 +114,15 @@
         { "name": "捕获检查预览 (Capture Checking, Preview)", "description": "静态追踪能力（capability）的所有权与生命周期，为资源管理与副作用控制提供类型级保障，延续 direct style 的长期路线。" },
         { "name": "Java 互操作增强 (Improved Java Interop)", "description": "编译器持续跟进最新版 JDK 的语言与运行时特性，Scala 代码消费 Java 22+ 生态更顺滑。" }
       ]
+    },
+    {
+      "version": "3.9",
+      "date": "2026-09-03",
+      "tag": "LTS",
+      "summary": "新的 LTS 版本线。",
+      "features": [
+        { "name": "LTS 版本线 (LTS Line)", "description": "继 3.3 之后的新长期支持版，库发布推荐的稳定基线。" }
+      ]
     }
   ]
 }

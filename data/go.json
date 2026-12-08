@@ -127,6 +127,28 @@
         { "name": "Green Tea GC 实验 (Green Tea Garbage Collector)", "description": "新一代 GC 实验开关（GOEXPERIMENT=greenteagc）面向高核数与小对象场景优化，GC 演进的下一站预告。" },
         { "name": "encoding/json/v2 实验 (encoding/json/v2 Experiment)", "description": "JSON 包二十年来首次整体重构进入实验阶段，性能、API 语义与错误信息全面现代化。" }
       ]
+    },
+    {
+      "version": "1.26",
+      "date": "2026-02-10",
+      "tag": "Green Tea",
+      "summary": "Green Tea GC 默认启用，new 表达式与自引用泛型。",
+      "features": [
+        { "name": "new 表达式 (new(expression))", "description": "new(int64(300)) 直接带初值分配指针，不再需要先声明变量再取地址。" },
+        { "name": "自引用泛型 (Self-Referential Generics)", "description": "泛型类型可在自己的类型参数列表中引用自身，复杂数据结构定义简化。" },
+        { "name": "Green Tea GC 默认 (Green Tea GC Default)", "description": "新一代并发标记 GC 从实验转正：小对象分配更低延迟；cgo 基线开销降约 30%。" }
+      ]
+    },
+    {
+      "version": "1.27",
+      "date": "2026-08-19",
+      "tag": "泛型方法",
+      "summary": "泛型方法落地，encoding/json/v2 转正。",
+      "features": [
+        { "name": "泛型方法 (Generic Methods)", "description": "方法可以带类型参数——Go 十年的最大语言缺口补齐，按类型逐个重写的方法成为历史。" },
+        { "name": "encoding/json/v2 (encoding/json/v2 GA)", "description": "可配置选项、更严格默认与 jsontext 低层流式 API；旧 json 由 v2 驱动提速。" },
+        { "name": "原生 uuid 与 simd (uuid & simd)", "description": "标准库新增 UUID 与实验性 SIMD；后量子 ML-DSA 签名进入 crypto/x509 与 tls。" }
+      ]
     }
   ]
 }

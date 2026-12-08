@@ -105,6 +105,17 @@
         { "name": "异步闭包 (Async Closures)", "description": "async || {} 闭包稳定，配合 2024 edition 的新 trait 求解器，异步回调不再需要装箱或宏包装。" },
         { "name": "gen 块进入实验 (gen Blocks)", "description": "gen { yield x; } 语法在 nightly 开放，未来将取代第三方迭代器宏的标准写法。" }
       ]
+    },
+    {
+      "version": "1.100",
+      "date": "2026-11-12",
+      "tag": "never type",
+      "summary": "never 类型 ! 十年后稳定，Allocator API 核心落地。",
+      "features": [
+        { "name": "never 类型 ! (The Never Type)", "description": "十年五次尝试后终于稳定：! 可显式命名（如 Result<T, !>），Infallible 成为别名；2015/2018/2021 edition 的回退从 () 切换为 !。" },
+        { "name": "Allocator API (Allocator API)", "description": "Allocator trait 与感知分配器的 Vec/Box 构造器稳定，Allocators 1.0 工程的地基。" },
+        { "name": "DropGuard (core::mem::DropGuard)", "description": "析构时执行闭包的守卫类型，事务式回滚模式的标准件。" }
+      ]
     }
   ]
 }

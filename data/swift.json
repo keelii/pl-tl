@@ -135,6 +135,28 @@
         { "name": "默认 MainActor 隔离 (Default Actor Isolation)", "description": "模块可声明默认 MainActor 隔离，UI 代码免写 @MainActor 标注，非隔离部分显式 opt-out——数据竞争安全模型的日常可用性大幅提升。" },
         { "name": "并发人体工学 (Concurrency Ergonomics)", "description": "发送性与隔离检查的可选宽松模式、性能改进，降低 Swift 6 严格模式的迁移摩擦。" }
       ]
+    },
+    {
+      "version": "6.3",
+      "date": "2026-03-24",
+      "tag": "C 互操作",
+      "summary": "C 互操作、Android 官方 SDK 与 Swift Build 预览。",
+      "features": [
+        { "name": "@c 属性 (C Interoperability)", "description": "Swift 函数与枚举可直接暴露给 C 代码，配合 @implementation 在 Swift 中实现 C 头文件声明。" },
+        { "name": "Android 官方 SDK (Official Android SDK)", "description": "首个官方 Android SDK，原生开发并可经 Swift Java 与 Kotlin/Java 应用集成。" },
+        { "name": "性能控制属性 (Performance Attributes)", "description": "@specialize 预特化泛型实现、@inline(always) 保证内联，库作者获得优化工具。" }
+      ]
+    },
+    {
+      "version": "6.4",
+      "date": "2026-09-15",
+      "tag": "统一构建",
+      "summary": "Swift Build 统一构建、Subprocess 1.0、Wasm 提速。",
+      "features": [
+        { "name": "Swift Build 统一构建 (Unified Builds)", "description": "Swift Build 成为 SwiftPM 默认构建引擎，Linux/macOS/Windows 三平台构建一致。" },
+        { "name": "Subprocess 1.0", "description": "基于 Swift 并发的稳定跨平台子进程库。" },
+        { "name": "WebAssembly 提速 (Faster Wasm)", "description": "JavaScriptKit 桥接提速至 40 倍，Wasm SDK 官方分发。" }
+      ]
     }
   ]
 }

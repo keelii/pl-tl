@@ -152,6 +152,15 @@
         { "name": "数字分隔符 (Digit Separators)", "description": "1_000_000 下划线分隔提高大数可读性，历经多年提案终于落地。" },
         { "name": "Wasm 支持扩展 (Wasm Expansions)", "description": "Wasm 编译目标增强对 Node.js 等非浏览器运行环境的支持。" }
       ]
+    },
+    {
+      "version": "3.14",
+      "date": "2026-10",
+      "tag": "季度演进",
+      "summary": "3.7~3.14 与 Flutter 同轨的季度演进（节选收录）。",
+      "features": [
+        { "name": "季度演进 (Quarterly Evolution)", "description": "语言小步迭代、Wasm 与工具链持续打磨；文档自动化迁移（automated SDK migrations）等工程能力增强。" }
+      ]
     }
   ]
 }

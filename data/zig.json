@@ -110,6 +110,26 @@
         { "name": "全新 I/O 全面接管 (std.Io Everywhere)", "description": "文件、管道、进程的读写全部切换到 std.Io.Reader/Writer，旧接口彻底删除，社区把这次大迁移戏称为 writergate。" },
         { "name": "启动代码重写 (std.start Rework)", "description": "程序启动路径重写，二进制体积与启动开销显著下降，为静态编译的独立可执行文件铺路。" }
       ]
+    },
+    {
+      "version": "0.16",
+      "date": "2026-02",
+      "tag": "Io 接口",
+      "summary": "I/O 成为接口：阻塞与非确定性全部显式化。",
+      "features": [
+        { "name": "Io 接口 (I/O as an Interface)", "description": "所有 I/O 必须传入 Io 实例：Threaded 实现转正，Evented（M:N 线程）与 Io.Uring/Kqueue 实验登场；Future/Group/Batch 任务级抽象与取消成为一等公民。" },
+        { "name": "@cImport 退役 (cImport Retired)", "description": "C 翻译移入构建系统（addTranslateC），@Type 拆分为 @Int/@Struct/@Union 等具体内建。" },
+        { "name": "Juicy Main", "description": "main 可接收 std.process.Init：预初始化 arena、分配器、Io 与环境，环境变量与 CLI 参数不再是全局状态。" }
+      ]
+    },
+    {
+      "version": "0.17",
+      "date": "2026-11-02",
+      "tag": "稳定化",
+      "summary": "0.16 大重构后的稳定化版本。",
+      "features": [
+        { "name": "稳定化与修复 (Stabilization)", "description": "承接 0.16 的 I/O 大重构：修复与新目标支持为主，向 0.18 演进。" }
+      ]
     }
   ]
 }
