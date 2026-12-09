@@ -191,7 +191,6 @@ button:hover { border-color: var(--accent); color: var(--accent); }
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   background: var(--card);
-  overflow: hidden;
 }
 
 #timeline {
@@ -239,7 +238,7 @@ button:hover { border-color: var(--accent); color: var(--accent); }
   box-shadow: var(--shadow);
   pointer-events: none;
   opacity: 0;
-  z-index: 20;
+  z-index: 200;
   transition: opacity .12s ease;
 }
 .tooltip.show { opacity: 1; pointer-events: auto; }
