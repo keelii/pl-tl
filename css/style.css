@@ -67,7 +67,7 @@ html[data-theme="dark"] {
 /* ---------- 基础 ---------- */
 * { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
 
 body {
   margin: 0;
@@ -191,6 +191,7 @@ button:hover { border-color: var(--accent); color: var(--accent); }
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   background: var(--card);
+  box-sizing: border-box;
 }
 
 #timeline {
