@@ -115,11 +115,12 @@
   /* ---------- 渲染 ---------- */
   function cardHtml(topic) {
     var count = buildEntries(topic).length;
-    return '<a class="topic-card" href="features/' + encodeURIComponent(topic.id) + '/">' +
-      '<h2>' + esc(topic.name) + '<span class="en">' + esc(topic.nameEn) + '</span></h2>' +
+    var href = "features/" + encodeURIComponent(topic.id) + "/"
+    return '<div class="topic-card" >' +
+      '<h2><a href="'+ href +'">' + esc(topic.name) + '</a><span class="en">' + esc(topic.nameEn) + '</span></h2>' +
       '<p>' + esc(topic.summary) + '</p>' +
       '<span class="count">' + count + ' 种语言</span>' +
-      '</a>';
+      '</div>';
   }
 
   function renderIndex() {

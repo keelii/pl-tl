@@ -287,10 +287,9 @@ button:hover { border-color: var(--accent); color: var(--accent); }
   font-size: var(--fs-md);
   color: var(--fg-muted);
 }
-.lang-desc { margin: 14px 0 14px; max-width: 72ch; color: var(--fg-muted); line-height: 1.75; }
+.lang-desc { margin: 14px 0 14px; color: var(--fg-muted); line-height: 1.75; }
 .lang-governance {
   margin: 0 0 4px;
-  max-width: 72ch;
   color: var(--fg-muted);
   line-height: 1.75;
   font-size: var(--fs-md);
@@ -360,7 +359,7 @@ button:hover { border-color: var(--accent); color: var(--accent); }
 .features-head { margin: 14px 0 28px; }
 .features-head h1 { margin: 0 0 6px; font-size: var(--fs-h1); }
 .features-head .muted { margin: 0 0 16px; color: var(--fg-muted); }
-.topic-search { display: block; width: 100%; max-width: 380px; padding: 8px 12px; }
+.topic-search { display: block; width: 100%; padding: 8px 12px; }
 
 .topic-cards {
   display: grid;
@@ -377,8 +376,8 @@ button:hover { border-color: var(--accent); color: var(--accent); }
   background: var(--card);
   color: var(--fg);
 }
+.topic-card a { color: var(--fg); }
 .topic-card:hover { border-color: var(--line-strong); text-decoration: none; }
-.topic-card:hover h2 { text-decoration: underline; text-underline-offset: .2em; }
 .topic-card h2 { margin: 0 0 6px; font-size: var(--fs-lg); display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .topic-card h2 .en { font-size: var(--fs-sm); font-weight: 500; color: var(--fg-faint); }
 .topic-card p {
@@ -392,7 +391,7 @@ button:hover { border-color: var(--accent); color: var(--accent); }
 .empty-note { grid-column: 1 / -1; color: var(--fg-faint); padding: 30px 0; text-align: center; }
 
 .topic-title { margin: 14px 0 4px; font-size: var(--fs-h1); display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }.topic-title .en { font-size: var(--fs-body); color: var(--fg-faint); font-weight: 500; }
-.topic-summary { color: var(--fg-muted); max-width: 72ch; line-height: 1.75; margin: 8px 0 4px; }
+.topic-summary { color: var(--fg-muted); line-height: 1.75; margin: 8px 0 4px; }
 .topic-count-line { color: var(--fg-faint); font-size: var(--fs-md); margin: 0 0 26px; }
 
 .topic-list { list-style: none; margin: 0; padding: 0; }
