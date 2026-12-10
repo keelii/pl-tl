@@ -101,6 +101,41 @@ func TestAssetURL(t *testing.T) {
 	}
 }
 
+// 资源存在时必须带内容哈希版本号（缓存击穿用）；文件变化 → URL 变化。
+func TestAssetURLVersioned(t *testing.T) {
+	root := setupTestRoot(t, map[string]string{
+		"static/js/app.js": "console.log(1);",
+		"pages/x.html":     `{{ "js/app.js" | asset_url }}`,
+	})
+	e, err := newEngine(root, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	out, err := e.render("pages/x.html", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.HasPrefix(out, "/js/app.js?v=") || len(out) != len("/js/app.js?v=")+8 {
+		t.Fatalf("asset_url 应带 8 位内容哈希: %q", out)
+	}
+
+	// 文件内容变化后哈希必须变化
+	if err := os.WriteFile(filepath.Join(root, "static/js/app.js"), []byte("console.log(2);"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	e2, err := newEngine(root, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	out2, err := e2.render("pages/x.html", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if out2 == out {
+		t.Fatalf("内容变化后 URL 应变化: %q == %q", out, out2)
+	}
+}
+
 func TestMissingVariable(t *testing.T) {
 	root := setupTestRoot(t, map[string]string{
 		"pages/x.html": `{{ not_exist }}`,
@@ -143,8 +178,8 @@ func TestURLMapping(t *testing.T) {
 // 嵌套 key（如 "features/topics"）必须落在嵌套位置而非根层。
 func TestTreeNestedKeys(t *testing.T) {
 	s := &store{data: map[string]any{
-		"index":           map[string]any{"site": "x"},
-		"features/topics": map[string]any{"id": "closure"},
+		"index":            map[string]any{"site": "x"},
+		"features/topics":  map[string]any{"id": "closure"},
 		"languages/python": map[string]any{"id": "python"},
 	}}
 	tree := s.tree()
