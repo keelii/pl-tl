@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Julia Release Timeline · PL-TL</title>
+  <meta name="description" content="Programming language release timeline and feature comparison.">
+  <link rel="canonical" href="https://pl-tl.com/en/language/julia/">
+  
+  <link rel="alternate" hreflang="en" href="https://pl-tl.com/en/language/julia/">
+  
+  <link rel="alternate" hreflang="zh-CN" href="https://pl-tl.com/language/julia/">
+  
+  <link rel="alternate" hreflang="x-default" href="https://pl-tl.com/language/julia/">
+  <meta property="og:site_name" content="PL-TL">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PL-TL · Programming Language Timeline">
+  <meta property="og:description" content="Programming language release timeline and feature comparison.">
+  <meta property="og:url" content="https://pl-tl.com/en/language/julia/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+  
+<script>window.PL_LANG = "julia"; window.PL_UI = null; window.PL_LOCALE = "en";
+window.PL_LANG_LIST = [{"id": "c", "name": "C"}, {"id": "objectivec", "name": "Objective-C"}, {"id": "cpp", "name": "C++"}, {"id": "perl", "name": "Perl"}, {"id": "haskell", "name": "Haskell"}, {"id": "python", "name": "Python"}, {"id": "lua", "name": "Lua"}, {"id": "r", "name": "R"}, {"id": "java", "name": "Java"}, {"id": "javascript", "name": "JavaScript"}, {"id": "php", "name": "PHP"}, {"id": "ruby", "name": "Ruby"}, {"id": "csharp", "name": "C#"}, {"id": "scala", "name": "Scala"}, {"id": "clojure", "name": "Clojure"}, {"id": "go", "name": "Go"}, {"id": "rust", "name": "Rust"}, {"id": "dart", "name": "Dart"}, {"id": "elixir", "name": "Elixir"}, {"id": "kotlin", "name": "Kotlin"}, {"id": "julia", "name": "Julia"}, {"id": "typescript", "name": "TypeScript"}, {"id": "swift", "name": "Swift"}, {"id": "zig", "name": "Zig"}];</script>
+<script id="pl-topics-data" type="application/json">null</script>
+<script id="pl-language-data" type="application/json">{"born": 2012.0, "categories": ["Dynamically typed", "Compiled"], "color": "#9558b2", "creator": "Jeff Bezanson, Stefan Karpinski, Viral Shah, Alan Edelman", "description": "A dynamic language born for scientific computing: multiple dispatch as its central abstraction, combined with LLVM just-in-time compilation approaching C\u0027s performance, aiming to end the two-language problem of \"prototype in Python, rewrite in C++ for production\". Its package ecosystem is active in differential equations, optimization, machine learning, and more, and it is widely used for data analysis, numerical simulation, and high-performance computing.", "ext": ["jl"], "governance": "Governance: an MIT-originated community led by JuliaLabs, with RFCs discussed openly on GitHub. Release process: after the long 0.x exploration, 1.0 froze the language API; since then semantic versioning (the 1.x compatibility promise), with 1.6 and 1.10 as long-term support releases.", "id": "julia", "name": "Julia", "releases": [{"date": "2012-02", "features": [{"description": "Method selection is determined jointly by the runtime types of all arguments rather than hanging off a single object\u0027s class hierarchy — the mechanism at the center of all Julia abstractions.", "name": "Multiple Dispatch"}, {"description": "The interactive feel of a dynamic language coexists with native machine-code performance; MATLAB/Python users finally need not rewrite in another language for speed.", "name": "LLVM-based JIT"}, {"description": "No special treatment where \"built-in types are faster\" — user-defined types run as fast as Int, eliminating second-class citizens at the language level.", "name": "User Types on Equal Footing"}], "summary": "The first version, published alongside the \"Why We Created Julia\" manifesto, declaring war on the two-language problem.", "tag": "Multiple Dispatch", "version": "0.1"}, {"date": "2015-10", "features": [{"description": "Triple-quoted docstrings are built into the language; paired with Documenter.jl for generating doc sites, documentation became a citizen of the language rather than an afterthought.", "name": "Documentation System"}, {"description": "Any type can overload the () operator to become a callable object (functor), letting user-defined types be used like functions.", "name": "Call Overloading"}], "summary": "A key milestone in the language\u0027s formative period: the official documentation system and call overloading.", "tag": "Documentation", "version": "0.4"}, {"date": "2017-06", "features": [{"description": "Vector{T} where T unified the spelling of type parameters, replacing the old f{T}(x::T) method signature style.", "name": "where Syntax"}, {"description": "Type-definition keywords were renamed: immutable became struct and type became mutable struct, making immutability the default mental model.", "name": "struct Keywords"}, {"description": "0.6\u0027s stability kept a large number of packages on this version; the great migration only completed after 1.0 froze the API.", "name": "Compiler Maturity"}], "summary": "The last \"long-lived\" release before 1.0: the syntax settled and the package ecosystem stayed on 0.6 for a long time.", "tag": "Syntax Settled", "version": "0.6"}, {"date": "2018-08-08", "features": [{"description": "The official promise of no breaking changes to the language or Base within 1.x means scientific computing code can be reused long-term — the key threshold for Julia reaching production.", "name": "1.0 Stability"}, {"description": "Project.toml/Manifest.toml declare environments and exact dependencies; package installation and version management got their first official standard answer.", "name": "Pkg3"}, {"description": "The three-valued-logic missing replaced the DataFrames-era NA, with a clear division of labor from nothing — statistical missing values formally entered the language.", "name": "Missing Values"}, {"description": "The lightweight record structure (a=1, b=2) became a language type, replacing many scenarios where Dicts simulated labeled structures.", "name": "NamedTuples"}], "summary": "The language and standard library APIs were frozen and Julia entered the 1.x compatibility era; 0.7, a transitional release with deprecation warnings, shipped the same day.", "tag": "API Freeze", "version": "1.0"}, {"date": "2019-11", "features": [{"description": "Threads.@spawn and stackless Tasks let units of concurrency be composed, passed, and awaited like ordinary values; task orchestration no longer depends on callbacks.", "name": "Composable Multithreading"}, {"description": "Buffered Channels provide producer-consumer primitives, making data-flow pipelines between tasks idiomatic.", "name": "Channels"}], "summary": "A composable multitasking runtime lands, giving Julia\u0027s parallelism story a fresh start.", "tag": "Multithreading", "version": "1.3"}, {"date": "2020-08", "features": [{"description": "C function calls got a macro syntax with clearer pointer style; compared with the ccall function, arguments and types are plain to see.", "name": "@ccall Macro"}, {"description": "Stack overflows turned from segfaults into a catchable StackOverflowError — a runaway recursion no longer crashes the whole process.", "name": "StackOverflowError"}], "summary": "A transitional release of syntax polish and robustness improvements.", "version": "1.5"}, {"date": "2021-03", "features": [{"description": "The official LTS regime was established for the first time; 1.6 was maintained alongside the latest release until 1.10 took over, giving CI and production environments a clear anchor.", "name": "Long-Term Support"}, {"description": "The 1.6 series markedly reduced package loading and first-call latency; together with precompilation caching, complaints that \"Julia is slow to start\" began to ease.", "name": "Latency Improvements"}], "summary": "The first long-term support release: maintained alongside the latest version for the next three years, it became the compatibility baseline of the package ecosystem.", "tag": "LTS", "version": "1.6 (LTS)"}, {"date": "2023-05", "features": [{"description": "Precompilation artifacts store complete native machine code and are reused across the dependency graph; loading heavy packages no longer recompiles on the spot, and first-call times dropped sharply.", "name": "Native Code Caching"}, {"description": "The dependency tree precompiles in parallel, cutting the wait for installing or updating hundreds of packages from hours to minutes.", "name": "Parallel Precompilation"}, {"description": "A weak-dependency mechanism lets packages attach conditional code on demand: install a downstream package and support extends automatically, without pulling in a heavy hard dependency.", "name": "Package Extensions"}], "summary": "The decisive battle against compile latency: package load times dropped by an order of magnitude.", "tag": "Code Caching", "version": "1.9"}, {"date": "2023-12", "features": [{"description": "1.10 became the new long-term support release as 1.6 retired from duty, upgrading the package ecosystem\u0027s compatibility baseline across the board.", "name": "New LTS"}, {"description": "Runtime loading and initialization got significantly faster, noticeably improving REPL cold starts and script scenarios.", "name": "Startup Time"}], "summary": "The new long-term support release succeeding 1.6, with continued gains in startup and runtime performance.", "tag": "New LTS", "version": "1.10"}, {"date": "2024-10", "features": [{"description": "Official support for generating and analyzing heap snapshots, paired with IDE visualization — tracking down memory leaks finally has a standard toolchain.", "name": "Heap Snapshots"}, {"description": "Arrays moved to a new Memory type underneath and the runtime code was modernized, paving the way for a parallel GC and the new parallel runtime.", "name": "Runtime Refactor"}], "summary": "A runtime-refactoring release: upgrades to memory management and the profiling toolchain.", "tag": "Runtime Refactor", "version": "1.11"}, {"date": "2025", "features": [{"description": "Continuing 1.11\u0027s refactor, task scheduling, thread pools, and the world age mechanism pave the way for safe method redefinition under multithreading.", "name": "New Parallel Runtime"}, {"description": "Static compilation efforts like juliac, targeting standalone executables, keep advancing; distributing Julia programs no longer strictly depends on shipping the full runtime.", "name": "Static Compilation"}], "summary": "The new parallel runtime lands in full, taking multithreading and the scheduler into a new stage.", "tag": "Parallel Runtime", "version": "1.12"}, {"date": "2026-11-13", "features": [{"description": "A stable release continuing the multithreading and runtime modernization route of 1.11/1.12.", "name": "Annual Evolution"}], "summary": "The annual release following the 1.12 parallel runtime.", "tag": "Annual Release", "version": "1.13"}], "website": "https://julialang.org"}</script>
+
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/" aria-label="Overview">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="var(--accent)"/>
+        <line x1="8" y1="10" x2="24" y2="10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="8" y1="16" x2="24" y2="16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+        <line x1="8" y1="22" x2="24" y2="22" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+        <circle cx="20" cy="10" r="3.2" fill="#ffd43b" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="12" cy="16" r="3.2" fill="#fff" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="22" cy="22" r="3.2" fill="#7ee0a2" stroke="var(--accent)" stroke-width="1.4"/>
+      </svg>
+      <span class="logo-text">
+        <abbr title="Programming Language Timeline">PL·TL</abbr>
+        <em>Programming Language Timeline</em>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <select id="locale-switcher" class="select" aria-label="Site language">
+        
+        <option value="" selected>English</option>
+        
+        <option value="">中文</option>
+        
+      </select>
+      
+<div class="topbar-actions">
+  <select id="lang-switcher" class="select" aria-label="Switch programming language"></select>
+  <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+</div>
+
+    </div>
+  </header>
+
+  
+<main class="page">
+  <a class="back" href="/">← Back to overview</a>
+
+  <div class="lang-header" style="--lang-color: #9558b2">
+    <h1 class="name"><span class="lang-dot"></span>Julia</h1>
+    <div class="lang-meta">
+      <span>Creator：Jeff Bezanson, Stefan Karpinski, Viral Shah, Alan Edelman</span>
+      <span>Born：2012.0</span>
+      <span>Extensions：.jl </span>
+      <a href="https:&#x2f;&#x2f;julialang.org" target="_blank" rel="noopener">Website ↗</a>
+    </div>
+    <p class="lang-desc">A dynamic language born for scientific computing: multiple dispatch as its central abstraction, combined with LLVM just-in-time compilation approaching C&#x27;s performance, aiming to end the two-language problem of &quot;prototype in Python, rewrite in C++ for production&quot;. Its package ecosystem is active in differential equations, optimization, machine learning, and more, and it is widely used for data analysis, numerical simulation, and high-performance computing.</p>
+    <p class="lang-governance">Governance: an MIT-originated community led by JuliaLabs, with RFCs discussed openly on GitHub. Release process: after the long 0.x exploration, 1.0 froze the language API; since then semantic versioning (the 1.x compatibility promise), with 1.6 and 1.10 as long-term support releases.</p>
+  </div>
+
+  
+
+  <div class="topic-nav" id="topic-nav"></div>
+
+  <section class="releases">
+    
+    <article class="release" id="v1.13" style="--lang-color: #9558b2">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.13</h2>
+          <span class="release-tag">Annual Release</span>
+          <time>2026-11-13</time>
+        </header>
+        <p class="summary">The annual release following the 1.12 parallel runtime.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Annual Evolution</strong><p>A stable release continuing the multithreading and runtime modernization route of 1.11&#x2f;1.12.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.12" style="--lang-color: #9558b2">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.12</h2>
+          <span class="release-tag">Parallel Runtime</span>
+          <time>2025</time>
+        </header>
+        <p class="summary">The new parallel runtime lands in full, taking multithreading and the scheduler into a new stage.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>New Parallel Runtime</strong><p>Continuing 1.11&#x27;s refactor, task scheduling, thread pools, and the world age mechanism pave the way for safe method redefinition under multithreading.</p></li>
+          
+          <li><strong>Static Compilation</strong><p>Static compilation efforts like juliac, targeting standalone executables, keep advancing; distributing Julia programs no longer strictly depends on shipping the full runtime.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.11" style="--lang-color: #9558b2">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.11</h2>
+          <span class="release-tag">Runtime Refactor</span>
+          <time>2024-10</time>
+        </header>
+        <p class="summary">A runtime-refactoring release: upgrades to memory management and the profiling toolchain.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Heap Snapshots</strong><p>Official support for generating and analyzing heap snapshots, paired with IDE visualization — tracking down memory leaks finally has a standard toolchain.</p></li>
+          
+          <li><strong>Runtime Refactor</strong><p>Arrays moved to a new Memory type underneath and the runtime code was modernized, paving the way for a parallel GC and the new parallel runtime.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.10" style="--lang-color: #9558b2">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.10</h2>
+          <span class="release-tag">New LTS</span>
+          <time>2023-12</time>
+        </header>
+        <p class="summary">The new long-term support release succeeding 1.6, with continued gains in startup and runtime performance.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>New LTS</strong><p>1.10 became the new long-term support release as 1.6 retired from duty, upgrading the package ecosystem&#x27;s compatibility baseline across the board.</p></li>
+          
+          <li><strong>Startup Time</strong><p>Runtime loading and initialization got significantly faster, noticeably improving REPL cold starts and script scenarios.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.9" style="--lang-color: #9558b2">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.9</h2>
+          <span class="release-tag">Code Caching</span>
+          <time>2023-05</time>
+        </header>
+        <p class="summary">The decisive battle against compile latency: package load times dropped by an order of magnitude.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Native Code Caching</strong><p>Precompilation artifacts store complete native machine code and are reused across the dependency graph; loading heavy packages no longer recompiles on the spot, and first-call times dropped sharply.</p></li>
+          
+          <li><strong>Parallel Precompilation</strong><p>The dependency tree precompiles in parallel, cutting the wait for installing or updating hundreds of packages from hours to minutes.</p></li>
+          
+          <li><strong>Package Extensions</strong><p>A weak-dependency mechanism lets packages attach conditional code on demand: install a downstream package and support extends automatically, without pulling in a heavy hard dependency.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.6 (LTS)" style="--lang-color: #9558b2">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.6 (LTS)</h2>
+          <span class="release-tag">LTS</span>
+          <time>2021-03</time>
+        </header>
+        <p class="summary">The first long-term support release: maintained alongside the latest version for the next three years, it became the compatibility baseline of the package ecosystem.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Long-Term Support</strong><p>The official LTS regime was established for the first time; 1.6 was maintained alongside the latest release until 1.10 took over, giving CI and production environments a clear anchor.</p></li>
+          
+          <li><strong>Latency Improvements</strong><p>The 1.6 series markedly reduced package loading and first-call latency; together with precompilation caching, complaints that &quot;Julia is slow to start&quot; began to ease.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.5" style="--lang-color: #9558b2">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.5</h2>
+          
+          <time>2020-08</time>
+        </header>
+        <p class="summary">A transitional release of syntax polish and robustness improvements.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>@ccall Macro</strong><p>C function calls got a macro syntax with clearer pointer style; compared with the ccall function, arguments and types are plain to see.</p></li>
+          
+          <li><strong>StackOverflowError</strong><p>Stack overflows turned from segfaults into a catchable StackOverflowError — a runaway recursion no longer crashes the whole process.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.3" style="--lang-color: #9558b2">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.3</h2>
+          <span class="release-tag">Multithreading</span>
+          <time>2019-11</time>
+        </header>
+        <p class="summary">A composable multitasking runtime lands, giving Julia&#x27;s parallelism story a fresh start.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Composable Multithreading</strong><p>Threads.@spawn and stackless Tasks let units of concurrency be composed, passed, and awaited like ordinary values; task orchestration no longer depends on callbacks.</p></li>
+          
+          <li><strong>Channels</strong><p>Buffered Channels provide producer-consumer primitives, making data-flow pipelines between tasks idiomatic.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.0" style="--lang-color: #9558b2">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.0</h2>
+          <span class="release-tag">API Freeze</span>
+          <time>2018-08-08</time>
+        </header>
+        <p class="summary">The language and standard library APIs were frozen and Julia entered the 1.x compatibility era; 0.7, a transitional release with deprecation warnings, shipped the same day.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>1.0 Stability</strong><p>The official promise of no breaking changes to the language or Base within 1.x means scientific computing code can be reused long-term — the key threshold for Julia reaching production.</p></li>
+          
+          <li><strong>Pkg3</strong><p>Project.toml&#x2f;Manifest.toml declare environments and exact dependencies; package installation and version management got their first official standard answer.</p></li>
+          
+          <li><strong>Missing Values</strong><p>The three-valued-logic missing replaced the DataFrames-era NA, with a clear division of labor from nothing — statistical missing values formally entered the language.</p></li>
+          
+          <li><strong>NamedTuples</strong><p>The lightweight record structure (a=1, b=2) became a language type, replacing many scenarios where Dicts simulated labeled structures.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v0.6" style="--lang-color: #9558b2">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>0.6</h2>
+          <span class="release-tag">Syntax Settled</span>
+          <time>2017-06</time>
+        </header>
+        <p class="summary">The last &quot;long-lived&quot; release before 1.0: the syntax settled and the package ecosystem stayed on 0.6 for a long time.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>where Syntax</strong><p>Vector{T} where T unified the spelling of type parameters, replacing the old f{T}(x::T) method signature style.</p></li>
+          
+          <li><strong>struct Keywords</strong><p>Type-definition keywords were renamed: immutable became struct and type became mutable struct, making immutability the default mental model.</p></li>
+          
+          <li><strong>Compiler Maturity</strong><p>0.6&#x27;s stability kept a large number of packages on this version; the great migration only completed after 1.0 froze the API.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v0.4" style="--lang-color: #9558b2">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>0.4</h2>
+          <span class="release-tag">Documentation</span>
+          <time>2015-10</time>
+        </header>
+        <p class="summary">A key milestone in the language&#x27;s formative period: the official documentation system and call overloading.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Documentation System</strong><p>Triple-quoted docstrings are built into the language; paired with Documenter.jl for generating doc sites, documentation became a citizen of the language rather than an afterthought.</p></li>
+          
+          <li><strong>Call Overloading</strong><p>Any type can overload the () operator to become a callable object (functor), letting user-defined types be used like functions.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v0.1" style="--lang-color: #9558b2">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>0.1</h2>
+          <span class="release-tag">Multiple Dispatch</span>
+          <time>2012-02</time>
+        </header>
+        <p class="summary">The first version, published alongside the &quot;Why We Created Julia&quot; manifesto, declaring war on the two-language problem.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Multiple Dispatch</strong><p>Method selection is determined jointly by the runtime types of all arguments rather than hanging off a single object&#x27;s class hierarchy — the mechanism at the center of all Julia abstractions.</p></li>
+          
+          <li><strong>LLVM-based JIT</strong><p>The interactive feel of a dynamic language coexists with native machine-code performance; MATLAB&#x2f;Python users finally need not rewrite in another language for speed.</p></li>
+          
+          <li><strong>User Types on Equal Footing</strong><p>No special treatment where &quot;built-in types are faster&quot; — user-defined types run as fast as Int, eliminating second-class citizens at the language level.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+  </section>
+</main>
+
+
+
+  <footer class="footer">
+  <p>Data is hand-curated. Contributions welcome. · <a href="https://pl-tl.com">pl-tl.com</a></p>
+</footer>
+
+  <script src="/js/theme.js" defer></script>
+  
+<script src="/js/topics.js" defer></script>
+<script src="/js/detail.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kotlin 版本发布时间线 · PL-TL</title>
+  <meta name="description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <link rel="canonical" href="https://pl-tl.com/language/kotlin/">
+  
+  <link rel="alternate" hreflang="en" href="https://pl-tl.com/en/language/kotlin/">
+  
+  <link rel="alternate" hreflang="zh-CN" href="https://pl-tl.com/language/kotlin/">
+  
+  <link rel="alternate" hreflang="x-default" href="https://pl-tl.com/language/kotlin/">
+  <meta property="og:site_name" content="PL-TL">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PL-TL · 编程语言时间线">
+  <meta property="og:description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <meta property="og:url" content="https://pl-tl.com/language/kotlin/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+  
+<script>window.PL_LANG = "kotlin"; window.PL_UI = null; window.PL_LOCALE = "zh-CN";
+window.PL_LANG_LIST = [{"id": "c", "name": "C"}, {"id": "objectivec", "name": "Objective-C"}, {"id": "cpp", "name": "C++"}, {"id": "perl", "name": "Perl"}, {"id": "haskell", "name": "Haskell"}, {"id": "python", "name": "Python"}, {"id": "lua", "name": "Lua"}, {"id": "r", "name": "R"}, {"id": "java", "name": "Java"}, {"id": "javascript", "name": "JavaScript"}, {"id": "php", "name": "PHP"}, {"id": "ruby", "name": "Ruby"}, {"id": "csharp", "name": "C#"}, {"id": "scala", "name": "Scala"}, {"id": "clojure", "name": "Clojure"}, {"id": "go", "name": "Go"}, {"id": "rust", "name": "Rust"}, {"id": "dart", "name": "Dart"}, {"id": "elixir", "name": "Elixir"}, {"id": "kotlin", "name": "Kotlin"}, {"id": "julia", "name": "Julia"}, {"id": "typescript", "name": "TypeScript"}, {"id": "swift", "name": "Swift"}, {"id": "zig", "name": "Zig"}];</script>
+<script id="pl-topics-data" type="application/json">null</script>
+<script id="pl-language-data" type="application/json">{"born": 2011.0, "categories": ["静态类型", "编译型", "面向对象"], "color": "#7f52ff", "creator": "JetBrains", "description": "JetBrains 打造的 JVM 静态类型语言，设计目标是与 Java 100% 互操作的同时更简洁、更安全。空安全、协程与跨平台能力是核心卖点；2017 年成为 Android 官方开发语言，2019 年升级为 Android 首选语言，并通过 Kotlin Multiplatform 扩展到 iOS、桌面、Web 与原生平台。", "ext": ["kt", "kts"], "governance": "治理：JetBrains 主导，Kotlin Evolution and Enhancement Process（KEEP）流程管理提案，Google Android 团队深度参与。发布机制：每年两个特性版（语言/编译器路线图公开），1.x 期间向后兼容承诺极强。", "id": "kotlin", "name": "Kotlin", "origins": [{"date": "2010", "text": "JetBrains 立项开发 Kotlin，目标是解决自身产品线对 Java 的长期不满，2011 年 7 月才对外公布。"}], "releases": [{"date": "2016-02-15", "features": [{"description": "与 Java 100% 互操作，可以混用任何既有 Java 库与框架，存量 JVM 项目可以逐文件渐进迁移。", "name": "Java 互操作 (Java Interoperability)"}, {"description": "类型系统区分可空与不可空类型，编译器强制安全访问，NullPointerException 被大面积拦截。", "name": "空安全 (Null Safety)"}, {"description": "一行 data class 自动生成 equals、hashCode、toString 与 copy，值对象样板代码清零。", "name": "数据类 (Data Classes)"}, {"description": "不经继承就能为既有类型添加方法，标准库大量使用，也是构建 DSL 的基础。", "name": "扩展函数 (Extension Functions)"}, {"description": "类型检查后自动完成转换，if (x is String) 之后无需再写强转样板。", "name": "智能转换 (Smart Casts)"}], "summary": "首个稳定版：简洁、安全、与 Java 完全互操作。", "tag": "空安全", "version": "1.0"}, {"date": "2017-03", "features": [{"description": "suspend 函数以库的形式实现轻量级异步，无需回调与线程开销，是 Kotlin 后续结构化并发模型的基石。", "name": "协程 (Coroutines, experimental)"}, {"description": "typealias 为既有类型提供简短别名，复杂的函数类型签名尤其受益。", "name": "类型别名 (Type Aliases)"}, {"description": "::member 可以直接绑定到实例引用，函数式风格代码更加流畅。", "name": "绑定可调用引用 (Bound Callable References)"}], "summary": "协程以实验特性登场，异步编程范式开启。", "tag": "协程", "version": "1.1"}, {"date": "2017-11", "features": [{"description": "同一份公共代码可以编译到 JVM 与 JS 平台，为 Kotlin 跨平台生态（后来扩展到 Native）铺下地基。", "name": "多平台项目 (Multiplatform Projects, experimental)"}, {"description": "kotlin-stdlib 在 JVM 与 JS 之间共享公共 API，公共代码有了统一的依赖入口。", "name": "跨平台标准库 (Shared Standard Library)"}], "summary": "多平台项目首次亮相，一套代码跑 JVM 与 JS。", "tag": "多平台", "version": "1.2"}, {"date": "2018-10", "features": [{"description": "语言特性与 kotlinx.coroutines 1.0 正式发布，结构化并发（协程作用域与取消传播）成为 Kotlin 并发的组织原则。", "name": "协程转正 (Stable Coroutines)"}, {"description": "无装箱开销的包装类型，类型安全的 ID、度量单位等建模不再付出运行时代价。", "name": "内联类 (Inline Classes, experimental)"}, {"description": "为编译器提供额外的类型检查承诺，如 requireNotNull 之后的智能转换。", "name": "契约 (Contracts, experimental)"}], "summary": "协程转正，结构化并发模型确立。", "tag": "结构化并发", "version": "1.3"}, {"date": "2020-08", "features": [{"description": "Kotlin 自己的单抽象方法接口也可以用 lambda 传参，Java 库风格 API 在 Kotlin 中同样顺手。", "name": "Kotlin 接口的 SAM 转换 (SAM Conversion for Kotlin Interfaces)"}, {"description": "库作者可以强制公开 API 显式声明类型与可见性，规范库的公共接口设计。", "name": "显式 API 模式 (Explicit API Mode)"}, {"description": "调用处可以自由混用位置参数与命名参数，灵活性向动态语言看齐。", "name": "混合命名与位置参数 (Mixing Named and Positional Arguments)"}], "summary": "SAM 转换与显式 API 模式，语言体验持续打磨。", "tag": "SAM 转换", "version": "1.4"}, {"date": "2021-05", "features": [{"description": "密封层级可以跨越类与接口组合表达，受限继承的建模自由度大增。", "name": "密封接口 (Sealed Interfaces)"}, {"description": "Kotlin data class 与 Java record 可以互相实现与调用，跨语言边界上的值语义保持一致。", "name": "JVM Records 互操作 (JVM Records Interop)"}, {"description": "UInt、ULong 等无符号类型与运算正式可用，内联类机制的首个大规模落地。", "name": "无符号整型转正 (Stable Unsigned Integers)"}], "summary": "拥抱 JVM 新特性：密封接口与 records 互操作。", "tag": "密封接口", "version": "1.5"}, {"date": "2021-11", "features": [{"description": "对枚举、密封与布尔 when 语句的漏分支开始给出警告，并在 1.7 升级为错误，语句与表达式的语义走向统一。", "name": "详尽 when 检查 (Exhaustive when Checks)"}, {"description": "全新的声明式内存管理解除 Native 平台的并发访问限制，是多平台走向生产可用的关键一步。", "name": "新内存管理器预览 (New Kotlin/Native Memory Manager, experimental)"}, {"description": "JetBrains 公布彻底重写编译器前端的计划，下一代编译器开始进入社区视野。", "name": "K2 编译器计划 (K2 Compiler Announced)"}], "summary": "K2 编译器计划公布，详尽 when 检查启动。", "tag": "K2 计划", "version": "1.6"}, {"date": "2022-06", "features": [{"description": "泛型构建器（如 buildList）中的类型推导大幅改善，类型安全 DSL 的编写体验显著提升。", "name": "稳定的构建器推断 (Stable Builder Inference)"}, {"description": "T \u0026 Any 在泛型场景下显式声明非空，与 Java API 互操作时类型更精确。", "name": "绝对非空类型 (Definitely Non-Nullable Types)"}, {"description": "Kotlin/Native 默认启用全新内存管理器，对象图共享的旧限制成为历史。", "name": "新内存管理器成为默认 (New Memory Manager by Default)"}], "summary": "构建器推断转正，全新 Native 内存管理器成为默认。", "tag": "内存管理器", "version": "1.7"}, {"date": "2023-01", "features": [{"description": "重写的新编译器前端在 JVM 目标进入 Beta 阶段，全新的架构为更快的编译与更好的诊断铺路。", "name": "K2 编译器 Beta (K2 Compiler in Beta)"}, {"description": "标准库获得一系列运行时优化，常用集合与字符串操作更快。", "name": "标准库性能改进 (Improved kotlin-stdlib Performance)"}], "summary": "新编译器 K2 在 JVM 目标上进入 Beta。", "tag": "K2 Beta", "version": "1.8"}, {"date": "2023-07", "features": [{"description": "object 声明也获得数据语义的 toString，密封层级的错误信息与打印调试更友好。", "name": "data object 转正 (Stable Data Objects)"}, {"description": "替代 values() 的高性能、可重用枚举遍历方式转正。", "name": "枚举 entries 属性 (Enum entries)"}, {"description": "新编译器覆盖 JVM、JS 与 Native 全部目标，正式切换进入倒计时。", "name": "K2 全平台 Beta (K2 Beta for All Platforms)"}], "summary": "K2 Beta 覆盖全部平台，为 2.0 铺路。", "tag": "K2 全平台", "version": "1.9"}, {"date": "2024-05", "features": [{"description": "全新编译器前端正式成为默认：智能转换更激进、错误信息更清晰、编译速度显著提升，语言语义保持不变。", "name": "K2 编译器转正 (Stable K2 Compiler)"}, {"description": "局部变量、捕获变量等更多场景可以自动完成类型转换，K2 前端带来的直接红利。", "name": "更智能的智能转换 (Improved Smart Casts)"}, {"description": "when 分支支持 if 守卫，复杂条件不必再塞进主题匹配表达式里。", "name": "when 守卫条件 (Guard Conditions, experimental)"}], "summary": "K2 编译器时代正式开启。", "tag": "K2 编译器", "version": "2.0"}, {"date": "2024-11", "features": [{"description": "when 分支的 if 守卫正式可用，匹配与条件判定彻底解耦。", "name": "守卫条件转正 (Stable Guard Conditions)"}, {"description": "$$ 前缀让美元符号与 JSON 等文本模板不再需要转义，插值语法更自然。", "name": "多美元字符串插值 (Multi-Dollar String Interpolation, experimental)"}], "summary": "when 守卫条件转正，多美元字符串插值预览。", "tag": "守卫条件", "version": "2.1"}, {"date": "2025-06", "features": [{"description": "作为上下文接收者（context receivers）的演进方案，隐式上下文依赖有了更清晰、更可控的传递形态。", "name": "上下文参数 (Context Parameters, experimental)"}, {"description": "$$ 字符串插值结束实验阶段正式可用。", "name": "多美元插值转正 (Stable Multi-Dollar Interpolation)"}], "summary": "上下文参数实验性登场，隐式依赖传递翻新。", "tag": "上下文参数", "version": "2.2"}, {"date": "2026-12-02", "features": [{"description": "WebAssembly 目标转正：二进制更小、跨目标语义一致，生产可用。", "name": "Kotlin/Wasm 稳定 (Stable Wasm)"}, {"description": "不再强制 companion object 样板：静态成员与伴生扩展写法大幅简化（实验）。", "name": "Companion 块与扩展 (Companion Blocks \u0026 Extensions)"}, {"description": "多属性 value class 实验落地，对接 JVM Valhalla。", "name": "完整值类 (Full Value Classes)"}], "summary": "Kotlin/Wasm 稳定、companion 块实验、完整值类。", "tag": "Wasm 稳定", "version": "2.5"}], "website": "https://kotlinlang.org"}</script>
+
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/" aria-label="总览">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="var(--accent)"/>
+        <line x1="8" y1="10" x2="24" y2="10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="8" y1="16" x2="24" y2="16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+        <line x1="8" y1="22" x2="24" y2="22" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+        <circle cx="20" cy="10" r="3.2" fill="#ffd43b" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="12" cy="16" r="3.2" fill="#fff" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="22" cy="22" r="3.2" fill="#7ee0a2" stroke="var(--accent)" stroke-width="1.4"/>
+      </svg>
+      <span class="logo-text">
+        <abbr title="Programming Language Timeline">PL·TL</abbr>
+        <em>编程语言时间线</em>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <select id="locale-switcher" class="select" aria-label="界面语言">
+        
+        <option value="">English</option>
+        
+        <option value="" selected>中文</option>
+        
+      </select>
+      
+<div class="topbar-actions">
+  <select id="lang-switcher" class="select" aria-label="切换编程语言"></select>
+  <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换深色模式">🌙</button>
+</div>
+
+    </div>
+  </header>
+
+  
+<main class="page">
+  <a class="back" href="/">← 返回总览</a>
+
+  <div class="lang-header" style="--lang-color: #7f52ff">
+    <h1 class="name"><span class="lang-dot"></span>Kotlin</h1>
+    <div class="lang-meta">
+      <span>创造者：JetBrains</span>
+      <span>诞生：2011.0</span>
+      <span>扩展名：.kt .kts </span>
+      <a href="https:&#x2f;&#x2f;kotlinlang.org" target="_blank" rel="noopener">官网 ↗</a>
+    </div>
+    <p class="lang-desc">JetBrains 打造的 JVM 静态类型语言，设计目标是与 Java 100% 互操作的同时更简洁、更安全。空安全、协程与跨平台能力是核心卖点；2017 年成为 Android 官方开发语言，2019 年升级为 Android 首选语言，并通过 Kotlin Multiplatform 扩展到 iOS、桌面、Web 与原生平台。</p>
+    <p class="lang-governance">治理：JetBrains 主导，Kotlin Evolution and Enhancement Process（KEEP）流程管理提案，Google Android 团队深度参与。发布机制：每年两个特性版（语言&#x2f;编译器路线图公开），1.x 期间向后兼容承诺极强。</p>
+  </div>
+
+  
+  <div class="origin-card" style="--lang-color: #7f52ff">
+    <h2 class="topic-nav-title">起源 ✦</h2>
+    
+    <p class="origin-item"><span class="origin-date">2010</span>JetBrains 立项开发 Kotlin，目标是解决自身产品线对 Java 的长期不满，2011 年 7 月才对外公布。</p>
+    
+  </div>
+  
+
+  <div class="topic-nav" id="topic-nav"></div>
+
+  <section class="releases">
+    
+    <article class="release" id="v2.5" style="--lang-color: #7f52ff">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>2.5</h2>
+          <span class="release-tag">Wasm 稳定</span>
+          <time>2026-12-02</time>
+        </header>
+        <p class="summary">Kotlin&#x2f;Wasm 稳定、companion 块实验、完整值类。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Kotlin&#x2f;Wasm 稳定 (Stable Wasm)</strong><p>WebAssembly 目标转正：二进制更小、跨目标语义一致，生产可用。</p></li>
+          
+          <li><strong>Companion 块与扩展 (Companion Blocks &amp; Extensions)</strong><p>不再强制 companion object 样板：静态成员与伴生扩展写法大幅简化（实验）。</p></li>
+          
+          <li><strong>完整值类 (Full Value Classes)</strong><p>多属性 value class 实验落地，对接 JVM Valhalla。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v2.2" style="--lang-color: #7f52ff">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>2.2</h2>
+          <span class="release-tag">上下文参数</span>
+          <time>2025-06</time>
+        </header>
+        <p class="summary">上下文参数实验性登场，隐式依赖传递翻新。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>上下文参数 (Context Parameters, experimental)</strong><p>作为上下文接收者（context receivers）的演进方案，隐式上下文依赖有了更清晰、更可控的传递形态。</p></li>
+          
+          <li><strong>多美元插值转正 (Stable Multi-Dollar Interpolation)</strong><p>$$ 字符串插值结束实验阶段正式可用。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v2.1" style="--lang-color: #7f52ff">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>2.1</h2>
+          <span class="release-tag">守卫条件</span>
+          <time>2024-11</time>
+        </header>
+        <p class="summary">when 守卫条件转正，多美元字符串插值预览。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>守卫条件转正 (Stable Guard Conditions)</strong><p>when 分支的 if 守卫正式可用，匹配与条件判定彻底解耦。</p></li>
+          
+          <li><strong>多美元字符串插值 (Multi-Dollar String Interpolation, experimental)</strong><p>$$ 前缀让美元符号与 JSON 等文本模板不再需要转义，插值语法更自然。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v2.0" style="--lang-color: #7f52ff">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>2.0</h2>
+          <span class="release-tag">K2 编译器</span>
+          <time>2024-05</time>
+        </header>
+        <p class="summary">K2 编译器时代正式开启。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>K2 编译器转正 (Stable K2 Compiler)</strong><p>全新编译器前端正式成为默认：智能转换更激进、错误信息更清晰、编译速度显著提升，语言语义保持不变。</p></li>
+          
+          <li><strong>更智能的智能转换 (Improved Smart Casts)</strong><p>局部变量、捕获变量等更多场景可以自动完成类型转换，K2 前端带来的直接红利。</p></li>
+          
+          <li><strong>when 守卫条件 (Guard Conditions, experimental)</strong><p>when 分支支持 if 守卫，复杂条件不必再塞进主题匹配表达式里。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.9" style="--lang-color: #7f52ff">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.9</h2>
+          <span class="release-tag">K2 全平台</span>
+          <time>2023-07</time>
+        </header>
+        <p class="summary">K2 Beta 覆盖全部平台，为 2.0 铺路。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>data object 转正 (Stable Data Objects)</strong><p>object 声明也获得数据语义的 toString，密封层级的错误信息与打印调试更友好。</p></li>
+          
+          <li><strong>枚举 entries 属性 (Enum entries)</strong><p>替代 values() 的高性能、可重用枚举遍历方式转正。</p></li>
+          
+          <li><strong>K2 全平台 Beta (K2 Beta for All Platforms)</strong><p>新编译器覆盖 JVM、JS 与 Native 全部目标，正式切换进入倒计时。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.8" style="--lang-color: #7f52ff">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.8</h2>
+          <span class="release-tag">K2 Beta</span>
+          <time>2023-01</time>
+        </header>
+        <p class="summary">新编译器 K2 在 JVM 目标上进入 Beta。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>K2 编译器 Beta (K2 Compiler in Beta)</strong><p>重写的新编译器前端在 JVM 目标进入 Beta 阶段，全新的架构为更快的编译与更好的诊断铺路。</p></li>
+          
+          <li><strong>标准库性能改进 (Improved kotlin-stdlib Performance)</strong><p>标准库获得一系列运行时优化，常用集合与字符串操作更快。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.7" style="--lang-color: #7f52ff">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.7</h2>
+          <span class="release-tag">内存管理器</span>
+          <time>2022-06</time>
+        </header>
+        <p class="summary">构建器推断转正，全新 Native 内存管理器成为默认。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>稳定的构建器推断 (Stable Builder Inference)</strong><p>泛型构建器（如 buildList）中的类型推导大幅改善，类型安全 DSL 的编写体验显著提升。</p></li>
+          
+          <li><strong>绝对非空类型 (Definitely Non-Nullable Types)</strong><p>T &amp; Any 在泛型场景下显式声明非空，与 Java API 互操作时类型更精确。</p></li>
+          
+          <li><strong>新内存管理器成为默认 (New Memory Manager by Default)</strong><p>Kotlin&#x2f;Native 默认启用全新内存管理器，对象图共享的旧限制成为历史。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.6" style="--lang-color: #7f52ff">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.6</h2>
+          <span class="release-tag">K2 计划</span>
+          <time>2021-11</time>
+        </header>
+        <p class="summary">K2 编译器计划公布，详尽 when 检查启动。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>详尽 when 检查 (Exhaustive when Checks)</strong><p>对枚举、密封与布尔 when 语句的漏分支开始给出警告，并在 1.7 升级为错误，语句与表达式的语义走向统一。</p></li>
+          
+          <li><strong>新内存管理器预览 (New Kotlin&#x2f;Native Memory Manager, experimental)</strong><p>全新的声明式内存管理解除 Native 平台的并发访问限制，是多平台走向生产可用的关键一步。</p></li>
+          
+          <li><strong>K2 编译器计划 (K2 Compiler Announced)</strong><p>JetBrains 公布彻底重写编译器前端的计划，下一代编译器开始进入社区视野。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.5" style="--lang-color: #7f52ff">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.5</h2>
+          <span class="release-tag">密封接口</span>
+          <time>2021-05</time>
+        </header>
+        <p class="summary">拥抱 JVM 新特性：密封接口与 records 互操作。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>密封接口 (Sealed Interfaces)</strong><p>密封层级可以跨越类与接口组合表达，受限继承的建模自由度大增。</p></li>
+          
+          <li><strong>JVM Records 互操作 (JVM Records Interop)</strong><p>Kotlin data class 与 Java record 可以互相实现与调用，跨语言边界上的值语义保持一致。</p></li>
+          
+          <li><strong>无符号整型转正 (Stable Unsigned Integers)</strong><p>UInt、ULong 等无符号类型与运算正式可用，内联类机制的首个大规模落地。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.4" style="--lang-color: #7f52ff">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.4</h2>
+          <span class="release-tag">SAM 转换</span>
+          <time>2020-08</time>
+        </header>
+        <p class="summary">SAM 转换与显式 API 模式，语言体验持续打磨。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Kotlin 接口的 SAM 转换 (SAM Conversion for Kotlin Interfaces)</strong><p>Kotlin 自己的单抽象方法接口也可以用 lambda 传参，Java 库风格 API 在 Kotlin 中同样顺手。</p></li>
+          
+          <li><strong>显式 API 模式 (Explicit API Mode)</strong><p>库作者可以强制公开 API 显式声明类型与可见性，规范库的公共接口设计。</p></li>
+          
+          <li><strong>混合命名与位置参数 (Mixing Named and Positional Arguments)</strong><p>调用处可以自由混用位置参数与命名参数，灵活性向动态语言看齐。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.3" style="--lang-color: #7f52ff">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.3</h2>
+          <span class="release-tag">结构化并发</span>
+          <time>2018-10</time>
+        </header>
+        <p class="summary">协程转正，结构化并发模型确立。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>协程转正 (Stable Coroutines)</strong><p>语言特性与 kotlinx.coroutines 1.0 正式发布，结构化并发（协程作用域与取消传播）成为 Kotlin 并发的组织原则。</p></li>
+          
+          <li><strong>内联类 (Inline Classes, experimental)</strong><p>无装箱开销的包装类型，类型安全的 ID、度量单位等建模不再付出运行时代价。</p></li>
+          
+          <li><strong>契约 (Contracts, experimental)</strong><p>为编译器提供额外的类型检查承诺，如 requireNotNull 之后的智能转换。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.2" style="--lang-color: #7f52ff">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.2</h2>
+          <span class="release-tag">多平台</span>
+          <time>2017-11</time>
+        </header>
+        <p class="summary">多平台项目首次亮相，一套代码跑 JVM 与 JS。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>多平台项目 (Multiplatform Projects, experimental)</strong><p>同一份公共代码可以编译到 JVM 与 JS 平台，为 Kotlin 跨平台生态（后来扩展到 Native）铺下地基。</p></li>
+          
+          <li><strong>跨平台标准库 (Shared Standard Library)</strong><p>kotlin-stdlib 在 JVM 与 JS 之间共享公共 API，公共代码有了统一的依赖入口。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.1" style="--lang-color: #7f52ff">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.1</h2>
+          <span class="release-tag">协程</span>
+          <time>2017-03</time>
+        </header>
+        <p class="summary">协程以实验特性登场，异步编程范式开启。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>协程 (Coroutines, experimental)</strong><p>suspend 函数以库的形式实现轻量级异步，无需回调与线程开销，是 Kotlin 后续结构化并发模型的基石。</p></li>
+          
+          <li><strong>类型别名 (Type Aliases)</strong><p>typealias 为既有类型提供简短别名，复杂的函数类型签名尤其受益。</p></li>
+          
+          <li><strong>绑定可调用引用 (Bound Callable References)</strong><p>::member 可以直接绑定到实例引用，函数式风格代码更加流畅。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.0" style="--lang-color: #7f52ff">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.0</h2>
+          <span class="release-tag">空安全</span>
+          <time>2016-02-15</time>
+        </header>
+        <p class="summary">首个稳定版：简洁、安全、与 Java 完全互操作。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Java 互操作 (Java Interoperability)</strong><p>与 Java 100% 互操作，可以混用任何既有 Java 库与框架，存量 JVM 项目可以逐文件渐进迁移。</p></li>
+          
+          <li><strong>空安全 (Null Safety)</strong><p>类型系统区分可空与不可空类型，编译器强制安全访问，NullPointerException 被大面积拦截。</p></li>
+          
+          <li><strong>数据类 (Data Classes)</strong><p>一行 data class 自动生成 equals、hashCode、toString 与 copy，值对象样板代码清零。</p></li>
+          
+          <li><strong>扩展函数 (Extension Functions)</strong><p>不经继承就能为既有类型添加方法，标准库大量使用，也是构建 DSL 的基础。</p></li>
+          
+          <li><strong>智能转换 (Smart Casts)</strong><p>类型检查后自动完成转换，if (x is String) 之后无需再写强转样板。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+  </section>
+</main>
+
+
+
+  <footer class="footer">
+  <p>数据手工整理，如需纠错或补充语言欢迎修改数据文件。 · <a href="https://pl-tl.com">pl-tl.com</a></p>
+</footer>
+
+  <script src="/js/theme.js" defer></script>
+  
+<script src="/js/topics.js" defer></script>
+<script src="/js/detail.js" defer></script>
+
+</body>
+</html>

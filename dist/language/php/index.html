@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PHP 版本发布时间线 · PL-TL</title>
+  <meta name="description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <link rel="canonical" href="https://pl-tl.com/language/php/">
+  
+  <link rel="alternate" hreflang="en" href="https://pl-tl.com/en/language/php/">
+  
+  <link rel="alternate" hreflang="zh-CN" href="https://pl-tl.com/language/php/">
+  
+  <link rel="alternate" hreflang="x-default" href="https://pl-tl.com/language/php/">
+  <meta property="og:site_name" content="PL-TL">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PL-TL · 编程语言时间线">
+  <meta property="og:description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <meta property="og:url" content="https://pl-tl.com/language/php/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+  
+<script>window.PL_LANG = "php"; window.PL_UI = null; window.PL_LOCALE = "zh-CN";
+window.PL_LANG_LIST = [{"id": "c", "name": "C"}, {"id": "objectivec", "name": "Objective-C"}, {"id": "cpp", "name": "C++"}, {"id": "perl", "name": "Perl"}, {"id": "haskell", "name": "Haskell"}, {"id": "python", "name": "Python"}, {"id": "lua", "name": "Lua"}, {"id": "r", "name": "R"}, {"id": "java", "name": "Java"}, {"id": "javascript", "name": "JavaScript"}, {"id": "php", "name": "PHP"}, {"id": "ruby", "name": "Ruby"}, {"id": "csharp", "name": "C#"}, {"id": "scala", "name": "Scala"}, {"id": "clojure", "name": "Clojure"}, {"id": "go", "name": "Go"}, {"id": "rust", "name": "Rust"}, {"id": "dart", "name": "Dart"}, {"id": "elixir", "name": "Elixir"}, {"id": "kotlin", "name": "Kotlin"}, {"id": "julia", "name": "Julia"}, {"id": "typescript", "name": "TypeScript"}, {"id": "swift", "name": "Swift"}, {"id": "zig", "name": "Zig"}];</script>
+<script id="pl-topics-data" type="application/json">null</script>
+<script id="pl-language-data" type="application/json">{"born": 1995.0, "categories": ["动态类型", "解释型", "脚本语言"], "color": "#777bb4", "creator": "Rasmus Lerdorf", "description": "为 Web 而生的服务器端脚本语言，可以嵌入 HTML，部署简单、上手极快。从个人主页工具进化为拥有 JIT 与现代类型系统的语言，WordPress 等应用让它长期支撑着互联网上大多数网站。", "ext": ["php"], "governance": "治理：RFC 流程——internals 邮件列表讨论、RFC 投票（多数 2/3 通过），PHP Group 与基金会协作。发布机制：每年一个特性版（11 月/12 月），偶数月发布维护版。", "id": "php", "name": "PHP", "origins": [{"date": "1994", "text": "Rasmus Lerdorf 为自己的个人主页写了一套 CGI 工具集，即 PHP 的前身（Personal Home Page Tools）。"}], "people": [{"born": "1968-11-22", "name": "Rasmus Lerdorf"}], "releases": [{"date": "1998-06", "features": [{"description": "Andi Gutmans 与 Zeev Suraski 重写解释器，修正 PHP/FI 2.0 的大量底层缺陷，语言核心首次达到工程化水准。", "name": "全面重写 (Complete Rewrite)"}, {"description": "递归缩写 PHP 取代 Personal Home Page Tools 的旧称，标志着从个人工具到正式语言的转身。", "name": "正式定名 (PHP: Hypertext Preprocessor)"}, {"description": "扩展以模块形式接入核心的架构成型，此后数据库、协议等能力疆域几乎全靠扩展拓展。", "name": "可扩展架构 (Extensible Architecture)"}, {"description": "类与继承语法首次出现，为 5.0 时代的完整对象模型埋下伏笔。", "name": "初步面向对象 (Basic OOP)"}], "summary": "新核心团队重写引擎并正式定名 PHP。", "tag": "全面重写", "version": "3.0"}, {"date": "2000-05", "features": [{"description": "新一代执行引擎成为 PHP 核心，两位作者创立 Zend 公司，性能与稳定性大增，PHP 进入商业化 Web 时代。", "name": "Zend 引擎 (Zend Engine)"}, {"description": "session 系列函数进入核心，有状态 Web 应用开发从此标准化。", "name": "会话支持 (Sessions)"}, {"description": "ob_* 系列函数允许先渲染后发送响应头，模板与缓存场景有了正规解法。", "name": "输出缓冲 (Output Buffering)"}], "summary": "Zend 引擎成为核心，PHP 走向规模化。", "tag": "Zend 引擎", "version": "4.0"}, {"date": "2004-07-13", "features": [{"description": "全新引擎带来真正的对象句柄语义——对象默认按引用传递，赋值不再隐式拷贝。", "name": "Zend Engine 2 (Zend Engine 2)"}, {"description": "private/protected/public、static、abstract、final、接口、类常量与 __construct/__destruct 魔术方法一应俱全。", "name": "完整面向对象模型 (Full OOP Model)"}, {"description": "try/catch/throw 与 SPL 异常体系进入语言核心。", "name": "异常处理 (Exceptions)"}, {"description": "运行时内省类与对象，为下一代的框架与依赖注入生态铺路。", "name": "反射 API (Reflection)"}], "summary": "Zend Engine 2 带来完整对象模型。", "tag": "面向对象", "version": "5.0"}, {"date": "2009-06-30", "features": [{"description": "日益庞大的代码库终于有了防冲突的隔离机制，是 Composer 生态与 PSR 标准的先决条件。", "name": "命名空间 (Namespaces)"}, {"description": "匿名函数成为一等公民，use 子句按需捕获外层变量，回调式 API 写法大幅简化。", "name": "闭包 (Closures)"}, {"description": "static:: 让继承体系中的静态调用可以被覆写，框架的模板方法套路大幅简化。", "name": "后期静态绑定 (Late Static Binding)"}], "summary": "命名空间与闭包，现代化的转折点。", "tag": "命名空间", "version": "5.3"}, {"date": "2012-03-01", "features": [{"description": "单继承语言中横向复用实现的标准答案，框架中大量混入能力由此实现。", "name": "Traits (Traits)"}, {"description": "[1, 2, 3] 替代 array(1, 2, 3)，书写负担减半。", "name": "短数组语法 (Short Array Syntax)"}, {"description": "php -S 一行命令启动开发服务器，本地调试不再依赖 Apache/Nginx。", "name": "内置 Web 服务器 (Built-in Web Server)"}], "summary": "Traits 与短数组语法。", "tag": "Traits", "version": "5.4"}, {"date": "2013-06-20", "features": [{"description": "yield 让函数可以逐步产出值，遍历大数据流不必一次性载入内存。", "name": "生成器 (Generators)"}, {"description": "资源清理终于有了兜底语法。", "name": "try/finally (finally)"}, {"description": "password_hash 与 password_verify 内置最佳实践，开发者不再自己拼加盐哈希。", "name": "密码哈希 API (Password Hashing API)"}, {"description": "字节码缓存进入官方发行版，生产环境默认即享编译结果复用。", "name": "OPcache (Zend OPcache)"}], "summary": "生成器与 OPcache。", "tag": "生成器", "version": "5.5"}, {"date": "2014-08", "features": [{"description": "function f(...$args) 定义可变参数，f(...$arr) 把数组展开为实参，函数签名表达力补齐。", "name": "变长参数与参数解包 (Variadic Functions and Argument Unpacking)"}, {"description": "2 ** 10 成为语言级运算符。", "name": "指数运算符 (**)"}, {"description": "const 与默认值支持表达式运算，声明处可以写算式。", "name": "常量标量表达式 (Constant Scalar Expressions)"}], "summary": "变长参数与运算符增强，5.x 收官在望。", "tag": "变长参数", "version": "5.6"}, {"date": "2015-12-03", "features": [{"description": "核心数据结构（哈希表等）全面重写，实际应用普遍提速一倍，「PHP 7 快 2 倍」成为标志性口号。", "name": "Zend Engine 3 (Zend Engine 3)"}, {"description": "参数可以声明 int、string、bool 等标量类型，配合 declare(strict_types=1) 启用严格校验。", "name": "标量类型声明 (Scalar Type Declarations)"}, {"description": "函数签名补齐另一半类型信息，类型体系自此完整起步。", "name": "返回类型声明 (Return Type Declarations)"}, {"description": "即席定义一次性类；?? 空合并与 \u003c=\u003e 组合比较运算符落地。", "name": "匿名类与新运算符 (Anonymous Classes, ?? and \u003c=\u003e)"}], "summary": "Zend Engine 3 性能翻倍，重获社区信心。", "tag": "性能翻倍", "version": "7.0"}, {"date": "2019-11-28", "features": [{"description": "类属性可以声明类型，类型信息终于覆盖到对象状态本身。", "name": "类型化属性 (Typed Properties)"}, {"description": "fn($x) =\u003e $x * 2 的单行闭包，自动按值捕获外层变量。", "name": "箭头函数 (Arrow Functions)"}, {"description": "启动时把常用类编译并缓存进内存，框架冷启动成本显著降低。", "name": "预加载 (Preloading)"}, {"description": "null 时才赋值的便捷写法，默认值初始化样板清零。", "name": "空合并赋值 (??=)"}], "summary": "类型化属性与箭头函数，为 8.0 蓄力。", "tag": "类型化属性", "version": "7.4"}, {"date": "2020-11-26", "features": [{"description": "Zend 引擎加入 tracing JIT，CPU 密集场景收益明显；Web 常规场景仍以 OPcache 缓存为主。", "name": "JIT 编译器 (JIT Compilation)"}, {"description": "f(name: ...) 按名传参，跳过成串默认参数的同时调用即文档。", "name": "命名参数 (Named Arguments)"}, {"description": "构造参数自动成为同名属性，控制器/DTO 类的样板代码减半。", "name": "构造器提升 (Constructor Promotion)"}, {"description": "严格比较、可作表达式、无穿透的 switch 替代品。", "name": "match 表达式 (match Expression)"}, {"description": "#[Attr] 原生元数据取代文档注释解析，框架注解机制走向正统。", "name": "注解 (Attributes)"}], "summary": "JIT、注解与 match，现代语法大爆炸。", "tag": "JIT", "version": "8.0"}, {"date": "2021-11-25", "features": [{"description": "完整的枚举支持纯枚举与回退枚举、可实现接口，建模封闭集合的现代答案。", "name": "枚举 (Enums)"}, {"description": "初始化一次后不可修改，不可变值对象有了语言级支撑。", "name": "只读属性 (readonly Properties)"}, {"description": "用户态协程原语，非对称协程控制流切换，Revolt 与异步生态的新地基。", "name": "Fiber (Fibers)"}, {"description": "A \u0026 B 要求同时满足多个约束，依赖注入场景的表达更精确。", "name": "交叉类型 (Intersection Types)"}], "summary": "枚举与 Fiber，类型系统持续完善。", "tag": "枚举", "version": "8.1"}, {"date": "2022-12-08", "features": [{"description": "一行 readonly class 把整个类的属性变成不可变值对象。", "name": "只读类 (readonly Classes)"}, {"description": "未声明的属性不再被静默创建，历史陋习进入正式淘汰流程。", "name": "动态属性弃用 (Deprecation of Dynamic Properties)"}, {"description": "(A \u0026 B) | C 任意组合的类型约束，类型表达力补齐最后一块拼图。", "name": "DNF 类型 (Disjunctive Normal Form Types)"}], "summary": "只读类与动态属性弃用。", "tag": "只读类", "version": "8.2"}, {"date": "2023-11-23", "features": [{"description": "常量获得类型标注，继承时校验兼容性，泛型化类常量提前受益。", "name": "类型化类常量 (Typed Class Constants)"}, {"description": "显式声明覆写父类方法，父类改名时由编译器兜底报错。", "name": "#[\\Override] 注解 (#[\\Override] Attribute)"}, {"description": "轻量校验 JSON 合法性，无需反序列化整个字符串。", "name": "json_validate (json_validate)"}, {"description": "可注入种子、可复现的面向对象随机数 API，测试与安全场景双双受益。", "name": "Random 扩展 (Random\\Randomizer)"}], "summary": "类型化类常量与 #[\\Override]。", "tag": "类型化常量", "version": "8.3"}, {"date": "2024-11-21", "features": [{"description": "属性的 get/set 可以直接挂载行为，getter/setter 样板代码宣告终结。", "name": "属性钩子 (Property Hooks)"}, {"description": "public private(set) 一行声明写入私有、读取公开的不对称约束。", "name": "非对称可见性 (Asymmetric Visibility)"}, {"description": "new Foo-\u003ebar() 链式调用不再需要多余括号。", "name": "无括号 new (new Without Parentheses)"}, {"description": "反射 API 创建按需初始化的代理对象，依赖注入容器初始化重对象的利器。", "name": "惰性对象 (Lazy Objects)"}], "summary": "属性钩子与非对称可见性。", "tag": "属性钩子", "version": "8.4"}, {"date": "2025-11", "features": [{"description": "$value |\u003e trim |\u003e htmlspecialchars 把左侧求值结果作为单个实参传给右侧，函数式数据流水线成为一等语法。", "name": "管道运算符 (Pipe Operator |\u003e)"}, {"description": "clone $obj with {...} 在克隆时覆写指定属性，不可变对象的「更新」有了标准写法。", "name": "clone with (clone with)"}, {"description": "安全获取数组首尾元素的内置函数，替代 empty 检查加下标访问的样板组合。", "name": "array_first 与 array_last (array_first and array_last)"}], "summary": "管道运算符登台。", "tag": "管道运算符", "version": "8.5"}, {"date": "2026-11-19", "features": [{"description": "version_compare(?, \u00278.6\u0027, \u0027\u003e=\u0027) 以 ? 与 ... 占位生成闭包，函数式管道的关键拼图。", "name": "偏函数应用 (Partial Function Application)"}, {"description": "与时区无关的时长类型：纳秒精度、可比较可运算，超时与基准场景的原生表达。", "name": "Time\\Duration"}, {"description": "基于 epoll/kqueue 的可扩展 I/O 多路复用，突破 stream_select 的 1024 限制，事件循环库的新地基。", "name": "Io\\Poll 轮询 API"}], "summary": "偏函数应用、Duration 类型、Io\\Poll 轮询 API。", "tag": "偏函数应用", "version": "8.6"}], "website": "https://www.php.net"}</script>
+
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/" aria-label="总览">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="var(--accent)"/>
+        <line x1="8" y1="10" x2="24" y2="10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="8" y1="16" x2="24" y2="16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+        <line x1="8" y1="22" x2="24" y2="22" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+        <circle cx="20" cy="10" r="3.2" fill="#ffd43b" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="12" cy="16" r="3.2" fill="#fff" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="22" cy="22" r="3.2" fill="#7ee0a2" stroke="var(--accent)" stroke-width="1.4"/>
+      </svg>
+      <span class="logo-text">
+        <abbr title="Programming Language Timeline">PL·TL</abbr>
+        <em>编程语言时间线</em>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <select id="locale-switcher" class="select" aria-label="界面语言">
+        
+        <option value="">English</option>
+        
+        <option value="" selected>中文</option>
+        
+      </select>
+      
+<div class="topbar-actions">
+  <select id="lang-switcher" class="select" aria-label="切换编程语言"></select>
+  <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换深色模式">🌙</button>
+</div>
+
+    </div>
+  </header>
+
+  
+<main class="page">
+  <a class="back" href="/">← 返回总览</a>
+
+  <div class="lang-header" style="--lang-color: #777bb4">
+    <h1 class="name"><span class="lang-dot"></span>PHP</h1>
+    <div class="lang-meta">
+      <span>创造者：Rasmus Lerdorf（1968-11-22–）</span>
+      <span>诞生：1995.0</span>
+      <span>扩展名：.php </span>
+      <a href="https:&#x2f;&#x2f;www.php.net" target="_blank" rel="noopener">官网 ↗</a>
+    </div>
+    <p class="lang-desc">为 Web 而生的服务器端脚本语言，可以嵌入 HTML，部署简单、上手极快。从个人主页工具进化为拥有 JIT 与现代类型系统的语言，WordPress 等应用让它长期支撑着互联网上大多数网站。</p>
+    <p class="lang-governance">治理：RFC 流程——internals 邮件列表讨论、RFC 投票（多数 2&#x2f;3 通过），PHP Group 与基金会协作。发布机制：每年一个特性版（11 月&#x2f;12 月），偶数月发布维护版。</p>
+  </div>
+
+  
+  <div class="origin-card" style="--lang-color: #777bb4">
+    <h2 class="topic-nav-title">起源 ✦</h2>
+    
+    <p class="origin-item"><span class="origin-date">1994</span>Rasmus Lerdorf 为自己的个人主页写了一套 CGI 工具集，即 PHP 的前身（Personal Home Page Tools）。</p>
+    
+  </div>
+  
+
+  <div class="topic-nav" id="topic-nav"></div>
+
+  <section class="releases">
+    
+    <article class="release" id="v8.6" style="--lang-color: #777bb4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>8.6</h2>
+          <span class="release-tag">偏函数应用</span>
+          <time>2026-11-19</time>
+        </header>
+        <p class="summary">偏函数应用、Duration 类型、Io\Poll 轮询 API。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>偏函数应用 (Partial Function Application)</strong><p>version_compare(?, &#x27;8.6&#x27;, &#x27;&gt;=&#x27;) 以 ? 与 ... 占位生成闭包，函数式管道的关键拼图。</p></li>
+          
+          <li><strong>Time\Duration</strong><p>与时区无关的时长类型：纳秒精度、可比较可运算，超时与基准场景的原生表达。</p></li>
+          
+          <li><strong>Io\Poll 轮询 API</strong><p>基于 epoll&#x2f;kqueue 的可扩展 I&#x2f;O 多路复用，突破 stream_select 的 1024 限制，事件循环库的新地基。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v8.5" style="--lang-color: #777bb4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>8.5</h2>
+          <span class="release-tag">管道运算符</span>
+          <time>2025-11</time>
+        </header>
+        <p class="summary">管道运算符登台。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>管道运算符 (Pipe Operator |&gt;)</strong><p>$value |&gt; trim |&gt; htmlspecialchars 把左侧求值结果作为单个实参传给右侧，函数式数据流水线成为一等语法。</p></li>
+          
+          <li><strong>clone with (clone with)</strong><p>clone $obj with {...} 在克隆时覆写指定属性，不可变对象的「更新」有了标准写法。</p></li>
+          
+          <li><strong>array_first 与 array_last (array_first and array_last)</strong><p>安全获取数组首尾元素的内置函数，替代 empty 检查加下标访问的样板组合。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v8.4" style="--lang-color: #777bb4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>8.4</h2>
+          <span class="release-tag">属性钩子</span>
+          <time>2024-11-21</time>
+        </header>
+        <p class="summary">属性钩子与非对称可见性。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>属性钩子 (Property Hooks)</strong><p>属性的 get&#x2f;set 可以直接挂载行为，getter&#x2f;setter 样板代码宣告终结。</p></li>
+          
+          <li><strong>非对称可见性 (Asymmetric Visibility)</strong><p>public private(set) 一行声明写入私有、读取公开的不对称约束。</p></li>
+          
+          <li><strong>无括号 new (new Without Parentheses)</strong><p>new Foo-&gt;bar() 链式调用不再需要多余括号。</p></li>
+          
+          <li><strong>惰性对象 (Lazy Objects)</strong><p>反射 API 创建按需初始化的代理对象，依赖注入容器初始化重对象的利器。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v8.3" style="--lang-color: #777bb4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>8.3</h2>
+          <span class="release-tag">类型化常量</span>
+          <time>2023-11-23</time>
+        </header>
+        <p class="summary">类型化类常量与 #[\Override]。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>类型化类常量 (Typed Class Constants)</strong><p>常量获得类型标注，继承时校验兼容性，泛型化类常量提前受益。</p></li>
+          
+          <li><strong>#[\Override] 注解 (#[\Override] Attribute)</strong><p>显式声明覆写父类方法，父类改名时由编译器兜底报错。</p></li>
+          
+          <li><strong>json_validate (json_validate)</strong><p>轻量校验 JSON 合法性，无需反序列化整个字符串。</p></li>
+          
+          <li><strong>Random 扩展 (Random\Randomizer)</strong><p>可注入种子、可复现的面向对象随机数 API，测试与安全场景双双受益。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v8.2" style="--lang-color: #777bb4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>8.2</h2>
+          <span class="release-tag">只读类</span>
+          <time>2022-12-08</time>
+        </header>
+        <p class="summary">只读类与动态属性弃用。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>只读类 (readonly Classes)</strong><p>一行 readonly class 把整个类的属性变成不可变值对象。</p></li>
+          
+          <li><strong>动态属性弃用 (Deprecation of Dynamic Properties)</strong><p>未声明的属性不再被静默创建，历史陋习进入正式淘汰流程。</p></li>
+          
+          <li><strong>DNF 类型 (Disjunctive Normal Form Types)</strong><p>(A &amp; B) | C 任意组合的类型约束，类型表达力补齐最后一块拼图。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v8.1" style="--lang-color: #777bb4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>8.1</h2>
+          <span class="release-tag">枚举</span>
+          <time>2021-11-25</time>
+        </header>
+        <p class="summary">枚举与 Fiber，类型系统持续完善。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>枚举 (Enums)</strong><p>完整的枚举支持纯枚举与回退枚举、可实现接口，建模封闭集合的现代答案。</p></li>
+          
+          <li><strong>只读属性 (readonly Properties)</strong><p>初始化一次后不可修改，不可变值对象有了语言级支撑。</p></li>
+          
+          <li><strong>Fiber (Fibers)</strong><p>用户态协程原语，非对称协程控制流切换，Revolt 与异步生态的新地基。</p></li>
+          
+          <li><strong>交叉类型 (Intersection Types)</strong><p>A &amp; B 要求同时满足多个约束，依赖注入场景的表达更精确。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v8.0" style="--lang-color: #777bb4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>8.0</h2>
+          <span class="release-tag">JIT</span>
+          <time>2020-11-26</time>
+        </header>
+        <p class="summary">JIT、注解与 match，现代语法大爆炸。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>JIT 编译器 (JIT Compilation)</strong><p>Zend 引擎加入 tracing JIT，CPU 密集场景收益明显；Web 常规场景仍以 OPcache 缓存为主。</p></li>
+          
+          <li><strong>命名参数 (Named Arguments)</strong><p>f(name: ...) 按名传参，跳过成串默认参数的同时调用即文档。</p></li>
+          
+          <li><strong>构造器提升 (Constructor Promotion)</strong><p>构造参数自动成为同名属性，控制器&#x2f;DTO 类的样板代码减半。</p></li>
+          
+          <li><strong>match 表达式 (match Expression)</strong><p>严格比较、可作表达式、无穿透的 switch 替代品。</p></li>
+          
+          <li><strong>注解 (Attributes)</strong><p>#[Attr] 原生元数据取代文档注释解析，框架注解机制走向正统。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v7.4" style="--lang-color: #777bb4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>7.4</h2>
+          <span class="release-tag">类型化属性</span>
+          <time>2019-11-28</time>
+        </header>
+        <p class="summary">类型化属性与箭头函数，为 8.0 蓄力。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>类型化属性 (Typed Properties)</strong><p>类属性可以声明类型，类型信息终于覆盖到对象状态本身。</p></li>
+          
+          <li><strong>箭头函数 (Arrow Functions)</strong><p>fn($x) =&gt; $x * 2 的单行闭包，自动按值捕获外层变量。</p></li>
+          
+          <li><strong>预加载 (Preloading)</strong><p>启动时把常用类编译并缓存进内存，框架冷启动成本显著降低。</p></li>
+          
+          <li><strong>空合并赋值 (??=)</strong><p>null 时才赋值的便捷写法，默认值初始化样板清零。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v7.0" style="--lang-color: #777bb4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>7.0</h2>
+          <span class="release-tag">性能翻倍</span>
+          <time>2015-12-03</time>
+        </header>
+        <p class="summary">Zend Engine 3 性能翻倍，重获社区信心。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Zend Engine 3 (Zend Engine 3)</strong><p>核心数据结构（哈希表等）全面重写，实际应用普遍提速一倍，「PHP 7 快 2 倍」成为标志性口号。</p></li>
+          
+          <li><strong>标量类型声明 (Scalar Type Declarations)</strong><p>参数可以声明 int、string、bool 等标量类型，配合 declare(strict_types=1) 启用严格校验。</p></li>
+          
+          <li><strong>返回类型声明 (Return Type Declarations)</strong><p>函数签名补齐另一半类型信息，类型体系自此完整起步。</p></li>
+          
+          <li><strong>匿名类与新运算符 (Anonymous Classes, ?? and &lt;=&gt;)</strong><p>即席定义一次性类；?? 空合并与 &lt;=&gt; 组合比较运算符落地。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v5.6" style="--lang-color: #777bb4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>5.6</h2>
+          <span class="release-tag">变长参数</span>
+          <time>2014-08</time>
+        </header>
+        <p class="summary">变长参数与运算符增强，5.x 收官在望。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>变长参数与参数解包 (Variadic Functions and Argument Unpacking)</strong><p>function f(...$args) 定义可变参数，f(...$arr) 把数组展开为实参，函数签名表达力补齐。</p></li>
+          
+          <li><strong>指数运算符 (**)</strong><p>2 ** 10 成为语言级运算符。</p></li>
+          
+          <li><strong>常量标量表达式 (Constant Scalar Expressions)</strong><p>const 与默认值支持表达式运算，声明处可以写算式。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v5.5" style="--lang-color: #777bb4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>5.5</h2>
+          <span class="release-tag">生成器</span>
+          <time>2013-06-20</time>
+        </header>
+        <p class="summary">生成器与 OPcache。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>生成器 (Generators)</strong><p>yield 让函数可以逐步产出值，遍历大数据流不必一次性载入内存。</p></li>
+          
+          <li><strong>try&#x2f;finally (finally)</strong><p>资源清理终于有了兜底语法。</p></li>
+          
+          <li><strong>密码哈希 API (Password Hashing API)</strong><p>password_hash 与 password_verify 内置最佳实践，开发者不再自己拼加盐哈希。</p></li>
+          
+          <li><strong>OPcache (Zend OPcache)</strong><p>字节码缓存进入官方发行版，生产环境默认即享编译结果复用。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v5.4" style="--lang-color: #777bb4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>5.4</h2>
+          <span class="release-tag">Traits</span>
+          <time>2012-03-01</time>
+        </header>
+        <p class="summary">Traits 与短数组语法。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Traits (Traits)</strong><p>单继承语言中横向复用实现的标准答案，框架中大量混入能力由此实现。</p></li>
+          
+          <li><strong>短数组语法 (Short Array Syntax)</strong><p>[1, 2, 3] 替代 array(1, 2, 3)，书写负担减半。</p></li>
+          
+          <li><strong>内置 Web 服务器 (Built-in Web Server)</strong><p>php -S 一行命令启动开发服务器，本地调试不再依赖 Apache&#x2f;Nginx。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v5.3" style="--lang-color: #777bb4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>5.3</h2>
+          <span class="release-tag">命名空间</span>
+          <time>2009-06-30</time>
+        </header>
+        <p class="summary">命名空间与闭包，现代化的转折点。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>命名空间 (Namespaces)</strong><p>日益庞大的代码库终于有了防冲突的隔离机制，是 Composer 生态与 PSR 标准的先决条件。</p></li>
+          
+          <li><strong>闭包 (Closures)</strong><p>匿名函数成为一等公民，use 子句按需捕获外层变量，回调式 API 写法大幅简化。</p></li>
+          
+          <li><strong>后期静态绑定 (Late Static Binding)</strong><p>static:: 让继承体系中的静态调用可以被覆写，框架的模板方法套路大幅简化。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v5.0" style="--lang-color: #777bb4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>5.0</h2>
+          <span class="release-tag">面向对象</span>
+          <time>2004-07-13</time>
+        </header>
+        <p class="summary">Zend Engine 2 带来完整对象模型。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Zend Engine 2 (Zend Engine 2)</strong><p>全新引擎带来真正的对象句柄语义——对象默认按引用传递，赋值不再隐式拷贝。</p></li>
+          
+          <li><strong>完整面向对象模型 (Full OOP Model)</strong><p>private&#x2f;protected&#x2f;public、static、abstract、final、接口、类常量与 __construct&#x2f;__destruct 魔术方法一应俱全。</p></li>
+          
+          <li><strong>异常处理 (Exceptions)</strong><p>try&#x2f;catch&#x2f;throw 与 SPL 异常体系进入语言核心。</p></li>
+          
+          <li><strong>反射 API (Reflection)</strong><p>运行时内省类与对象，为下一代的框架与依赖注入生态铺路。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v4.0" style="--lang-color: #777bb4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>4.0</h2>
+          <span class="release-tag">Zend 引擎</span>
+          <time>2000-05</time>
+        </header>
+        <p class="summary">Zend 引擎成为核心，PHP 走向规模化。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Zend 引擎 (Zend Engine)</strong><p>新一代执行引擎成为 PHP 核心，两位作者创立 Zend 公司，性能与稳定性大增，PHP 进入商业化 Web 时代。</p></li>
+          
+          <li><strong>会话支持 (Sessions)</strong><p>session 系列函数进入核心，有状态 Web 应用开发从此标准化。</p></li>
+          
+          <li><strong>输出缓冲 (Output Buffering)</strong><p>ob_* 系列函数允许先渲染后发送响应头，模板与缓存场景有了正规解法。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v3.0" style="--lang-color: #777bb4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>3.0</h2>
+          <span class="release-tag">全面重写</span>
+          <time>1998-06</time>
+        </header>
+        <p class="summary">新核心团队重写引擎并正式定名 PHP。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>全面重写 (Complete Rewrite)</strong><p>Andi Gutmans 与 Zeev Suraski 重写解释器，修正 PHP&#x2f;FI 2.0 的大量底层缺陷，语言核心首次达到工程化水准。</p></li>
+          
+          <li><strong>正式定名 (PHP: Hypertext Preprocessor)</strong><p>递归缩写 PHP 取代 Personal Home Page Tools 的旧称，标志着从个人工具到正式语言的转身。</p></li>
+          
+          <li><strong>可扩展架构 (Extensible Architecture)</strong><p>扩展以模块形式接入核心的架构成型，此后数据库、协议等能力疆域几乎全靠扩展拓展。</p></li>
+          
+          <li><strong>初步面向对象 (Basic OOP)</strong><p>类与继承语法首次出现，为 5.0 时代的完整对象模型埋下伏笔。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+  </section>
+</main>
+
+
+
+  <footer class="footer">
+  <p>数据手工整理，如需纠错或补充语言欢迎修改数据文件。 · <a href="https://pl-tl.com">pl-tl.com</a></p>
+</footer>
+
+  <script src="/js/theme.js" defer></script>
+  
+<script src="/js/topics.js" defer></script>
+<script src="/js/detail.js" defer></script>
+
+</body>
+</html>

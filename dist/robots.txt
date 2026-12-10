@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pl-tl.com/sitemap.xml

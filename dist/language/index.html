@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>编程语言列表 · PL-TL</title>
+  <meta name="description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <link rel="canonical" href="https://pl-tl.com/language/">
+  
+  <link rel="alternate" hreflang="en" href="https://pl-tl.com/en/language/">
+  
+  <link rel="alternate" hreflang="zh-CN" href="https://pl-tl.com/language/">
+  
+  <link rel="alternate" hreflang="x-default" href="https://pl-tl.com/language/">
+  <meta property="og:site_name" content="PL-TL">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PL-TL · 编程语言时间线">
+  <meta property="og:description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <meta property="og:url" content="https://pl-tl.com/language/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+  
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/" aria-label="总览">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="var(--accent)"/>
+        <line x1="8" y1="10" x2="24" y2="10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="8" y1="16" x2="24" y2="16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+        <line x1="8" y1="22" x2="24" y2="22" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+        <circle cx="20" cy="10" r="3.2" fill="#ffd43b" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="12" cy="16" r="3.2" fill="#fff" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="22" cy="22" r="3.2" fill="#7ee0a2" stroke="var(--accent)" stroke-width="1.4"/>
+      </svg>
+      <span class="logo-text">
+        <abbr title="Programming Language Timeline">PL·TL</abbr>
+        <em>编程语言时间线</em>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <select id="locale-switcher" class="select" aria-label="界面语言">
+        
+        <option value="">English</option>
+        
+        <option value="" selected>中文</option>
+        
+      </select>
+      
+<div class="topbar-actions">
+  <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换深色模式">🌙</button>
+</div>
+
+    </div>
+  </header>
+
+  
+<main class="page">
+  <a class="back" href="/">← 返回总览</a>
+  <div class="features-head">
+    <h1>全部编程语言</h1>
+    <p class="muted">24 种语言</p>
+  </div>
+  <div class="topic-cards">
+    
+    <a class="topic-card" href="c/">
+      <h2>C</h2>
+      <p>1972 年诞生于贝尔实验室、为重写 UNIX 而创造的系统编程语言。语法精简、贴近硬件又保持可移植性，理念是「信任程序员」。它是操作系统、嵌入式与几乎所有现代语言运行时的地基。</p>
+      <span class="count">6 个版本</span>
+    </a>
+    
+    <a class="topic-card" href="objectivec/">
+      <h2>Objective-C</h2>
+      <p>在 C 语言之上嫁接 Smalltalk 式消息传递的面向对象扩展，以 @interface&#x2f;@implementation 声明和方括号消息语法为标志。设计哲学是给 C 加上尽可能薄的对象层：完全兼容 C，把动态派发交给运行时。从 NeXTSTEP 一脉相承演化为 Cocoa，长期作为 macOS 与 iOS 原生开发的主力语言，深刻影响 Swift 的设计。</p>
+      <span class="count">10 个版本</span>
+    </a>
+    
+    <a class="topic-card" href="cpp/">
+      <h2>C++</h2>
+      <p>以「零开销抽象」为信条的多范式系统语言，由 Bjarne Stroustrup 自 1979 年的「带类的 C」演进而来。既提供面向对象、泛型与模板元编程的强大表达力，又不放弃 C 级别的性能控制，广泛用于游戏引擎、浏览器、数据库与高频交易等性能敏感领域。</p>
+      <span class="count">8 个版本</span>
+    </a>
+    
+    <a class="topic-card" href="perl/">
+      <h2>Perl</h2>
+      <p>Larry Wall 为文本处理与系统管理创造的通用脚本语言，以内建正则表达式和「不只一种方法做到它」(TMTOWTDI) 的哲学著称，号称「瑞士军刀」。曾是 CGI 时代 Web 开发与 Unix 系统管理的绝对主力，CPAN 海量模块生态影响深远；近年以子程序签名、内建 class 语法等特性走向现代 Perl。</p>
+      <span class="count">15 个版本</span>
+    </a>
+    
+    <a class="topic-card" href="haskell/">
+      <h2>Haskell</h2>
+      <p>以纯函数式、惰性求值与强静态类型为信条的学院派旗舰语言。类型类、单子等核心抽象深刻影响了 Rust、Swift、Scala 3 等现代语言的设计；从编译器与形式验证到金融工业，均有严肃的生产应用。</p>
+      <span class="count">9 个版本</span>
+    </a>
+    
+    <a class="topic-card" href="python/">
+      <h2>Python</h2>
+      <p>一门强调可读性与开发效率的通用脚本语言。凭借庞大的标准库和科学计算、数据科学、Web 开发、自动化等领域的丰富生态，成为当今最流行的编程语言之一。</p>
+      <span class="count">17 个版本</span>
+    </a>
+    
+    <a class="topic-card" href="lua/">
+      <h2>Lua</h2>
+      <p>诞生于巴西 PUC-Rio 的轻量级嵌入式脚本语言，以「简单、小巧、可嵌入」为信条。完整解释器仅数百 KB，以 table 为核心数据结构、以极简 C API 服务宿主程序，是游戏、Redis、nginx&#x2f;OpenResty 等系统事实上的扩展语言。</p>
+      <span class="count">8 个版本</span>
+    </a>
+    
+    <a class="topic-card" href="r/">
+      <h2>R</h2>
+      <p>面向统计计算与图形绘制的自由开源语言，S 语言的 GNU 实现。向量优先的语义、公式建模的接口与 CRAN 上两万多个统计软件包使其统治学术统计与数据科学领域，ggplot2 与 tidyverse 更是定义了现代数据可视化的语法范式。</p>
+      <span class="count">11 个版本</span>
+    </a>
+    
+    <a class="topic-card" href="java/">
+      <h2>Java</h2>
+      <p>一门以「一次编写、到处运行」为纲领的通用托管语言。凭借 JVM 字节码与自动垃圾回收实现跨平台，语言本身稳健克制、向后兼容至上。长期统治企业后端服务、大数据与 Android 开发等领域。</p>
+      <span class="count">13 个版本</span>
+    </a>
+    
+    <a class="topic-card" href="javascript/">
+      <h2>JavaScript</h2>
+      <p>为浏览器而生的动态语言，以 ECMAScript 标准演进。从 10 天赶工的脚本语言成长为世界上部署最广的编程语言，如今通过 Node.js、Deno 等运行时横跨前后端与边缘计算。</p>
+      <span class="count">14 个版本</span>
+    </a>
+    
+    <a class="topic-card" href="php/">
+      <h2>PHP</h2>
+      <p>为 Web 而生的服务器端脚本语言，可以嵌入 HTML，部署简单、上手极快。从个人主页工具进化为拥有 JIT 与现代类型系统的语言，WordPress 等应用让它长期支撑着互联网上大多数网站。</p>
+      <span class="count">16 个版本</span>
+    </a>
+    
+    <a class="topic-card" href="ruby/">
+      <h2>Ruby</h2>
+      <p>一门为「程序员的快乐」设计的纯面向对象动态语言，一切皆对象，块与迭代器是其灵魂。语法优雅表达力强，因 Ruby on Rails 框架在 Web 领域广为人知；近年通过 YJIT、Ractor 与类型工具持续刷新性能与工程化能力。</p>
+      <span class="count">13 个版本</span>
+    </a>
+    
+    <a class="topic-card" href="csharp/">
+      <h2>C#</h2>
+      <p>运行于 .NET 之上的强类型托管语言，由 Turbo Pascal 与 Delphi 之父 Anders Hejlsberg 主导设计。兼具面向对象与函数式风格，从 LINQ 到 async&#x2f;await 持续引领语言设计风潮，是企业后端、桌面应用与游戏开发（Unity）的主力语言。</p>
+      <span class="count">14 个版本</span>
+    </a>
+    
+    <a class="topic-card" href="scala/">
+      <h2>Scala</h2>
+      <p>运行于 JVM 之上、深度融合面向对象与函数式编程的强类型语言。以富有表达力的类型系统和「从纯 OO 到纯 FP 自由滑动」的设计著称，既是 Spark、Kafka、Akka 等大数据与分布式基础设施的实现语言，也在后端服务领域广泛使用。</p>
+      <span class="count">10 个版本</span>
+    </a>
+    
+    <a class="topic-card" href="clojure/">
+      <h2>Clojure</h2>
+      <p>运行于 JVM 之上的现代 Lisp 方言，以函数式编程、不可变数据与「简单胜于复杂」的哲学著称。结构共享的持久数据结构、 Lisp 宏带来的同像性以及与 Java 的无缝互操作，使其在数据处理与大型系统（Nubank、Netflix 等）中被广泛采用。</p>
+      <span class="count">10 个版本</span>
+    </a>
+    
+    <a class="topic-card" href="go/">
+      <h2>Go</h2>
+      <p>Google 出品的并发优先系统语言，主打「少即是多」。语言级 goroutine 与 channel 让并发服务的编写极为自然，编译快、部署简单、工具链一体化。凭借 Docker 与 Kubernetes 等项目成为云计算与基础设施领域的事实标准。</p>
+      <span class="count">12 个版本</span>
+    </a>
+    
+    <a class="topic-card" href="rust/">
+      <h2>Rust</h2>
+      <p>以「内存安全、零开销抽象、无畏并发」为信条的系统编程语言。所有权与借用检查器在编译期消除数据竞争与悬垂指针，同时保持与 C&#x2f;C++ 相当的性能，连续多年成为 Stack Overflow 调查中最受喜爱的语言。</p>
+      <span class="count">10 个版本</span>
+    </a>
+    
+    <a class="topic-card" href="dart/">
+      <h2>Dart</h2>
+      <p>Google 推出的客户端优先语言，拥有健全的类型系统与可预测的高性能。它是 Flutter 框架的官方语言，也是 Fuchsia 系统的基石；一套代码可编译到移动端、桌面、WebAssembly 与后端，以流畅 UI 与高效开发为核心目标。</p>
+      <span class="count">15 个版本</span>
+    </a>
+    
+    <a class="topic-card" href="elixir/">
+      <h2>Elixir</h2>
+      <p>构建于 Erlang 虚拟机（BEAM）之上的动态函数式语言，用 Ruby 般亲和的语法封装 Erlang 的并发与容错能力。不可变数据、Actor 模型与监督树使其成为高并发 Web 与实时系统的利器，Phoenix、LiveView 与 Nx&#x2f;机器学习生态让它持续保持活力。</p>
+      <span class="count">13 个版本</span>
+    </a>
+    
+    <a class="topic-card" href="kotlin/">
+      <h2>Kotlin</h2>
+      <p>JetBrains 打造的 JVM 静态类型语言，设计目标是与 Java 100% 互操作的同时更简洁、更安全。空安全、协程与跨平台能力是核心卖点；2017 年成为 Android 官方开发语言，2019 年升级为 Android 首选语言，并通过 Kotlin Multiplatform 扩展到 iOS、桌面、Web 与原生平台。</p>
+      <span class="count">14 个版本</span>
+    </a>
+    
+    <a class="topic-card" href="julia/">
+      <h2>Julia</h2>
+      <p>为科学计算而生的动态语言：以多重派发为中心抽象，配合 LLVM 即时编译逼近 C 的性能，目标是终结「原型用 Python、生产用 C++ 重写」的双语言问题。微分方程、优化、机器学习等领域的包生态活跃，广泛用于数据分析、数值模拟与高性能计算。</p>
+      <span class="count">12 个版本</span>
+    </a>
+    
+    <a class="topic-card" href="typescript/">
+      <h2>TypeScript</h2>
+      <p>JavaScript 的类型化超集，编译为纯 JavaScript 执行，由 C# 与 Turbo Pascal 之父 Anders Hejlsberg 主导设计。以渐进式静态类型帮助大型项目在开发期捕获错误，同时完整跟随 ECMAScript 标准演进；如今已是大型 Web 前端与 Node.js 工程的事实标准。</p>
+      <span class="count">19 个版本</span>
+    </a>
+    
+    <a class="topic-card" href="swift/">
+      <h2>Swift</h2>
+      <p>Apple 推出的现代系统语言，由 LLVM 之父 Chris Lattner 发起。以安全、表达力与性能并重为理念，凭借 Optional、值类型与自动引用计数消除整类错误，是 Apple 全平台应用与服务端开发的新基石，开源后亦向 Linux 等平台扩展。</p>
+      <span class="count">13 个版本</span>
+    </a>
+    
+    <a class="topic-card" href="zig/">
+      <h2>Zig</h2>
+      <p>定位「更好的 C」的系统语言：手动内存管理与显式分配器、无隐式控制流、以 comptime 编译期求值取代宏系统，交叉编译开箱即用。坚持在 0.x 阶段以激进的破坏性变更换取长期正确性，自举编译器、包管理器与全新 I&#x2f;O 接口已相继落地。适合系统编程、CLI 工具与替代 C&#x2f;C++ 的场景，至今未发布 1.0。</p>
+      <span class="count">12 个版本</span>
+    </a>
+    
+  </div>
+</main>
+
+
+
+  <footer class="footer">
+  <p>数据手工整理，如需纠错或补充语言欢迎修改数据文件。 · <a href="https://pl-tl.com">pl-tl.com</a></p>
+</footer>
+
+  <script src="/js/theme.js" defer></script>
+  
+</body>
+</html>
