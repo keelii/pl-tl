@@ -330,6 +330,9 @@ func buildSitemap(baseURL string, urls []sitemapURL) ([]byte, error) {
 		sort.Slice(urls[i].Alternates, func(a, b int) bool {
 			return urls[i].Alternates[a].Locale < urls[i].Alternates[b].Locale
 		})
+		for j := range urls[i].Alternates {
+			urls[i].Alternates[j].Href = joinBase(baseURL, urls[i].Alternates[j].Href)
+		}
 	}
 	out, err := xml.MarshalIndent(sitemapURLSet{XMLNS: "http://www.sitemaps.org/schemas/sitemap/0.9", URLs: urls}, "", "  ")
 	if err != nil {
