@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C Release Timeline · PL-TL</title>
+  <meta name="description" content="Programming language release timeline and feature comparison.">
+  <link rel="canonical" href="https://pl-tl.com/en-US/language/c/">
+  
+  <link rel="alternate" hreflang="en-US" href="https://pl-tl.com/en-US/language/c/">
+  
+  <link rel="alternate" hreflang="zh-CN" href="https://pl-tl.com/language/c/">
+  
+  <link rel="alternate" hreflang="x-default" href="https://pl-tl.com/language/c/">
+  <meta property="og:site_name" content="PL-TL">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PL-TL · Programming Language Timeline">
+  <meta property="og:description" content="Programming language release timeline and feature comparison.">
+  <meta property="og:url" content="https://pl-tl.com/en-US/language/c/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=58f87aec">
+  <link rel="stylesheet" href="/css/style.css?v=1e627999">
+  
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/" aria-label="Overview">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="var(--accent)"/>
+        <line x1="8" y1="10" x2="24" y2="10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="8" y1="16" x2="24" y2="16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+        <line x1="8" y1="22" x2="24" y2="22" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+        <circle cx="20" cy="10" r="3.2" fill="#ffd43b" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="12" cy="16" r="3.2" fill="#fff" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="22" cy="22" r="3.2" fill="#7ee0a2" stroke="var(--accent)" stroke-width="1.4"/>
+      </svg>
+      <span class="logo-text">
+        <abbr title="Programming Language Timeline">PL·TL</abbr>
+        <em>Programming Language Timeline</em>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <select id="locale-switcher" class="select" aria-label="Site language">
+        
+        <option value="&#x2f;en-US&#x2f;language&#x2f;c&#x2f;" selected>English</option>
+        
+        <option value="&#x2f;language&#x2f;c&#x2f;">中文</option>
+        
+      </select>
+      
+<div class="topbar-actions">
+  <select id="lang-switcher" class="select" aria-label="Switch programming language">
+    
+    <option value="c" selected>C</option>
+    
+    <option value="objectivec">Objective-C</option>
+    
+    <option value="cpp">C++</option>
+    
+    <option value="perl">Perl</option>
+    
+    <option value="haskell">Haskell</option>
+    
+    <option value="python">Python</option>
+    
+    <option value="lua">Lua</option>
+    
+    <option value="r">R</option>
+    
+    <option value="java">Java</option>
+    
+    <option value="javascript">JavaScript</option>
+    
+    <option value="php">PHP</option>
+    
+    <option value="ruby">Ruby</option>
+    
+    <option value="csharp">C#</option>
+    
+    <option value="scala">Scala</option>
+    
+    <option value="clojure">Clojure</option>
+    
+    <option value="go">Go</option>
+    
+    <option value="rust">Rust</option>
+    
+    <option value="dart">Dart</option>
+    
+    <option value="elixir">Elixir</option>
+    
+    <option value="kotlin">Kotlin</option>
+    
+    <option value="julia">Julia</option>
+    
+    <option value="typescript">TypeScript</option>
+    
+    <option value="swift">Swift</option>
+    
+    <option value="zig">Zig</option>
+    
+  </select>
+  <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+</div>
+
+    </div>
+  </header>
+
+  
+<main class="page">
+  <a class="back" href="/">← Back to overview</a>
+
+  <div class="lang-header" style="--lang-color: #a8b9cc">
+    <h1 class="name"><span class="lang-dot"></span>C</h1>
+    <div class="lang-meta">
+      <span>Creator：Dennis Ritchie (Bell Labs)（1941-09-09–2011-10-12）</span>
+      <span>Born：1972.0</span>
+      <span>Extensions：.c .h </span>
+      <a href="https:&#x2f;&#x2f;www.open-std.org&#x2f;jtc1&#x2f;sc22&#x2f;wg14&#x2f;" target="_blank" rel="noopener">Website ↗</a>
+    </div>
+    <p class="lang-desc">A systems programming language born at Bell Labs in 1972 to rewrite UNIX. Compact syntax that stays close to the hardware while remaining portable, built on the creed of &quot;trust the programmer.&quot; It is the foundation of operating systems, embedded systems, and nearly every modern language runtime.</p>
+    <p class="lang-governance">Governance: the ISO&#x2f;IEC JTC1&#x2f;SC22&#x2f;WG14 committee maintains the C standard (ISO&#x2f;IEC 9899). Release process: no fixed cadence — C89&#x2f;C99&#x2f;C11&#x2f;C17&#x2f;C23 arrived roughly a decade apart, driven by committee proposals and national-body votes.</p>
+  </div>
+
+  
+  <div class="origin-card" style="--lang-color: #a8b9cc">
+    <h2 class="topic-nav-title">Origin ✦</h2>
+    
+    <p class="origin-item"><span class="origin-date">1971</span>Ken Thompson&#x27;s B language strained at the PDP-11 port, so Dennis Ritchie evolved it into &quot;New B&quot; (NB) to rewrite UNIX — the precursor of C.</p>
+    
+  </div>
+  
+
+  
+  <div class="topic-nav" id="topic-nav" style="--lang-color: #a8b9cc">
+    <h2 class="topic-nav-title">Features</h2>
+    
+    <a class="topic-chip" href="../../features/generics/?lang=c" title="Generics make types themselves parameters: containers and algorithms are defined once and reused type-safely. C++ templates monomorphize at compile time, JVM&#x2f;C# generics are reified at runtime with type information preserved, and Go&#x2f;Rust&#x2f;Swift use constraints to describe what a type must provide — one goal, many trade-offs.">Generics</a>
+    
+    <a class="topic-chip" href="../../features/adt/?lang=c" title="Enums and algebraic data types (ADTs) model mutually exclusive values precisely with sum types: each variant can carry different data, and pattern matching enables exhaustive branching. C-era integer enums are the plainest form; Swift&#x2f;Rust&#x2f;Haskell enums and data declarations are the full form.">Enums &amp; Algebraic Data Types</a>
+    
+  </div>
+  
+
+  <section class="releases">
+    
+    <article class="release" id="vC23" style="--lang-color: #a8b9cc">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>C23</h2>
+          <span class="release-tag">#embed</span>
+          <time>2024-10</time>
+        </header>
+        <p class="summary">The biggest update in twelve years, with a batch of modernized syntax.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>bool, true, false Keywords</strong><p>_Bool is promoted to a true bool keyword and true&#x2f;false no longer depend on stdbool.h macros — everyday code reads more naturally.</p></li>
+          
+          <li><strong>constexpr &amp; typeof</strong><p>Object-level constexpr enters C, making compile-time constants more direct; typeof is standardized from a GCC extension, easing generic macros.</p></li>
+          
+          <li><strong>The #embed Directive</strong><p>Binary resources can be embedded into source at preprocessing time — compile-time packaging of images, fonts, and other assets no longer needs fragile third-party tricks.</p></li>
+          
+          <li><strong>Standardized Attributes</strong><p>[[deprecated]], [[nodiscard]], [[fallthrough]] and other attribute syntax are standardized, replacing compiler-specific spellings.</p></li>
+          
+          <li><strong>Binary Literals &amp; Digit Separators</strong><p>0b1010 and 1&#x27;000&#x27;000 enter the language, solving the readability of bitmasks and long numbers.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="vC17" style="--lang-color: #a8b9cc">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>C17</h2>
+          
+          <time>2018-06</time>
+        </header>
+        <p class="summary">A pure defect-fix release with no new features.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Defect Fixes Only</strong><p>ISO&#x2f;IEC 9899:2018 only fixes known C11 defects and clarifies ambiguous wording, adding no language features; __STDC_VERSION__ was updated to 201710L.</p></li>
+          
+          <li><strong>Preparation for C23</strong><p>A housekeeping release ahead of the big version, building momentum for the next round of major language updates.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="vC11" style="--lang-color: #a8b9cc">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>C11</h2>
+          <span class="release-tag">Multithreading</span>
+          <time>2011-12</time>
+        </header>
+        <p class="summary">Multithreading and a memory model, answering modern hardware.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Threads &amp; Atomics</strong><p>&lt;threads.h&gt; provides a thread API, &lt;stdatomic.h&gt; provides atomic types and operations, and C&#x27;s memory model was defined for the first time — concurrent C code finally had a normative basis.</p></li>
+          
+          <li><strong>_Thread_local</strong><p>Thread-private variables became a language feature; paired with the new TLS support, global-state management in multithreaded programs was put on a regular footing.</p></li>
+          
+          <li><strong>Generic Selection (_Generic)</strong><a class="topic-link" href="../../features/generics/?lang=c">↗ View details →</a><p>Compile-time branch selection by expression type — type-generic macros no longer need built-in magic, bringing generic capabilities to library authors.</p></li>
+          
+          <li><strong>Anonymous Structs &amp; Unions</strong><p>Members can be unnamed and accessed directly, greatly simplifying the writing of and access to nested data structures.</p></li>
+          
+          <li><strong>_Alignas &amp; Annex K</strong><p>_Alignas&#x2f;_Alignof handle hardware alignment requirements; bounds-checked interfaces were added (Annex K), and the notorious gets function was removed.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="vC99" style="--lang-color: #a8b9cc">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>C99</h2>
+          <span class="release-tag">VLAs</span>
+          <time>1999-12</time>
+        </header>
+        <p class="summary">A revision for the new millennium: more flexibility and stronger numerical computing.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Variable-Length Arrays</strong><p>Array lengths can be set by runtime expressions (int a[n]) — dynamically sized stack arrays entered the language core.</p></li>
+          
+          <li><strong>long long &amp; &lt;stdint.h&gt;</strong><p>64-bit integers were formally adopted, along with standardized fixed-width types and format macros, giving numerical work and cross-platform code a reliable basis.</p></li>
+          
+          <li><strong>Line Comments &amp; inline</strong><p>Two conveniences borrowed from C++: single-line comments and the inline keyword, in line with mainstream development habits.</p></li>
+          
+          <li><strong>Mixed Declarations &amp; Flexible Array Members</strong><p>Declarations can interleave with statements, and a struct&#x27;s end may declare a sizeless array — convenient and practical.</p></li>
+          
+          <li><strong>_Complex</strong><p>Built-in complex floating types and &lt;complex.h&gt;, together with type-generic math functions in &lt;tgmath.h&gt;, closed the numerical computing gap.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="vC89" style="--lang-color: #a8b9cc">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>C89</h2>
+          <span class="release-tag">Standardization</span>
+          <time>1989-12</time>
+        </header>
+        <p class="summary">ANSI standardization complete — the language is unified for the first time.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Function Prototypes</strong><p>Declarations carry parameter types, giving function calls compile-time checks — a sea change from the unchecked K&amp;R era, and a major boost to program reliability.</p></li>
+          
+          <li><strong>The Standard Library</strong><p>stdio.h, stdlib.h, string.h and a batch of standard headers and functions were formally defined, giving portable C programs a common base.</p></li>
+          
+          <li><strong>New Keywords (void, const, enum)</strong><p>void enabled no-return functions and generic pointers, const expressed immutability, enum provided named constants — the language&#x27;s expressive power grew markedly.</p></li>
+          
+          <li><strong>Internationalization (ISO&#x2f;IEC 9899:1990)</strong><p>The following year the ANSI standard was adopted nearly verbatim by ISO as an international standard, hence the common name C89&#x2f;C90; dialect implementations have aligned with the standard ever since.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="vK&amp;R C" style="--lang-color: #a8b9cc">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>K&amp;R C</h2>
+          <span class="release-tag">De facto standard</span>
+          <time>1978-02</time>
+        </header>
+        <p class="summary">The C Programming Language is published, establishing a decade-long de facto standard.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>The K&amp;R Book</strong><p>Before standardization, this slim bible of the language was the specification; &quot;K&amp;R C&quot; became the common denominator across dialects, and it contributed the famous Hello, World example.</p></li>
+          
+          <li><strong>Compact Type System</strong><p>Structs, pointer arithmetic, increment and compound assignment were all there; but functions had no prototypes, no const or void, implicit int was everywhere — minimalism on full display.</p></li>
+          
+          <li><strong>Co-evolution with UNIX</strong><p>Most of the UNIX kernel was rewritten in C, proving an operating system could be written without assembly; language and system made each other, and portability became part of C&#x27;s DNA.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+  </section>
+</main>
+
+
+
+  <footer class="footer">
+  <p>Data is hand-curated. Contributions welcome. · <a href="https://pl-tl.com">pl-tl.com</a></p>
+</footer>
+
+  <script src="/js/theme.js?v=2f4f0139" defer></script>
+  
+<script src="/js/detail.js?v=22816abd" defer></script>
+
+</body>
+</html>

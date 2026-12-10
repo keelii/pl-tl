@@ -152,7 +152,7 @@ func TestMissingVariable(t *testing.T) {
 
 func TestURLMapping(t *testing.T) {
 	def := rule{locale: "zh-CN", defualt: true}
-	en := rule{locale: "en", prefix: "/en"}
+	en := rule{locale: "en-US", prefix: "/en-US"}
 
 	cases := []struct {
 		r    rule
@@ -162,8 +162,8 @@ func TestURLMapping(t *testing.T) {
 	}{
 		{def, "/", "/", "index.html"},
 		{def, "/language/python/", "/language/python/", "language/python/index.html"},
-		{en, "/", "/en/", "en/index.html"},
-		{en, "/language/python/", "/en/language/python/", "en/language/python/index.html"},
+		{en, "/", "/en-US/", "en-US/index.html"},
+		{en, "/language/python/", "/en-US/language/python/", "en-US/language/python/index.html"},
 	}
 	for _, c := range cases {
 		if got := urlPath(c.r, c.page); got != c.url {

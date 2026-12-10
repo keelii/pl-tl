@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Async &#x2f; Await · Cross-language comparison · PL-TL</title>
+  <meta name="description" content="Programming language release timeline and feature comparison.">
+  <link rel="canonical" href="https://pl-tl.com/en-US/features/async/">
+  
+  <link rel="alternate" hreflang="en-US" href="https://pl-tl.com/en-US/features/async/">
+  
+  <link rel="alternate" hreflang="zh-CN" href="https://pl-tl.com/features/async/">
+  
+  <link rel="alternate" hreflang="x-default" href="https://pl-tl.com/features/async/">
+  <meta property="og:site_name" content="PL-TL">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PL-TL · Programming Language Timeline">
+  <meta property="og:description" content="Programming language release timeline and feature comparison.">
+  <meta property="og:url" content="https://pl-tl.com/en-US/features/async/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=58f87aec">
+  <link rel="stylesheet" href="/css/style.css?v=1e627999">
+  
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/" aria-label="Overview">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="var(--accent)"/>
+        <line x1="8" y1="10" x2="24" y2="10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="8" y1="16" x2="24" y2="16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+        <line x1="8" y1="22" x2="24" y2="22" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+        <circle cx="20" cy="10" r="3.2" fill="#ffd43b" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="12" cy="16" r="3.2" fill="#fff" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="22" cy="22" r="3.2" fill="#7ee0a2" stroke="var(--accent)" stroke-width="1.4"/>
+      </svg>
+      <span class="logo-text">
+        <abbr title="Programming Language Timeline">PL·TL</abbr>
+        <em>Programming Language Timeline</em>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <select id="locale-switcher" class="select" aria-label="Site language">
+        
+        <option value="&#x2f;en-US&#x2f;features&#x2f;async&#x2f;" selected>English</option>
+        
+        <option value="&#x2f;features&#x2f;async&#x2f;">中文</option>
+        
+      </select>
+      
+<div class="topbar-actions">
+  <input id="topic-search" class="search topic-search" type="search" placeholder="Search languages &#x2f; extensions…" autocomplete="off" spellcheck="false">
+  <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+</div>
+
+    </div>
+  </header>
+
+  
+<main class="page">
+  <section id="topic-view">
+    <a class="back" href="..&#x2f;">All features</a>
+    <h1 class="topic-title" id="topic-title">Async &#x2f; Await</h1>
+    <p class="topic-summary" id="topic-summary">async&#x2f;await expresses asynchronous computation in synchronous style: the compiler turns functions into state machines, and each await is a suspension point. Pioneered by C# 5.0, it went on to sweep JavaScript, Python, Rust, Swift, Kotlin, and C++ over the following decade.</p>
+    <p class="topic-count-line" id="topic-count">9 languages · sorted by introduction</p>
+    <ol class="topic-list" id="topic-entries" data-current-lang="Current language"
+     data-paren-l=" (" data-paren-r=")" data-pinned="pinned">
+      
+      <li class="topic-entry" data-lang-id="csharp" style="--lang-color: #512bd4">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../../language/csharp/#v5.0">C#</a>
+          <span class="topic-version">5.0 · 2012-08-15</span>
+        </div>
+        <p class="feature-desc">The compiler rewrites async code into a state machine — asynchronous performance with synchronous readability, callback hell pulled out by the roots; the syntax was subsequently imitated by nearly every mainstream language.</p>
+        <pre class="code"><code>var html = await client.GetStringAsync(url);</code></pre>
+        
+      </li>
+      
+      <li class="topic-entry" data-lang-id="python" style="--lang-color: #3776ab">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../../language/python/#v3.5">Python</a>
+          <span class="topic-version">3.5 · 2015-09-13</span>
+        </div>
+        <p class="feature-desc">async def and await became language-level syntax (generator-based coroutines graduated), and the asyncio ecosystem took off.</p>
+        <pre class="code"><code>&#x2f;&#x2f; async with is 3.7; 3.5 has only async def &#x2f; await
+async def fetch(url):
+    data = await download(url)
+    return data</code></pre>
+        
+      </li>
+      
+      <li class="topic-entry" data-lang-id="dart" style="--lang-color: #0175c2">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../../language/dart/#v1.9">Dart</a>
+          <span class="topic-version">1.9 · 2016-03</span>
+        </div>
+        
+        <pre class="code"><code>final data = await http.read(Uri.parse(url));</code></pre>
+        
+      </li>
+      
+      <li class="topic-entry" data-lang-id="kotlin" style="--lang-color: #7f52ff">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../../language/kotlin/#v1.1">Kotlin</a>
+          <span class="topic-version">1.1 · 2017-03</span>
+        </div>
+        
+        <pre class="code"><code>val user = withContext(Dispatchers.IO) {
+    api.getUser(id)
+}</code></pre>
+        
+      </li>
+      
+      <li class="topic-entry" data-lang-id="javascript" style="--lang-color: #f7df1e">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../../language/javascript/#vES2017">JavaScript</a>
+          <span class="topic-version">ES2017 · 2017-06</span>
+        </div>
+        <p class="feature-desc">The final form of asynchronous code in synchronous style — syntactic wrapping over Promises, becoming the paradigm every language rushed to imitate.</p>
+        <pre class="code"><code>&#x2f;&#x2f; top-level await is ES2022; ES2017 requires an async function
+async function load(url) {
+    const res = await fetch(url);
+    return await res.json();
+}</code></pre>
+        
+      </li>
+      
+      <li class="topic-entry" data-lang-id="rust" style="--lang-color: #dea584">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../../language/rust/#v1.39">Rust</a>
+          <span class="topic-version">1.39 · 2019-11-07</span>
+        </div>
+        <p class="feature-desc">async fn, .await, and the Future trait officially stabilized, letting developers write zero-cost, state-machine-based async logic in synchronous style; runtime ecosystems like tokio took off in step.</p>
+        <pre class="code"><code>async fn fetch(url: &amp;str) -&gt; Result&lt;String&gt; {
+    client.get(url).send().await?.text().await
+}</code></pre>
+        
+      </li>
+      
+      <li class="topic-entry" data-lang-id="cpp" style="--lang-color: #00599c">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../../language/cpp/#vC++20">C++</a>
+          <span class="topic-version">C++20 · 2020-12</span>
+        </div>
+        
+        <pre class="code"><code>&#x2f;&#x2f; coroutine: each co_await is a suspension point
+auto data = co_await socket.read();</code></pre>
+        
+      </li>
+      
+      <li class="topic-entry" data-lang-id="swift" style="--lang-color: #f05138">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../../language/swift/#v5.5">Swift</a>
+          <span class="topic-version">5.5 · 2021-09-20</span>
+        </div>
+        <p class="feature-desc">Structured asynchrony became language-level syntax: functions marked async, call sites suspending with await — the callback pyramid was flattened for good.</p>
+        <pre class="code"><code>let (data, _) = try await URLSession.shared
+    .data(from: url)</code></pre>
+        
+      </li>
+      
+      <li class="topic-entry" data-lang-id="zig" style="--lang-color: #f7a41d">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../../language/zig/#v0.11">Zig</a>
+          <span class="topic-version">0.11 · 2023-08</span>
+        </div>
+        <p class="feature-desc">The previously introduced async fn and stackless coroutines were removed entirely, waiting to return alongside the new I&#x2f;O model.</p>
+        
+        
+      </li>
+      
+    </ol>
+  </section>
+</main>
+
+
+
+  <footer class="footer">
+  <p>Data is hand-curated. Contributions welcome. · <a href="https://pl-tl.com">pl-tl.com</a></p>
+</footer>
+
+  <script src="/js/theme.js?v=2f4f0139" defer></script>
+  
+<script src="/js/features.js?v=e4328038" defer></script>
+
+</body>
+</html>

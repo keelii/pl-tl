@@ -1,6 +1,6 @@
 {
   "baseURL": "https://pl-tl.com",
   "defaultLocale": "zh-CN",
-  "locales": ["zh-CN", "en"],
+  "locales": ["zh-CN", "en-US"],
   "_":""
 }

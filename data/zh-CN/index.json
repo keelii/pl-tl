@@ -57,6 +57,6 @@
     "langList": "全部编程语言",
     "switchLang": "切换编程语言",
     "siteLanguage": "界面语言",
-    "locale": { "zh-CN": "中文", "en": "English" }
+    "locale": { "zh-CN": "中文", "en-US": "English" }
   }
 }

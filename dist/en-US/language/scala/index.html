@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scala Release Timeline · PL-TL</title>
+  <meta name="description" content="Programming language release timeline and feature comparison.">
+  <link rel="canonical" href="https://pl-tl.com/en-US/language/scala/">
+  
+  <link rel="alternate" hreflang="en-US" href="https://pl-tl.com/en-US/language/scala/">
+  
+  <link rel="alternate" hreflang="zh-CN" href="https://pl-tl.com/language/scala/">
+  
+  <link rel="alternate" hreflang="x-default" href="https://pl-tl.com/language/scala/">
+  <meta property="og:site_name" content="PL-TL">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PL-TL · Programming Language Timeline">
+  <meta property="og:description" content="Programming language release timeline and feature comparison.">
+  <meta property="og:url" content="https://pl-tl.com/en-US/language/scala/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=58f87aec">
+  <link rel="stylesheet" href="/css/style.css?v=1e627999">
+  
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/" aria-label="Overview">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="var(--accent)"/>
+        <line x1="8" y1="10" x2="24" y2="10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="8" y1="16" x2="24" y2="16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+        <line x1="8" y1="22" x2="24" y2="22" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+        <circle cx="20" cy="10" r="3.2" fill="#ffd43b" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="12" cy="16" r="3.2" fill="#fff" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="22" cy="22" r="3.2" fill="#7ee0a2" stroke="var(--accent)" stroke-width="1.4"/>
+      </svg>
+      <span class="logo-text">
+        <abbr title="Programming Language Timeline">PL·TL</abbr>
+        <em>Programming Language Timeline</em>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <select id="locale-switcher" class="select" aria-label="Site language">
+        
+        <option value="&#x2f;en-US&#x2f;language&#x2f;scala&#x2f;" selected>English</option>
+        
+        <option value="&#x2f;language&#x2f;scala&#x2f;">中文</option>
+        
+      </select>
+      
+<div class="topbar-actions">
+  <select id="lang-switcher" class="select" aria-label="Switch programming language">
+    
+    <option value="c">C</option>
+    
+    <option value="objectivec">Objective-C</option>
+    
+    <option value="cpp">C++</option>
+    
+    <option value="perl">Perl</option>
+    
+    <option value="haskell">Haskell</option>
+    
+    <option value="python">Python</option>
+    
+    <option value="lua">Lua</option>
+    
+    <option value="r">R</option>
+    
+    <option value="java">Java</option>
+    
+    <option value="javascript">JavaScript</option>
+    
+    <option value="php">PHP</option>
+    
+    <option value="ruby">Ruby</option>
+    
+    <option value="csharp">C#</option>
+    
+    <option value="scala" selected>Scala</option>
+    
+    <option value="clojure">Clojure</option>
+    
+    <option value="go">Go</option>
+    
+    <option value="rust">Rust</option>
+    
+    <option value="dart">Dart</option>
+    
+    <option value="elixir">Elixir</option>
+    
+    <option value="kotlin">Kotlin</option>
+    
+    <option value="julia">Julia</option>
+    
+    <option value="typescript">TypeScript</option>
+    
+    <option value="swift">Swift</option>
+    
+    <option value="zig">Zig</option>
+    
+  </select>
+  <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+</div>
+
+    </div>
+  </header>
+
+  
+<main class="page">
+  <a class="back" href="/">← Back to overview</a>
+
+  <div class="lang-header" style="--lang-color: #dc322f">
+    <h1 class="name"><span class="lang-dot"></span>Scala</h1>
+    <div class="lang-meta">
+      <span>Creator：Martin Odersky（1958–）</span>
+      <span>Born：2004.0</span>
+      <span>Extensions：.scala .sc </span>
+      <a href="https:&#x2f;&#x2f;www.scala-lang.org" target="_blank" rel="noopener">Website ↗</a>
+    </div>
+    <p class="lang-desc">A strongly typed language running on the JVM that deeply fuses object-oriented and functional programming. Known for its expressive type system and a design that lets you &quot;slide freely from pure OO to pure FP&quot;, it is the implementation language of big data and distributed infrastructure like Spark, Kafka, and Akka, and is also widely used for backend services.</p>
+    <p class="lang-governance">Governance: led by EPFL (Odersky&#x27;s team), driven by the Scala Improvement Process (SIP proposals in the scala&#x2f;scala3 repo). Release cadence: the long-lived 2.x line plus the redesigned 3.x line; from 3.3, LTS versions (3.3, 3.7) were introduced, with non-LTS releases iterating rapidly.</p>
+  </div>
+
+  
+  <div class="origin-card" style="--lang-color: #dc322f">
+    <h2 class="topic-nav-title">Origin ✦</h2>
+    
+    <p class="origin-item"><span class="origin-date">2001</span>Martin Odersky began designing Scala at EPFL — short for &quot;scalable language&quot; — in an attempt to unify object-oriented and functional programming.</p>
+    
+  </div>
+  
+
+  
+  <div class="topic-nav" id="topic-nav" style="--lang-color: #dc322f">
+    <h2 class="topic-nav-title">Features</h2>
+    
+    <a class="topic-chip" href="../../features/generics/?lang=scala" title="Generics make types themselves parameters: containers and algorithms are defined once and reused type-safely. C++ templates monomorphize at compile time, JVM&#x2f;C# generics are reified at runtime with type information preserved, and Go&#x2f;Rust&#x2f;Swift use constraints to describe what a type must provide — one goal, many trade-offs.">Generics</a>
+    
+    <a class="topic-chip" href="../../features/pattern-matching/?lang=scala" title="Pattern matching branches on and destructures data by structure rather than through chains of if-else, checking the shape while extracting its parts. A core mechanism of functional languages, it has been steadily entering mainstream languages over the past decade.">Pattern Matching</a>
+    
+    <a class="topic-chip" href="../../features/null-safety/?lang=scala" title="Null safety uses the type system to answer &#x27;might this value be absent?&#x27;: possibly missing values must be modeled explicitly (Optional&#x2f;?&#x2f;Maybe) and handled before use. Starting from Tony Hoare&#x27;s self-mocking &#x27;billion-dollar mistake&#x27;, languages have produced different answers — option types, nullable reference annotations, and safe-access operators.">Null Safety</a>
+    
+    <a class="topic-chip" href="../../features/type-inference/?lang=scala" title="Type inference lets the compiler derive types from context: fewer type annotations while keeping static checking. Haskell&#x27;s Hindley-Milner is the theoretical benchmark of complete inference; C++&#x2f;Java&#x2f;C# adopted it in a restrained, local form; Go&#x2f;Rust&#x2f;Swift&#x2f;Kotlin make inference the default experience.">Type Inference</a>
+    
+    <a class="topic-chip" href="../../features/traits/?lang=scala" title="Polymorphism through type contracts without inheritance: callers depend only on what a type can do, not what it is. The shapes vary — Go&#x2f;Java interfaces, Rust&#x2f;Swift traits and protocols, Haskell type classes, PHP traits (a code-reuse variant) — with Haskell&#x27;s type classes the common conceptual ancestor.">Type Abstraction &amp; Polymorphism</a>
+    
+    <a class="topic-chip" href="../../features/adt/?lang=scala" title="Enums and algebraic data types (ADTs) model mutually exclusive values precisely with sum types: each variant can carry different data, and pattern matching enables exhaustive branching. C-era integer enums are the plainest form; Swift&#x2f;Rust&#x2f;Haskell enums and data declarations are the full form.">Enums &amp; Algebraic Data Types</a>
+    
+    <a class="topic-chip" href="../../features/macros/?lang=scala" title="Macros generate and transform code at compile time: ordinary functions transform values, macros transform the program itself. From text substitution in the C preprocessor, to quote&#x2f;unquote in the Lisp family, to Rust&#x27;s pattern macros and Swift&#x27;s attached macros — expressiveness and hygiene advance step by step.">Macros &amp; Metaprogramming</a>
+    
+    <a class="topic-chip" href="../../features/operator-overloading/?lang=scala" title="Operator overloading lets custom types reuse infix operator syntax: + - * &#x2f; gain natural mathematical notation for vectors, matrices, fractions, and the like. Languages strike different balances between freedom and readability — Java&#x2f;Dart&#x27;s restraint and Scala&#x2f;Julia&#x27;s openness are the two extremes.">Operator Overloading</a>
+    
+    <a class="topic-chip" href="../../features/lazy-eval/?lang=scala" title="Values are computed only when actually used: definition doesn&#x27;t evaluate, taking a value does. Haskell makes laziness the default semantics, while Clojure&#x2f;Elixir&#x2f;Scala offer on-demand computation as lazy sequences and Streams.">Lazy Evaluation</a>
+    
+  </div>
+  
+
+  <section class="releases">
+    
+    <article class="release" id="v3.9" style="--lang-color: #dc322f">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>3.9</h2>
+          <span class="release-tag">LTS</span>
+          <time>2026-09-03</time>
+        </header>
+        <p class="summary">A new LTS line.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>LTS Line</strong><p>The new long-term support release after 3.3 — the recommended stable baseline for publishing libraries.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v3.7" style="--lang-color: #dc322f">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>3.7</h2>
+          <span class="release-tag">named tuples</span>
+          <time>2025-06</time>
+        </header>
+        <p class="summary">Language experiment capabilities and JVM interop advance together.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Named Tuples, Preview</strong><p>Structured records like (name = &quot;Scala&quot;, age = 20) give you field-named data without defining a class — a first look at the future direction of data abstraction in Scala.</p></li>
+          
+          <li><strong>Capture Checking, Preview</strong><p>Statically tracks the ownership and lifetimes of capabilities, providing type-level guarantees for resource management and side-effect control, continuing the long-term direct-style roadmap.</p></li>
+          
+          <li><strong>Improved Java Interop</strong><p>The compiler keeps up with the newest JDK language and runtime features, letting Scala code consume the Java 22+ ecosystem more smoothly.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v3.3" style="--lang-color: #dc322f">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>3.3</h2>
+          <span class="release-tag">LTS</span>
+          <time>2023-05</time>
+        </header>
+        <p class="summary">The first long-term support (LTS) release.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Long-Term Support</strong><p>3.3 entered maintenance on par with 2.13; innovations from later fast-moving releases like 3.4 and 3.5 are merged into the 3.3.x line in a binary-compatible way, giving production users a clear upgrade anchor.</p></li>
+          
+          <li><strong>Backward Binary Compatibility</strong><p>The entire Scala 3 series maintains backward binary compatibility, so libraries depending on different minor versions can be mixed safely — the risk of ecosystem fragmentation is eliminated by policy.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v3.0" style="--lang-color: #dc322f">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>3.0</h2>
+          <span class="release-tag">given&#x2f;using</span>
+          <time>2021-05</time>
+        </header>
+        <p class="summary">Scala 3 released: the biggest overhaul in the language&#x27;s history.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>given&#x2f;using</strong><p>The implicit mechanism was completely rebuilt: given instances and using parameters replace implicit val&#x2f;def&#x2f;parameters, making both the expression of intent and the compiler&#x27;s resolution rules clearer — Scala 3&#x27;s most central change.</p></li>
+          
+          <li><strong>Enums</strong><p>First-class enums cover both simple enumerations and algebraic data types (ADTs), replacing the old case object combos.</p></li>
+          
+          <li><strong>Union and Intersection Types</strong><p>A | B and A &amp; B entered the type system, expressing set operations on types without defining dedicated traits.</p></li>
+          
+          <li><strong>Extension Methods</strong><p>Replacing implicit classes, the syntax for adding methods to existing types is now crystal clear.</p></li>
+          
+          <li><strong>Top-level Definitions and Optional Braces</strong><p>@main, top-level methods, and variables no longer need an object wrapper, and the indentation-based optional-braces syntax gave Scala a modern, lightweight look for the first time.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v2.13" style="--lang-color: #dc322f">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>2.13</h2>
+          <span class="release-tag">collections rework</span>
+          <time>2019-06</time>
+        </header>
+        <p class="summary">The final overhaul of the 2.x line.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Collections Redesign, Again</strong><p>CanBuildFrom was removed in favor of the more predictable BuildFrom, Views provide explicit lazy evaluation, and the interface hierarchy was simplified with better performance — finalizing the collections library shared by 2.x and 3.x.</p></li>
+          
+          <li><strong>JavaConverters</strong><p>A brand-new java.util collection conversion API replaced the old JavaConverters, making the boundary with the Java ecosystem cleaner.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v2.12" style="--lang-color: #dc322f">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>2.12</h2>
+          <span class="release-tag">Java 8 interop</span>
+          <time>2016-11</time>
+        </header>
+        <p class="summary">Fully embracing Java 8.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Java 8 Interoperability</strong><p>Lambdas compile to the JVM&#x27;s invokedynamic instruction instead of anonymous classes, and traits compile to interfaces with default methods — truly seamless in both directions with the Java 8 ecosystem.</p></li>
+          
+          <li><strong>SAM Conversion</strong><p>Java interfaces with a Single Abstract Method can be implemented directly with lambda literals — no more boilerplate when calling Java stream APIs.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v2.10" style="--lang-color: #dc322f">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>2.10</h2>
+          <span class="release-tag">Futures</span>
+          <time>2013-01</time>
+        </header>
+        <p class="summary">A pivotal release for metaprogramming and async infrastructure.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>String Interpolation</strong><p>Interpolators like s&quot;...&quot; and f&quot;...&quot; freed string construction from verbose concatenation and formatting calls.</p></li>
+          
+          <li><strong>Value Classes and Implicit Classes</strong><p>Value classes (AnyVal subclasses) provide zero-allocation lightweight wrappers, while implicit classes make syntax extensions for existing types more concise.</p></li>
+          
+          <li><strong>Macros, Experimental</strong><a class="topic-link" href="../../features/macros/?lang=scala">↗ View details →</a><p>Compile-time metaprogramming arrived as an experimental feature with direct access to compiler APIs, incubating a wealth of compiler plugins like Paradise and Better Monadic For.</p></li>
+          
+          <li><strong>Futures and Promises</strong><p>scala.concurrent introduced the standard Future&#x2f;Promise abstractions, finally giving async programming a unified model and laying the groundwork for the later Reactive movement (and Akka).</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v2.9" style="--lang-color: #dc322f">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>2.9</h2>
+          <span class="release-tag">parallel collections</span>
+          <time>2011-05</time>
+        </header>
+        <p class="summary">Parallel computing entered the standard library.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Parallel Collections</strong><p>Parallel collections like ParVector and ParArray automatically distribute map&#x2f;filter operations across cores, delivering on Scala&#x27;s promise of concurrency abstractions at minimal refactoring cost.</p></li>
+          
+          <li><strong>REPL and Performance Improvements</strong><p>The REPL&#x27;s completion and interactive experience were rewritten, with compiler and runtime performance improving in step.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v2.8" style="--lang-color: #dc322f">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>2.8</h2>
+          <span class="release-tag">new collections</span>
+          <time>2010-07</time>
+        </header>
+        <p class="summary">The collections library was fully rebuilt, modernizing everyday APIs.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Collections Redesign</strong><p>A unified builder and CanBuildFrom mechanism gave all collections consistent transformation interfaces like map&#x2f;filter, so generic transformations no longer lost the concrete collection type — the backbone of the standard library for nearly the next decade.</p></li>
+          
+          <li><strong>Named and Default Arguments</strong><p>Method calls can pass arguments by name and omit those with defaults, notably improving API design and the calling experience.</p></li>
+          
+          <li><strong>Package Objects</strong><p>Packages themselves can carry member definitions, giving top-level utility functions and implicit conversions an official home.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v2.0" style="--lang-color: #dc322f">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>2.0</h2>
+          <span class="release-tag">paradigm unification</span>
+          <time>2006-03</time>
+        </header>
+        <p class="summary">The second major release; the core shape of the language settled.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Unification of OO and FP</strong><p>All the signature building blocks were in place — case classes, pattern matching, higher-order functions, closures, generics with type inference, implicit conversions — establishing the foundation of &quot;a scalable language&quot;.</p></li>
+          
+          <li><strong>XML Literals</strong><p>XML could be embedded directly in code as a first-class expression, reflecting the era&#x27;s exploration of DSLs and data-oriented programming.</p></li>
+          
+          <li><strong>.NET Backend</strong><p>The compiler targeted both the JVM and the .NET CLR (.NET support was later removed in 2.11) — the multi-platform ambition was there from early on.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+  </section>
+</main>
+
+
+
+  <footer class="footer">
+  <p>Data is hand-curated. Contributions welcome. · <a href="https://pl-tl.com">pl-tl.com</a></p>
+</footer>
+
+  <script src="/js/theme.js?v=2f4f0139" defer></script>
+  
+<script src="/js/detail.js?v=22816abd" defer></script>
+
+</body>
+</html>

@@ -32,14 +32,14 @@ make serve ADDR=127.0.0.1:8911
 │   ├── main.go         # CLI：build / serve / version / help
 │   ├── config/         # 站点配置（site.json）
 │   ├── content/        # data/{locale}/ JSON 加载（map[string]any，零业务模型）
-│   ├── i18n/           # locale 发现与 URL 前缀规则（默认 zh-CN 无前缀，en → /en/）
+│   ├── i18n/           # locale 发现与 URL 前缀规则（默认 zh-CN 无前缀，en-US → /en-US/）
 │   ├── generator/      # pages/ 扫描 + URL 映射 + 页面上下文 + 原子输出
 │   ├── template/      # MiniJinja-Go 封装（t()/asset_url()/自动转义）
 │   ├── seo/           # canonical/hreflang/sitemap/robots
 │   └── server/         # 静态预览服务
 ├── data/
 │   ├── zh-CN/          # 中文内容（完整数据：24 语言 + 特性主题 + UI 字典）
-│   └── en/             # 英文（UI 字典 + 内容占位，逐步翻译）
+│   └── en-US/          # 英文（完整内容，en-US → /en-US/ 前缀）
 ├── pages/              # 页面模板 = 路由（目录结构严格映射 URL）
 │   ├── index.html      # → /
 │   ├── language/{id}/  # → /language/python/

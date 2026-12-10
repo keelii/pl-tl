@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rust Release Timeline · PL-TL</title>
+  <meta name="description" content="Programming language release timeline and feature comparison.">
+  <link rel="canonical" href="https://pl-tl.com/en-US/language/rust/">
+  
+  <link rel="alternate" hreflang="en-US" href="https://pl-tl.com/en-US/language/rust/">
+  
+  <link rel="alternate" hreflang="zh-CN" href="https://pl-tl.com/language/rust/">
+  
+  <link rel="alternate" hreflang="x-default" href="https://pl-tl.com/language/rust/">
+  <meta property="og:site_name" content="PL-TL">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PL-TL · Programming Language Timeline">
+  <meta property="og:description" content="Programming language release timeline and feature comparison.">
+  <meta property="og:url" content="https://pl-tl.com/en-US/language/rust/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=58f87aec">
+  <link rel="stylesheet" href="/css/style.css?v=1e627999">
+  
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/" aria-label="Overview">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="var(--accent)"/>
+        <line x1="8" y1="10" x2="24" y2="10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="8" y1="16" x2="24" y2="16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+        <line x1="8" y1="22" x2="24" y2="22" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+        <circle cx="20" cy="10" r="3.2" fill="#ffd43b" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="12" cy="16" r="3.2" fill="#fff" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="22" cy="22" r="3.2" fill="#7ee0a2" stroke="var(--accent)" stroke-width="1.4"/>
+      </svg>
+      <span class="logo-text">
+        <abbr title="Programming Language Timeline">PL·TL</abbr>
+        <em>Programming Language Timeline</em>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <select id="locale-switcher" class="select" aria-label="Site language">
+        
+        <option value="&#x2f;en-US&#x2f;language&#x2f;rust&#x2f;" selected>English</option>
+        
+        <option value="&#x2f;language&#x2f;rust&#x2f;">中文</option>
+        
+      </select>
+      
+<div class="topbar-actions">
+  <select id="lang-switcher" class="select" aria-label="Switch programming language">
+    
+    <option value="c">C</option>
+    
+    <option value="objectivec">Objective-C</option>
+    
+    <option value="cpp">C++</option>
+    
+    <option value="perl">Perl</option>
+    
+    <option value="haskell">Haskell</option>
+    
+    <option value="python">Python</option>
+    
+    <option value="lua">Lua</option>
+    
+    <option value="r">R</option>
+    
+    <option value="java">Java</option>
+    
+    <option value="javascript">JavaScript</option>
+    
+    <option value="php">PHP</option>
+    
+    <option value="ruby">Ruby</option>
+    
+    <option value="csharp">C#</option>
+    
+    <option value="scala">Scala</option>
+    
+    <option value="clojure">Clojure</option>
+    
+    <option value="go">Go</option>
+    
+    <option value="rust" selected>Rust</option>
+    
+    <option value="dart">Dart</option>
+    
+    <option value="elixir">Elixir</option>
+    
+    <option value="kotlin">Kotlin</option>
+    
+    <option value="julia">Julia</option>
+    
+    <option value="typescript">TypeScript</option>
+    
+    <option value="swift">Swift</option>
+    
+    <option value="zig">Zig</option>
+    
+  </select>
+  <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+</div>
+
+    </div>
+  </header>
+
+  
+<main class="page">
+  <a class="back" href="/">← Back to overview</a>
+
+  <div class="lang-header" style="--lang-color: #dea584">
+    <h1 class="name"><span class="lang-dot"></span>Rust</h1>
+    <div class="lang-meta">
+      <span>Creator：Graydon Hoare (Mozilla)</span>
+      <span>Born：2010.0</span>
+      <span>Extensions：.rs </span>
+      <a href="https:&#x2f;&#x2f;www.rust-lang.org" target="_blank" rel="noopener">Website ↗</a>
+    </div>
+    <p class="lang-desc">A systems programming language founded on the creed of memory safety, zero-cost abstractions, and fearless concurrency. Ownership and the borrow checker eliminate data races and dangling pointers at compile time while keeping performance on par with C&#x2f;C++, and it has been Stack Overflow&#x27;s most loved language in surveys for years running.</p>
+    <p class="lang-governance">Governance: an RFC process (public review on GitHub) plus layered core&#x2f;lang&#x2f;libs team governance, with the nonprofit Rust Foundation holding the trademarks and funding. Release cadence: a release every 6 weeks, and an Edition (2015&#x2f;2018&#x2f;2021&#x2f;2024) every 3 years as a compatibility transition.</p>
+  </div>
+
+  
+  <div class="origin-card" style="--lang-color: #dea584">
+    <h2 class="topic-nav-title">Origin ✦</h2>
+    
+    <p class="origin-item"><span class="origin-date">2006</span>Graydon Hoare began designing Rust as a personal project, motivated by the frustration of watching software rot from memory errors.</p>
+    
+    <p class="origin-item"><span class="origin-date">2009</span>Mozilla began sponsoring Rust&#x27;s development, taking the project from a personal hobby to organizational backing.</p>
+    
+  </div>
+  
+
+  
+  <div class="topic-nav" id="topic-nav" style="--lang-color: #dea584">
+    <h2 class="topic-nav-title">Features</h2>
+    
+    <a class="topic-chip" href="../../features/closure/?lang=rust" title="A closure is a function value that captures variables from its lexical environment: passed around as a first-class citizen, it can still refer to the scope where it was defined. It is a fundamental building block for callbacks, deferred computation, and functional style — and a recurring theme across language evolution.">Closures</a>
+    
+    <a class="topic-chip" href="../../features/generics/?lang=rust" title="Generics make types themselves parameters: containers and algorithms are defined once and reused type-safely. C++ templates monomorphize at compile time, JVM&#x2f;C# generics are reified at runtime with type information preserved, and Go&#x2f;Rust&#x2f;Swift use constraints to describe what a type must provide — one goal, many trade-offs.">Generics</a>
+    
+    <a class="topic-chip" href="../../features/async/?lang=rust" title="async&#x2f;await expresses asynchronous computation in synchronous style: the compiler turns functions into state machines, and each await is a suspension point. Pioneered by C# 5.0, it went on to sweep JavaScript, Python, Rust, Swift, Kotlin, and C++ over the following decade.">Async &#x2f; Await</a>
+    
+    <a class="topic-chip" href="../../features/pattern-matching/?lang=rust" title="Pattern matching branches on and destructures data by structure rather than through chains of if-else, checking the shape while extracting its parts. A core mechanism of functional languages, it has been steadily entering mainstream languages over the past decade.">Pattern Matching</a>
+    
+    <a class="topic-chip" href="../../features/null-safety/?lang=rust" title="Null safety uses the type system to answer &#x27;might this value be absent?&#x27;: possibly missing values must be modeled explicitly (Optional&#x2f;?&#x2f;Maybe) and handled before use. Starting from Tony Hoare&#x27;s self-mocking &#x27;billion-dollar mistake&#x27;, languages have produced different answers — option types, nullable reference annotations, and safe-access operators.">Null Safety</a>
+    
+    <a class="topic-chip" href="../../features/type-inference/?lang=rust" title="Type inference lets the compiler derive types from context: fewer type annotations while keeping static checking. Haskell&#x27;s Hindley-Milner is the theoretical benchmark of complete inference; C++&#x2f;Java&#x2f;C# adopted it in a restrained, local form; Go&#x2f;Rust&#x2f;Swift&#x2f;Kotlin make inference the default experience.">Type Inference</a>
+    
+    <a class="topic-chip" href="../../features/traits/?lang=rust" title="Polymorphism through type contracts without inheritance: callers depend only on what a type can do, not what it is. The shapes vary — Go&#x2f;Java interfaces, Rust&#x2f;Swift traits and protocols, Haskell type classes, PHP traits (a code-reuse variant) — with Haskell&#x27;s type classes the common conceptual ancestor.">Type Abstraction &amp; Polymorphism</a>
+    
+    <a class="topic-chip" href="../../features/adt/?lang=rust" title="Enums and algebraic data types (ADTs) model mutually exclusive values precisely with sum types: each variant can carry different data, and pattern matching enables exhaustive branching. C-era integer enums are the plainest form; Swift&#x2f;Rust&#x2f;Haskell enums and data declarations are the full form.">Enums &amp; Algebraic Data Types</a>
+    
+    <a class="topic-chip" href="../../features/macros/?lang=rust" title="Macros generate and transform code at compile time: ordinary functions transform values, macros transform the program itself. From text substitution in the C preprocessor, to quote&#x2f;unquote in the Lisp family, to Rust&#x27;s pattern macros and Swift&#x27;s attached macros — expressiveness and hygiene advance step by step.">Macros &amp; Metaprogramming</a>
+    
+    <a class="topic-chip" href="../../features/operator-overloading/?lang=rust" title="Operator overloading lets custom types reuse infix operator syntax: + - * &#x2f; gain natural mathematical notation for vectors, matrices, fractions, and the like. Languages strike different balances between freedom and readability — Java&#x2f;Dart&#x27;s restraint and Scala&#x2f;Julia&#x27;s openness are the two extremes.">Operator Overloading</a>
+    
+  </div>
+  
+
+  <section class="releases">
+    
+    <article class="release" id="v1.100" style="--lang-color: #dea584">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.100</h2>
+          <span class="release-tag">never type</span>
+          <time>2026-11-12</time>
+        </header>
+        <p class="summary">The never type ! stabilized after ten years, and the core Allocator API landed.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>The Never Type</strong><p>Finally stable after five attempts over ten years: ! can be named explicitly (as in Result&lt;T, !&gt;), Infallible becomes an alias, and the fallback in the 2015&#x2f;2018&#x2f;2021 editions switches from () to !.</p></li>
+          
+          <li><strong>Allocator API</strong><p>The Allocator trait and allocator-aware Vec&#x2f;Box constructors stabilized — the foundation of the Allocators 1.0 initiative.</p></li>
+          
+          <li><strong>core::mem::DropGuard</strong><p>A guard type that runs a closure on destruction — a standard component for transactional rollback patterns.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.85" style="--lang-color: #dea584">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.85</h2>
+          <span class="release-tag">Edition 2024</span>
+          <time>2025-02-20</time>
+        </header>
+        <p class="summary">The Rust 2024 edition shipped, with async closures landing.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Rust 2024 Edition</strong><p>The fourth language edition: streaming APIs, experimental gen blocks, API normalization cleanups, and a series of small changes that make Rust simpler.</p></li>
+          
+          <li><strong>Async Closures</strong><a class="topic-link" href="../../features/async/?lang=rust">↗ View details →</a><p>async || {} closures are stable; combined with the 2024 edition&#x27;s new trait solver, async callbacks no longer need boxing or macro wrappers.</p></li>
+          
+          <li><strong>gen Blocks</strong><p>The gen { yield x; } syntax opened up on nightly — the future standard spelling that will replace third-party iterator macros.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.75" style="--lang-color: #dea584">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.75</h2>
+          <span class="release-tag">async trait</span>
+          <time>2023-12-28</time>
+        </header>
+        <p class="summary">Async functions in traits stabilized — the last piece of the async abstraction puzzle.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>async fn in Traits, RPITIT</strong><a class="topic-link" href="../../features/async/?lang=rust">↗ View details →</a><p>async fn can finally appear in trait definitions and implementations, with dyn-compatible return-position impl Trait landing alongside; higher-level async abstractions no longer need the async-trait macro workaround.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.65" style="--lang-color: #dea584">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.65</h2>
+          <span class="release-tag">GATs</span>
+          <time>2022-11-03</time>
+        </header>
+        <p class="summary">let-else and generic associated types both stabilized.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>let-else Statements</strong><p>let Some(x) = opt else { return; } centralizes the destructuring-failure branch — the end of pyramid-nested if-lets.</p></li>
+          
+          <li><strong>GATs, Generic Associated Types</strong><a class="topic-link" href="../../features/generics/?lang=rust">↗ View details →</a><p>Associated types in traits can carry generic parameters (type Item&lt;&#x27;a&gt;), bridging the abstraction gap for lifetime generics — a feature seven and a half years in the waiting.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.58" style="--lang-color: #dea584">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.58</h2>
+          <span class="release-tag">inline format args</span>
+          <time>2022-01-13</time>
+        </header>
+        <p class="summary">Format strings capture variables by name — a notable boost to everyday ergonomics.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Captured Identifiers in Format Strings</strong><p>println!(&quot;{name}&quot;) captures local variables by name directly, skipping positional indices for every argument and cutting noise significantly.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.56" style="--lang-color: #dea584">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.56</h2>
+          <span class="release-tag">Edition 2021</span>
+          <time>2021-10-21</time>
+        </header>
+        <p class="summary">Rust 2021 edition: array iteration, closure captures, and unified prefixes.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Rust 2021 Edition</strong><p>The third language edition, landing a batch of small but key changes at once, with painless migration for existing code.</p></li>
+          
+          <li><strong>IntoIterator for Arrays</strong><p>for x in [1,2,3] iterating arrays by value is finally the default, fixing the long-standing inconsistency with for x in &amp;arr.</p></li>
+          
+          <li><strong>Disjoint Closure Captures</strong><p>Closures capture only the fields they use rather than the whole struct, avoiding needless move&#x2f;borrow conflicts — RFC 2229 landed.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.39" style="--lang-color: #dea584">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.39</h2>
+          <span class="release-tag">async</span>
+          <time>2019-11-07</time>
+        </header>
+        <p class="summary">async&#x2f;await stabilized, and the async Rust ecosystem exploded.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Async&#x2f;Await</strong><a class="topic-link" href="../../features/async/?lang=rust">↗ View details →</a><p>async fn, .await, and the Future trait officially stabilized, letting developers write zero-cost, state-machine-based async logic in synchronous style; runtime ecosystems like tokio took off in step.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.31" style="--lang-color: #dea584">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.31</h2>
+          <span class="release-tag">Edition 2018</span>
+          <time>2018-12-06</time>
+        </header>
+        <p class="summary">The Rust 2018 edition shipped, with the module system reworked.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Edition 2018</strong><p>Introduced the &quot;edition&quot; mechanism: the language can evolve without breaking old code, and crates from old and new editions can depend on each other seamlessly.</p></li>
+          
+          <li><strong>NLL, Non-Lexical Lifetimes</strong><p>The borrow checker switched from scope-based to actual-use-based analysis, so a large amount of valid code that used to be rejected now compiles — a new page in the struggle against the borrow checker.</p></li>
+          
+          <li><strong>Module System Overhaul</strong><p>extern crate became optional, use paths are now anchored at the crate root, and the crate::self::super:: keywords arrived — aligning the module mental model with modern languages.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.26" style="--lang-color: #dea584">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.26</h2>
+          <span class="release-tag">impl Trait</span>
+          <time>2018-05-10</time>
+        </header>
+        <p class="summary">impl Trait and a batch of ergonomics improvements.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>impl Trait in Return Position</strong><a class="topic-link" href="../../features/traits/?lang=rust">↗ View details →</a><p>fn make() -&gt; impl Iterator lets closures and lazy iterators be returned without spelling out full types, making the zero-cost abstraction promise concrete.</p></li>
+          
+          <li><strong>Termination Trait</strong><a class="topic-link" href="../../features/traits/?lang=rust">↗ View details →</a><p>fn main() -&gt; Result&lt;(), Box&lt;dyn Error&gt;&gt; lets small programs propagate errors with ? instead of hand-written expect calls.</p></li>
+          
+          <li><strong>Inclusive Ranges</strong><p>Closed-interval syntax like for i in 0..=10, which pairs more naturally with pattern matching.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.0" style="--lang-color: #dea584">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.0</h2>
+          <span class="release-tag">ownership</span>
+          <time>2015-05-15</time>
+        </header>
+        <p class="summary">First stable release: stability guarantees for the language, the standard library, and the ecosystem took effect at once.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Stability Guarantee</strong><p>&quot;No breaking changes&quot; became an official contract: code that compiles today will also compile in future versions, removing the biggest psychological barrier to enterprise adoption.</p></li>
+          
+          <li><strong>Ownership &amp; Borrowing</strong><p>Compile-time rules for ownership transfer and mutable&#x2f;immutable borrows guarantee memory safety, eliminating use-after-free and data races without a GC.</p></li>
+          
+          <li><strong>Cargo &amp; crates.io</strong><p>A first-class package manager and build tool ship with the toolchain, covering dependency management, testing, and publishing end to end — the ecosystem was exceptionally healthy from day one.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+  </section>
+</main>
+
+
+
+  <footer class="footer">
+  <p>Data is hand-curated. Contributions welcome. · <a href="https://pl-tl.com">pl-tl.com</a></p>
+</footer>
+
+  <script src="/js/theme.js?v=2f4f0139" defer></script>
+  
+<script src="/js/detail.js?v=22816abd" defer></script>
+
+</body>
+</html>
