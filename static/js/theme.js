@@ -32,5 +32,13 @@
     });
 
     icon();
+
+    // 站点语言切换：跳转到当前页面的对应 locale 版本
+    var localeSel = document.getElementById('locale-switcher');
+    if (localeSel) {
+      localeSel.addEventListener('change', function () {
+        if (localeSel.value) location.href = localeSel.value;
+      });
+    }
   });
 })();

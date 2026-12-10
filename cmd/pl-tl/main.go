@@ -481,7 +481,7 @@ func assembleContext(cfg *Config, r rule, p page, st *store, rules []rule, pages
 	}
 	altMaps := make([]map[string]any, len(alts))
 	for i, a := range alts {
-		altMaps[i] = map[string]any{"locale": a.Locale, "url": joinBase(cfg.BaseURL, a.Href)}
+		altMaps[i] = map[string]any{"locale": a.Locale, "url": joinBase(cfg.BaseURL, a.Href), "path": a.Href}
 	}
 
 	site := map[string]any{}

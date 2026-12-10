@@ -54,6 +54,9 @@
     "themeLight": "Switch to light mode",
     "themeDark": "Switch to dark mode",
     "langListTitle": "Programming Languages",
-    "langList": "All programming languages"
+    "langList": "All programming languages",
+    "switchLang": "Switch programming language",
+    "siteLanguage": "Site language",
+    "locale": { "zh-CN": "中文", "en": "English" }
   }
 }

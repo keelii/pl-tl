@@ -489,7 +489,9 @@ pre.code code {
 /* ---------- 响应式 ---------- */
 @media (max-width: 720px) {
   .logo-text em { display: none; }
-  .search { width: 130px; }
+  .topbar { padding: 10px 14px; gap: 12px; }
+  .topbar .select { max-width: 120px; }
+  .search { width: 116px; }
   .toolbar { padding: 10px 14px 4px; }
   .chips { overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
   .timeline-wrap { margin: 8px 8px 0; }

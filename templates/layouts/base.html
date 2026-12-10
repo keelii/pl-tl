@@ -38,6 +38,11 @@
       </span>
     </a>
     <div class="topbar-actions">
+      <select id="locale-switcher" class="select" aria-label="{{ "siteLanguage" | t }}">
+        {% for alt in page.seo.alternates %}
+        <option value="{{ alt.path }}"{% if alt.locale == page.locale %} selected{% endif %}>{{ ("locale." ~ alt.locale) | t }}</option>
+        {% endfor %}
+      </select>
       {% block header_actions %}
       <button id="theme-toggle" class="icon-btn" type="button" aria-label="{{ "themeToggle" | t }}">🌙</button>
       {% endblock %}

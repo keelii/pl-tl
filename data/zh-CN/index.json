@@ -54,6 +54,9 @@
     "themeLight": "切换到浅色模式",
     "themeDark": "切换到深色模式",
     "langListTitle": "编程语言列表",
-    "langList": "全部编程语言"
+    "langList": "全部编程语言",
+    "switchLang": "切换编程语言",
+    "siteLanguage": "界面语言",
+    "locale": { "zh-CN": "中文", "en": "English" }
   }
 }
