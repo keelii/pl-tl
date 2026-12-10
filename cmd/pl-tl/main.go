@@ -9,6 +9,8 @@
 package main
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"encoding/xml"
 	"flag"
@@ -232,8 +234,25 @@ func joinBase(baseURL, path string) string {
 
 // engine 封装 MiniJinja：模板从 {root}/pages 与 {root}/templates 读取。
 type engine struct {
-	env *minijinja.Environment
-	ui  map[string]any // t() 过滤器读取的界面文案
+	env       *minijinja.Environment
+	ui        map[string]any   // t() 过滤器读取的界面文案
+	root      string           // 项目根（static/ 资源版本哈希用）
+	versions  map[string]string // 资源路径 → ?v=哈希（内容寻址缓存）
+}
+
+// assetVersion 返回资源的缓存版本参数（"?v=内容哈希前 8 位"）；文件缺失返回空串。
+// 内容寻址：文件不变 URL 不变，文件变化 URL 必变——浏览器缓存不再吃旧资源。
+func (e *engine) assetVersion(rel string) string {
+	if v, ok := e.versions[rel]; ok {
+		return v
+	}
+	q := ""
+	if data, err := os.ReadFile(filepath.Join(e.root, "static", rel)); err == nil {
+		sum := sha256.Sum256(data)
+		q = "?v=" + hex.EncodeToString(sum[:4])
+	}
+	e.versions[rel] = q
+	return q
 }
 
 // newEngine 创建模板引擎（自动转义 + t/asset_url 过滤器）。
@@ -257,7 +276,7 @@ func newEngine(root string, ui map[string]any) (*engine, error) {
 		return minijinja.AutoEscapeNone
 	})
 
-	e := &engine{env: env, ui: ui}
+	e := &engine{env: env, ui: ui, root: root, versions: map[string]string{}}
 	env.AddFilter("t", func(_ filters.State, val value.Value, _ []value.Value, _ map[string]value.Value) (value.Value, error) {
 		key, _ := val.AsString()
 		return value.FromString(lookupUI(ui, key)), nil
@@ -267,7 +286,8 @@ func newEngine(root string, ui map[string]any) (*engine, error) {
 		if !ok {
 			return value.None(), fmt.Errorf("asset_url: not a string")
 		}
-		return value.FromSafeString("/" + strings.TrimPrefix(s, "/")), nil
+		p := strings.TrimPrefix(s, "/")
+		return value.FromSafeString("/" + p + e.assetVersion(p)), nil
 	})
 	return e, nil
 }
