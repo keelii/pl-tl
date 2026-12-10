@@ -203,3 +203,73 @@ func TestTreeNestedKeys(t *testing.T) {
 		}
 	}
 }
+
+// 特性主题匹配（移植自 features.js buildEntries）：最早命中、片段合并、排序。
+func TestTopicEntries(t *testing.T) {
+	topic := map[string]any{
+		"id":      "closure",
+		"aliases": []any{"闭包", "closure", "lambdas"},
+		"code": map[string]any{
+			"erlang": map[string]any{"since": "R13B", "date": "2008-11", "lines": []any{"fun() -> ok end"}},
+		},
+	}
+	langs := []any{
+		map[string]any{"id": "erlang", "name": "Erlang", "color": "#a90533"},
+		map[string]any{
+			"id": "python", "name": "Python", "color": "#3776ab",
+			"releases": []any{
+				map[string]any{
+					"version": "3.0", "date": "2008-12-03",
+					"features": []any{map[string]any{"name": "Some Other Feature"}},
+				},
+				map[string]any{
+					"version": "2.2", "date": "2001-12-21",
+					"features": []any{map[string]any{"name": "Closures", "description": "desc"}},
+				},
+				map[string]any{
+					"version": "2.0", "date": "2000-10-16",
+					"features": []any{map[string]any{"name": "闭包 (Closures)"}},
+				},
+			},
+		},
+	}
+	entries := topicEntries(topic, langs)
+	if len(entries) != 2 {
+		t.Fatalf("应有 2 条（python 数据命中 + erlang 片段），得到 %d", len(entries))
+	}
+	// 排序 + 最早命中：python 2000-10（2.0，非 2.2）在前，erlang 2008 片段在后
+	if entries[0]["langId"] != "python" {
+		t.Fatalf("首条应为 python: %v", entries[0]["langId"])
+	}
+	if entries[0]["version"] != "2.0" {
+		t.Fatalf("python 应取最早命中版本 2.0: %v", entries[0]["version"])
+	}
+	if entries[1]["langId"] != "erlang" || entries[1]["code"] != "fun() -> ok end" {
+		t.Fatalf("erlang 片段条目错误: %v", entries[1])
+	}
+	if entries[0]["href"] != "../../language/python/#v2.0" {
+		t.Fatalf("href 应带版本锚点: %v", entries[0]["href"])
+	}
+}
+
+// 别名匹配：ASCII 词边界、非 ASCII 子串——与 topics.js 行为一致。
+func TestMatchAlias(t *testing.T) {
+	aliases := []any{"闭包", "closure", "lambdas"}
+	// 期望值经线上 topics.js 逐项核实（ASCII 严格词边界 + 非 ASCII 子串）
+	cases := []struct {
+		name string
+		want bool
+	}{
+		{"closures", false},           // \bclosure\b 不命中 closures（e 与 s 间无边界）
+		{"闭包 (Closures)", true},       // 中文别名子串命中
+		{"lambda expressions", false}, // \blambdas\b 不命中单数 lambda
+		{"Automatic Memory", false},   // 无关词不误伤
+		{"closure expression", true},  // 词边界命中
+		{"Closure Expression", true},  // 大小写不敏感
+	}
+	for _, c := range cases {
+		if got := matchAlias(aliases, c.name); got != c.want {
+			t.Errorf("matchAlias(%q) = %v, want %v", c.name, got, c.want)
+		}
+	}
+}

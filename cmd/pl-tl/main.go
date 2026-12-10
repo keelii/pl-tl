@@ -20,7 +20,9 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 
@@ -540,20 +542,29 @@ func assembleContext(cfg *Config, r rule, p page, st *store, rules []rule, pages
 		}
 		pageCtx["langList"] = idNameList(langs)
 	case strings.HasPrefix(p.pagePath, "/features/"):
-		if p.pagePath != "/features/" { // 详情页（索引页由 JS 渲染卡片，只需语言数据）
-			id := pathID(p.pagePath)
-			if topics, ok := st.get("features/topics").(map[string]any); ok {
-				if items, ok := topics["topics"].([]any); ok {
+		if topics, ok := st.get("features/topics").(map[string]any); ok {
+			if items, ok := topics["topics"].([]any); ok {
+				if p.pagePath == "/features/" {
+					// 索引页：主题卡片（含各语言命中数）
+					cards := make([]map[string]any, 0, len(items))
+					for _, t := range items {
+						if m, _ := t.(map[string]any); m != nil {
+							cards = append(cards, topicCard(m, len(topicEntries(m, langs))))
+						}
+					}
+					pageCtx["topicCards"] = cards
+				} else {
+					// 详情页：主题 + 各语言引入条目（SSR 渲染，替代 JS 端匹配）
+					id := pathID(p.pagePath)
 					for _, t := range items {
 						if m, _ := t.(map[string]any); m != nil && m["id"] == id {
 							pageCtx["topic"] = m
+							pageCtx["topicEntries"] = topicEntries(m, langs)
 						}
 					}
 				}
 			}
 		}
-		pageCtx["langList"] = idNameList(langs)
-		pageCtx["langsData"] = langs
 	}
 
 	return map[string]any{
@@ -581,6 +592,210 @@ func idNameList(langs []any) []map[string]any {
 		}
 	}
 	return out
+}
+
+// ======================= 特性主题匹配（SSR） ========================
+
+// topicCard 索引页卡片字段（模板直接拼 HTML）。
+func topicCard(topic map[string]any, count int) map[string]any {
+	return map[string]any{
+		"id":      topic["id"],
+		"name":    topic["name"],
+		"nameEn":  topic["nameEn"],
+		"summary": topic["summary"],
+		"count":   count,
+		"href":    fmt.Sprintf("%v/", topic["id"]),
+	}
+}
+
+// topicEntries 计算某主题在各语言的引入条目（移植自 features.js buildEntries）：
+// 1) 数据匹配——特性名命中主题别名时，取该语言最早引入的版本；
+// 2) 片段条目——补充无数据匹配的语言，或数据匹配较晚时以片段的引入时间为准；
+// 按引入时间升序，语言 id 决胜保证确定性。
+func topicEntries(topic map[string]any, langs []any) []map[string]any {
+	byLang := map[string]map[string]any{}
+	order := []string{} // 记录首次出现顺序，避免 map 遍历不确定
+
+	// 1) 数据匹配
+	for _, l := range langs {
+		lang, _ := l.(map[string]any)
+		if lang == nil || lang["releases"] == nil {
+			continue
+		}
+		releases, _ := lang["releases"].([]any)
+		for _, r := range releases {
+			rel, _ := r.(map[string]any)
+			if rel == nil {
+				continue
+			}
+			for _, f := range relFeatureNames(rel) {
+				if !matchAlias(topic["aliases"], f["name"]) {
+					continue
+				}
+				langID, _ := lang["id"].(string)
+				e := entry(lang, rel["version"], rel["date"], f["name"], f["description"])
+				if old, ok := byLang[langID]; !ok || yearFrac(e["date"]) < yearFrac(old["date"]) {
+					if !ok {
+						order = append(order, langID)
+					}
+					byLang[langID] = e
+				}
+			}
+		}
+	}
+
+	// 2) 片段条目
+	code, _ := topic["code"].(map[string]any)
+	for _, langID := range sortedKeys(code) {
+		c, _ := code[langID].(map[string]any)
+		if c == nil {
+			continue
+		}
+		var lang map[string]any
+		for _, l := range langs {
+			if m, _ := l.(map[string]any); m != nil && m["id"] == langID {
+				lang = m
+			}
+		}
+		if lang == nil {
+			continue
+		}
+		if old, ok := byLang[langID]; ok {
+			if yearFrac(c["date"]) < yearFrac(old["date"]) {
+				e := entry(lang, c["since"], c["date"], nil, nil)
+				e["code"], e["verified"] = joinLines(c["lines"]), c["verified"]
+				byLang[langID] = e
+			} else {
+				old["code"], old["verified"] = joinLines(c["lines"]), c["verified"]
+			}
+		} else {
+			e := entry(lang, c["since"], c["date"], nil, nil)
+			e["code"], e["verified"] = joinLines(c["lines"]), c["verified"]
+			byLang[langID] = e
+			order = append(order, langID)
+		}
+	}
+
+	out := make([]map[string]any, 0, len(order))
+	for _, id := range order {
+		out = append(out, byLang[id])
+	}
+	sort.SliceStable(out, func(i, j int) bool {
+		yi, yj := yearFrac(out[i]["date"]), yearFrac(out[j]["date"])
+		if yi != yj {
+			return yi < yj
+		}
+		si, _ := out[i]["langId"].(string)
+		sj, _ := out[j]["langId"].(string)
+		return si < sj
+	})
+	return out
+}
+
+// entry 构造单条引入记录；version 非空时链接带版本锚点。
+func entry(lang any, version, date, featureName, description any) map[string]any {
+	m, _ := lang.(map[string]any)
+	if m == nil {
+		m = map[string]any{}
+	}
+	v, _ := version.(string)
+	langID, _ := m["id"].(string)
+	name, _ := m["name"].(string)
+	color, _ := m["color"].(string)
+	href := "../../language/" + langID + "/"
+	if v != "" {
+		href += "#v" + v
+	}
+	return map[string]any{
+		"langId": langID, "langName": name, "color": color,
+		"version": v, "date": date,
+		"featureName": featureName, "description": description,
+		"code": nil, "verified": nil, "href": href,
+	}
+}
+
+// relFeatureNames 安全取 release 的 features 数组元素。
+func relFeatureNames(rel map[string]any) []map[string]any {
+	fs, _ := rel["features"].([]any)
+	out := make([]map[string]any, 0, len(fs))
+	for _, f := range fs {
+		if m, _ := f.(map[string]any); m != nil {
+			out = append(out, m)
+		}
+	}
+	return out
+}
+
+// matchAlias 特性名是否命中主题别名：纯 ASCII 别名按词边界匹配（避免 auto 误伤
+// automatic），含非 ASCII（如中文）按子串匹配——与 topics.js 行为一致。
+func matchAlias(aliases, featureName any) bool {
+	name := strings.ToLower(fmt.Sprintf("%v", featureName))
+	list, _ := aliases.([]any)
+	for _, a := range list {
+		alias := strings.ToLower(fmt.Sprintf("%v", a))
+		if alias == "" {
+			continue
+		}
+		if isASCII(alias) {
+			if re, err := regexp.Compile(`\b` + regexp.QuoteMeta(alias) + `\b`); err == nil && re.MatchString(name) {
+				return true
+			}
+		} else if strings.Contains(name, alias) {
+			return true
+		}
+	}
+	return false
+}
+
+func isASCII(s string) bool {
+	for _, r := range s {
+		if r >= 0x80 {
+			return false
+		}
+	}
+	return true
+}
+
+// joinLines 代码片段行数组拼为单串（模板 <pre><code> 用）。
+func joinLines(lines any) string {
+	arr, _ := lines.([]any)
+	out := make([]string, 0, len(arr))
+	for _, l := range arr {
+		out = append(out, fmt.Sprintf("%v", l))
+	}
+	return strings.Join(out, "\n")
+}
+
+// yearFrac "1996-12-25" → 1996.97…（月日折算小数），解析失败返回 9999（排最后）。
+func yearFrac(date any) float64 {
+	s, _ := date.(string)
+	parts := strings.Split(s, "-")
+	y, err := strconv.Atoi(parts[0])
+	if err != nil {
+		return 9999
+	}
+	m, d := 1, 1
+	if len(parts) > 1 {
+		if v, err := strconv.Atoi(parts[1]); err == nil {
+			m = v
+		}
+	}
+	if len(parts) > 2 {
+		if v, err := strconv.Atoi(parts[2]); err == nil {
+			d = v
+		}
+	}
+	return float64(y) + float64(m-1)/12 + float64(d-1)/365.25
+}
+
+// sortedKeys map 键排序（确定性遍历）。
+func sortedKeys(m map[string]any) []string {
+	keys := make([]string, 0, len(m))
+	for k := range m {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	return keys
 }
 
 // copyDir 递归复制目录（src 不存在时跳过）。

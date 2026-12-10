@@ -3,9 +3,7 @@
 {% block title %}{{ page.topic.name }}{% if page.topic.nameEn %}（{{ page.topic.nameEn }}）{% endif %}{{ "topicCompareSuffix" | t }} · PL-TL{% endblock %}
 
 {% block head %}
-<script>window.PL_TOPIC = {{ page.topic.id | tojson }}; window.PL_UI = {{ page.ui | tojson }}; window.PL_LOCALE = {{ page.locale | tojson }}; window.PL_LANG_LIST = {{ page.langList | tojson }};</script>
-<script id="pl-topics-data" type="application/json">{{ data.features.topics | tojson }}</script>
-<script id="pl-langs-data" type="application/json">{{ page.langsData | tojson }}</script>
+<script>window.PL_UI = {{ page.ui | tojson }};</script>
 {% endblock %}
 
 {% block header_actions %}
@@ -17,26 +15,30 @@
 
 {% block content %}
 <main class="page">
-  <section id="index-view" hidden>
-    <div class="features-head">
-      <h1>{{ "featuresTitle" | t }}</h1>
-      <p class="muted">{{ "featuresIntro" | t }}</p>
-    </div>
-    <div class="topic-cards" id="topic-cards"></div>
-  </section>
   <section id="topic-view">
     <a class="back" href="{{ "../" }}">{{ "allFeatures" | t }}</a>
-    <h1 class="topic-title" id="topic-title"></h1>
-    <p class="topic-summary" id="topic-summary"></p>
-    <p class="topic-count-line" id="topic-count"></p>
-    <ol class="topic-list" id="topic-entries"></ol>
+    <h1 class="topic-title" id="topic-title">{{ page.topic.name }}{% if page.topic.nameEn %}<span class="en">{{ page.topic.nameEn }}</span>{% endif %}</h1>
+    <p class="topic-summary" id="topic-summary">{{ page.topic.summary }}</p>
+    <p class="topic-count-line" id="topic-count">{{ page.topicEntries | length }} {{ "statsSuffix" | t }} · {{ "sortByIntro" | t }}</p>
+    <ol class="topic-list" id="topic-entries">
+      {% for e in page.topicEntries %}
+      <li class="topic-entry" data-lang-id="{{ e.langId }}" style="--lang-color: {{ e.color }}">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="{{ e.href | safe }}">{{ e.langName }}</a>
+          {% if e.version or e.date %}<span class="topic-version">{% if e.version %}{{ e.version }}{% if e.date %} · {% endif %}{% endif %}{{ e.date }}</span>{% endif %}
+        </div>
+        {% if e.description %}<p class="feature-desc">{{ e.description }}</p>{% endif %}
+        {% if e.code %}<pre class="code"><code>{{ e.code }}</code></pre>{% endif %}
+        {% if e.verified %}<span class="code-verified">{{ "verifiedOn" | t }} {{ e.verified }}{{ "parenL" | t }}{{ "firstSupport" | t }}{{ "colon" | t }}{{ e.version or e.since or "—" }}{{ "parenR" | t }}</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
   </section>
-  <div id="feature-error" class="error" hidden></div>
 </main>
 
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ "js/topics.js" | asset_url }}" defer></script>
 <script src="{{ "js/features.js" | asset_url }}" defer></script>
 {% endblock %}

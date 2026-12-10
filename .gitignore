@@ -34,3 +34,4 @@ playwright-report/
 bak/
 _dist-bin/
 bin/
+cmd/pl-tl/pl-tl

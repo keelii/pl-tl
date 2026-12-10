@@ -16,24 +16,22 @@
       <h1>{{ "featuresTitle" | t }}</h1>
       <p class="muted">{{ "featuresIntro" | t }}</p>
     </div>
-    <div class="topic-cards" id="topic-cards"></div>
+    <div class="topic-cards" id="topic-cards">
+      {% for c in page.topicCards %}
+      <div class="topic-card">
+        <h2><a href="{{ c.href | safe }}">{{ c.name }}</a>{% if c.nameEn %}<span class="en">{{ c.nameEn }}</span>{% endif %}</h2>
+        <p>{{ c.summary }}</p>
+        <span class="count">{{ c.count }} {{ "statsSuffix" | t }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="empty-note" id="feature-empty" hidden>{{ "noMatchFeature" | t }}</p>
   </section>
-  <section id="topic-view" hidden>
-    <a class="back" href=".">{{ "allFeatures" | t }}</a>
-    <h1 class="topic-title" id="topic-title"></h1>
-    <p class="topic-summary" id="topic-summary"></p>
-    <p class="topic-count-line" id="topic-count"></p>
-    <ol class="topic-list" id="topic-entries"></ol>
-  </section>
-  <div id="feature-error" class="error" hidden></div>
 </main>
 
-<script>window.PL_UI = {{ page.ui | tojson }}; window.PL_LOCALE = {{ page.locale | tojson }}; window.PL_LANG_LIST = {{ page.langList | tojson }};</script>
-<script id="pl-topics-data" type="application/json">{{ data.features.topics | tojson }}</script>
-<script id="pl-langs-data" type="application/json">{{ page.langsData | tojson }}</script>
+<script>window.PL_UI = {{ page.ui | tojson }};</script>
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ "js/topics.js" | asset_url }}" defer></script>
 <script src="{{ "js/features.js" | asset_url }}" defer></script>
 {% endblock %}

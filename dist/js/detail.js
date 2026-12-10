@@ -32,7 +32,8 @@
       switcherEl.appendChild(opt);
     }
     switcherEl.addEventListener('change', function () {
-      location.href = 'language/' + encodeURIComponent(switcherEl.value) + '/';
+      // 语言页位于 /{locale}/language/{id}/，同级切换用 ../
+      location.href = '../' + encodeURIComponent(switcherEl.value) + '/';
     });
   }
 
@@ -62,7 +63,8 @@
     nav.style.setProperty('--lang-color', (langData && langData.color) || '');
     nav.innerHTML = '<h2 class="topic-nav-title">' + esc(t('features')) + '</h2>' +
       matched.map(function (topic) {
-        return '<a class="topic-chip" href="features/' + encodeURIComponent(topic.id) +
+        // 语言页位于 /{locale}/language/{id}/，特性页在 /{locale}/features/
+        return '<a class="topic-chip" href="../../features/' + encodeURIComponent(topic.id) +
           '/?lang=' + encodeURIComponent(lang) +
           '" title="' + esc(topic.summary || '') + '">' + esc(topic.name) + '</a>';
       }).join('');
@@ -80,7 +82,7 @@
         if (TOPICS.match(topics[j], strong.textContent)) {
           var a = document.createElement('a');
           a.className = 'topic-link';
-          a.href = 'features/' + encodeURIComponent(topics[j].id) + '/?lang=' + encodeURIComponent(lang);
+          a.href = '../../features/' + encodeURIComponent(topics[j].id) + '/?lang=' + encodeURIComponent(lang);
           a.textContent = '↗ ' + t('viewDetails');
           li.appendChild(a);
           break;

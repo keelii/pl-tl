@@ -10,7 +10,7 @@
 # 构建 binary 并生成 dist/（需要 Go 1.27+）
 make
 
-# 只编译 bin/pl-tl
+# 只编译 cmd/pl-tl/pl-tl
 make binary
 
 # 只构建静态页面（先重编 binary，确保用的是最新源码）
