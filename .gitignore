@@ -29,3 +29,8 @@ playwright-report/
 
 # 同步服务端本地开发数据库（make sync）
 .tmp/
+
+# Go SSG 构建产物
+bak/
+_dist-bin/
+bin/

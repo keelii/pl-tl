@@ -1,0 +1,42 @@
+{
+  "site": {
+    "title": "PL-TL · Programming Language Timeline",
+    "subtitle": "Programming Language Timeline",
+    "description": "Programming language release timeline and feature comparison."
+  },
+  "ui": {
+    "navHome": "Overview",
+    "navFeatures": "Features",
+    "searchPlaceholder": "Search languages / extensions…",
+    "themeToggle": "Toggle dark mode",
+    "statsSuffix": "languages",
+    "versionsSuffix": "releases",
+    "filterAll": "All",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "zoomReset": "Reset view",
+    "zoomHint": "⌘ + scroll to zoom · drag to pan",
+    "noMatch": "No matching languages",
+    "noMatchFeature": "No matching features.",
+    "viewDetails": "View details →",
+    "loadFailed": "Failed to load data",
+    "creator": "Creator",
+    "born": "Born",
+    "ext": "Extensions",
+    "website": "Website ↗",
+    "origin": "Origin",
+    "bornEvent": "Born",
+    "diedEvent": "Died",
+    "age": "age",
+    "features": "Features",
+    "sortByIntro": "sorted by introduction",
+    "pinnedSuffix": "pinned",
+    "currentLang": "Current language",
+    "allFeatures": "All features",
+    "backToOverview": "← Back to overview",
+    "notFound": "Not found",
+    "verifiedOn": "Example verified on",
+    "firstSupport": "first supported",
+    "footerNote": "Data is hand-curated. Contributions welcome."
+  }
+}

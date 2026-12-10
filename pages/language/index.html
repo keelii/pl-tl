@@ -1,0 +1,29 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}编程语言列表 · PL-TL{% endblock %}
+
+{% block header_actions %}
+<div class="topbar-actions">
+  <button id="theme-toggle" class="icon-btn" type="button" aria-label="{{ "themeToggle" | t }}">🌙</button>
+</div>
+{% endblock %}
+
+{% block content %}
+<main class="page">
+  <a class="back" href="{{ "/" | asset_url }}">{{ "backToOverview" | t }}</a>
+  <div class="features-head">
+    <h1>{{ "site.langList" | t }}</h1>
+    <p class="muted">{{ page.languages | length }} {{ "statsSuffix" | t }}</p>
+  </div>
+  <div class="topic-cards">
+    {% for lang in page.languages %}
+    <a class="topic-card" href="{{ lang.id }}/">
+      <h2>{{ lang.name }}</h2>
+      <p>{{ lang.description }}</p>
+      <span class="count">{{ lang.releases | length }} {{ "versionsSuffix" | t }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</main>
+
+{% endblock %}

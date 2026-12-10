@@ -1,0 +1,42 @@
+{
+  "site": {
+    "title": "PL-TL · 编程语言时间线",
+    "subtitle": "编程语言时间线",
+    "description": "编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。"
+  },
+  "ui": {
+    "navHome": "总览",
+    "navFeatures": "特性",
+    "searchPlaceholder": "搜索语言 / 扩展名…",
+    "themeToggle": "切换深色模式",
+    "statsSuffix": "种语言",
+    "versionsSuffix": "个版本",
+    "filterAll": "全部",
+    "zoomIn": "放大",
+    "zoomOut": "缩小",
+    "zoomReset": "重置视图",
+    "zoomHint": "⌘ + 滚轮缩放 · 拖拽平移",
+    "noMatch": "没有匹配的语言",
+    "noMatchFeature": "没有匹配的特性。",
+    "viewDetails": "查看特性详情 →",
+    "loadFailed": "数据加载失败",
+    "creator": "创造者",
+    "born": "诞生",
+    "ext": "扩展名",
+    "website": "官网 ↗",
+    "origin": "起源",
+    "bornEvent": "诞生",
+    "diedEvent": "逝世",
+    "age": "享年",
+    "features": "特性",
+    "sortByIntro": "按引入时间排序",
+    "pinnedSuffix": "置顶",
+    "currentLang": "当前语言",
+    "allFeatures": "全部特性",
+    "backToOverview": "← 返回总览",
+    "notFound": "未找到",
+    "verifiedOn": "示例写法验证于",
+    "firstSupport": "特性首次支持",
+    "footerNote": "数据手工整理，如需纠错或补充语言欢迎修改数据文件。"
+  }
+}

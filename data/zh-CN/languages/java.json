@@ -1,0 +1,173 @@
+{
+  "id": "java",
+  "name": "Java",
+  "color": "#f89820",
+  "categories": ["静态类型","编译型","面向对象"],
+  "creator": "James Gosling (Sun Microsystems)",
+  "people": [
+    {"name":"James Gosling","born":"1955-05-19"}
+  ],
+
+  "born": 1995,
+  "ext": ["java"],
+  "website": "https://www.java.com",
+  "governance": "治理：JCP（Java Community Process）下的 JSR/JEP 流程，OpenJDK 社区开发、Oracle 主导。发布机制：2017 年起每半年一版（3 月/9 月），每 6 版一个 LTS（11、17、21、25）。",
+  "description": "一门以「一次编写、到处运行」为纲领的通用托管语言。凭借 JVM 字节码与自动垃圾回收实现跨平台，语言本身稳健克制、向后兼容至上。长期统治企业后端服务、大数据与 Android 开发等领域。",
+  "origins": [
+    {"date":"1991-06","text":"Sun 启动 Green Project：Gosling、Sheridan、Naughton 为机顶盒等嵌入式设备开发新语言，最初以窗外橡树命名为 Oak。"}
+  ],
+  "releases": [
+    {
+      "version": "1.0",
+      "date": "1996-01-23",
+      "tag": "跨平台",
+      "summary": "JDK 1.0 发布，Java 语言与 JVM 正式面世。",
+      "features": [
+        { "name": "一次编写，到处运行 (Write Once, Run Anywhere)", "description": "源代码编译为平台无关的字节码，由各平台上的 JVM 解释与 JIT 执行，成为跨平台开发的代名词。" },
+        { "name": "自动内存管理 (Automatic Memory Management)", "description": "内置垃圾回收器，彻底免除手动内存管理，以可控的性能开销换取开发效率与内存安全。" },
+        { "name": "Applet 浏览器嵌入 (Applets)", "description": "小程序可嵌入当时的 Netscape 浏览器运行，借助互联网浪潮让 Java 迅速家喻户晓。" }
+      ]
+    },
+    {
+      "version": "1.1",
+      "date": "1997-02-19",
+      "tag": "JDBC",
+      "summary": "内部类与 JDBC 加入，向企业应用发力。",
+      "features": [
+        { "name": "内部类 (Inner Classes)", "description": "嵌套类与匿名内部类首次引入，让基于回调的事件编程变得可行，也为后来的闭包与 Lambda 埋下伏笔。" },
+        { "name": "委托事件模型 (Delegation Event Model)", "description": "AWT 事件处理改为基于监听器的委托模型，奠定了 Java GUI 及后续框架的事件处理范式。" },
+        { "name": "JDBC 与 RMI (JDBC & RMI)", "description": "JDBC 统一数据库访问接口，RMI 提供远程方法调用，Java 迈出进军企业级市场的第一步。" }
+      ]
+    },
+    {
+      "version": "1.2",
+      "date": "1998-12-08",
+      "tag": "集合框架",
+      "summary": "更名 Java 2，平台三分，Swing 与集合框架成型。",
+      "features": [
+        { "name": "平台三分 (J2SE / J2EE / J2ME)", "description": "平台重组为桌面（J2SE）、企业（J2EE）、移动与嵌入式（J2ME）三个版本，共享语言核心，生态分工从此明确。" },
+        { "name": "Swing (Swing GUI Toolkit)", "description": "轻量级纯 Java 组件库取代 AWT 成为桌面开发主力，可插拔外观让界面既跨平台又可定制。" },
+        { "name": "集合框架 (Collections Framework)", "description": "List/Set/Map 与迭代器构成的统一容器体系，二十余年过去仍是 Java 代码的基本词汇。" }
+      ]
+    },
+    {
+      "version": "1.4",
+      "date": "2002-02-06",
+      "tag": "NIO",
+      "summary": "assert 与 NIO 双线增强，语言与 I/O 同步进化。",
+      "features": [
+        { "name": "assert 断言 (assert Keyword)", "description": "Java 首次新增关键字，支持按需启用的断言检查，为防御式编程与测试提供语言级工具。" },
+        { "name": "NIO 新 I/O (New I/O)", "description": "缓冲区、通道与字符集构成的 I/O 体系，提供非阻塞的就绪选择（Selector），为高性能网络编程打下基础。" },
+        { "name": "内置正则与 XML (Regex & XML Support)", "description": "java.util.regex 与 XML 解析（JAXP）进入标准库，两项现代开发的基本能力开箱即用。" }
+      ]
+    },
+    {
+      "version": "5",
+      "date": "2004-09-30",
+      "tag": "泛型",
+      "summary": "语言史上最大一跃：泛型、枚举、注解齐至。",
+      "features": [
+        { "name": "泛型 (Generics)", "description": "类型参数让集合类型安全；采用类型擦除实现以兼容旧字节码，通配符支持型变，深刻影响了后来所有 JVM 语言。" },
+        { "name": "枚举 (Enums)", "description": "类型安全的枚举远超 C 的整型常量，可携带方法、构造器与字段，配合 EnumSet/EnumMap 依旧高效。" },
+        { "name": "注解 (Annotations)", "description": "元数据机制让框架以声明式方式描述行为，Spring、JUnit 等框架的大爆炸由此开启，是 Java 影响最深远的发明之一。" },
+        { "name": "语法糖三件套 (for-each, Autoboxing, Varargs)", "description": "增强 for 循环、自动装箱/拆箱与可变参数让样板代码骤减，加上静态导入，书写体验大幅跃升。" },
+        { "name": "并发工具包 (java.util.concurrent, JSR 166)", "description": "Doug Lea 主导的线程池、并发容器、Lock 与原子类，Java 服务端并发从此告别裸线程时代。" }
+      ]
+    },
+    {
+      "version": "8",
+      "date": "2014-03-18",
+      "tag": "lambda",
+      "summary": "Lambda 时代降临，Java 拥抱函数式编程。",
+      "features": [
+        { "name": "Lambda 表达式 (Lambda Expressions)", "description": "多年等待终落地，函数成为一等公民；衍生出函数式接口与 @FunctionalInterface 约定，集合遍历风格彻底改变。" },
+        { "name": "Stream API (Streams)", "description": "声明式的 map/filter/collect 数据管道，惰性求值并可自动并行，集合处理的范式被重写。" },
+        { "name": "接口默认方法 (Default Methods)", "description": "接口可携带默认实现，让 stream() 等新 API 无痛植入既有接口，在演进与兼容之间取得平衡。" },
+        { "name": "新日期时间 API (java.time, JSR 310)", "description": "不可变、流式、领域清晰的全新日期库，吸取 Joda-Time 经验，终结 Date/Calendar 的历史包袱。" },
+        { "name": "Optional 与 CompletableFuture", "description": "Optional 显式表达可能缺席的值，CompletableFuture 提供可组合的异步编排，空安全与异步编程双双升级。" }
+      ]
+    },
+    {
+      "version": "9",
+      "date": "2017-09-21",
+      "tag": "模块化",
+      "summary": "模块化落地，Java 走上快节奏发布列车。",
+      "features": [
+        { "name": "模块系统 (Module System, Project Jigsaw)", "description": "module-info.java 显式声明依赖与导出，JDK 自身完成模块化，并支持 jlink 裁剪出精简运行时。" },
+        { "name": "JShell (JShell REPL)", "description": "官方 REPL 到来，语言实验与教学成本大降。" },
+        { "name": "集合工厂方法 (Collection Factory Methods)", "description": "List.of()/Map.of() 一行创建不可变集合，Stream 新增 takeWhile/dropWhile 等增强，API 更趋完整。" },
+        { "name": "接口私有方法 (Private Interface Methods)", "description": "接口允许定义私有方法供默认实现间共享逻辑，接口作为抽象单元的表达能力继续加强。" }
+      ]
+    },
+    {
+      "version": "10",
+      "date": "2018-03-20",
+      "tag": "var",
+      "summary": "var 推断与时间驱动发布节奏确立。",
+      "features": [
+        { "name": "var 局部变量推断 (Local-Variable Type Inference)", "description": "var 让冗长的局部变量声明瘦身；仅限局部变量，静态类型语义不变，是克制版的类型推断。" },
+        { "name": "G1 并行 Full GC (Parallel Full GC for G1)", "description": "G1 成为默认收集器（Java 9 起）之后的补强，Full GC 由单线程改为并行，最坏停顿显著缩短。" },
+        { "name": "六个月发布节奏 (Time-Based Releases)", "description": "Java 改为时间驱动的半年一版模型，小步快跑取代憋大招，此后每年 3 月与 9 月准时发版。" }
+      ]
+    },
+    {
+      "version": "11",
+      "date": "2018-09-25",
+      "tag": "HttpClient",
+      "summary": "首个现代 LTS，Java 8 之后的落点。",
+      "features": [
+        { "name": "标准 HTTP 客户端 (Standard HTTP Client)", "description": "内置 HttpClient 转正，原生支持 HTTP/2 与 WebSocket，同步异步双模式，取代老旧的 HttpURLConnection。" },
+        { "name": "单文件源码程序 (Single-File Source Programs)", "description": "java Hello.java 直接运行，无需先 javac 编译，脚本化场景与初学者体验大幅简化。" },
+        { "name": "Flight Recorder 开源 (Open-Sourced Flight Recorder)", "description": "JFR 低开销生产级 profiling 由商业特性转为开源，配合开源的 Mission Control 惠及所有用户。" },
+        { "name": "var 用于 Lambda 参数 (var in Lambda)", "description": "Lambda 参数可标注 var，从而能为参数添加注解，细小但顺手。" }
+      ]
+    },
+    {
+      "version": "16",
+      "date": "2021-03-16",
+      "tag": "record",
+      "summary": "record 与 instanceof 模式匹配转正。",
+      "features": [
+        { "name": "record 记录类 (Records)", "description": "一行声明不可变数据载体，自动生成 equals/hashCode/toString 与紧凑构造器，消灭成片样板代码。" },
+        { "name": "instanceof 模式匹配 (Pattern Matching for instanceof)", "description": "if (obj instanceof String s) 判断即绑定，类型检查后无需再强转，模式匹配体系的第一块拼图。" },
+        { "name": "向量 API 孵化 (Vector API Incubator)", "description": "首次以孵化模块提供可移植的 SIMD 向量计算 API，为日后机器学习等数值负载铺路。" }
+      ]
+    },
+    {
+      "version": "17",
+      "date": "2021-09-14",
+      "tag": "密封类",
+      "summary": "LTS：密封类落地，平台内部封装收紧。",
+      "features": [
+        { "name": "密封类 (Sealed Classes)", "description": "sealed 接口/类精确控制实现者集合，代数数据类型建模成为可能，与 record、模式匹配构成三件套。" },
+        { "name": "switch 模式匹配预览 (Pattern Matching for switch, Preview)", "description": "switch 可按类型、密封层级匹配并绑定变量，首次预览即引发社区热议。" },
+        { "name": "JDK 内部强封装 (Strong Encapsulation of JDK Internals)", "description": "默认禁止反射访问 JDK 内部 API，为模块化与安全边界收口，迫使依赖 sun.misc 的库完成迁移。" },
+        { "name": "外部函数与内存 API 孵化 (Foreign Function & Memory API)", "description": "替代 JNI 的对外交互方案开始孵化，为将来调用原生代码与操作堆外内存提供现代化路径。" }
+      ]
+    },
+    {
+      "version": "21",
+      "date": "2023-09-19",
+      "tag": "虚拟线程",
+      "summary": "LTS：虚拟线程终至，并发范式革新。",
+      "features": [
+        { "name": "虚拟线程 (Virtual Threads, Project Loom)", "description": "JVM 调度的轻量级线程让百万级并发成为可能，阻塞式代码写法 + 高吞吐，服务端并发模型迎来换代。" },
+        { "name": "switch 模式匹配转正 (Pattern Matching for switch)", "description": "类型模式、record 解构与 when 子句全面转正，Java 的模式匹配体系初步成型。" },
+        { "name": "record 模式匹配 (Record Patterns)", "description": "case Point(int x, int y) 直接解构嵌套数据，与密封类配合完成代数数据类型的表达闭环。" },
+        { "name": "有序集合 (Sequenced Collections)", "description": "统一 List、Deque 等的遍历序概念，getFirst/getLast/reversed 有了通用接口。" }
+      ]
+    },
+    {
+      "version": "25",
+      "date": "2025-09-16",
+      "tag": "紧凑源文件",
+      "summary": "LTS：面向入门与并发的现代化更新。",
+      "features": [
+        { "name": "紧凑源文件与实例 main (Compact Source Files & Instance Main Methods)", "description": "main 不必 static、不必 String[] 参数，单文件即可运行，初学者第一行代码的门槛大幅降低。" },
+        { "name": "模块导入声明 (Module Import Declarations)", "description": "import module java.base 一次导入整个模块的导出包，减少成排的 import 语句。" },
+        { "name": "灵活构造器体 (Flexible Constructor Bodies)", "description": "构造器中 super(...) 之前可以执行初始化语句，final 字段的安全性写法更自然。" },
+        { "name": "作用域值转正 (Scoped Values)", "description": "不可变、有界的上下文传递机制转正，成为 ThreadLocal 在虚拟线程时代的替代品。" }
+      ]
+    }
+  ]
+}

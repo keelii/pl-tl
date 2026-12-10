@@ -1,0 +1,40 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}{{ data.index.site.title }}{% endblock %}
+
+{% block header_actions %}
+<div class="topbar-actions">
+  <input id="search" class="search" type="search" placeholder="{{ "searchPlaceholder" | t }}" autocomplete="off" spellcheck="false">
+  <button id="theme-toggle" class="icon-btn" type="button" aria-label="{{ "themeToggle" | t }}">🌙</button>
+</div>
+{% endblock %}
+
+{% block head %}
+<script id="pl-data" type="application/json">{{ page.timeline | tojson }}</script>
+<script>window.PL_UI = {{ page.ui | tojson }}; window.PL_LOCALE = {{ page.locale | tojson }};</script>
+{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+  <div class="chips" id="chips"></div>
+  <div class="toolbar-right">
+    <span class="stats" id="stats"></span>
+    <div class="zoom-controls">
+      <button id="zoom-out" type="button" aria-label="{{ "zoomOut" | t }}">−</button>
+      <button id="zoom-in" type="button" aria-label="{{ "zoomIn" | t }}">+</button>
+      <button id="zoom-reset" type="button">{{ "zoomReset" | t }}</button>
+    </div>
+    <span class="hint">{{ "zoomHint" | t }}</span>
+  </div>
+</div>
+
+<main class="timeline-wrap" id="timeline-wrap">
+  <svg id="timeline" role="img" aria-label="{{ "timelineAria" | t }}"></svg>
+  <div class="tooltip" id="tooltip"></div>
+</main>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ "js/timeline.js" | asset_url }}" defer></script>
+{% endblock %}

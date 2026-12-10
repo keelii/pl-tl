@@ -1,0 +1,42 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}{{ page.topic.name }}（{{ page.topic.nameEn }}）跨语言对比 · PL-TL{% endblock %}
+
+{% block head %}
+<script>window.PL_TOPIC = {{ page.topic.id | tojson }}; window.PL_UI = {{ page.ui | tojson }}; window.PL_LOCALE = {{ page.locale | tojson }}; window.PL_LANG_LIST = {{ page.langList | tojson }};</script>
+<script id="pl-topics-data" type="application/json">{{ data.features.topics | tojson }}</script>
+<script id="pl-langs-data" type="application/json">{{ page.langsData | tojson }}</script>
+{% endblock %}
+
+{% block header_actions %}
+<div class="topbar-actions">
+  <input id="topic-search" class="search topic-search" type="search" placeholder="{{ "searchPlaceholder" | t }}" autocomplete="off" spellcheck="false">
+  <button id="theme-toggle" class="icon-btn" type="button" aria-label="{{ "themeToggle" | t }}">🌙</button>
+</div>
+{% endblock %}
+
+{% block content %}
+<main class="page">
+  <section id="index-view" hidden>
+    <div class="features-head">
+      <h1>特性对比</h1>
+      <p class="muted">按语言特性横向对比：同一特性在不同语言中的引入时间与写法。</p>
+    </div>
+    <div class="topic-cards" id="topic-cards"></div>
+  </section>
+  <section id="topic-view">
+    <a class="back" href="{{ "../" }}">{{ "allFeatures" | t }}</a>
+    <h1 class="topic-title" id="topic-title"></h1>
+    <p class="topic-summary" id="topic-summary"></p>
+    <p class="topic-count-line" id="topic-count"></p>
+    <ol class="topic-list" id="topic-entries"></ol>
+  </section>
+  <div id="feature-error" class="error" hidden></div>
+</main>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ "js/topics.js" | asset_url }}" defer></script>
+<script src="{{ "js/features.js" | asset_url }}" defer></script>
+{% endblock %}

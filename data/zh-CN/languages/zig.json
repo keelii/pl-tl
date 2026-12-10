@@ -1,0 +1,135 @@
+{
+  "id": "zig",
+  "name": "Zig",
+  "color": "#f7a41d",
+  "categories": ["静态类型","编译型","系统语言"],
+  "creator": "Andrew Kelley",
+  "born": 2016,
+  "ext": ["zig"],
+  "website": "https://ziglang.org",
+  "governance": "治理：Andrew Kelley 创立、Zig 软件基金会（ZSF）持有，提案经 GitHub issue 与核心团队评审，0.x 阶段随时可有破坏性变更。发布机制：2024 年起转向时间驱动（0.12→0.13 仅隔两月，目标约每 4 个月一版）。",
+  "description": "定位「更好的 C」的系统语言：手动内存管理与显式分配器、无隐式控制流、以 comptime 编译期求值取代宏系统，交叉编译开箱即用。坚持在 0.x 阶段以激进的破坏性变更换取长期正确性，自举编译器、包管理器与全新 I/O 接口已相继落地。适合系统编程、CLI 工具与替代 C/C++ 的场景，至今未发布 1.0。",
+  "releases": [
+    {
+      "version": "0.1",
+      "date": "2016-02",
+      "tag": "显式分配器",
+      "summary": "Andrew Kelley 发布首个版本，给出「显式优于隐式」的系统语言蓝图。",
+      "features": [
+        { "name": "无隐式控制流 (No Hidden Control Flow)", "description": "没有异常、没有宏、没有隐式堆分配，函数调用与内存操作的代价在源码上一目了然。" },
+        { "name": "错误联合类型 (Error Unions)", "description": "!T 把错误显式写进函数签名，try/catch 让错误像值一样被传播与处理。" },
+        { "name": "显式分配器 (Explicit Allocators)", "description": "所有分配都通过传入的 allocator 发生，数据结构把分配器作为参数，内存管理从全局约定变为显式接口。" }
+      ]
+    },
+    {
+      "version": "0.6",
+      "date": "2020-04",
+      "tag": "zig cc",
+      "summary": "交叉编译故事成型：zig cc 与捆绑 libc 让任意目标开箱即用。",
+      "features": [
+        { "name": "zig cc 与捆绑 libc (zig cc & Bundled libc)", "description": "以 zig cc 为入口的 C/C++ 编译配合随编译器分发的 musl 等 libc 源码，一条命令静态交叉编译到任意目标成为招牌能力。" },
+        { "name": "自举路线图 (The Road to Zig 1.0)", "description": "官方勾勒出以自研编译器、增量编译与包管理器为核心的路线图，此后多个版本逐一兑现。" }
+      ]
+    },
+    {
+      "version": "0.8",
+      "date": "2021-06",
+      "tag": "build.zig",
+      "summary": "构建脚本全面转向 Zig 语言，破坏性变更的演进节奏确立。",
+      "features": [
+        { "name": "build.zig 构建脚本 (Zig-based Build System)", "description": "构建逻辑用 Zig 语言写成 build.zig，构建脚本成为可调试、可复用的代码而非又一门配置 DSL。" },
+        { "name": "0.x 阶段演进哲学 (Pre-1.0 Churn)", "description": "为长期正确性不惜破坏性变更的标准库 API 重命名与整理在这一时期常态化，1.0 之前不存在兼容承诺。" }
+      ]
+    },
+    {
+      "version": "0.9",
+      "date": "2021-12",
+      "tag": "自举构建",
+      "summary": "编译器自身改用 zig build 构建，自研编译器进入冲刺阶段。",
+      "features": [
+        { "name": "构建系统吃自家狗粮 (Bootstrapping the Build)", "description": "编译器仓库放弃 Makefile，全面改用 zig build 驱动自身构建，构建系统进入实战检验期。" },
+        { "name": "自研编译器冲刺 (stage2 Progress)", "description": "stage2 编译器完成大量语言特性支持，为 0.10 的默认切换做好最后准备。" }
+      ]
+    },
+    {
+      "version": "0.10",
+      "date": "2022-10",
+      "tag": "自研编译器",
+      "summary": "自研编译器成为默认，C++ 实现进入退役流程。",
+      "features": [
+        { "name": "自研编译器转正 (Self-hosted Compiler Default)", "description": "用 Zig 写的 stage2 前端取代 C++ 实现成为默认编译路径，十余年的 C++ 遗产开始退场。" },
+        { "name": "C++ 实现降级 (stage1 Demoted)", "description": "旧 C++ 编译器仅作为过渡组件保留，为 0.11 的完全删除铺路。" }
+      ]
+    },
+    {
+      "version": "0.11",
+      "date": "2023-08",
+      "tag": "包管理器",
+      "summary": "包管理器发布、C++ 源码清零、移除 async/await——完全自举时代的大版本。",
+      "features": [
+        { "name": "包管理器 (Package Manager)", "description": "build.zig.zon 声明依赖，内容寻址哈希存储，包以源码形式零构建成本复用，路线图三件套补齐最后一块。" },
+        { "name": "100% 自举 (Fully Self-hosted)", "description": "C++ 编写的 stage1 源码从仓库完全删除，编译器从上到下由 Zig 构成，真正自举。" },
+        { "name": "移除 async/await (Removing async/await)", "description": "此前引入的 async fn 与无栈协程被整体移除，等待与新 I/O 模型配套的方案再回归。" }
+      ]
+    },
+    {
+      "version": "0.12",
+      "date": "2024-04",
+      "tag": "构建系统重构",
+      "summary": "构建系统 API 大重构与标准库整理的过渡版本。",
+      "features": [
+        { "name": "构建系统 API 重构 (Build API Overhaul)", "description": "build.zig API 大幅变更，模块声明与 step 组织更加统一，社区构建脚本迎来集中迁移。" },
+        { "name": "标准库 API 大整理 (Standard Library Churn)", "description": "ArrayList、fmt 等核心模块持续破坏性重构，为统一的新 I/O 接口腾挪位置。" }
+      ]
+    },
+    {
+      "version": "0.13",
+      "date": "2024-06",
+      "summary": "时间驱动节奏下的第二个小版本；新 std.Io 接口此间在主干开发推进，尚未随稳定版提供。",
+      "features": [
+        { "name": "std.Io 进入主干开发 (std.Io Landing in Main)", "description": "新的 std.Io.Reader/Writer 在主干上推进——这是开发进展而非稳定版能力，直到 0.15 才完成全面接管、成为唯一方式。" },
+        { "name": "快节奏小版本 (Faster Minor Releases)", "description": "0.12 与 0.13 之间仅隔两个月，版本节奏加快，碎片化变更更快触达用户。" }
+      ]
+    },
+    {
+      "version": "0.14",
+      "date": "2025-03",
+      "tag": "I/O 迁移",
+      "summary": "新 I/O 接口扩大到文件与格式化，旧 API 加速退役。",
+      "features": [
+        { "name": "I/O 迁移扩展 (I/O Migration Expands)", "description": "文件、进程等标准库组件迁移到新 Reader/Writer，格式化 API 同步换代。" },
+        { "name": "旧 API 退役 (Legacy API Removal)", "description": "std.fmt 等旧接口按计划删除，官方示例代码全面改写为新 I/O 风格。" }
+      ]
+    },
+    {
+      "version": "0.15",
+      "date": "2025-08",
+      "tag": "Writergate",
+      "summary": "「Writergate」全面落地：新 I/O 成为唯一方式，启动代码重写。",
+      "features": [
+        { "name": "全新 I/O 全面接管 (std.Io Everywhere)", "description": "文件、管道、进程的读写全部切换到 std.Io.Reader/Writer，旧接口彻底删除，社区把这次大迁移戏称为 writergate。" },
+        { "name": "启动代码重写 (std.start Rework)", "description": "程序启动路径重写，二进制体积与启动开销显著下降，为静态编译的独立可执行文件铺路。" }
+      ]
+    },
+    {
+      "version": "0.16",
+      "date": "2026-02",
+      "tag": "Io 接口",
+      "summary": "I/O 成为接口：阻塞与非确定性全部显式化。",
+      "features": [
+        { "name": "Io 接口 (I/O as an Interface)", "description": "所有 I/O 必须传入 Io 实例：Threaded 实现转正，Evented（M:N 线程）与 Io.Uring/Kqueue 实验登场；Future/Group/Batch 任务级抽象与取消成为一等公民。" },
+        { "name": "@cImport 退役 (cImport Retired)", "description": "C 翻译移入构建系统（addTranslateC），@Type 拆分为 @Int/@Struct/@Union 等具体内建。" },
+        { "name": "Juicy Main", "description": "main 可接收 std.process.Init：预初始化 arena、分配器、Io 与环境，环境变量与 CLI 参数不再是全局状态。" }
+      ]
+    },
+    {
+      "version": "0.17",
+      "date": "2026-11-02",
+      "tag": "稳定化",
+      "summary": "0.16 大重构后的稳定化版本。",
+      "features": [
+        { "name": "稳定化与修复 (Stabilization)", "description": "承接 0.16 的 I/O 大重构：修复与新目标支持为主，向 0.18 演进。" }
+      ]
+    }
+  ]
+}

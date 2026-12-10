@@ -1,0 +1,121 @@
+{
+  "id": "rust",
+  "name": "Rust",
+  "color": "#dea584",
+  "categories": ["静态类型","编译型","系统语言"],
+  "creator": "Graydon Hoare (Mozilla)",
+  "born": 2010,
+  "ext": ["rs"],
+  "website": "https://www.rust-lang.org",
+  "governance": "治理：RFC 流程（GitHub 公开评审）+ 核心团队/lang/libs 团队分层治理，非营利 Rust 基金会持有商标与资金。发布机制：每 6 周一版，每 3 年一个 Edition（2015/2018/2021/2024）兼容跃迁。",
+  "description": "以「内存安全、零开销抽象、无畏并发」为信条的系统编程语言。所有权与借用检查器在编译期消除数据竞争与悬垂指针，同时保持与 C/C++ 相当的性能，连续多年成为 Stack Overflow 调查中最受喜爱的语言。",
+  "origins": [
+    {"date":"2006","text":"Graydon Hoare 作为个人项目开始设计 Rust，动机是忍受不了软件因内存错误而腐坏。"},
+    {"date":"2009","text":"Mozilla 开始赞助 Rust 的开发，项目从个人爱好走向组织支持。"}
+  ],
+  "releases": [
+    {
+      "version": "1.0",
+      "date": "2015-05-15",
+      "tag": "所有权",
+      "summary": "首个稳定版：语言、标准库与生态的稳定性承诺同时生效。",
+      "features": [
+        { "name": "稳定性承诺 (Stability Guarantee)", "description": "「不做破坏性变更」成为官方契约：今天编译通过的代码，未来版本同样通过，企业采用的最大心理门槛被移除。" },
+        { "name": "所有权与借用 (Ownership & Borrowing)", "description": "通过所有权转移、可变/不可变借用的编译期规则保证内存安全，不需要 GC 也能杜绝 use-after-free 与数据竞争。" },
+        { "name": "Cargo 与 crates.io (Cargo & crates.io)", "description": "编译器自带一等公民的包管理器与构建工具，依赖管理、测试、发布一条龙，生态从第一天就极健康。" }
+      ]
+    },
+    {
+      "version": "1.26",
+      "date": "2018-05-10",
+      "tag": "impl Trait",
+      "summary": "impl Trait 与一揽子人体工学改进。",
+      "features": [
+        { "name": "返回位置 impl Trait (impl Trait in Return Position)", "description": "fn make() -> impl Iterator 让闭包与惰性迭代器无需写出完整类型，抽象零成本的承诺落到实处。" },
+        { "name": "main 返回 Result (Termination Trait)", "description": "fn main() -> Result<(), Box<dyn Error>> 让小程序可以直接用 ? 传播错误，替代手写 expect。" },
+        { "name": "包含范围 ..= (Inclusive Ranges)", "description": "for i in 0..=10 的闭区间语法，与模式匹配配合更自然。" }
+      ]
+    },
+    {
+      "version": "1.31",
+      "date": "2018-12-06",
+      "tag": "Edition 2018",
+      "summary": "Rust 2018 edition 发布，模块系统重做。",
+      "features": [
+        { "name": "Rust 2018 Edition (Edition 2018)", "description": "引入「版本（edition）」机制：语言可以演进而不破坏旧代码，新旧 edition 的 crate 可以无缝互相依赖。" },
+        { "name": "非词法生命周期 (NLL, Non-Lexical Lifetimes)", "description": "借用检查器从「作用域」改为「实际使用」判定，大量过去报错的合法代码直接通过，与借用检查器的斗争史翻页。" },
+        { "name": "模块系统改革 (Module System Overhaul)", "description": "extern crate 不再必须、use 路径以 crate 根为基准、引入 crate::self::super:: 关键字，模块心智模型与现代语言对齐。" }
+      ]
+    },
+    {
+      "version": "1.39",
+      "date": "2019-11-07",
+      "tag": "async",
+      "summary": "async/await 稳定，异步 Rust 生态爆发。",
+      "features": [
+        { "name": "async/await (Async/Await)", "description": "async fn、.await 与 Future trait 正式稳定，用同步代码风格写出零成本的状态机式异步逻辑，tokio 等运行时生态随之起飞。" }
+      ]
+    },
+    {
+      "version": "1.56",
+      "date": "2021-10-21",
+      "tag": "Edition 2021",
+      "summary": "Rust 2021 edition：数组迭代、闭包捕获与统一前缀。",
+      "features": [
+        { "name": "Rust 2021 Edition", "description": "第三版语言版本，一系列小而关键的变更一次性落地，老代码可无痛迁移。" },
+        { "name": "数组 IntoIterator (IntoIterator for Arrays)", "description": "for x in [1,2,3] 按值迭代数组终于是默认行为，for x in &arr 的历史不一致被修正。" },
+        { "name": "闭包不相交捕获 (Disjoint Closure Captures)", "description": "闭包只捕获用到的字段而非整个结构体，避免无谓的 move/borrow 冲突，RFC 2229 落地。" }
+      ]
+    },
+    {
+      "version": "1.58",
+      "date": "2022-01-13",
+      "tag": "格式化捕获",
+      "summary": "格式化字符串按名捕获，日常人体工学显著提升。",
+      "features": [
+        { "name": "内联格式化捕获 (Captured Identifiers in Format Strings)", "description": "println!(\"{name}\") 直接按名捕获局部变量，省去每个参数的位置编号，噪音大幅减少。" }
+      ]
+    },
+    {
+      "version": "1.65",
+      "date": "2022-11-03",
+      "tag": "GATs",
+      "summary": "let-else 与泛型关联类型双双稳定。",
+      "features": [
+        { "name": "let-else 语法 (let-else Statements)", "description": "let Some(x) = opt else { return; } 集中处理解构失败分支，金字塔式嵌套 if-let 终结者。" },
+        { "name": "泛型关联类型 (GATs, Generic Associated Types)", "description": "trait 中的关联类型可以携带泛型参数（type Item<'a>），生命周期泛型的抽象鸿沟被填平，等待了七年半的特性。" }
+      ]
+    },
+    {
+      "version": "1.75",
+      "date": "2023-12-28",
+      "tag": "async trait",
+      "summary": "trait 中的异步函数稳定，异步抽象的最后一块拼图。",
+      "features": [
+        { "name": "trait 中的 async fn (async fn in Traits, RPITIT)", "description": "async fn 终于可以出现在 trait 定义与实现中，dyn 兼容的返回位置 impl Trait 同步落地，异步生态的上层抽象不再需要 async-trait 宏作弊。" }
+      ]
+    },
+    {
+      "version": "1.85",
+      "date": "2025-02-20",
+      "tag": "Edition 2024",
+      "summary": "Rust 2024 edition 发布，异步闭包落地。",
+      "features": [
+        { "name": "Rust 2024 Edition", "description": "第四版语言版本：流式 API、gen 块实验、API 规范化清理与一系列让 Rust 更简单的小变更。" },
+        { "name": "异步闭包 (Async Closures)", "description": "async || {} 闭包稳定，配合 2024 edition 的新 trait 求解器，异步回调不再需要装箱或宏包装。" },
+        { "name": "gen 块进入实验 (gen Blocks)", "description": "gen { yield x; } 语法在 nightly 开放，未来将取代第三方迭代器宏的标准写法。" }
+      ]
+    },
+    {
+      "version": "1.100",
+      "date": "2026-11-12",
+      "tag": "never type",
+      "summary": "never 类型 ! 十年后稳定，Allocator API 核心落地。",
+      "features": [
+        { "name": "never 类型 ! (The Never Type)", "description": "十年五次尝试后终于稳定：! 可显式命名（如 Result<T, !>），Infallible 成为别名；2015/2018/2021 edition 的回退从 () 切换为 !。" },
+        { "name": "Allocator API (Allocator API)", "description": "Allocator trait 与感知分配器的 Vec/Box 构造器稳定，Allocators 1.0 工程的地基。" },
+        { "name": "DropGuard (core::mem::DropGuard)", "description": "析构时执行闭包的守卫类型，事务式回滚模式的标准件。" }
+      ]
+    }
+  ]
+}
