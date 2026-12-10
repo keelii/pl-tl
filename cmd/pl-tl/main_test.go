@@ -247,7 +247,7 @@ func TestTopicEntries(t *testing.T) {
 	if entries[1]["langId"] != "erlang" || entries[1]["code"] != "fun() -> ok end" {
 		t.Fatalf("erlang 片段条目错误: %v", entries[1])
 	}
-	if entries[0]["href"] != "../../language/python/#v2.0" {
+	if entries[0]["href"] != "../language/python#v2.0" {
 		t.Fatalf("href 应带版本锚点: %v", entries[0]["href"])
 	}
 }
@@ -283,15 +283,15 @@ func TestExpandPages(t *testing.T) {
 	}}
 	pages := []page{
 		{template: "pages/index.html", pagePath: "/"},
-		{template: "pages/language/[id]/index.html", pagePath: "/language/[id]/", dynamic: true},
-		{template: "pages/features/[id]/index.html", pagePath: "/features/[id]/", dynamic: true},
+		{template: "pages/[locale]/language/[filename].html", pagePath: "/language/[filename]", dynamic: true},
+		{template: "pages/[locale]/features/[filename].html", pagePath: "/features/[filename]", dynamic: true},
 	}
 	out := expandPages(pages, st)
 	var paths []string
 	for _, p := range out {
 		paths = append(paths, p.pagePath)
 	}
-	want := []string{"/", "/features/closure/", "/language/python/", "/language/rust/"}
+	want := []string{"/", "/features/closure", "/language/python", "/language/rust"}
 	if len(paths) != len(want) {
 		t.Fatalf("展开结果: %v", paths)
 	}
@@ -302,7 +302,7 @@ func TestExpandPages(t *testing.T) {
 	}
 	// 模板名保留占位模板（渲染时按 pagePath 找数据）
 	for _, p := range out {
-		if p.pagePath == "/language/python/" && p.template != "pages/language/[id]/index.html" {
+		if p.pagePath == "/language/python" && p.template != "pages/[locale]/language/[filename].html" {
 			t.Fatalf("模板名应保留: %s", p.template)
 		}
 	}
@@ -312,7 +312,8 @@ func TestExpandPages(t *testing.T) {
 func TestDiscoverLocaleDir(t *testing.T) {
 	root := setupTestRoot(t, map[string]string{
 		"pages/[locale]/index.html":               `HI`,
-		"pages/[locale]/language/[id]/index.html": `LANG`,
+		"pages/[locale]/language/[filename].html": `LANG`,
+		"pages/[locale]/language/index.html":      `LIST`,
 	})
 	pages, err := discoverPages(filepath.Join(root, "pages"))
 	if err != nil {
@@ -325,10 +326,19 @@ func TestDiscoverLocaleDir(t *testing.T) {
 	if got["/"] != "pages/[locale]/index.html" {
 		t.Fatalf("首页 pagePath/template 错误: %v", got)
 	}
-	if got["/language/[id]/"] != "pages/[locale]/language/[id]/index.html" {
+	if got["/language/[filename]"] != "pages/[locale]/language/[filename].html" {
 		t.Fatalf("动态页 pagePath/template 错误: %v", got)
 	}
-	if len(pages) != 2 {
-		t.Fatalf("页面数应为 2: %v", got)
+	if got["/language/"] != "pages/[locale]/language/index.html" {
+		t.Fatalf("列表页 pagePath/template 错误: %v", got)
+	}
+	if len(pages) != 3 {
+		t.Fatalf("页面数应为 3: %v", got)
+	}
+	// 动态标记：占位符文件、非 index
+	for _, p := range pages {
+		if p.template == "pages/[locale]/language/[filename].html" && !p.dynamic {
+			t.Fatal("占位符模板应为动态页")
+		}
 	}
 }

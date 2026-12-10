@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C# Release Timeline · PL-TL</title>
+  <meta name="description" content="Programming language release timeline and feature comparison.">
+  <link rel="canonical" href="https://pl-tl.com/en-US/language/csharp">
+  
+  <link rel="alternate" hreflang="en-US" href="https://pl-tl.com/en-US/language/csharp">
+  
+  <link rel="alternate" hreflang="zh-CN" href="https://pl-tl.com/language/csharp">
+  
+  <link rel="alternate" hreflang="x-default" href="https://pl-tl.com/language/csharp">
+  <meta property="og:site_name" content="PL-TL">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PL-TL · Programming Language Timeline">
+  <meta property="og:description" content="Programming language release timeline and feature comparison.">
+  <meta property="og:url" content="https://pl-tl.com/en-US/language/csharp">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=58f87aec">
+  <link rel="stylesheet" href="/css/style.css?v=1e627999">
+  
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/" aria-label="Overview">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="var(--accent)"/>
+        <line x1="8" y1="10" x2="24" y2="10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="8" y1="16" x2="24" y2="16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+        <line x1="8" y1="22" x2="24" y2="22" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+        <circle cx="20" cy="10" r="3.2" fill="#ffd43b" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="12" cy="16" r="3.2" fill="#fff" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="22" cy="22" r="3.2" fill="#7ee0a2" stroke="var(--accent)" stroke-width="1.4"/>
+      </svg>
+      <span class="logo-text">
+        <abbr title="Programming Language Timeline">PL·TL</abbr>
+        <em>Programming Language Timeline</em>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <select id="locale-switcher" class="select" aria-label="Site language">
+        
+        <option value="&#x2f;en-US&#x2f;language&#x2f;csharp" selected>English</option>
+        
+        <option value="&#x2f;language&#x2f;csharp">中文</option>
+        
+      </select>
+      
+<div class="topbar-actions">
+  <select id="lang-switcher" class="select" aria-label="Switch programming language">
+    
+    <option value="c">C</option>
+    
+    <option value="objectivec">Objective-C</option>
+    
+    <option value="cpp">C++</option>
+    
+    <option value="perl">Perl</option>
+    
+    <option value="haskell">Haskell</option>
+    
+    <option value="python">Python</option>
+    
+    <option value="lua">Lua</option>
+    
+    <option value="r">R</option>
+    
+    <option value="java">Java</option>
+    
+    <option value="javascript">JavaScript</option>
+    
+    <option value="php">PHP</option>
+    
+    <option value="ruby">Ruby</option>
+    
+    <option value="csharp" selected>C#</option>
+    
+    <option value="scala">Scala</option>
+    
+    <option value="clojure">Clojure</option>
+    
+    <option value="go">Go</option>
+    
+    <option value="rust">Rust</option>
+    
+    <option value="dart">Dart</option>
+    
+    <option value="elixir">Elixir</option>
+    
+    <option value="kotlin">Kotlin</option>
+    
+    <option value="julia">Julia</option>
+    
+    <option value="typescript">TypeScript</option>
+    
+    <option value="swift">Swift</option>
+    
+    <option value="zig">Zig</option>
+    
+  </select>
+  <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+</div>
+
+    </div>
+  </header>
+
+  
+<main class="page">
+  <a class="back" href="/">← Back to overview</a>
+
+  <div class="lang-header" style="--lang-color: #512bd4">
+    <h1 class="name"><span class="lang-dot"></span>C#</h1>
+    <div class="lang-meta">
+      <span>Creator：Anders Hejlsberg (Microsoft)（1960–）</span>
+      <span>Born：2000.0</span>
+      <span>Extensions：.cs </span>
+      <a href="https:&#x2f;&#x2f;dotnet.microsoft.com&#x2f;languages&#x2f;csharp" target="_blank" rel="noopener">Website ↗</a>
+    </div>
+    <p class="lang-desc">A strongly typed managed language running on .NET, designed under the leadership of Anders Hejlsberg — the father of Turbo Pascal and Delphi. Blending object-oriented and functional styles, it has kept leading language-design trends from LINQ to async&#x2f;await, and is a mainstay of enterprise backends, desktop apps, and game development (Unity).</p>
+    <p class="lang-governance">Governance: Microsoft leads design and implementation (the Roslyn compiler is open source); there is no independent standards body (the early ECMA-334 standard is no longer evolving). Release process: since 2020 an annual November release alongside .NET (from .NET 5 → C# 9), with language proposals open in the dotnet&#x2f;csharplang repo.</p>
+  </div>
+
+  
+  <div class="origin-card" style="--lang-color: #512bd4">
+    <h2 class="topic-nav-title">Origin ✦</h2>
+    
+    <p class="origin-item"><span class="origin-date">1999</span>Microsoft&#x27;s internal project codenamed &quot;Cool&quot; took shape — Anders Hejlsberg&#x27;s team built this new language for the .NET platform, renamed C# in 2000.</p>
+    
+  </div>
+  
+
+  
+  <div class="topic-nav" id="topic-nav" style="--lang-color: #512bd4">
+    <h2 class="topic-nav-title">Features</h2>
+    
+    <a class="topic-chip" href="../features/async?lang=csharp" title="async&#x2f;await expresses asynchronous computation in synchronous style: the compiler turns functions into state machines, and each await is a suspension point. Pioneered by C# 5.0, it went on to sweep JavaScript, Python, Rust, Swift, Kotlin, and C++ over the following decade.">Async &#x2f; Await</a>
+    
+    <a class="topic-chip" href="../features/closure?lang=csharp" title="A closure is a function value that captures variables from its lexical environment: passed around as a first-class citizen, it can still refer to the scope where it was defined. It is a fundamental building block for callbacks, deferred computation, and functional style — and a recurring theme across language evolution.">Closures</a>
+    
+    <a class="topic-chip" href="../features/coroutines?lang=csharp" title="Coroutines and generators are functions that can pause and resume: they yield control at yield and continue from the suspension point on the next entry. Generators produce lazy sequences, and coroutines underpin cooperative concurrency — from Lua&#x27;s stackful coroutines to goroutines, languages have answered &#x27;a suspendable unit of execution&#x27; in different ways.">Coroutines &amp; Generators</a>
+    
+    <a class="topic-chip" href="../features/generics?lang=csharp" title="Generics make types themselves parameters: containers and algorithms are defined once and reused type-safely. C++ templates monomorphize at compile time, JVM&#x2f;C# generics are reified at runtime with type information preserved, and Go&#x2f;Rust&#x2f;Swift use constraints to describe what a type must provide — one goal, many trade-offs.">Generics</a>
+    
+    <a class="topic-chip" href="../features/jit?lang=csharp" title="JIT compilation compiles hot code into machine code at runtime, combining interpreter startup speed with the peak performance of static compilation. Python 3.13, PHP 8, and Ruby YJIT adopted it in turn, while Java, JavaScript, Julia, and C# were born built on JIT.">Just-In-Time Compilation</a>
+    
+    <a class="topic-chip" href="../features/null-safety?lang=csharp" title="Null safety uses the type system to answer &#x27;might this value be absent?&#x27;: possibly missing values must be modeled explicitly (Optional&#x2f;?&#x2f;Maybe) and handled before use. Starting from Tony Hoare&#x27;s self-mocking &#x27;billion-dollar mistake&#x27;, languages have produced different answers — option types, nullable reference annotations, and safe-access operators.">Null Safety</a>
+    
+    <a class="topic-chip" href="../features/pattern-matching?lang=csharp" title="Pattern matching branches on and destructures data by structure rather than through chains of if-else, checking the shape while extracting its parts. A core mechanism of functional languages, it has been steadily entering mainstream languages over the past decade.">Pattern Matching</a>
+    
+    <a class="topic-chip" href="../features/traits?lang=csharp" title="Polymorphism through type contracts without inheritance: callers depend only on what a type can do, not what it is. The shapes vary — Go&#x2f;Java interfaces, Rust&#x2f;Swift traits and protocols, Haskell type classes, PHP traits (a code-reuse variant) — with Haskell&#x27;s type classes the common conceptual ancestor.">Type Abstraction &amp; Polymorphism</a>
+    
+    <a class="topic-chip" href="../features/type-inference?lang=csharp" title="Type inference lets the compiler derive types from context: fewer type annotations while keeping static checking. Haskell&#x27;s Hindley-Milner is the theoretical benchmark of complete inference; C++&#x2f;Java&#x2f;C# adopted it in a restrained, local form; Go&#x2f;Rust&#x2f;Swift&#x2f;Kotlin make inference the default experience.">Type Inference</a>
+    
+  </div>
+  
+
+  <section class="releases">
+    
+    <article class="release" id="v14" style="--lang-color: #512bd4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>14</h2>
+          <span class="release-tag">field keyword</span>
+          <time>2025-11</time>
+        </header>
+        <p class="summary">Ships with .NET 10: extension members and the field contextual keyword.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Extension Members</strong><p>A brand-new extension block unifies and replaces extension-method syntax, adding static and instance members (properties, methods) to types without inheritance.</p></li>
+          
+          <li><strong>field Keyword</strong><p>Inside property accessors, field refers directly to the compiler-generated backing field — property logic no longer needs a hand-declared field.</p></li>
+          
+          <li><strong>Null-Conditional Assignment</strong><p>obj?.Prop = value safely skips the assignment when obj is null — cleaner chained-call code.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v13" style="--lang-color: #512bd4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>13</h2>
+          <span class="release-tag">params collections</span>
+          <time>2024-11-12</time>
+        </header>
+        <p class="summary">params collections and the new Lock.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>params Collections</strong><p>params is no longer limited to arrays — Span&lt;T&gt;, IEnumerable&lt;T&gt;, and more can receive variadic arguments, making allocation-free hot paths possible.</p></li>
+          
+          <li><strong>System.Threading.Lock</strong><p>A dedicated Lock object with the lock statement provides a more efficient locking implementation — same lock (obj) semantics, better performance.</p></li>
+          
+          <li><strong>Partial Properties</strong><p>partial extends to property and event members — source generators can generate implementations for properties, and the generator ecosystem keeps expanding.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v12" style="--lang-color: #512bd4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>12</h2>
+          <span class="release-tag">Primary constructors</span>
+          <time>2023-11-14</time>
+        </header>
+        <p class="summary">Primary constructors and collection expressions.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Primary Constructors</strong><p>class Point(int x, int y) — declarative constructor parameters usable across the whole class, one less layer of constructor boilerplate.</p></li>
+          
+          <li><strong>Collection Expressions</strong><p>[1, 2, ..others] uniformly initializes arrays, List, Span, and other collections, with target-type inference throughout.</p></li>
+          
+          <li><strong>Alias Any Type</strong><p>using can name tuples, pointers, arrays, and any other type — an official answer to the readability of complex signatures.</p></li>
+          
+          <li><strong>Inline Arrays</strong><p>Language-level support for fixed-length buffers in structs — safe code can now write high-performance fixed buffers.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v11" style="--lang-color: #512bd4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>11</h2>
+          <span class="release-tag">Generic math</span>
+          <time>2022-11-08</time>
+        </header>
+        <p class="summary">Generic math and raw strings — performance and expressiveness together.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Raw String Literals</strong><p>&quot;&quot;&quot;...&quot;&quot;&quot; triple quotes keep content verbatim — the escaping nightmare in regex, JSON, and paths is over.</p></li>
+          
+          <li><strong>Generic Math via static abstract members</strong><a class="topic-link" href="../features/generics?lang=csharp">↗ View details →</a><p>Interfaces can declare static abstract members, operators enter interfaces, and generic code can finally write x + y — numerical libraries implement once and work for all numeric types.</p></li>
+          
+          <li><strong>Required Members</strong><p>required marks properties that must be provided by the object initializer, with the compiler guarding against omissions — safer immutable-object initialization.</p></li>
+          
+          <li><strong>List Patterns</strong><p>[1, .., 3] patterns match collection elements and slices directly, extending pattern matching to sequences.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v10" style="--lang-color: #512bd4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>10</h2>
+          <span class="release-tag">Global usings</span>
+          <time>2021-11-08</time>
+        </header>
+        <p class="summary">Boilerplate reduction, productivity-oriented.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Global Usings &amp; File-Scoped Namespaces</strong><p>using condenses into one global declaration; namespace Foo; saves a level of indentation — every file slims down by two cuts.</p></li>
+          
+          <li><strong>Record Structs</strong><p>The record family gains its value-type form — small immutable data on the stack, spared from boxing.</p></li>
+          
+          <li><strong>Lambda Improvements</strong><a class="topic-link" href="../features/closure?lang=csharp">↗ View details →</a><p>Lambdas get natural types, inferable return types, and attributes — smoother writing of functional APIs and higher-order tools.</p></li>
+          
+          <li><strong>Interpolated String Handlers</strong><p>Custom handlers take over the construction of $&quot;&quot;, enabling on-demand zero-overhead logging — key infrastructure for high-performance libraries.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v9.0" style="--lang-color: #512bd4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>9.0</h2>
+          <span class="release-tag">record</span>
+          <time>2020-11-10</time>
+        </header>
+        <p class="summary">records and top-level statements — modern C# takes shape.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Records</strong><p>One line declares a value-based immutable reference type with auto-generated equality and with-clone syntax — DTO boilerplate takes a full bow.</p></li>
+          
+          <li><strong>Init-Only Setters &amp; with Expressions</strong><p>init restricts assignment to construction time; paired with with for non-destructive modification, immutable data modeling gets its final piece.</p></li>
+          
+          <li><strong>Top-Level Statements</strong><p>Hello World goes from a pile of Main boilerplate to one line of Console.WriteLine — much lower barrier for beginners and scripts.</p></li>
+          
+          <li><strong>Relational &amp; Logical Patterns</strong><p>Relational patterns (&gt; 18), logical patterns (and&#x2f;or&#x2f;not), and target-typed new lighten expressions further.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v8.0" style="--lang-color: #512bd4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>8.0</h2>
+          <span class="release-tag">Nullable reference types</span>
+          <time>2019-09-23</time>
+        </header>
+        <p class="summary">Nullable reference types face the &quot;billion-dollar mistake&quot; head-on.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Nullable Reference Types</strong><a class="topic-link" href="../features/null-safety?lang=csharp">↗ View details →</a><p>string? and flow analysis warn about possible null dereferences at compile time — a gradual solution to a thirty-year-old null-reference problem, and C#&#x27;s biggest type-system innovation.</p></li>
+          
+          <li><strong>Switch Expressions</strong><p>switch becomes an assignable expression with recursive property patterns; combined with 7.0&#x27;s type patterns, the pattern-matching system takes its basic shape.</p></li>
+          
+          <li><strong>Default Interface Methods</strong><a class="topic-link" href="../features/traits?lang=csharp">↗ View details →</a><p>Interfaces can carry default implementations, so interface evolution no longer inherently breaks existing implementations — a trade-off moving toward Java.</p></li>
+          
+          <li><strong>Async Streams</strong><a class="topic-link" href="../features/async?lang=csharp">↗ View details →</a><p>await foreach and IAsyncEnumerable&lt;T&gt; produce data streams item by item asynchronously — a standard shape for paginated fetching and similar scenarios.</p></li>
+          
+          <li><strong>Indices &amp; Ranges</strong><p>^1 end-indexing and a[..3] range slicing make collection access syntax more modern.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v7.0" style="--lang-color: #512bd4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>7.0</h2>
+          <span class="release-tag">Pattern matching</span>
+          <time>2017-03-07</time>
+        </header>
+        <p class="summary">Tuples and pattern matching — the functional wave rises.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Tuples &amp; Deconstruction</strong><p>(int x, int y) value tuples and var (x, y) = p deconstruction — multi-value returns no longer need dedicated types.</p></li>
+          
+          <li><strong>Pattern Matching</strong><a class="topic-link" href="../features/pattern-matching?lang=csharp">↗ View details →</a><p>is type patterns and switch matching by type&#x2f;constant&#x2f;property with when clauses transform the readability of discriminating code, with continuous enhancement in later versions.</p></li>
+          
+          <li><strong>Local Functions &amp; ref Returns</strong><p>Functions inside functions and returns by reference — algorithm-dense code gains in both writing and performance.</p></li>
+          
+          <li><strong>The 7.x Series</strong><p>Progressive updates 7.1–7.3 across 2017–2018: async Main, readonly struct, in parameters, private protected, and ref struct supporting Span&lt;T&gt; — the small-fast-steps cadence begins.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v6.0" style="--lang-color: #512bd4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>6.0</h2>
+          <span class="release-tag">String interpolation</span>
+          <time>2015-07-20</time>
+        </header>
+        <p class="summary">All-around syntax polish — a refreshed development experience.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>String Interpolation</strong><p>$&quot;Hello {name}&quot; replaces strings of Format placeholders — one of C#&#x27;s most-used features.</p></li>
+          
+          <li><strong>Null-Conditional Operators</strong><p>?. and ?[] handle null safely in chained access — one line instead of layer upon layer of if checks.</p></li>
+          
+          <li><strong>nameof &amp; Expression-Bodied Members</strong><p>nameof replaces magic strings with compile-time checks; methods and properties support one-line =&gt; definitions, making lightweight members more concise.</p></li>
+          
+          <li><strong>Exception Filters &amp; Auto-Property Initializers</strong><p>catch (ex) when (...) filters precisely; auto-properties can be initialized inline — readonly-property scenarios no longer need constructor assignment.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v5.0" style="--lang-color: #512bd4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>5.0</h2>
+          <span class="release-tag">async&#x2f;await</span>
+          <time>2012-08-15</time>
+        </header>
+        <p class="summary">async&#x2f;await ignites the asynchronous programming revolution.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Async&#x2f;Await</strong><a class="topic-link" href="../features/async?lang=csharp">↗ View details →</a><p>The compiler rewrites async code into a state machine — asynchronous performance with synchronous readability, callback hell pulled out by the roots; the syntax was subsequently imitated by nearly every mainstream language.</p></li>
+          
+          <li><strong>Caller Information Attributes</strong><p>The compiler automatically injects call-site info like CallerMemberName, greatly reducing boilerplate in patterns like INotifyPropertyChanged.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v4.0" style="--lang-color: #512bd4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>4.0</h2>
+          <span class="release-tag">dynamic</span>
+          <time>2010-04-12</time>
+        </header>
+        <p class="summary">dynamic and stronger interoperability.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Dynamic Binding</strong><p>The dynamic type defers binding to runtime — interacting with dynamic environments like IronPython and COM objects no longer needs swathes of reflection code.</p></li>
+          
+          <li><strong>Named &amp; Optional Arguments</strong><p>Parameters can have defaults and be passed by name — rows of Type.Missing in Office interop finally become history.</p></li>
+          
+          <li><strong>Generic Co&#x2f;Contravariance</strong><a class="topic-link" href="../features/generics?lang=csharp">↗ View details →</a><p>Interfaces and delegates accept in&#x2f;out variance modifiers; IEnumerable&lt;string&gt; can be used directly as IEnumerable&lt;object&gt;, completing the generics system.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v3.0" style="--lang-color: #512bd4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>3.0</h2>
+          <span class="release-tag">LINQ</span>
+          <time>2007-11-19</time>
+        </header>
+        <p class="summary">LINQ arrives — language-integrated query changes everything.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Language Integrated Query</strong><p>A unified query syntax operates on collections, databases, and XML; queries become part of the language and the data-access paradigm is rewritten — the most far-reaching design in C# history.</p></li>
+          
+          <li><strong>Lambda Expressions</strong><a class="topic-link" href="../features/closure?lang=csharp">↗ View details →</a><p>A lighter closure syntax than anonymous methods, paired with =&gt; and Func&#x2f;Action, brings functional style fully into C#.</p></li>
+          
+          <li><strong>Extension Methods</strong><p>Add methods to existing types without touching their source — IEnumerable&#x27;s fluent API and LINQ&#x27;s syntactic sugar are both built on this.</p></li>
+          
+          <li><strong>var &amp; Anonymous Types</strong><a class="topic-link" href="../features/type-inference?lang=csharp">↗ View details →</a><p>var local inference and projection-friendly anonymous types reduce the ceremony of query results, opening the absorption of dynamic-language expressiveness.</p></li>
+          
+          <li><strong>Expression Trees</strong><p>Representing code as data lets providers like LINQ to SQL translate lambdas into SQL — the seed of metaprogramming is planted.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v2.0" style="--lang-color: #512bd4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>2.0</h2>
+          <span class="release-tag">Generics</span>
+          <time>2005-11-07</time>
+        </header>
+        <p class="summary">Generics land — a key step forward for the type system.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Generics</strong><a class="topic-link" href="../features/generics?lang=csharp">↗ View details →</a><p>CLR-level reified generics (not erasure) keep type information at runtime — no performance loss and more complete than Java&#x27;s erased generics; List&lt;T&gt; replaced seas of cast-heavy collections.</p></li>
+          
+          <li><strong>Nullable Value Types</strong><a class="topic-link" href="../features/null-safety?lang=csharp">↗ View details →</a><p>int? wraps value types in Nullable&lt;T&gt;, finally giving a type-safe expression for &quot;no value&quot; in databases and forms.</p></li>
+          
+          <li><strong>Iterators</strong><p>yield return has the compiler generate a state machine — implementing IEnumerable only requires describing how to produce elements one by one.</p></li>
+          
+          <li><strong>Anonymous Methods &amp; Partial Classes</strong><p>delegate writes callback logic inline; partial lets generated code and handwritten code coexist in separate files, paving the way for designers and ORMs.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.0" style="--lang-color: #512bd4">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.0</h2>
+          <span class="release-tag">Properties &amp; events</span>
+          <time>2002-02-13</time>
+        </header>
+        <p class="summary">Debuts alongside .NET Framework 1.0 and Visual Studio .NET.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Properties &amp; Events</strong><p>get&#x2f;set accessors unify fields and logic encapsulation in one declaration; together with events and delegates they form the basic vocabulary of component-based programming, fully retiring Java-style getter&#x2f;setter boilerplate.</p></li>
+          
+          <li><strong>Delegates</strong><p>Type-safe function references as first-class language citizens, laying the groundwork for the event model and the later functional evolution.</p></li>
+          
+          <li><strong>Unified Type System</strong><p>All types derive from object, value and reference types interoperate via boxing&#x2f;unboxing, and foreach, indexers, and attributes make everyday development smooth.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+  </section>
+</main>
+
+
+
+  <footer class="footer">
+  <p>Data is hand-curated. Contributions welcome. · <a href="https://pl-tl.com">pl-tl.com</a></p>
+</footer>
+
+  <script src="/js/theme.js?v=2f4f0139" defer></script>
+  
+<script src="/js/detail.js?v=6854bf03" defer></script>
+
+</body>
+</html>

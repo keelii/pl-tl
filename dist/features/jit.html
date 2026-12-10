@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JIT 编译（Just-In-Time Compilation）跨语言对比 · PL-TL</title>
+  <meta name="description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <link rel="canonical" href="https://pl-tl.com/features/jit">
+  
+  <link rel="alternate" hreflang="en-US" href="https://pl-tl.com/en-US/features/jit">
+  
+  <link rel="alternate" hreflang="zh-CN" href="https://pl-tl.com/features/jit">
+  
+  <link rel="alternate" hreflang="x-default" href="https://pl-tl.com/features/jit">
+  <meta property="og:site_name" content="PL-TL">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PL-TL · 编程语言时间线">
+  <meta property="og:description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <meta property="og:url" content="https://pl-tl.com/features/jit">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=58f87aec">
+  <link rel="stylesheet" href="/css/style.css?v=1e627999">
+  
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/" aria-label="总览">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="var(--accent)"/>
+        <line x1="8" y1="10" x2="24" y2="10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="8" y1="16" x2="24" y2="16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+        <line x1="8" y1="22" x2="24" y2="22" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+        <circle cx="20" cy="10" r="3.2" fill="#ffd43b" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="12" cy="16" r="3.2" fill="#fff" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="22" cy="22" r="3.2" fill="#7ee0a2" stroke="var(--accent)" stroke-width="1.4"/>
+      </svg>
+      <span class="logo-text">
+        <abbr title="Programming Language Timeline">PL·TL</abbr>
+        <em>编程语言时间线</em>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <select id="locale-switcher" class="select" aria-label="界面语言">
+        
+        <option value="&#x2f;en-US&#x2f;features&#x2f;jit">English</option>
+        
+        <option value="&#x2f;features&#x2f;jit" selected>中文</option>
+        
+      </select>
+      
+<div class="topbar-actions">
+  <input id="topic-search" class="search topic-search" type="search" placeholder="搜索语言 &#x2f; 扩展名…" autocomplete="off" spellcheck="false">
+  <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换深色模式">🌙</button>
+</div>
+
+    </div>
+  </header>
+
+  
+<main class="page">
+  <section id="topic-view">
+    <a class="back" href=".&#x2f;">全部特性</a>
+    <h1 class="topic-title" id="topic-title">JIT 编译<span class="en">Just-In-Time Compilation</span></h1>
+    <p class="topic-summary" id="topic-summary">JIT 编译在运行时把热点代码编译为机器码，兼具解释器的启动速度与静态编译的峰值性能。Python 3.13、PHP 8、Ruby YJIT 先后引入，而 Java、JavaScript、Julia、C# 则生而构建于 JIT 之上。</p>
+    <p class="topic-count-line" id="topic-count">7 种语言 · 按引入时间排序</p>
+    <ol class="topic-list" id="topic-entries" data-current-lang="当前语言"
+     data-paren-l="（" data-paren-r="）" data-pinned="置顶">
+      
+      <li class="topic-entry" data-lang-id="java" style="--lang-color: #f89820">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../language/java#vHotSpot (Java 1.3)">Java</a>
+          <span class="topic-version">HotSpot (Java 1.3) · 2000-05</span>
+        </div>
+        
+        <pre class="code"><code>$ java -XX:+PrintCompilation App
+# 观察 HotSpot 的即时编译日志</code></pre>
+        
+      </li>
+      
+      <li class="topic-entry" data-lang-id="csharp" style="--lang-color: #512bd4">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../language/csharp#v1.0">C#</a>
+          <span class="topic-version">1.0 · 2002-02-13</span>
+        </div>
+        
+        <pre class="code"><code># .NET 分层 JIT 默认开启
+$ DOTNET_TieredCompilation=1 dotnet app</code></pre>
+        
+      </li>
+      
+      <li class="topic-entry" data-lang-id="javascript" style="--lang-color: #f7df1e">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../language/javascript#vV8 (2008)">JavaScript</a>
+          <span class="topic-version">V8 (2008) · 2008-09</span>
+        </div>
+        
+        <pre class="code"><code>$ node --trace-opt app.js
+# 观察 V8 优化编译热点</code></pre>
+        
+      </li>
+      
+      <li class="topic-entry" data-lang-id="julia" style="--lang-color: #9558b2">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../language/julia#v0.1">Julia</a>
+          <span class="topic-version">0.1 · 2012-02</span>
+        </div>
+        <p class="feature-desc">动态语言的交互体验与本地机器码性能并存，MATLAB&#x2f;Python 用户终于不必为了性能换语言重写。</p>
+        <pre class="code"><code># 查看即时编译产物
+julia&gt; @code_llvm sort([3, 1, 2])</code></pre>
+        
+      </li>
+      
+      <li class="topic-entry" data-lang-id="ruby" style="--lang-color: #cc342d">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../language/ruby#v2.6">Ruby</a>
+          <span class="topic-version">2.6 · 2018-12-25</span>
+        </div>
+        
+        <pre class="code"><code># 3.2+：环境变量开启 YJIT
+$ RUBY_YJIT_ENABLE=1 ruby app.rb</code></pre>
+        
+      </li>
+      
+      <li class="topic-entry" data-lang-id="php" style="--lang-color: #777bb4">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../language/php#v8.0">PHP</a>
+          <span class="topic-version">8.0 · 2020-11-26</span>
+        </div>
+        <p class="feature-desc">Zend 引擎加入 tracing JIT，CPU 密集场景收益明显；Web 常规场景仍以 OPcache 缓存为主。</p>
+        <pre class="code"><code>; php.ini
+opcache.jit_buffer_size=100M
+opcache.jit=tracing</code></pre>
+        
+      </li>
+      
+      <li class="topic-entry" data-lang-id="python" style="--lang-color: #3776ab">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../language/python#v3.13">Python</a>
+          <span class="topic-version">3.13 · 2024-10-07</span>
+        </div>
+        <p class="feature-desc">全新 copy-and-patch JIT 把字节码在运行时编译为机器码，为后续版本的性能路线打下地基。</p>
+        <pre class="code"><code># 3.13：构建时启用实验性 JIT
+$ .&#x2f;configure --enable-experimental-jit</code></pre>
+        
+      </li>
+      
+    </ol>
+  </section>
+</main>
+
+
+
+  <footer class="footer">
+  <p>数据手工整理，如需纠错或补充语言欢迎修改数据文件。 · <a href="https://pl-tl.com">pl-tl.com</a></p>
+</footer>
+
+  <script src="/js/theme.js?v=2f4f0139" defer></script>
+  
+<script src="/js/features.js?v=61f08550" defer></script>
+
+</body>
+</html>

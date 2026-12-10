@@ -9,8 +9,8 @@
   /* ---------- 语言切换器 ---------- */
   if (switcherEl) {
     switcherEl.addEventListener('change', function () {
-      // 语言页位于 /{locale}/language/{id}/，同级切换用 ../
-      location.href = '../' + encodeURIComponent(switcherEl.value) + '/';
+      // 语言页 URL 为 /{locale}/language/{id}（文件式），同级切换用 ./
+      location.href = './' + encodeURIComponent(switcherEl.value);
     });
   }
 

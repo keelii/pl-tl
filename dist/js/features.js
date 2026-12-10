@@ -15,7 +15,7 @@
     // 旧链接 /features/?topic=closure → 跳转主题页
     var topicId = params.get('topic');
     if (topicId && /^[a-z0-9-]+$/.test(topicId)) {
-      location.replace(topicId + '/');
+      location.replace(topicId);
       return;
     }
 
@@ -69,7 +69,7 @@
   if (searchEl) {
     searchEl.addEventListener('input', function () {
       var term = (searchEl.value || '').trim();
-      if (term) location.href = '../?q=' + encodeURIComponent(term);
+      if (term) location.href = './?q=' + encodeURIComponent(term);
     });
   }
 })();

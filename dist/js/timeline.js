@@ -151,7 +151,7 @@
       el('line', { x1: plotLeft, y1: cy, x2: plotRight, y2: cy, class: 'lane-base' }, g);
 
       // 左侧语言名（真实 <a> 链接，利于 SEO 与无障碍）
-      var anchor = el('a', { href: 'language/' + encodeURIComponent(lang.id) + '/' }, g);
+      var anchor = el('a', { href: 'language/' + encodeURIComponent(lang.id) }, g);
       var labelG = el('g', { class: 'lane-label' }, anchor);
       el('circle', { cx: 16, cy: cy, r: 5, fill: lang.color }, labelG);
       var text = el('text', { x: 30, y: cy + 4 }, labelG);
@@ -213,7 +213,7 @@
   }
 
   function go(langId, version) {
-    var url = 'language/' + encodeURIComponent(langId) + '/';
+    var url = 'language/' + encodeURIComponent(langId);
     if (version) url += '#v' + encodeURIComponent(version);
     location.href = url;
   }

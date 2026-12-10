@@ -40,11 +40,11 @@ make serve ADDR=127.0.0.1:8911
 ├── data/              # 数据 ↔ 页面对应：data/{locale}/{dir}/{id}.json ↔ /{dir}/{id}/
 │   ├── zh-CN/          # 中文内容（language/*.json + features/*.json + index.json）
 │   └── en-US/          # 英文（同构）
-├── pages/              # 页面模板 = 路由（[locale]/[id] 目录按数据展开）
+├── pages/              # 模板文件名即路由：index.html → /dir/（尾斜杠），[x].html → /dir/{id}（无斜杠）
 │   └── [locale]/       # 全 locale 共享模板（每 locale 渲染一份）
 │       ├── index.html  # → / 与 /en-US/
-│       ├── language/   # index.html → 列表页；[id]/ → /language/python/ 等 24 页
-│       └── features/   # index.html → 索引页；[id]/ → /features/closure/ 等 18 页
+│       ├── language/   # index.html → /language/；[filename].html → /language/python 等 24 页
+│       └── features/   # index.html → /features/；[filename].html → /features/closure 等 18 页
 ├── templates/          # layouts/base.html + partials
 ├── static/             # css / js / images（原样复制到 dist）
 ├── site.json           # baseURL / defaultLocale / locales
@@ -53,7 +53,7 @@ make serve ADDR=127.0.0.1:8911
 
 ## 架构要点
 
-- **pages/ 即路由**：递归扫描 `index.html`，零路由注册表；`[locale]` 目录全 locale 共享（每 locale 渲染一份），`[id]` 目录按 locale 数据展开
+- **pages/ 即路由**：零路由注册表；文件名即路由（`index.html` → 目录尾斜杠地址，`[任意名].html` 占位符 → 数据文件名展开）；`[locale]` 目录全 locale 共享；URL 语义：尾斜杠 = 目录，无尾斜杠 = 文件
 - **每个 locale 完整数据**：`data/{locale}/` 独立维护，不做运行时合并与回退
 - **SSG 服务端渲染**：语言详情页等内容为构建期完整 HTML；JS 只负责交互增强（时间轴缩放拖拽、筛选、tooltip）
 - **数据注入替代 fetch**：页面数据经 `<script type="application/json">` 注入（如 `#pl-data`），JS 岛零网络请求
@@ -101,8 +101,8 @@ UI 文案 `data/{locale}/index.json`：站点标题与界面字典（对应首�
 | 数据 | 模板 | URL |
 |---|---|---|
 | `data/{locale}/index.json` | `pages/[locale]/index.html` | `/` |
-| `data/{locale}/language/*.json` | `pages/[locale]/language/[id]/` | `/language/{id}/` |
-| `data/{locale}/features/*.json` | `pages/[locale]/features/[id]/` | `/features/{id}/` |
+| `data/{locale}/language/*.json` | `pages/[locale]/language/[filename].html` | `/language/{id}` |
+| `data/{locale}/features/*.json` | `pages/[locale]/features/[filename].html` | `/features/{id}` |
 
 ## 新增语言
 

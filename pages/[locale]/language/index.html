@@ -17,7 +17,7 @@
   </div>
   <div class="topic-cards">
     {% for lang in page.languages %}
-    <a class="topic-card" href="{{ lang.id }}/">
+    <a class="topic-card" href="{{ lang.id }}">
       <h2>{{ lang.name }}</h2>
       <p>{{ lang.description }}</p>
       <span class="count">{{ lang.releases | length }} {{ "versionsSuffix" | t }}</span>

@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haskell 版本发布时间线 · PL-TL</title>
+  <meta name="description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <link rel="canonical" href="https://pl-tl.com/language/haskell">
+  
+  <link rel="alternate" hreflang="en-US" href="https://pl-tl.com/en-US/language/haskell">
+  
+  <link rel="alternate" hreflang="zh-CN" href="https://pl-tl.com/language/haskell">
+  
+  <link rel="alternate" hreflang="x-default" href="https://pl-tl.com/language/haskell">
+  <meta property="og:site_name" content="PL-TL">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PL-TL · 编程语言时间线">
+  <meta property="og:description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <meta property="og:url" content="https://pl-tl.com/language/haskell">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=58f87aec">
+  <link rel="stylesheet" href="/css/style.css?v=1e627999">
+  
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/" aria-label="总览">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="var(--accent)"/>
+        <line x1="8" y1="10" x2="24" y2="10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="8" y1="16" x2="24" y2="16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+        <line x1="8" y1="22" x2="24" y2="22" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+        <circle cx="20" cy="10" r="3.2" fill="#ffd43b" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="12" cy="16" r="3.2" fill="#fff" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="22" cy="22" r="3.2" fill="#7ee0a2" stroke="var(--accent)" stroke-width="1.4"/>
+      </svg>
+      <span class="logo-text">
+        <abbr title="Programming Language Timeline">PL·TL</abbr>
+        <em>编程语言时间线</em>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <select id="locale-switcher" class="select" aria-label="界面语言">
+        
+        <option value="&#x2f;en-US&#x2f;language&#x2f;haskell">English</option>
+        
+        <option value="&#x2f;language&#x2f;haskell" selected>中文</option>
+        
+      </select>
+      
+<div class="topbar-actions">
+  <select id="lang-switcher" class="select" aria-label="切换编程语言">
+    
+    <option value="c">C</option>
+    
+    <option value="objectivec">Objective-C</option>
+    
+    <option value="cpp">C++</option>
+    
+    <option value="perl">Perl</option>
+    
+    <option value="haskell" selected>Haskell</option>
+    
+    <option value="python">Python</option>
+    
+    <option value="lua">Lua</option>
+    
+    <option value="r">R</option>
+    
+    <option value="java">Java</option>
+    
+    <option value="javascript">JavaScript</option>
+    
+    <option value="php">PHP</option>
+    
+    <option value="ruby">Ruby</option>
+    
+    <option value="csharp">C#</option>
+    
+    <option value="scala">Scala</option>
+    
+    <option value="clojure">Clojure</option>
+    
+    <option value="go">Go</option>
+    
+    <option value="rust">Rust</option>
+    
+    <option value="dart">Dart</option>
+    
+    <option value="elixir">Elixir</option>
+    
+    <option value="kotlin">Kotlin</option>
+    
+    <option value="julia">Julia</option>
+    
+    <option value="typescript">TypeScript</option>
+    
+    <option value="swift">Swift</option>
+    
+    <option value="zig">Zig</option>
+    
+  </select>
+  <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换深色模式">🌙</button>
+</div>
+
+    </div>
+  </header>
+
+  
+<main class="page">
+  <a class="back" href="/">← 返回总览</a>
+
+  <div class="lang-header" style="--lang-color: #5e5086">
+    <h1 class="name"><span class="lang-dot"></span>Haskell</h1>
+    <div class="lang-meta">
+      <span>创造者：Haskell 委员会</span>
+      <span>诞生：1990.0</span>
+      <span>扩展名：.hs </span>
+      <a href="https:&#x2f;&#x2f;www.haskell.org" target="_blank" rel="noopener">官网 ↗</a>
+    </div>
+    <p class="lang-desc">以纯函数式、惰性求值与强静态类型为信条的学院派旗舰语言。类型类、单子等核心抽象深刻影响了 Rust、Swift、Scala 3 等现代语言的设计；从编译器与形式验证到金融工业，均有严肃的生产应用。</p>
+    <p class="lang-governance">治理：Haskell 委员会制定官方标准（Haskell 98&#x2f;2010），但事实标准早已是 GHC 编译器及其扩展体系；GHC 指导委员会管理演进。发布机制：GHC 约每年一大版，语言扩展按提案逐个引入（-X 开关）。</p>
+  </div>
+
+  
+  <div class="origin-card" style="--lang-color: #5e5086">
+    <h2 class="topic-nav-title">起源 ✦</h2>
+    
+    <p class="origin-item"><span class="origin-date">1987-09</span>波特兰函数式编程研讨会（FPCA 87）上，与会者决定成立委员会，把当时纷乱的惰性函数式语言统一为一门开放标准。</p>
+    
+  </div>
+  
+
+  
+  <div class="topic-nav" id="topic-nav" style="--lang-color: #5e5086">
+    <h2 class="topic-nav-title">特性</h2>
+    
+    <a class="topic-chip" href="../features/adt?lang=haskell" title="枚举与代数数据类型（ADT）用「和类型」精确建模互斥的取值：每个变体可携带不同的数据，配合模式匹配实现穷尽分支。C 时代的整型枚举是其最朴素的形态，Swift&#x2f;Rust&#x2f;Haskell 的 enum&#x2f;data 则是完整体。">枚举与代数数据类型</a>
+    
+    <a class="topic-chip" href="../features/closure?lang=haskell" title="闭包是捕获了其词法环境变量的函数值：函数作为一等公民四处传递的同时，仍能引用定义处的作用域。它是回调、延迟计算与函数式风格的基础构件，也是各语言演进中反复出现的主题。">闭包</a>
+    
+    <a class="topic-chip" href="../features/generics?lang=haskell" title="泛型让类型成为参数：容器与算法一次定义、按类型安全地复用。C++ 模板在编译期单态化，JVM&#x2f;C# 在运行时具化并保留类型信息，Go&#x2f;Rust&#x2f;Swift 用约束描述类型需要的能力——同一目标，多种取舍。">泛型</a>
+    
+    <a class="topic-chip" href="../features/lazy-eval?lang=haskell" title="值只有在真正被用到时才计算：定义不求值，取值才触发。Haskell 把惰性作为默认语义，Clojure&#x2f;Elixir&#x2f;Scala 则以惰性序列&#x2f;Stream 的形式提供按需计算。">惰性求值</a>
+    
+    <a class="topic-chip" href="../features/macros?lang=haskell" title="宏在编译期生成与变换代码：普通函数变换值，宏变换程序本身。从 C 预处理的文本替换，到 Lisp 系的 quote&#x2f;unquote，再到 Rust 的模式宏与 Swift 的 attached macro，表达力与卫生性逐级演进。">宏与元编程</a>
+    
+    <a class="topic-chip" href="../features/null-safety?lang=haskell" title="空安全用类型系统回答「这个值可能不存在吗」：可能缺失的值必须显式建模（Optional&#x2f;?&#x2f;Maybe），访问前必须处理。从 Tony Hoare 自嘲的「十亿美元错误」出发，各语言交出了可选类型、可空引用标注与安全访问运算符等不同答卷。">空安全</a>
+    
+    <a class="topic-chip" href="../features/operator-overloading?lang=haskell" title="运算符重载让自定义类型复用中缀运算符的语法：+ - * &#x2f; 对向量、矩阵、分数等类型获得自然的数学记法。各语言在「自由度 vs 可读性」上的取舍各不相同，Java&#x2f;Dart 的克制与 Scala&#x2f;Julia 的开放是两个极端。">运算符重载</a>
+    
+    <a class="topic-chip" href="../features/pattern-matching?lang=haskell" title="模式匹配按数据的结构进行分支与解构，而非一连串 if-else：检查形状的同时取出组成部分。它是函数式语言的核心机制，近十年陆续进入主流语言。">模式匹配</a>
+    
+    <a class="topic-chip" href="../features/traits?lang=haskell" title="以类型契约实现无继承的多态：调用方只依赖「能做什么」而非「是什么」。形态各异——Go&#x2f;Java 的 interface、Rust&#x2f;Swift 的 trait&#x2f;protocol、Haskell 的 type class、PHP 的 trait（代码复用变体）——Haskell 类型类是概念上的共同鼻祖。">类型抽象与多态</a>
+    
+    <a class="topic-chip" href="../features/type-inference?lang=haskell" title="类型推断让编译器从上下文推导类型：少写类型标注，保留静态检查。Haskell 的 Hindley-Milner 是完全推断的理论标杆；C++&#x2f;Java&#x2f;C# 以局部推断的克制形态落地；Go&#x2f;Rust&#x2f;Swift&#x2f;Kotlin 则把推断作为默认体验。">类型推断</a>
+    
+  </div>
+  
+
+  <section class="releases">
+    
+    <article class="release" id="vGHC 9.6" style="--lang-color: #5e5086">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>GHC 9.6</h2>
+          <span class="release-tag">Windows I&#x2f;O</span>
+          <time>2023-03</time>
+        </header>
+        <p class="summary">平台工程与生态稳定的基石版本。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Windows 新 I&#x2f;O 管理器 (New I&#x2f;O Manager on Windows)</strong><p>基于 IOCP 的 I&#x2f;O 管理器在 Windows 上转正，长期制约 Windows 并发性能的套接字与文件 I&#x2f;O 可伸缩性问题被根治，Windows 从二等平台回归一等公民。</p></li>
+          
+          <li><strong>生态稳定锚点 (Stable Toolchain Anchor)</strong><p>9.6 系列长期作为 GHCup 推荐工具链与 Stackage 等生态的基准版本，是社区依赖树广泛收敛的稳定锚点。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="vGHC 9.2" style="--lang-color: #5e5086">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>GHC 9.2</h2>
+          <span class="release-tag">记录点语法</span>
+          <time>2021-10</time>
+        </header>
+        <p class="summary">记录系统的现代语法终于到来。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>记录点语法 (Record Dot Syntax)</strong><p>OverloadedRecordDot 让 record.field 这一迟到二十年的写法落地，配合 OverloadedRecordField 提案，Haskell 记录系统最著名的历史欠账开始清偿。</p></li>
+          
+          <li><strong>QualifiedDo</strong><p>do 记法可以限定到其它单子实现（如 effect system 的包装单子），自定义 effect 生态与原生语法无缝衔接。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="vGHC 9.0" style="--lang-color: #5e5086">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>GHC 9.0</h2>
+          <span class="release-tag">线性类型</span>
+          <time>2021-02</time>
+        </header>
+        <p class="summary">线性类型进入主流实现。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>线性类型 (Linear Types)</strong><p>a %1 -&gt; b 要求参数恰好被使用一次，以线性逻辑为资源安全（文件句柄、原地更新、协议状态机）提供编译期保障，多年研究首次落地旗舰编译器。</p></li>
+          
+          <li><strong>简化子类型消解 (Simplified Subsumption)</strong><p>移除 deep subsumption，类型检查的可预测性增强，代价是更多场合需要显式 eta 展开，引发社区关于易用性的持续讨论。</p></li>
+          
+          <li><strong>Template Haskell 的 Code 类型 (Code Type in TH)</strong><p>typed Template Haskell 引入 Code Q a 与 [|| ... ||] 引号，类型化元编程的卫生性与组合性显著提升。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="vGHC 8.0" style="--lang-color: #5e5086">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>GHC 8.0</h2>
+          <span class="release-tag">类型应用</span>
+          <time>2016-05</time>
+        </header>
+        <p class="summary">类型系统与严格语义双线突破。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>可见类型应用 (Type Applications)</strong><p>read @Int 这样的 @ 语法允许显式实例化隐式类型参数，泛型代码的调试与教学第一次直观可见。</p></li>
+          
+          <li><strong>严格扩展 (Strict and StrictData)</strong><p>模块级 Strict&#x2f;StrictData 扩展让开发者按需切换严格语义，惰性从强制风格变为可选项，性能敏感场景不再需要逐字段插入 bang。</p></li>
+          
+          <li><strong>自定义类型错误 (Custom Type Errors)</strong><p>TypeError 让库作者能为类型级 API 撰写人类可读的错误信息，类型错误的用户体验进入设计视野。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="vGHC 7.8" style="--lang-color: #5e5086">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>GHC 7.8</h2>
+          <span class="release-tag">闭合类型族</span>
+          <time>2014-04</time>
+        </header>
+        <p class="summary">类型级编程与安全派生的关键版本。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>闭合类型族 (Closed Type Families)</strong><p>类型族可以声明封闭的规则集合，类型级计算有了可判定的匹配语义，类型级编程从黑魔法走向工程工具。</p></li>
+          
+          <li><strong>角色注解 (Role Annotations)</strong><p>以角色系统重新定义 newtype 派生的安全性，GeneralizedNewtypeDeriving 在保持零开销的同时不再破坏不变量，类型安全的零成本抽象成为默认。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="vHaskell 2010" style="--lang-color: #5e5086">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>Haskell 2010</h2>
+          <span class="release-tag">FFI</span>
+          <time>2010-07</time>
+        </header>
+        <p class="summary">标准最后一次修订：拥抱现实。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>FFI 入标 (FFI in the Standard)</strong><p>外部函数接口正式纳入语言标准，与 C 的互操作终于有章可循，Haskell 程序得以嵌入更大的软件生态。</p></li>
+          
+          <li><strong>语言清理 (Language Cleanups)</strong><p>移除 n+k 模式等历史包袱，标准向 GHC 已有的实践靠拢，此后标准演化停滞，GHC 事实上接管了语言的演进。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="vHaskell 98" style="--lang-color: #5e5086">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>Haskell 98</h2>
+          <span class="release-tag">稳定标准</span>
+          <time>1999-02</time>
+        </header>
+        <p class="summary">极简主义定版：此后近十五年的稳定基准。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>精简定版 (A Minimal, Stable Standard)</strong><p>委员会刻意做减法，剔除 1.3&#x2f;1.4 中的实验性设计，语言与标准库报告分离，2002 年发布修订版，成为所有实现、教材与长期维护项目的共同基准。</p></li>
+          
+          <li><strong>实现统一 (Implementation Convergence)</strong><p>GHC 全面拥抱 Haskell 98 并逐渐成为事实标准实现，Hugs 等其它实现向标准对齐，社区从分裂实验走向统一生态。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="vHaskell 1.3" style="--lang-color: #5e5086">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>Haskell 1.3</h2>
+          <span class="release-tag">单子 I&#x2f;O</span>
+          <time>1996-05</time>
+        </header>
+        <p class="summary">I&#x2f;O 模型的革命：单子登场。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>单子式 I&#x2f;O (Monadic I&#x2f;O)</strong><p>以 IO 单子取代此前的对话流模型，副作用的顺序与类型在纯函数世界中得到精确刻画，这一决定影响远超 Haskell 本身。</p></li>
+          
+          <li><strong>do 记法 (do-Notation)</strong><p>为单子式计算配套的语法糖，命令式外观包装函数式内核，单子代码的可读性质变。</p></li>
+          
+          <li><strong>构造器类 (Constructor Classes)</strong><p>类构造器可以抽象于类型构造器之上，Functor、Monad 等抽象的统一框架自此成型。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="vHaskell 1.0" style="--lang-color: #5e5086">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>Haskell 1.0</h2>
+          <span class="release-tag">类型类</span>
+          <time>1990-04</time>
+        </header>
+        <p class="summary">委员会定稿的首个开放标准，惰性函数式语言的乱世归一。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>开放标准 (Open Standard)</strong><p>以 Martin Odersky 之外的委员会整合 Miranda、LML、Orwell 等惰性函数式语言的探索，免费开放以回应 Miranda 的商业授权，一门「属于社区」的语言就此诞生。</p></li>
+          
+          <li><strong>惰性求值标准 (Non-Strict Semantics)</strong><a class="topic-link" href="../features/lazy-eval?lang=haskell">↗ 查看特性详情 →</a><p>非严格语义与惰性求值成为标准而非实现细节，无限数据结构与按需计算的程序风格从语言层面得到保证。</p></li>
+          
+          <li><strong>类型类 (Type Classes)</strong><a class="topic-link" href="../features/traits?lang=haskell">↗ 查看特性详情 →</a><p>Wadler 与 Blott 发明的类型类让 ad-hoc 多态有了原则化的表达，运算符重载无需牺牲类型安全，是 Haskell 对程序语言设计最重要的贡献。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+  </section>
+</main>
+
+
+
+  <footer class="footer">
+  <p>数据手工整理，如需纠错或补充语言欢迎修改数据文件。 · <a href="https://pl-tl.com">pl-tl.com</a></p>
+</footer>
+
+  <script src="/js/theme.js?v=2f4f0139" defer></script>
+  
+<script src="/js/detail.js?v=6854bf03" defer></script>
+
+</body>
+</html>

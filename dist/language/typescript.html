@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TypeScript 版本发布时间线 · PL-TL</title>
+  <meta name="description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <link rel="canonical" href="https://pl-tl.com/language/typescript">
+  
+  <link rel="alternate" hreflang="en-US" href="https://pl-tl.com/en-US/language/typescript">
+  
+  <link rel="alternate" hreflang="zh-CN" href="https://pl-tl.com/language/typescript">
+  
+  <link rel="alternate" hreflang="x-default" href="https://pl-tl.com/language/typescript">
+  <meta property="og:site_name" content="PL-TL">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PL-TL · 编程语言时间线">
+  <meta property="og:description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <meta property="og:url" content="https://pl-tl.com/language/typescript">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=58f87aec">
+  <link rel="stylesheet" href="/css/style.css?v=1e627999">
+  
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/" aria-label="总览">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="var(--accent)"/>
+        <line x1="8" y1="10" x2="24" y2="10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="8" y1="16" x2="24" y2="16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+        <line x1="8" y1="22" x2="24" y2="22" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+        <circle cx="20" cy="10" r="3.2" fill="#ffd43b" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="12" cy="16" r="3.2" fill="#fff" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="22" cy="22" r="3.2" fill="#7ee0a2" stroke="var(--accent)" stroke-width="1.4"/>
+      </svg>
+      <span class="logo-text">
+        <abbr title="Programming Language Timeline">PL·TL</abbr>
+        <em>编程语言时间线</em>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <select id="locale-switcher" class="select" aria-label="界面语言">
+        
+        <option value="&#x2f;en-US&#x2f;language&#x2f;typescript">English</option>
+        
+        <option value="&#x2f;language&#x2f;typescript" selected>中文</option>
+        
+      </select>
+      
+<div class="topbar-actions">
+  <select id="lang-switcher" class="select" aria-label="切换编程语言">
+    
+    <option value="c">C</option>
+    
+    <option value="objectivec">Objective-C</option>
+    
+    <option value="cpp">C++</option>
+    
+    <option value="perl">Perl</option>
+    
+    <option value="haskell">Haskell</option>
+    
+    <option value="python">Python</option>
+    
+    <option value="lua">Lua</option>
+    
+    <option value="r">R</option>
+    
+    <option value="java">Java</option>
+    
+    <option value="javascript">JavaScript</option>
+    
+    <option value="php">PHP</option>
+    
+    <option value="ruby">Ruby</option>
+    
+    <option value="csharp">C#</option>
+    
+    <option value="scala">Scala</option>
+    
+    <option value="clojure">Clojure</option>
+    
+    <option value="go">Go</option>
+    
+    <option value="rust">Rust</option>
+    
+    <option value="dart">Dart</option>
+    
+    <option value="elixir">Elixir</option>
+    
+    <option value="kotlin">Kotlin</option>
+    
+    <option value="julia">Julia</option>
+    
+    <option value="typescript" selected>TypeScript</option>
+    
+    <option value="swift">Swift</option>
+    
+    <option value="zig">Zig</option>
+    
+  </select>
+  <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换深色模式">🌙</button>
+</div>
+
+    </div>
+  </header>
+
+  
+<main class="page">
+  <a class="back" href="/">← 返回总览</a>
+
+  <div class="lang-header" style="--lang-color: #3178c6">
+    <h1 class="name"><span class="lang-dot"></span>TypeScript</h1>
+    <div class="lang-meta">
+      <span>创造者：Anders Hejlsberg (Microsoft)（1960–）</span>
+      <span>诞生：2012.0</span>
+      <span>扩展名：.ts .tsx </span>
+      <a href="https:&#x2f;&#x2f;www.typescriptlang.org" target="_blank" rel="noopener">官网 ↗</a>
+    </div>
+    <p class="lang-desc">JavaScript 的类型化超集，编译为纯 JavaScript 执行，由 C# 与 Turbo Pascal 之父 Anders Hejlsberg 主导设计。以渐进式静态类型帮助大型项目在开发期捕获错误，同时完整跟随 ECMAScript 标准演进；如今已是大型 Web 前端与 Node.js 工程的事实标准。</p>
+    <p class="lang-governance">治理：微软主导，无正式标准组织；语言演进在 GitHub 上以提案 issue 与 PR 公开讨论，且以跟进 ECMAScript 与 C# 既有惯例为设计基准。发布机制：约每季一版（5.x 线）；2025 年起 6.x 为 JS 实现过渡线、7.x 为 Go 原生实现版本线。</p>
+  </div>
+
+  
+  <div class="origin-card" style="--lang-color: #3178c6">
+    <h2 class="topic-nav-title">起源 ✦</h2>
+    
+    <p class="origin-item"><span class="origin-date">2010</span>Anders Hejlsberg 的团队在微软内部启动这个「给 JavaScript 加类型」的项目，内部打磨近两年后于 2012 年公开。</p>
+    
+  </div>
+  
+
+  
+  <div class="topic-nav" id="topic-nav" style="--lang-color: #3178c6">
+    <h2 class="topic-nav-title">特性</h2>
+    
+    <a class="topic-chip" href="../features/adt?lang=typescript" title="枚举与代数数据类型（ADT）用「和类型」精确建模互斥的取值：每个变体可携带不同的数据，配合模式匹配实现穷尽分支。C 时代的整型枚举是其最朴素的形态，Swift&#x2f;Rust&#x2f;Haskell 的 enum&#x2f;data 则是完整体。">枚举与代数数据类型</a>
+    
+    <a class="topic-chip" href="../features/generics?lang=typescript" title="泛型让类型成为参数：容器与算法一次定义、按类型安全地复用。C++ 模板在编译期单态化，JVM&#x2f;C# 在运行时具化并保留类型信息，Go&#x2f;Rust&#x2f;Swift 用约束描述类型需要的能力——同一目标，多种取舍。">泛型</a>
+    
+    <a class="topic-chip" href="../features/null-safety?lang=typescript" title="空安全用类型系统回答「这个值可能不存在吗」：可能缺失的值必须显式建模（Optional&#x2f;?&#x2f;Maybe），访问前必须处理。从 Tony Hoare 自嘲的「十亿美元错误」出发，各语言交出了可选类型、可空引用标注与安全访问运算符等不同答卷。">空安全</a>
+    
+    <a class="topic-chip" href="../features/type-inference?lang=typescript" title="类型推断让编译器从上下文推导类型：少写类型标注，保留静态检查。Haskell 的 Hindley-Milner 是完全推断的理论标杆；C++&#x2f;Java&#x2f;C# 以局部推断的克制形态落地；Go&#x2f;Rust&#x2f;Swift&#x2f;Kotlin 则把推断作为默认体验。">类型推断</a>
+    
+  </div>
+  
+
+  <section class="releases">
+    
+    <article class="release" id="v7.0" style="--lang-color: #3178c6">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>7.0</h2>
+          <span class="release-tag">Go 原生</span>
+          <time>2026-07-08</time>
+        </header>
+        <p class="summary">正式发布：Go 重写的原生编译器，全量构建提速 8~12 倍。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>原生编译器 (Native Compiler)</strong><p>编译器由 JavaScript 重写为 Go：共享内存多线程 + 原生代码，VS Code 全量检查从 125.7 秒降至 10.6 秒（11.9x），内存占用同步下降。</p></li>
+          
+          <li><strong>并行构建 (Parallel Builders)</strong><p>--builders 并行项目引用构建、--checkers 控制类型检查 worker 数（默认 4），--watch 由 Parcel 文件监视器 Go 移植版重建。</p></li>
+          
+          <li><strong>与 6.0 并行共存 (Side-by-Side)</strong><p>npm 别名与 @typescript&#x2f;typescript6（tsc6）支持新旧两版并存；弃用项转为硬错误，程序化 API 待 7.1 补齐。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v6.0" style="--lang-color: #3178c6">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>6.0</h2>
+          <span class="release-tag">桥接版</span>
+          <time>2026-03-23</time>
+        </header>
+        <p class="summary">面向 7.0 原生编译器的过渡桥接版：新默认值与弃用清理。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>桥接定位 (Bridge to 7.0)</strong><p>「TypeScript 6.0 是 5.9 与 7.0 之间的桥」：与 5.9 API 兼容，但把面向未来的破坏性变更与弃用提前落地，弃用项在 7.0 转为硬错误。</p></li>
+          
+          <li><strong>新默认值 (New Defaults)</strong><p>strict: true、module: esnext、types: []（构建提速 20~50%）、rootDir: . ——六年来的默认值大刷新。</p></li>
+          
+          <li><strong>清理退役 (Retirements)</strong><p>target: es5、--moduleResolution node10、--baseUrl、AMD&#x2f;UMD 输出等一批历史选项正式退役，向现代工具链收敛。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v5.9" style="--lang-color: #3178c6">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>5.9</h2>
+          <span class="release-tag">import defer</span>
+          <time>2025-08-08</time>
+        </header>
+        <p class="summary">import defer 与精简的 tsc --init。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>import defer (Deferred Imports)</strong><p>实现 ECMAScript 延迟模块求值提案：import defer * as ns 只在首次访问属性时才执行模块副作用，启动开销可按需摊销。</p></li>
+          
+          <li><strong>精简 tsc --init (Leaner --init)</strong><p>生成的 tsconfig 默认严格化（nodenext、strict、exactOptionalPropertyTypes 等），新项目开箱即最佳实践。</p></li>
+          
+          <li><strong>可展开悬停 (Expandable Hovers, Preview)</strong><p>编辑器悬停提示可展开&#x2f;折叠类型细节，配合可配置的最大悬停长度。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v5.8" style="--lang-color: #3178c6">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>5.8</h2>
+          <span class="release-tag">Node20 模块</span>
+          <time>2025-02</time>
+        </header>
+        <p class="summary">模块解析对齐 Node 20 的真实行为。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>--module node20</strong><p>新增 node20 模块目标，require&#x2f;import 混用与 ESM 解析规则与 Node 实际行为一致，迁移不再靠猜。</p></li>
+          
+          <li><strong>粒度一致性检查 (Granular Consistency Checks)</strong><p>声明文件生成的内部检查更精细，为原生编译器铺路。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v5.7" style="--lang-color: #3178c6">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>5.7</h2>
+          <span class="release-tag">路径重写</span>
+          <time>2024-11</time>
+        </header>
+        <p class="summary">路径重写让相对导入随文件移动而保持正确。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>路径重写 (Path Rewriting)</strong><p>编译期把相对导入改写为带扩展名的运行时路径，Node 的 ESM 下无需 --experimental-import-meta-resolve 也能跑编译产物。</p></li>
+          
+          <li><strong>--target es2024</strong><p>目标基线更新到 ES2024，v flag 正则等特性直接输出。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v5.5" style="--lang-color: #3178c6">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>5.5</h2>
+          <span class="release-tag">类型谓词</span>
+          <time>2024-06</time>
+        </header>
+        <p class="summary">推断类型谓词改善日常编码体验。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>推断类型谓词 (Inferred Type Predicates)</strong><p>filter 等回调中的收窄逻辑自动推断为 is 谓词，arr.filter(x =&gt; x != null) 之后终于不再丢失类型。</p></li>
+          
+          <li><strong>正则表达式语法检查 (Regular Expression Syntax Checking)</strong><p>正则字面量在编译期即被校验语法合法性，拼写错误无处遁形。</p></li>
+          
+          <li><strong>isolatedDeclarations (isolatedDeclarations)</strong><p>显式标注类型即可直接发布 .d.ts 的编译模式，加速大型 monorepo 的声明文件生成。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v5.2" style="--lang-color: #3178c6">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>5.2</h2>
+          <span class="release-tag">using 声明</span>
+          <time>2023-08</time>
+        </header>
+        <p class="summary">using 声明支持自动资源管理。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>using 声明 (using Declarations)</strong><p>支持 Explicit Resource Management 提案，基于 Symbol.dispose 的释放模式让文件、锁等资源在作用域结束时自动清理。</p></li>
+          
+          <li><strong>装饰器元数据 (Decorator Metadata)</strong><p>装饰器可以携带元数据，为依赖注入等框架场景铺路。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v5.0" style="--lang-color: #3178c6">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>5.0</h2>
+          <span class="release-tag">装饰器</span>
+          <time>2023-03</time>
+        </header>
+        <p class="summary">标准化装饰器与 const 类型参数落地。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>标准化装饰器 (Standard Decorators)</strong><p>与 TC39 Stage 3 提案对齐的装饰器落地，与旧实验性装饰器不兼容，框架生态随后逐步迁移。</p></li>
+          
+          <li><strong>const 类型参数 (const Type Parameters)</strong><a class="topic-link" href="../features/generics?lang=typescript">↗ 查看特性详情 →</a><p>const 修饰泛型参数让推断默认落在最窄的字面量类型上。</p></li>
+          
+          <li><strong>模块解析 bundler (moduleResolution: bundler)</strong><p>面向 esbuild、Vite 等现代打包器的模块解析策略，Node ESM 支持同步完善。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v4.1" style="--lang-color: #3178c6">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>4.1</h2>
+          <span class="release-tag">模板字面量</span>
+          <time>2020-11</time>
+        </header>
+        <p class="summary">模板字面量类型打开字符串类型编程的大门。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>模板字面量类型 (Template Literal Types)</strong><p>字符串字面量类型获得模板语法，可以拼接、替换与模式匹配字符串，路由、事件名等字符串层 API 终于可以精确建模。</p></li>
+          
+          <li><strong>键重映射 (Key Remapping in Mapped Types)</strong><p>as 子句让映射类型可以改名与过滤键，配合模板字面量类型威力巨大。</p></li>
+          
+          <li><strong>递归条件类型 (Recursive Conditional Types)</strong><p>条件类型可以递归引用自身，DeepPartial 等复杂工具类型成为可能。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v4.0" style="--lang-color: #3178c6">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>4.0</h2>
+          <span class="release-tag">可变元组</span>
+          <time>2020-08</time>
+        </header>
+        <p class="summary">可变元组类型让函数组合获得精确类型。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>可变元组类型 (Variadic Tuple Types)</strong><p>[...T, ...U] 让元组可以拼接、切割与映射，curry、compose 等高阶模式的类型表达力发生质变。</p></li>
+          
+          <li><strong>标注元组元素 (Labeled Tuple Elements)</strong><p>[first: string, second: number] 让元组自带语义，可读性大幅提升。</p></li>
+          
+          <li><strong>构造函数声明 (Class Constructor Declarations)</strong><p>.d.ts 中允许 constructor() 形式的重载声明，描述重载构造函数不再需要取巧。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v3.7" style="--lang-color: #3178c6">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>3.7</h2>
+          <span class="release-tag">可选链</span>
+          <time>2019-11</time>
+        </header>
+        <p class="summary">可选链与空值合并与 JS 标准同步落地。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>可选链与空值合并 (Optional Chaining and Nullish Coalescing)</strong><a class="topic-link" href="../features/null-safety?lang=typescript">↗ 查看特性详情 →</a><p>?. 与 ?? 落地；TS 深度参与这些语法的标准化过程，发布几乎与提案定稿同步。</p></li>
+          
+          <li><strong>断言函数 (Assertion Functions)</strong><p>assertIsString 这类签名让运行时校验结果可以反哺类型收窄。</p></li>
+          
+          <li><strong>递归类型引用 (Recursive Type References)</strong><p>类型可以引用自身，JSON、链表等递归数据结构终于可以精确建模。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v3.0" style="--lang-color: #3178c6">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>3.0</h2>
+          <span class="release-tag">项目引用</span>
+          <time>2018-07</time>
+        </header>
+        <p class="summary">项目引用与 unknown 类型，面向大型代码库。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>项目引用 (Project References)</strong><p>大仓库可以拆分为互相引用的子项目并支持增量构建，monorepo 工程化体验发生质变。</p></li>
+          
+          <li><strong>unknown 类型 (unknown)</strong><p>类型安全的 any，使用前必须先收窄，为库作者提供了语义正确的顶层类型。</p></li>
+          
+          <li><strong>剩余参数中的元组 (Tuples in Rest Parameters)</strong><p>元组类型可以展开到参数列表，函数组合与高阶函数的类型表达更精确。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v2.8" style="--lang-color: #3178c6">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>2.8</h2>
+          <span class="release-tag">条件类型</span>
+          <time>2018-03</time>
+        </header>
+        <p class="summary">条件类型与 infer 开启类型元编程。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>条件类型 (Conditional Types)</strong><p>T extends U ? X : Y 让类型层面的逻辑分支成为可能，是 TS 类型元编程的里程碑。</p></li>
+          
+          <li><strong>infer 推断 (Type Inference in Conditional Types)</strong><a class="topic-link" href="../features/type-inference?lang=typescript">↗ 查看特性详情 →</a><p>在条件类型中用 infer 声明待推断的类型变量，ReturnType 等经典工具类型的实现核心。</p></li>
+          
+          <li><strong>内置条件工具类型 (Predefined Conditional Types)</strong><p>Exclude、Extract、NonNullable 等官方工具类型落地，统一了此前社区各写一份的 Utilities。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v2.0" style="--lang-color: #3178c6">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>2.0</h2>
+          <span class="release-tag">空值检查</span>
+          <time>2016-09</time>
+        </header>
+        <p class="summary">严格空值检查让 null 错误在编译期被拦截。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>严格空值检查 (Strict Null Checks)</strong><a class="topic-link" href="../features/null-safety?lang=typescript">↗ 查看特性详情 →</a><p>null 与 undefined 不再隐式兼容任意类型，「十亿美元的错误」从类型层面被拦截，是 TS 历史上最重要的版本分水岭之一。</p></li>
+          
+          <li><strong>可辨识联合 (Tagged&#x2f;Discriminated Unions)</strong><p>依据字面量标签属性自动收窄联合类型，状态机式建模能力发生质变。</p></li>
+          
+          <li><strong>控制流分析 (Control Flow Analysis)</strong><p>类型收窄开始基于赋值与控制流自动进行，if&#x2f;return 之后无需重复断言。</p></li>
+          
+          <li><strong>never 与 readonly (never and readonly)</strong><p>never 表示永不返回的分支类型；readonly 修饰符让不可变性可以被类型系统表达。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.5" style="--lang-color: #3178c6">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.5</h2>
+          <span class="release-tag">ES6 模块</span>
+          <time>2015-07</time>
+        </header>
+        <p class="summary">全面拥抱 ES6：模块、装饰器与 tsconfig 一同到来。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>ES6 模块 (ES6 Modules)</strong><p>原生支持 import&#x2f;export 模块语法，并可以按需编译输出 CommonJS、AMD、UMD 等多种模块格式。</p></li>
+          
+          <li><strong>装饰器 (Decorators)</strong><p>引入实验性的 @decorator 语法，后来成为 Angular、NestJS 等框架的基石。</p></li>
+          
+          <li><strong>tsconfig.json (tsconfig.json)</strong><p>项目配置文件机制落地，编译器开始以项目为单位工作，团队协作与工程化有了标准入口。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.4" style="--lang-color: #3178c6">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.4</h2>
+          <span class="release-tag">联合类型</span>
+          <time>2015-01</time>
+        </header>
+        <p class="summary">联合类型落地，类型系统迎来关键扩展。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>联合类型 (Union Types)</strong><a class="topic-link" href="../features/adt?lang=typescript">↗ 查看特性详情 →</a><p>string | number 式的组合类型成为一等公民，是日后空值建模与可辨识联合的基石，也是 TS 类型系统的灵魂特性之一。</p></li>
+          
+          <li><strong>类型别名 (Type Aliases)</strong><p>type Name = ... 让复杂类型可以命名与复用，与接口形成互补。</p></li>
+          
+          <li><strong>let 与 const (let and const)</strong><p>支持 ES6 的块级作用域声明，并为 const 添加字面量收窄推断。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.0" style="--lang-color: #3178c6">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.0</h2>
+          <span class="release-tag">生产可用</span>
+          <time>2014-04</time>
+        </header>
+        <p class="summary">首个正式版，语言与工具链达到生产可用。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>生产可用 (Production Ready)</strong><p>第一个稳定版本，语言核心与编译器 API 趋于稳定，微软内外的大型项目开始认真评估采用。</p></li>
+          
+          <li><strong>声明文件生态 (Declaration Files)</strong><p>.d.ts 声明文件与 DefinitelyTyped 社区仓库成型，为海量既有 JS 库提供类型描述的机制沿用至今。</p></li>
+          
+          <li><strong>跨编辑器支持 (Editor Support)</strong><p>语言服务架构让 Sublime、Vim、Emacs 等编辑器都能获得与 Visual Studio 同级的补全与错误提示。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v0.9" style="--lang-color: #3178c6">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>0.9</h2>
+          <span class="release-tag">泛型</span>
+          <time>2013-06</time>
+        </header>
+        <p class="summary">编译器大幅重写，补齐泛型这一关键拼图。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>泛型 (Generics)</strong><a class="topic-link" href="../features/generics?lang=typescript">↗ 查看特性详情 →</a><p>引入泛型类型与泛型函数，类型系统表达力大幅提升，容器与可复用抽象从此可以被精确描述。</p></li>
+          
+          <li><strong>编译器重写 (Compiler Rewrite)</strong><p>编译器经历首次大规模重写，为后续版本的类型检查能力与工具链性能打下基础。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v0.8" style="--lang-color: #3178c6">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>0.8</h2>
+          <span class="release-tag">静态类型</span>
+          <time>2012-10</time>
+        </header>
+        <p class="summary">首个版本在 Goto 大会发布，JavaScript 的类型化超集面世。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>静态类型超集 (Typed Superset of JavaScript)</strong><p>在 JavaScript 之上叠加可选的静态类型、接口与模块，编译输出纯 JS；任何合法的 JS 代码都是合法的 TS 代码，存量项目可以零成本渐进迁移。</p></li>
+          
+          <li><strong>类与模块 (Classes and Modules)</strong><p>支持当时 ES 草案中的类、继承与模块语法，让习惯传统 OOP 的开发者能够平滑进入 Web 前端开发。</p></li>
+          
+          <li><strong>工具链一体化 (First-Class Tooling)</strong><p>编译器即语言服务的架构从第一天起就为 IDE 智能提示、重构与错误检查设计，并与 Visual Studio 深度集成。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+  </section>
+</main>
+
+
+
+  <footer class="footer">
+  <p>数据手工整理，如需纠错或补充语言欢迎修改数据文件。 · <a href="https://pl-tl.com">pl-tl.com</a></p>
+</footer>
+
+  <script src="/js/theme.js?v=2f4f0139" defer></script>
+  
+<script src="/js/detail.js?v=6854bf03" defer></script>
+
+</body>
+</html>

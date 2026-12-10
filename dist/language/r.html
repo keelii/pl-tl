@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>R 版本发布时间线 · PL-TL</title>
+  <meta name="description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <link rel="canonical" href="https://pl-tl.com/language/r">
+  
+  <link rel="alternate" hreflang="en-US" href="https://pl-tl.com/en-US/language/r">
+  
+  <link rel="alternate" hreflang="zh-CN" href="https://pl-tl.com/language/r">
+  
+  <link rel="alternate" hreflang="x-default" href="https://pl-tl.com/language/r">
+  <meta property="og:site_name" content="PL-TL">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PL-TL · 编程语言时间线">
+  <meta property="og:description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <meta property="og:url" content="https://pl-tl.com/language/r">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=58f87aec">
+  <link rel="stylesheet" href="/css/style.css?v=1e627999">
+  
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/" aria-label="总览">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="var(--accent)"/>
+        <line x1="8" y1="10" x2="24" y2="10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="8" y1="16" x2="24" y2="16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+        <line x1="8" y1="22" x2="24" y2="22" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+        <circle cx="20" cy="10" r="3.2" fill="#ffd43b" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="12" cy="16" r="3.2" fill="#fff" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="22" cy="22" r="3.2" fill="#7ee0a2" stroke="var(--accent)" stroke-width="1.4"/>
+      </svg>
+      <span class="logo-text">
+        <abbr title="Programming Language Timeline">PL·TL</abbr>
+        <em>编程语言时间线</em>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <select id="locale-switcher" class="select" aria-label="界面语言">
+        
+        <option value="&#x2f;en-US&#x2f;language&#x2f;r">English</option>
+        
+        <option value="&#x2f;language&#x2f;r" selected>中文</option>
+        
+      </select>
+      
+<div class="topbar-actions">
+  <select id="lang-switcher" class="select" aria-label="切换编程语言">
+    
+    <option value="c">C</option>
+    
+    <option value="objectivec">Objective-C</option>
+    
+    <option value="cpp">C++</option>
+    
+    <option value="perl">Perl</option>
+    
+    <option value="haskell">Haskell</option>
+    
+    <option value="python">Python</option>
+    
+    <option value="lua">Lua</option>
+    
+    <option value="r" selected>R</option>
+    
+    <option value="java">Java</option>
+    
+    <option value="javascript">JavaScript</option>
+    
+    <option value="php">PHP</option>
+    
+    <option value="ruby">Ruby</option>
+    
+    <option value="csharp">C#</option>
+    
+    <option value="scala">Scala</option>
+    
+    <option value="clojure">Clojure</option>
+    
+    <option value="go">Go</option>
+    
+    <option value="rust">Rust</option>
+    
+    <option value="dart">Dart</option>
+    
+    <option value="elixir">Elixir</option>
+    
+    <option value="kotlin">Kotlin</option>
+    
+    <option value="julia">Julia</option>
+    
+    <option value="typescript">TypeScript</option>
+    
+    <option value="swift">Swift</option>
+    
+    <option value="zig">Zig</option>
+    
+  </select>
+  <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换深色模式">🌙</button>
+</div>
+
+    </div>
+  </header>
+
+  
+<main class="page">
+  <a class="back" href="/">← 返回总览</a>
+
+  <div class="lang-header" style="--lang-color: #276dc3">
+    <h1 class="name"><span class="lang-dot"></span>R</h1>
+    <div class="lang-meta">
+      <span>创造者：Ross Ihaka, Robert Gentleman</span>
+      <span>诞生：1993.0</span>
+      <span>扩展名：.r </span>
+      <a href="https:&#x2f;&#x2f;www.r-project.org" target="_blank" rel="noopener">官网 ↗</a>
+    </div>
+    <p class="lang-desc">面向统计计算与图形绘制的自由开源语言，S 语言的 GNU 实现。向量优先的语义、公式建模的接口与 CRAN 上两万多个统计软件包使其统治学术统计与数据科学领域，ggplot2 与 tidyverse 更是定义了现代数据可视化的语法范式。</p>
+    <p class="lang-governance">治理：R Core Team（约 20 人的委员会）维护，变更经 R-devel 邮件列表与 Bugzilla。发布机制：每年 4 月左右一个 x.0 版本，奇数版本为开发线、偶数为稳定线。</p>
+  </div>
+
+  
+  <div class="origin-card" style="--lang-color: #276dc3">
+    <h2 class="topic-nav-title">起源 ✦</h2>
+    
+    <p class="origin-item"><span class="origin-date">1993</span>Ross Ihaka 与 Robert Gentleman 在奥克兰大学开始实现这门 S 语言的 GNU 方言，R 之名来自两人名字的首字母。</p>
+    
+  </div>
+  
+
+  
+  <div class="topic-nav" id="topic-nav" style="--lang-color: #276dc3">
+    <h2 class="topic-nav-title">特性</h2>
+    
+    <a class="topic-chip" href="../features/array-programming?lang=r" title="以整个数组&#x2f;向量为操作单位，循环隐含在运算符里——APL 一脉的思想。R 与 Julia 的科学计算底色：向量化表达贴近数学记法，也便于底层优化。">数组编程</a>
+    
+    <a class="topic-chip" href="../features/closure?lang=r" title="闭包是捕获了其词法环境变量的函数值：函数作为一等公民四处传递的同时，仍能引用定义处的作用域。它是回调、延迟计算与函数式风格的基础构件，也是各语言演进中反复出现的主题。">闭包</a>
+    
+  </div>
+  
+
+  <section class="releases">
+    
+    <article class="release" id="v4.6" style="--lang-color: #276dc3">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>4.6</h2>
+          <span class="release-tag">年度版</span>
+          <time>2026-10-29</time>
+        </header>
+        <p class="summary">R 4.6 Diversified Portfolio：年度常规版本。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>年度演进 (Annual Evolution)</strong><p>延续 4.x 的年度发布节奏的常规版本（4.6.2 为最新补丁）。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v4.5" style="--lang-color: #276dc3">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>4.5</h2>
+          
+          <time>2025-04</time>
+        </header>
+        <p class="summary">延续编码与平台统一路线。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>编码与平台统一 (Encoding and Platform Work)</strong><p>延续 4.2 以来的编码与平台统一路线，文本处理行为在更多平台上保持一致。</p></li>
+          
+          <li><strong>年度节奏与生态同步 (Annual Cadence)</strong><p>保持「每年四月一个大版本」的稳定节奏，与 CRAN 生态同步演进。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v4.4" style="--lang-color: #276dc3">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>4.4</h2>
+          
+          <time>2024-04</time>
+        </header>
+        <p class="summary">一致性与清理的稳健版本。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>行为一致性 (Consistency and Cleanups)</strong><p>持续修正边界情况、收紧历史宽松行为，语言的可预测性稳步提升。</p></li>
+          
+          <li><strong>图形与统计更新 (Graphics and Statistics Updates)</strong><p>基础图形与统计函数获得增强与修复，年度演进的常规大版本。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v4.3" style="--lang-color: #276dc3">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>4.3</h2>
+          <span class="release-tag">Unicode</span>
+          <time>2023-04</time>
+        </header>
+        <p class="summary">文本与语言语义的持续收紧。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Unicode 文本语义 (Unicode Text Semantics)</strong><p>字符串比较与大小写转换等基础文本操作在更多平台遵循 Unicode 标准，非 ASCII 数据的行为跨平台一致。</p></li>
+          
+          <li><strong>语言细节收紧 (Stricter Semantics)</strong><p>部分名称匹配等历史宽松行为开始收敛，代码质量门槛持续提高。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v4.2" style="--lang-color: #276dc3">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>4.2</h2>
+          <span class="release-tag">平台现代化</span>
+          <time>2022-04</time>
+        </header>
+        <p class="summary">平台现代化的关键一跃。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Windows 转向 UCRT 与 UTF-8 (UCRT and UTF-8 on Windows)</strong><p>Windows 构建转向 UCRT 运行时并以 UTF-8 为原生编码，中文等非 ASCII 文本在 Windows 上的乱码顽疾从根源上被治理。</p></li>
+          
+          <li><strong>Apple Silicon 原生支持 (Apple Silicon Builds)</strong><p>官方提供 arm64 macOS 原生构建，M 系列芯片用户获得一等公民待遇。</p></li>
+          
+          <li><strong>更严格的条件语义 (Stricter if Conditions)</strong><p>if 与 while 的条件长度大于 1 从警告升级为错误，隐式取首元素的隐患被根除。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v4.1" style="--lang-color: #276dc3">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>4.1</h2>
+          <span class="release-tag">原生管道</span>
+          <time>2021-05</time>
+        </header>
+        <p class="summary">base R 迎来管道与匿名函数。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>原生管道操作符 (Native Pipe Operator |&gt;)</strong><p>基础 R 引入 |&gt; 管道运算符，嵌套调用可以摊平为线性数据流，无需依赖 magrittr 即可获得 tidyverse 风格的表达力。</p></li>
+          
+          <li><strong>lambda 简写 (Lambda Shorthand \(x))</strong><a class="topic-link" href="../features/closure?lang=r">↗ 查看特性详情 →</a><p>\(x) x + 1 简写取代 function(x) x + 1，匿名函数的书写噪音大幅降低。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v4.0" style="--lang-color: #276dc3">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>4.0</h2>
+          <span class="release-tag">stringsAsFactors</span>
+          <time>2020-04</time>
+        </header>
+        <p class="summary">标志性默认行为的翻转。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>stringsAsFactors 默认关闭 (stringsAsFactors = FALSE)</strong><p>延续二十余年的「字符串自动转因子」默认行为被推翻，数据导入的直觉性显著改善，是 R 历史上最著名的一次默认值变革。</p></li>
+          
+          <li><strong>语言清理与现代化 (Cleanup and Modernization)</strong><p>一批历史宽松行为被收紧或移除，4.x 开启了 R 有意识的现代化阶段。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v3.5" style="--lang-color: #276dc3">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>3.5</h2>
+          <span class="release-tag">ALTREP</span>
+          <time>2018-04</time>
+        </header>
+        <p class="summary">ALTREP：向量表示的抽象革命。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>ALTREP (Alternative Representations)</strong><p>允许向量以替代形式存在：序列向量无需物化、字符串延迟转换、稀疏结构按需展开，大量常见操作的内存与时间开销出现数量级下降。</p></li>
+          
+          <li><strong>序列化格式升级 (Serialization v3)</strong><p>默认序列化格式升级为更紧凑的第 3 版，saveRDS 产物的体积与兼容性得到优化。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v3.0" style="--lang-color: #276dc3">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>3.0</h2>
+          <span class="release-tag">长向量</span>
+          <time>2013-04</time>
+        </header>
+        <p class="summary">面向大数据时代的版本跨越。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>长向量 (Long Vectors)</strong><p>向量元素上限从 2^31 提升到 2^52，内存够用时十亿级观测的数据集不再被索引类型卡死，R 向大数据时代的第一次正式回应。</p></li>
+          
+          <li><strong>生态成熟节点 (Ecosystem at Scale)</strong><p>在保持 2.x 兼容的前提下完成大版本跨越，彼时 CRAN 已有数千包，data.table、ggplot2 等标志库带动 R 进入统计计算的主流视野。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v2.0" style="--lang-color: #276dc3">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>2.0</h2>
+          <span class="release-tag">惰性加载</span>
+          <time>2004-10</time>
+        </header>
+        <p class="summary">性能基础与包生态的规模扩张。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>惰性加载 (Lazy Loading)</strong><p>包与数据集改为惰性加载，附加包不再在启动时全量载入，内存占用大幅下降，CRAN 包数量的指数增长有了可承载的技术基础。</p></li>
+          
+          <li><strong>内部性能改进 (Performance Foundations)</strong><p>内存管理与内部数据结构的持续改进，为 2.x 时代生态扩张提供了运行时保障。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.0" style="--lang-color: #276dc3">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.0</h2>
+          <span class="release-tag">首个稳定版</span>
+          <time>2000-02-29</time>
+        </header>
+        <p class="summary">闰日发布的首个正式稳定版。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>首个正式版 (Official 1.0 Release)</strong><p>由 Ihaka 与 Gentleman 1993 年起步的实验项目经过七年演化正式宣告稳定，发布日期恰逢四年一遇的闰日，成为语言史上的一桩趣谈。</p></li>
+          
+          <li><strong>S 语言语义 (S Language Semantics)</strong><p>向量、因子、公式等 S 语言的统计计算模型完整继承，向量化思维从第一天起就是 R 的核心心智模型。</p></li>
+          
+          <li><strong>统计与绘图一体 (Statistics and Graphics)</strong><p>base 绘图系统与统计建模函数内建于语言，开箱即用的能力边界确立了 R 长期深耕统计领域的定位。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+  </section>
+</main>
+
+
+
+  <footer class="footer">
+  <p>数据手工整理，如需纠错或补充语言欢迎修改数据文件。 · <a href="https://pl-tl.com">pl-tl.com</a></p>
+</footer>
+
+  <script src="/js/theme.js?v=2f4f0139" defer></script>
+  
+<script src="/js/detail.js?v=6854bf03" defer></script>
+
+</body>
+</html>

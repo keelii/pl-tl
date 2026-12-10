@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>枚举与代数数据类型（Enums &amp; Algebraic Data Types）跨语言对比 · PL-TL</title>
+  <meta name="description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <link rel="canonical" href="https://pl-tl.com/features/adt">
+  
+  <link rel="alternate" hreflang="en-US" href="https://pl-tl.com/en-US/features/adt">
+  
+  <link rel="alternate" hreflang="zh-CN" href="https://pl-tl.com/features/adt">
+  
+  <link rel="alternate" hreflang="x-default" href="https://pl-tl.com/features/adt">
+  <meta property="og:site_name" content="PL-TL">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PL-TL · 编程语言时间线">
+  <meta property="og:description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <meta property="og:url" content="https://pl-tl.com/features/adt">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=58f87aec">
+  <link rel="stylesheet" href="/css/style.css?v=1e627999">
+  
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/" aria-label="总览">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="var(--accent)"/>
+        <line x1="8" y1="10" x2="24" y2="10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="8" y1="16" x2="24" y2="16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+        <line x1="8" y1="22" x2="24" y2="22" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+        <circle cx="20" cy="10" r="3.2" fill="#ffd43b" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="12" cy="16" r="3.2" fill="#fff" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="22" cy="22" r="3.2" fill="#7ee0a2" stroke="var(--accent)" stroke-width="1.4"/>
+      </svg>
+      <span class="logo-text">
+        <abbr title="Programming Language Timeline">PL·TL</abbr>
+        <em>编程语言时间线</em>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <select id="locale-switcher" class="select" aria-label="界面语言">
+        
+        <option value="&#x2f;en-US&#x2f;features&#x2f;adt">English</option>
+        
+        <option value="&#x2f;features&#x2f;adt" selected>中文</option>
+        
+      </select>
+      
+<div class="topbar-actions">
+  <input id="topic-search" class="search topic-search" type="search" placeholder="搜索语言 &#x2f; 扩展名…" autocomplete="off" spellcheck="false">
+  <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换深色模式">🌙</button>
+</div>
+
+    </div>
+  </header>
+
+  
+<main class="page">
+  <section id="topic-view">
+    <a class="back" href=".&#x2f;">全部特性</a>
+    <h1 class="topic-title" id="topic-title">枚举与代数数据类型<span class="en">Enums &amp; Algebraic Data Types</span></h1>
+    <p class="topic-summary" id="topic-summary">枚举与代数数据类型（ADT）用「和类型」精确建模互斥的取值：每个变体可携带不同的数据，配合模式匹配实现穷尽分支。C 时代的整型枚举是其最朴素的形态，Swift&#x2f;Rust&#x2f;Haskell 的 enum&#x2f;data 则是完整体。</p>
+    <p class="topic-count-line" id="topic-count">14 种语言 · 按引入时间排序</p>
+    <ol class="topic-list" id="topic-entries" data-current-lang="当前语言"
+     data-paren-l="（" data-paren-r="）" data-pinned="置顶">
+      
+      <li class="topic-entry" data-lang-id="c" style="--lang-color: #a8b9cc">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../language/c#vC89">C</a>
+          <span class="topic-version">C89 · 1989-12</span>
+        </div>
+        
+        <pre class="code"><code>enum Color { RED, GREEN, BLUE };</code></pre>
+        
+      </li>
+      
+      <li class="topic-entry" data-lang-id="haskell" style="--lang-color: #5e5086">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../language/haskell#v1.0">Haskell</a>
+          <span class="topic-version">1.0 · 1990-04</span>
+        </div>
+        
+        <pre class="code"><code>data Shape
+  = Circle Double
+  | Rect Double Double
+  deriving (Show)</code></pre>
+        
+      </li>
+      
+      <li class="topic-entry" data-lang-id="java" style="--lang-color: #f89820">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../language/java#v5">Java</a>
+          <span class="topic-version">5 · 2004-09-30</span>
+        </div>
+        <p class="feature-desc">类型安全的枚举远超 C 的整型常量，可携带方法、构造器与字段，配合 EnumSet&#x2f;EnumMap 依旧高效。</p>
+        <pre class="code"><code>enum Status { OK, ERROR }</code></pre>
+        
+      </li>
+      
+      <li class="topic-entry" data-lang-id="objectivec" style="--lang-color: #438eff">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../language/objectivec#vObjective-C 2.0">Objective-C</a>
+          <span class="topic-version">Objective-C 2.0 · 2007-10-26</span>
+        </div>
+        <p class="feature-desc">for (NSString *s in array) 语法基于 NSFastEnumeration 协议，性能与可读性兼得。</p>
+        
+        
+      </li>
+      
+      <li class="topic-entry" data-lang-id="cpp" style="--lang-color: #00599c">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../language/cpp#vC++11">C++</a>
+          <span class="topic-version">C++11 · 2011-09</span>
+        </div>
+        
+        <pre class="code"><code>enum class Color { Red, Green, Blue };</code></pre>
+        
+      </li>
+      
+      <li class="topic-entry" data-lang-id="ruby" style="--lang-color: #cc342d">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../language/ruby#v2.0">Ruby</a>
+          <span class="topic-version">2.0 · 2013-02-24</span>
+        </div>
+        <p class="feature-desc">each_lazy 让无限序列可以惰性求值，函数式管道不再被内存卡住。</p>
+        
+        
+      </li>
+      
+      <li class="topic-entry" data-lang-id="swift" style="--lang-color: #f05138">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../language/swift#v1.0">Swift</a>
+          <span class="topic-version">1.0 · 2014-09-09</span>
+        </div>
+        
+        <pre class="code"><code>enum Shape {
+    case circle(r: Double)
+    case rect(w: Double, h: Double)
+}</code></pre>
+        
+      </li>
+      
+      <li class="topic-entry" data-lang-id="typescript" style="--lang-color: #3178c6">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../language/typescript#v1.4">TypeScript</a>
+          <span class="topic-version">1.4 · 2015-01</span>
+        </div>
+        <p class="feature-desc">string | number 式的组合类型成为一等公民，是日后空值建模与可辨识联合的基石，也是 TS 类型系统的灵魂特性之一。</p>
+        <pre class="code"><code>&#x2f;&#x2f; 字面量类型是 2.0 的，1.4 的联合
+type NumberOrString = number | string;</code></pre>
+        
+      </li>
+      
+      <li class="topic-entry" data-lang-id="rust" style="--lang-color: #dea584">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../language/rust#v1.0">Rust</a>
+          <span class="topic-version">1.0 · 2015-05-15</span>
+        </div>
+        
+        <pre class="code"><code>enum Shape {
+    Circle { r: f64 },
+    Rect { w: f64, h: f64 },
+}</code></pre>
+        
+      </li>
+      
+      <li class="topic-entry" data-lang-id="kotlin" style="--lang-color: #7f52ff">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../language/kotlin#v1.5">Kotlin</a>
+          <span class="topic-version">1.5 · 2021-05</span>
+        </div>
+        <p class="feature-desc">密封层级可以跨越类与接口组合表达，受限继承的建模自由度大增。</p>
+        <pre class="code"><code>sealed interface Shape
+data class Circle(val r: Double) : Shape
+data class Rect(val w: Double, val h: Double) : Shape</code></pre>
+        
+      </li>
+      
+      <li class="topic-entry" data-lang-id="scala" style="--lang-color: #dc322f">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../language/scala#v3.0">Scala</a>
+          <span class="topic-version">3.0 · 2021-05</span>
+        </div>
+        <p class="feature-desc">一等枚举同时覆盖简单枚举与代数数据类型（ADT），取代了以往 case object 的组合拳写法。</p>
+        <pre class="code"><code>enum Shape:
+  case Circle(r: Double)
+  case Rect(w: Double, h: Double)</code></pre>
+        
+      </li>
+      
+      <li class="topic-entry" data-lang-id="python" style="--lang-color: #3776ab">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../language/python#v3.10">Python</a>
+          <span class="topic-version">3.10 · 2021-10-04</span>
+        </div>
+        <p class="feature-desc">int | None 取代 Optional[int]，注解写法进一步轻量化。</p>
+        
+        
+      </li>
+      
+      <li class="topic-entry" data-lang-id="php" style="--lang-color: #777bb4">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../language/php#v8.1">PHP</a>
+          <span class="topic-version">8.1 · 2021-11-25</span>
+        </div>
+        <p class="feature-desc">完整的枚举支持纯枚举与回退枚举、可实现接口，建模封闭集合的现代答案。</p>
+        
+        
+      </li>
+      
+      <li class="topic-entry" data-lang-id="dart" style="--lang-color: #0175c2">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../language/dart#v2.17">Dart</a>
+          <span class="topic-version">2.17 · 2022-05</span>
+        </div>
+        <p class="feature-desc">枚举可以带字段、构造器与方法，与普通类几乎同构，建模能力对齐主流语言。</p>
+        
+        
+      </li>
+      
+    </ol>
+  </section>
+</main>
+
+
+
+  <footer class="footer">
+  <p>数据手工整理，如需纠错或补充语言欢迎修改数据文件。 · <a href="https://pl-tl.com">pl-tl.com</a></p>
+</footer>
+
+  <script src="/js/theme.js?v=2f4f0139" defer></script>
+  
+<script src="/js/features.js?v=61f08550" defer></script>
+
+</body>
+</html>

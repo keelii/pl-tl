@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript 版本发布时间线 · PL-TL</title>
+  <meta name="description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <link rel="canonical" href="https://pl-tl.com/language/javascript">
+  
+  <link rel="alternate" hreflang="en-US" href="https://pl-tl.com/en-US/language/javascript">
+  
+  <link rel="alternate" hreflang="zh-CN" href="https://pl-tl.com/language/javascript">
+  
+  <link rel="alternate" hreflang="x-default" href="https://pl-tl.com/language/javascript">
+  <meta property="og:site_name" content="PL-TL">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PL-TL · 编程语言时间线">
+  <meta property="og:description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <meta property="og:url" content="https://pl-tl.com/language/javascript">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=58f87aec">
+  <link rel="stylesheet" href="/css/style.css?v=1e627999">
+  
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/" aria-label="总览">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="var(--accent)"/>
+        <line x1="8" y1="10" x2="24" y2="10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="8" y1="16" x2="24" y2="16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+        <line x1="8" y1="22" x2="24" y2="22" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+        <circle cx="20" cy="10" r="3.2" fill="#ffd43b" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="12" cy="16" r="3.2" fill="#fff" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="22" cy="22" r="3.2" fill="#7ee0a2" stroke="var(--accent)" stroke-width="1.4"/>
+      </svg>
+      <span class="logo-text">
+        <abbr title="Programming Language Timeline">PL·TL</abbr>
+        <em>编程语言时间线</em>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <select id="locale-switcher" class="select" aria-label="界面语言">
+        
+        <option value="&#x2f;en-US&#x2f;language&#x2f;javascript">English</option>
+        
+        <option value="&#x2f;language&#x2f;javascript" selected>中文</option>
+        
+      </select>
+      
+<div class="topbar-actions">
+  <select id="lang-switcher" class="select" aria-label="切换编程语言">
+    
+    <option value="c">C</option>
+    
+    <option value="objectivec">Objective-C</option>
+    
+    <option value="cpp">C++</option>
+    
+    <option value="perl">Perl</option>
+    
+    <option value="haskell">Haskell</option>
+    
+    <option value="python">Python</option>
+    
+    <option value="lua">Lua</option>
+    
+    <option value="r">R</option>
+    
+    <option value="java">Java</option>
+    
+    <option value="javascript" selected>JavaScript</option>
+    
+    <option value="php">PHP</option>
+    
+    <option value="ruby">Ruby</option>
+    
+    <option value="csharp">C#</option>
+    
+    <option value="scala">Scala</option>
+    
+    <option value="clojure">Clojure</option>
+    
+    <option value="go">Go</option>
+    
+    <option value="rust">Rust</option>
+    
+    <option value="dart">Dart</option>
+    
+    <option value="elixir">Elixir</option>
+    
+    <option value="kotlin">Kotlin</option>
+    
+    <option value="julia">Julia</option>
+    
+    <option value="typescript">TypeScript</option>
+    
+    <option value="swift">Swift</option>
+    
+    <option value="zig">Zig</option>
+    
+  </select>
+  <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换深色模式">🌙</button>
+</div>
+
+    </div>
+  </header>
+
+  
+<main class="page">
+  <a class="back" href="/">← 返回总览</a>
+
+  <div class="lang-header" style="--lang-color: #f7df1e">
+    <h1 class="name"><span class="lang-dot"></span>JavaScript</h1>
+    <div class="lang-meta">
+      <span>创造者：Brendan Eich (Netscape)（1961-07-04–）</span>
+      <span>诞生：1995.0</span>
+      <span>扩展名：.js .mjs </span>
+      <a href="https:&#x2f;&#x2f;developer.mozilla.org&#x2f;docs&#x2f;Web&#x2f;JavaScript" target="_blank" rel="noopener">官网 ↗</a>
+    </div>
+    <p class="lang-desc">为浏览器而生的动态语言，以 ECMAScript 标准演进。从 10 天赶工的脚本语言成长为世界上部署最广的编程语言，如今通过 Node.js、Deno 等运行时横跨前后端与边缘计算。</p>
+    <p class="lang-governance">治理：Ecma 国际 TC39 技术委员会制定 ECMAScript 标准（ECMA-262），提案经 Stage 0~4 五阶段成熟后进入标准。发布机制：自 ES2015 起每年 6 月发布一版，特性按提案到达 Stage 4 为准，各浏览器引擎与 Node.js 自行跟进实现。</p>
+  </div>
+
+  
+  <div class="origin-card" style="--lang-color: #f7df1e">
+    <h2 class="topic-nav-title">起源 ✦</h2>
+    
+    <p class="origin-item"><span class="origin-date">1995-05</span>Brendan Eich 加入 Netscape，在十天内写出 Mocha 原型——它后来更名为 LiveScript、最终定名 JavaScript。</p>
+    
+  </div>
+  
+
+  
+  <div class="topic-nav" id="topic-nav" style="--lang-color: #f7df1e">
+    <h2 class="topic-nav-title">特性</h2>
+    
+    <a class="topic-chip" href="../features/async?lang=javascript" title="async&#x2f;await 用同步的书写风格表达异步计算：编译器把函数变换为状态机，await 处即挂起点。由 C# 5.0 首创，此后十年席卷 JavaScript、Python、Rust、Swift、Kotlin 与 C++。">async&#x2f;await</a>
+    
+    <a class="topic-chip" href="../features/closure?lang=javascript" title="闭包是捕获了其词法环境变量的函数值：函数作为一等公民四处传递的同时，仍能引用定义处的作用域。它是回调、延迟计算与函数式风格的基础构件，也是各语言演进中反复出现的主题。">闭包</a>
+    
+    <a class="topic-chip" href="../features/coroutines?lang=javascript" title="协程与生成器是可暂停&#x2f;恢复的函数：yield 处交出控制权，下次进入时从暂停点继续。生成器产出惰性序列，协程支撑协作式并发；从 Lua 的 stackful 协程到 goroutine，各语言对「可暂停的执行体」给出了不同答案。">协程与生成器</a>
+    
+    <a class="topic-chip" href="../features/jit?lang=javascript" title="JIT 编译在运行时把热点代码编译为机器码，兼具解释器的启动速度与静态编译的峰值性能。Python 3.13、PHP 8、Ruby YJIT 先后引入，而 Java、JavaScript、Julia、C# 则生而构建于 JIT 之上。">JIT 编译</a>
+    
+    <a class="topic-chip" href="../features/null-safety?lang=javascript" title="空安全用类型系统回答「这个值可能不存在吗」：可能缺失的值必须显式建模（Optional&#x2f;?&#x2f;Maybe），访问前必须处理。从 Tony Hoare 自嘲的「十亿美元错误」出发，各语言交出了可选类型、可空引用标注与安全访问运算符等不同答卷。">空安全</a>
+    
+    <a class="topic-chip" href="../features/pattern-matching?lang=javascript" title="模式匹配按数据的结构进行分支与解构，而非一连串 if-else：检查形状的同时取出组成部分。它是函数式语言的核心机制，近十年陆续进入主流语言。">模式匹配</a>
+    
+    <a class="topic-chip" href="../features/single-thread?lang=javascript" title="一门语言一个线程：JavaScript 的执行模型是单线程事件循环，并发靠异步任务排队而非多线程——免锁，但任何阻塞都会冻结整个程序。">单线程</a>
+    
+  </div>
+  
+
+  <section class="releases">
+    
+    <article class="release" id="vES2025" style="--lang-color: #f7df1e">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>ES2025</h2>
+          <span class="release-tag">迭代器方法</span>
+          <time>2025-06</time>
+        </header>
+        <p class="summary">迭代器方法与 Set 集合运算。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>迭代器辅助方法 (Iterator Helpers)</strong><a class="topic-link" href="../features/coroutines?lang=javascript">↗ 查看特性详情 →</a><p>map&#x2f;filter&#x2f;take&#x2f;drop 等链式方法进入所有迭代器，惰性流水线操作成为原生能力。</p></li>
+          
+          <li><strong>Set 集合运算 (Set Methods)</strong><p>union、intersection、difference、isSubsetOf 等集合代数方法，Set 真正可用作数学集合。</p></li>
+          
+          <li><strong>import 属性 (Import Attributes)</strong><p>import json with { type: &#x27;json&#x27; } 显式声明模块类型，JSON 模块等非 JS 资源导入标准化。</p></li>
+          
+          <li><strong>RegExp.escape</strong><p>转义任意字符串用于正则拼接，用户输入进正则的安全基石。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="vES2024" style="--lang-color: #f7df1e">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>ES2024</h2>
+          <span class="release-tag">groupBy</span>
+          <time>2024-06</time>
+        </header>
+        <p class="summary">分组、正则与缓冲区能力升级。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Object.groupBy &#x2f; Map.groupBy</strong><p>数据分组的一等方法，Lodash groupBy 的场景标准化。</p></li>
+          
+          <li><strong>Promise.withResolvers</strong><p>把 resolve&#x2f;reject 解构出来，事件驱动代码桥接 Promise 不再需要外部变量的小黑魔法。</p></li>
+          
+          <li><strong>正则 v 标志 (RegExp v Flag)</strong><p>u 标志的升级版，支持集合操作与字符串属性转义，Unicode 文本匹配能力大增。</p></li>
+          
+          <li><strong>可调整 ArrayBuffer (Resizable ArrayBuffer)</strong><p>缓冲区可以原地扩容&#x2f;收缩，配合 wasm 与流式处理减少拷贝。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="vES2023" style="--lang-color: #f7df1e">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>ES2023</h2>
+          <span class="release-tag">不可变数组</span>
+          <time>2023-06</time>
+        </header>
+        <p class="summary">数组变更的不可变版本。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>改变副本的数组方法 (Change Array by Copy)</strong><p>toSorted&#x2f;toReversed&#x2f;toSpliced&#x2f;with 返回新数组而不是原地修改，函数式风格与 React 等不可变数据范式受益。</p></li>
+          
+          <li><strong>findLast &#x2f; findLastIndex</strong><p>从尾部查找的一等方法，倒序查找不再需要先 reverse。</p></li>
+          
+          <li><strong>Hashbang 语法 (Hashbang Grammar)</strong><p>#!&#x2f;usr&#x2f;bin&#x2f;env node 开头行进入语言标准，脚本文件获得一等公民待遇。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="vES2022" style="--lang-color: #f7df1e">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>ES2022</h2>
+          <span class="release-tag">私有字段</span>
+          <time>2022-06</time>
+        </header>
+        <p class="summary">类私有成员与顶层 await。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>类私有字段 #x (Private Class Members)</strong><p>#field 私有实例字段与方法、静态初始化块，封装性终于不靠约定。</p></li>
+          
+          <li><strong>顶层 await (Top-Level await)</strong><a class="topic-link" href="../features/async?lang=javascript">↗ 查看特性详情 →</a><p>模块顶层可直接 await，ESM 的初始化依赖获得异步能力，配置加载等场景大幅简化。</p></li>
+          
+          <li><strong>.at() 与 Error cause</strong><p>arr.at(-1) 从尾部索引成为惯用法；new Error(msg, { cause }) 支持错误链，因果追踪标准化。</p></li>
+          
+          <li><strong>Object.hasOwn</strong><p>更安全直接的自有属性判断，替代 Object.prototype.hasOwnProperty.call 惯用法。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="vES2021" style="--lang-color: #f7df1e">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>ES2021</h2>
+          <span class="release-tag">逻辑赋值</span>
+          <time>2021-06</time>
+        </header>
+        <p class="summary">逻辑赋值运算符等小而美的升级。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>逻辑赋值运算符 (Logical Assignment Operators)</strong><p>||=、&amp;&amp;=、??= 组合赋值，条件初始化与回填写法更简洁。</p></li>
+          
+          <li><strong>String.prototype.replaceAll</strong><p>全局字符串替换的一等方法，正则 g 标志不再是必选项。</p></li>
+          
+          <li><strong>Promise.any</strong><p>首个成功即返回的竞速组合器，与 race 的「首个 settle」语义互补。</p></li>
+          
+          <li><strong>数字分隔符 (Numeric Separators)</strong><p>1_000_000 的可读性写法进入语言。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="vES2020" style="--lang-color: #f7df1e">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>ES2020</h2>
+          <span class="release-tag">可选链</span>
+          <time>2020-06</time>
+        </header>
+        <p class="summary">现代 JS 语法三件套：?.、??、BigInt。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>可选链 ?. (Optional Chaining)</strong><a class="topic-link" href="../features/null-safety?lang=javascript">↗ 查看特性详情 →</a><p>obj?.a?.b 深层属性安全访问，与 &amp;&amp; 链相比语义精确且短路更聪明，日常使用频率最高的新语法之一。</p></li>
+          
+          <li><strong>空值合并 ?? (Nullish Coalescing)</strong><a class="topic-link" href="../features/null-safety?lang=javascript">↗ 查看特性详情 →</a><p>只在 null&#x2f;undefined 时取默认值，不再误伤 0 与空字符串等 falsy 合法值。</p></li>
+          
+          <li><strong>BigInt</strong><p>任意精度整数成为一等类型，2^53 以上的整数运算（加密、区块链、科学计算）不再需要库。</p></li>
+          
+          <li><strong>动态 import() (Dynamic Import)</strong><p>运行时按需加载模块，代码分割（code splitting）成为语言原生能力。</p></li>
+          
+          <li><strong>Promise.allSettled</strong><p>等待全部 settle 而不短路，批量任务的容错统计标准工具。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="vES2019" style="--lang-color: #f7df1e">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>ES2019</h2>
+          <span class="release-tag">flat&#x2f;flatMap</span>
+          <time>2019-06</time>
+        </header>
+        <p class="summary">以打磨既有 API 为主的温和版本。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>可选 catch 绑定 (Optional Catch Binding)</strong><p>try {} catch {} 省略未使用的错误参数，减少噪音。</p></li>
+          
+          <li><strong>Array.flat &#x2f; flatMap</strong><p>数组扁平化与映射后扁平的一等方法，函数式数据处理再添利器。</p></li>
+          
+          <li><strong>Object.fromEntries</strong><p>键值对列表转对象，与 Object.entries 互为逆操作。</p></li>
+          
+          <li><strong>trimStart &#x2f; trimEnd</strong><p>语义化的局部去空白方法，取代正则惯用法。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="vES2018" style="--lang-color: #f7df1e">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>ES2018</h2>
+          <span class="release-tag">异步迭代</span>
+          <time>2018-06</time>
+        </header>
+        <p class="summary">异步迭代与对象展开。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>异步迭代 (for await...of)</strong><a class="topic-link" href="../features/async?lang=javascript">↗ 查看特性详情 →</a><p>异步可迭代协议与 for await 循环，流式数据源（HTTP 响应、数据库游标）获得自然语法。</p></li>
+          
+          <li><strong>对象 rest&#x2f;spread 属性 (Object Rest&#x2f;Spread)</strong><p>const { a, ...rest } = obj 与 {...obj} 浅拷贝&#x2f;合并，对象操作与数组看齐。</p></li>
+          
+          <li><strong>Promise.prototype.finally</strong><p>无论成功失败都执行的清理钩子，与 try&#x2f;finally 语义对齐。</p></li>
+          
+          <li><strong>正则增强 (RegExp Improvements)</strong><p>命名捕获组 (?&lt;name&gt;...)、s (dotAll) 标志、后行断言、Unicode 属性转义。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="vES2017" style="--lang-color: #f7df1e">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>ES2017</h2>
+          <span class="release-tag">async&#x2f;await</span>
+          <time>2017-06</time>
+        </header>
+        <p class="summary">async&#x2f;await 落地，异步编程范式定型。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>async&#x2f;await</strong><a class="topic-link" href="../features/async?lang=javascript">↗ 查看特性详情 →</a><p>用同步风格写异步代码的终极形态，Promise 的语法级封装，成为此后所有语言竞相模仿的范式。</p></li>
+          
+          <li><strong>对象值遍历 (Object.values &#x2f; Object.entries)</strong><p>对象的可迭代视图补全，配合解构让键值操作更流畅。</p></li>
+          
+          <li><strong>字符串填充 (padStart &#x2f; padEnd)</strong><p>字符串补齐 API，对齐、格式化场景的标准工具。</p></li>
+          
+          <li><strong>共享内存与原子操作 (SharedArrayBuffer &amp; Atomics)</strong><p>为多线程（Worker 间）共享线性内存提供的底层原语，高性能计算与 wasm 的基础设施。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="vES2016" style="--lang-color: #f7df1e">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>ES2016</h2>
+          <span class="release-tag">指数运算符</span>
+          <time>2016-06</time>
+        </header>
+        <p class="summary">年更节奏下最小的版本，两个新特性。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>指数运算符 ** (Exponentiation Operator)</strong><p>x ** 2 取代 Math.pow，中缀幂运算符进入语言。</p></li>
+          
+          <li><strong>Array.prototype.includes</strong><p>数组包含性判断终于有了一等方法，告别 indexOf !== -1 的惯用法。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="vES2015" style="--lang-color: #f7df1e">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>ES2015</h2>
+          <span class="release-tag">let&#x2f;const</span>
+          <time>2015-06</time>
+        </header>
+        <p class="summary">史上最重要的一版：语言进入年更节奏。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>let&#x2f;const 与块级作用域 (let&#x2f;const)</strong><p>块级作用域与不可重绑定声明终结了 var 提升带来的经典 bug，新代码从此不再写 var。</p></li>
+          
+          <li><strong>类语法 (Class Syntax)</strong><p>class 语法糖落地，基于原型的继承获得主流写法，传统 OOP 背景开发者无缝进入。</p></li>
+          
+          <li><strong>ES 模块 (ES Modules)</strong><p>import&#x2f;export 原生模块系统，语言层面的依赖组织，日后统一前后端的包生态。</p></li>
+          
+          <li><strong>Promise (Promises)</strong><p>回调金字塔的官方解药，异步编程获得可组合的一等抽象，await 语法的前置依赖。</p></li>
+          
+          <li><strong>箭头函数与解构 (Arrow Functions &amp; Destructuring)</strong><a class="topic-link" href="../features/closure?lang=javascript">↗ 查看特性详情 →</a><p>词法 this 的箭头函数、参数默认值、rest&#x2f;spread、模板字符串等一揽子语法升级，现代 JS 代码风格的基石。</p></li>
+          
+          <li><strong>生成器与迭代协议 (Generators &amp; Iteration Protocols)</strong><a class="topic-link" href="../features/coroutines?lang=javascript">↗ 查看特性详情 →</a><p>function* 与统一的可迭代协议，惰性序列和 for...of 循环成为语言组成部分。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="vES5" style="--lang-color: #f7df1e">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>ES5</h2>
+          <span class="release-tag">严格模式</span>
+          <time>2009-12</time>
+        </header>
+        <p class="summary">十年停滞后的小步重启，strict mode 深远影响。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>严格模式 (Strict Mode)</strong><p>&quot;use strict&quot; 关闭静默错误与历史怪癖，为未来版本的破坏性清理提供试验场。</p></li>
+          
+          <li><strong>JSON 支持 (Native JSON)</strong><p>JSON.parse&#x2f;stringify 内置，Ajax 时代的数据交换格式获得一等公民待遇。</p></li>
+          
+          <li><strong>数组与对象扩展 (Array &amp; Object APIs)</strong><p>forEach&#x2f;map&#x2f;filter&#x2f;reduce 等函数式数组方法、Object.defineProperty 与 getter&#x2f;setter，为框架时代（Backbone、AngularJS）铺路。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="vES3" style="--lang-color: #f7df1e">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>ES3</h2>
+          <span class="release-tag">正则表达式</span>
+          <time>1999-12</time>
+        </header>
+        <p class="summary">经典基线版本，IE 时代的实际标准。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>正则表达式 (Regular Expressions)</strong><p>内置 RegExp 与 perl 风格语法，文本处理能力大幅增强，此版本统治了 2000 年代前中期的浏览器。</p></li>
+          
+          <li><strong>try&#x2f;catch 异常处理 (Exception Handling)</strong><p>结构化异常处理加入语言，throw 与 finally 提供错误传播的标准机制。</p></li>
+          
+          <li><strong>更完善的语句与格式化 (Statements &amp; Formatting)</strong><p>switch、do-while、标签语句等控制流补全，语言表达力向主流语言看齐。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="vES1" style="--lang-color: #f7df1e">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>ES1</h2>
+          <span class="release-tag">标准化</span>
+          <time>1997-06</time>
+        </header>
+        <p class="summary">首个 ECMAScript 标准，语言规范化起点。</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>语言标准化 (Standardization)</strong><p>Netscape 的 LiveScript&#x2f;JScript 提交 Ecma 国际组织标准化，避免浏览器各自为政的方言分裂。</p></li>
+          
+          <li><strong>核心模型确立 (Core Model)</strong><p>原型链、一等函数、动态类型等核心设计在首个标准中定型，此后近三十年未变。</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+  </section>
+</main>
+
+
+
+  <footer class="footer">
+  <p>数据手工整理，如需纠错或补充语言欢迎修改数据文件。 · <a href="https://pl-tl.com">pl-tl.com</a></p>
+</footer>
+
+  <script src="/js/theme.js?v=2f4f0139" defer></script>
+  
+<script src="/js/detail.js?v=6854bf03" defer></script>
+
+</body>
+</html>

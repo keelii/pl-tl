@@ -239,13 +239,18 @@ func urlPath(r rule, pagePath string) string {
 	return r.prefix + pagePath
 }
 
-// outputPath 页面路径 → 输出文件相对路径（含 index.html）。
+// outputPath 页面路径 → 输出文件相对路径。
+// URL 语义：尾斜杠 = 目录（→ {dir}/index.html），无尾斜杠 = 文件（→ {path}.html）。
 func outputPath(r rule, pagePath string) string {
 	clean := strings.Trim(pagePath, "/")
-	if clean == "" {
-		clean = "index.html"
+	if strings.HasSuffix(pagePath, "/") || clean == "" {
+		if clean == "" {
+			clean = "index.html"
+		} else {
+			clean += "/index.html"
+		}
 	} else {
-		clean += "/index.html"
+		clean += ".html"
 	}
 	if r.prefix == "" {
 		return clean
@@ -404,13 +409,14 @@ type page struct {
 	dynamic  bool   // 含 [id] 段的动态页（每 locale 按数据展开）
 }
 
-// discoverPages 递归扫描 pages/ 下的 index.html。
-// [locale] 目录 = 全 locale 共享模板（pagePath 剥离该段，每 locale 各渲染一份）；
-// [id] 目录 = 数据驱动动态段（构建时按 locale 数据展开）。
+// discoverPages 递归扫描 pages/ 下的 *.html.jinja 模板。
+// 约定：文件名即路由——字面量名 = 字面量 URL（index → 所在目录的 / 尾斜杠地址）；
+// [ 开头的名字 = 占位符（名字任意），按 data/{locale}/{同名目录}/ 的文件名展开；
+// [locale] 目录 = 全 locale 共享模板（pagePath 剥离该段，每 locale 各渲染一份）。
 func discoverPages(pagesDir string) ([]page, error) {
 	var pages []page
 	err := filepath.WalkDir(pagesDir, func(path string, d fs.DirEntry, err error) error {
-		if err != nil || d.IsDir() || d.Name() != "index.html" {
+		if err != nil || d.IsDir() || !strings.HasSuffix(d.Name(), ".html") {
 			return err
 		}
 		rel, err := filepath.Rel(pagesDir, path)
@@ -418,13 +424,25 @@ func discoverPages(pagesDir string) ([]page, error) {
 			return err
 		}
 		rel = filepath.ToSlash(rel)
-		pagePath := "/" + strings.TrimSuffix(rel, "index.html")
-		pagePath = strings.Replace(pagePath, "/[locale]/", "/", 1) // 模板路径保留字面量目录
-		p := page{
-			template: "pages/" + rel,
-			pagePath: pagePath,
+		base := strings.TrimSuffix(d.Name(), ".html")
+		dir := strings.TrimSuffix(rel, d.Name()) // 含尾斜杠或为空
+
+		// 剥离 [locale] 段（模板路径保留字面量）
+		dir = strings.Replace(dir, "[locale]/", "", 1)
+
+		p := page{template: "pages/" + rel}
+		switch {
+		case strings.HasPrefix(base, "["):
+			// 占位符文件：目录名即数据目录，构建时展开为 /{dir}{id}（无尾斜杠）
+			p.pagePath = "/" + strings.TrimSuffix(dir, "/") + "/" + base
+			p.dynamic = true
+		case base == "index":
+			// 目录索引：/{dir}/ （尾斜杠）
+			p.pagePath = "/" + dir
+		default:
+			// 字面量文件：/{dir}{name}
+			p.pagePath = "/" + dir + base
 		}
-		p.dynamic = strings.Contains(p.pagePath, "[id]")
 		pages = append(pages, p)
 		return nil
 	})
@@ -432,7 +450,7 @@ func discoverPages(pagesDir string) ([]page, error) {
 		return nil, fmt.Errorf("scan pages: %w", err)
 	}
 	if len(pages) == 0 {
-		return nil, fmt.Errorf("pages/ 下没有 index.html")
+		return nil, fmt.Errorf("pages/ 下没有模板")
 	}
 	sort.Slice(pages, func(i, j int) bool { return pages[i].pagePath < pages[j].pagePath })
 	return pages, nil
@@ -460,15 +478,14 @@ func expandPages(pages []page, st *store) []page {
 			out = append(out, p)
 			continue
 		}
-		dir, rest, found := strings.Cut(strings.TrimPrefix(p.pagePath, "/"), "[id]/")
-		dir = strings.TrimSuffix(dir, "/")
-		if !found || rest != "" {
-			continue // 段后还有路径：暂不支持嵌套动态段
+		dir, name, found := strings.Cut(strings.TrimPrefix(p.pagePath, "/"), "/[")
+		if !found || !strings.HasSuffix(name, "]") {
+			continue // 占位符必须是路径末段
 		}
 		for _, id := range dynamicIDs(st, dir) {
 			out = append(out, page{
 				template: p.template,
-				pagePath: "/" + dir + "/" + id + "/",
+				pagePath: "/" + dir + "/" + id, // 文件式 URL：无尾斜杠
 			})
 		}
 	}
@@ -652,7 +669,7 @@ func assembleContext(cfg *Config, r rule, p page, st *store, rules []rule, pages
 	}
 }
 
-// pathID 从页面路径取末段 id（如 "/language/python/" → "python"）。
+// pathID 从页面路径取末段 id（如 "/language/python" → "python"）。
 func pathID(pagePath string) string {
 	seg := strings.Split(strings.Trim(pagePath, "/"), "/")
 	return seg[len(seg)-1]
@@ -860,7 +877,7 @@ func timelineScene(langs []any) map[string]any {
 			plotLeft, cy, plotRight, cy)
 
 		// 左侧语言名（真实 <a>，利于 SEO 与无障碍）
-		fmt.Fprintf(&b, `<a href="language/%s/"><g class="lane-label"><circle cx="16" cy="%.1f" r="5" fill="%s"/><text x="30" y="%.1f">%s</text></g></a>`,
+		fmt.Fprintf(&b, `<a href="language/%s"><g class="lane-label"><circle cx="16" cy="%.1f" r="5" fill="%s"/><text x="30" y="%.1f">%s</text></g></a>`,
 			url.PathEscape(id), cy, color, cy+4, html.EscapeString(name))
 
 		// 版本圆点 + 版本号标签（相邻重叠时省略）；data-* 供 JS tooltip/跳转
@@ -1025,7 +1042,7 @@ func topicCard(topic map[string]any, count int) map[string]any {
 		"nameEn":  topic["nameEn"],
 		"summary": topic["summary"],
 		"count":   count,
-		"href":    fmt.Sprintf("%v/", topic["id"]),
+		"href":    topic["id"],
 	}
 }
 
@@ -1123,7 +1140,7 @@ func entry(lang any, version, date, featureName, description any) map[string]any
 	langID, _ := m["id"].(string)
 	name, _ := m["name"].(string)
 	color, _ := m["color"].(string)
-	href := "../../language/" + langID + "/"
+	href := "../language/" + langID
 	if v != "" {
 		href += "#v" + v
 	}
@@ -1272,10 +1289,24 @@ func serve(dir, addr string) error {
 	}
 	fmt.Printf("预览: http://%s/（%s，Ctrl+C 停止）\n", ln.Addr(), dir)
 	srv := &http.Server{
-		Handler:           http.FileServer(http.Dir(dir)),
+		// 干净 URL 回退：/foo → foo.html，与 GitHub Pages 等静态托管一致
+		Handler:           cleanURLHandler(http.Dir(dir)),
 		ReadHeaderTimeout: 10 * time.Second,
 	}
 	return srv.Serve(ln)
+}
+
+// cleanURLHandler 静态服务包装：路径未命中且无扩展名时尝试 {path}.html。
+func cleanURLHandler(root http.FileSystem) http.Handler {
+	fileServer := http.FileServer(root)
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if !strings.HasSuffix(r.URL.Path, "/") && filepath.Ext(r.URL.Path) == "" {
+			if _, err := root.Open(r.URL.Path + ".html"); err == nil {
+				r.URL.Path += ".html"
+			}
+		}
+		fileServer.ServeHTTP(w, r)
+	})
 }
 
 // ============================ CLI ============================

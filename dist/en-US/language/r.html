@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>R Release Timeline · PL-TL</title>
+  <meta name="description" content="Programming language release timeline and feature comparison.">
+  <link rel="canonical" href="https://pl-tl.com/en-US/language/r">
+  
+  <link rel="alternate" hreflang="en-US" href="https://pl-tl.com/en-US/language/r">
+  
+  <link rel="alternate" hreflang="zh-CN" href="https://pl-tl.com/language/r">
+  
+  <link rel="alternate" hreflang="x-default" href="https://pl-tl.com/language/r">
+  <meta property="og:site_name" content="PL-TL">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PL-TL · Programming Language Timeline">
+  <meta property="og:description" content="Programming language release timeline and feature comparison.">
+  <meta property="og:url" content="https://pl-tl.com/en-US/language/r">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=58f87aec">
+  <link rel="stylesheet" href="/css/style.css?v=1e627999">
+  
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/" aria-label="Overview">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="var(--accent)"/>
+        <line x1="8" y1="10" x2="24" y2="10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="8" y1="16" x2="24" y2="16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+        <line x1="8" y1="22" x2="24" y2="22" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+        <circle cx="20" cy="10" r="3.2" fill="#ffd43b" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="12" cy="16" r="3.2" fill="#fff" stroke="var(--accent)" stroke-width="1.4"/>
+        <circle cx="22" cy="22" r="3.2" fill="#7ee0a2" stroke="var(--accent)" stroke-width="1.4"/>
+      </svg>
+      <span class="logo-text">
+        <abbr title="Programming Language Timeline">PL·TL</abbr>
+        <em>Programming Language Timeline</em>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <select id="locale-switcher" class="select" aria-label="Site language">
+        
+        <option value="&#x2f;en-US&#x2f;language&#x2f;r" selected>English</option>
+        
+        <option value="&#x2f;language&#x2f;r">中文</option>
+        
+      </select>
+      
+<div class="topbar-actions">
+  <select id="lang-switcher" class="select" aria-label="Switch programming language">
+    
+    <option value="c">C</option>
+    
+    <option value="objectivec">Objective-C</option>
+    
+    <option value="cpp">C++</option>
+    
+    <option value="perl">Perl</option>
+    
+    <option value="haskell">Haskell</option>
+    
+    <option value="python">Python</option>
+    
+    <option value="lua">Lua</option>
+    
+    <option value="r" selected>R</option>
+    
+    <option value="java">Java</option>
+    
+    <option value="javascript">JavaScript</option>
+    
+    <option value="php">PHP</option>
+    
+    <option value="ruby">Ruby</option>
+    
+    <option value="csharp">C#</option>
+    
+    <option value="scala">Scala</option>
+    
+    <option value="clojure">Clojure</option>
+    
+    <option value="go">Go</option>
+    
+    <option value="rust">Rust</option>
+    
+    <option value="dart">Dart</option>
+    
+    <option value="elixir">Elixir</option>
+    
+    <option value="kotlin">Kotlin</option>
+    
+    <option value="julia">Julia</option>
+    
+    <option value="typescript">TypeScript</option>
+    
+    <option value="swift">Swift</option>
+    
+    <option value="zig">Zig</option>
+    
+  </select>
+  <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+</div>
+
+    </div>
+  </header>
+
+  
+<main class="page">
+  <a class="back" href="/">← Back to overview</a>
+
+  <div class="lang-header" style="--lang-color: #276dc3">
+    <h1 class="name"><span class="lang-dot"></span>R</h1>
+    <div class="lang-meta">
+      <span>Creator：Ross Ihaka, Robert Gentleman</span>
+      <span>Born：1993.0</span>
+      <span>Extensions：.r </span>
+      <a href="https:&#x2f;&#x2f;www.r-project.org" target="_blank" rel="noopener">Website ↗</a>
+    </div>
+    <p class="lang-desc">A free, open-source language for statistical computing and graphics, and a GNU implementation of the S language. Vector-first semantics, a formula-based modeling interface, and more than twenty thousand statistical packages on CRAN give it dominance in academic statistics and data science; ggplot2 and the tidyverse went further and defined the grammar of modern data visualization.</p>
+    <p class="lang-governance">Governance: maintained by the R Core Team (a committee of about 20), with changes going through the R-devel mailing list and Bugzilla. Release process: an x.0 release around April each year; odd-numbered minor versions are the development line, even-numbered ones the stable line.</p>
+  </div>
+
+  
+  <div class="origin-card" style="--lang-color: #276dc3">
+    <h2 class="topic-nav-title">Origin ✦</h2>
+    
+    <p class="origin-item"><span class="origin-date">1993</span>Ross Ihaka and Robert Gentleman began implementing this GNU dialect of the S language at the University of Auckland; the name R comes from the pair&#x27;s first initials.</p>
+    
+  </div>
+  
+
+  
+  <div class="topic-nav" id="topic-nav" style="--lang-color: #276dc3">
+    <h2 class="topic-nav-title">Features</h2>
+    
+    <a class="topic-chip" href="../features/array-programming?lang=r" title="Whole arrays or vectors are the unit of operation, with loops implied inside operators — an idea from the APL lineage. The scientific computing foundation of R and Julia: vectorized expressions read close to mathematical notation and invite low-level optimization.">Array Programming</a>
+    
+    <a class="topic-chip" href="../features/closure?lang=r" title="A closure is a function value that captures variables from its lexical environment: passed around as a first-class citizen, it can still refer to the scope where it was defined. It is a fundamental building block for callbacks, deferred computation, and functional style — and a recurring theme across language evolution.">Closures</a>
+    
+  </div>
+  
+
+  <section class="releases">
+    
+    <article class="release" id="v4.6" style="--lang-color: #276dc3">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>4.6</h2>
+          <span class="release-tag">Annual Release</span>
+          <time>2026-10-29</time>
+        </header>
+        <p class="summary">R 4.6 Diversified Portfolio: the regular annual release.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Annual Evolution</strong><p>A regular release continuing the 4.x annual cadence (4.6.2 is the latest patch).</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v4.5" style="--lang-color: #276dc3">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>4.5</h2>
+          
+          <time>2025-04</time>
+        </header>
+        <p class="summary">Continuing the route of encoding and platform unification.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Encoding and Platform Work</strong><p>Continuing the encoding and platform unification effort begun in 4.2, keeping text-processing behavior consistent across more platforms.</p></li>
+          
+          <li><strong>Annual Cadence</strong><p>Maintaining the steady rhythm of &quot;one major release every April&quot;, evolving in step with the CRAN ecosystem.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v4.4" style="--lang-color: #276dc3">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>4.4</h2>
+          
+          <time>2024-04</time>
+        </header>
+        <p class="summary">A solid release of consistency and cleanup.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Consistency and Cleanups</strong><p>Edge cases kept being fixed and historically lenient behaviors tightened, steadily improving language predictability.</p></li>
+          
+          <li><strong>Graphics and Statistics Updates</strong><p>Base graphics and statistical functions gained enhancements and fixes — a regular major release in the annual cadence.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v4.3" style="--lang-color: #276dc3">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>4.3</h2>
+          <span class="release-tag">Unicode</span>
+          <time>2023-04</time>
+        </header>
+        <p class="summary">Continued tightening of text and language semantics.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Unicode Text Semantics</strong><p>Basic text operations like string comparison and case conversion follow the Unicode standard on more platforms, making non-ASCII data behave consistently across platforms.</p></li>
+          
+          <li><strong>Stricter Semantics</strong><p>Historically lenient behaviors such as partial name matching began to be reined in, steadily raising the bar for code quality.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v4.2" style="--lang-color: #276dc3">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>4.2</h2>
+          <span class="release-tag">Platform Modernization</span>
+          <time>2022-04</time>
+        </header>
+        <p class="summary">A crucial leap in platform modernization.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>UCRT and UTF-8 on Windows</strong><p>Windows builds moved to the UCRT runtime with UTF-8 as the native encoding, curing the chronic garbled-text problem for non-ASCII languages like Chinese on Windows at the root.</p></li>
+          
+          <li><strong>Apple Silicon Builds</strong><p>Official native arm64 macOS builds gave Apple M-series users first-class treatment.</p></li>
+          
+          <li><strong>Stricter if Conditions</strong><p>Conditions of length greater than 1 in if and while were upgraded from warning to error, rooting out the hidden danger of implicit first-element use.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v4.1" style="--lang-color: #276dc3">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>4.1</h2>
+          <span class="release-tag">Native Pipe</span>
+          <time>2021-05</time>
+        </header>
+        <p class="summary">Base R gains a pipe and anonymous-function shorthand.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Native Pipe Operator |&gt;</strong><p>Base R introduced the |&gt; pipe operator; nested calls can be flattened into linear data flows, delivering tidyverse-style expressiveness without depending on magrittr.</p></li>
+          
+          <li><strong>Lambda Shorthand \(x)</strong><a class="topic-link" href="../features/closure?lang=r">↗ View details →</a><p>\(x) x + 1 replaces function(x) x + 1, greatly reducing the noise of writing anonymous functions.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v4.0" style="--lang-color: #276dc3">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>4.0</h2>
+          <span class="release-tag">stringsAsFactors</span>
+          <time>2020-04</time>
+        </header>
+        <p class="summary">A reversal of the language&#x27;s most iconic default.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>stringsAsFactors = FALSE</strong><p>The 20-plus-year default of automatically converting strings to factors was overturned, markedly improving the intuitiveness of data imports — the most famous change of a default value in R&#x27;s history.</p></li>
+          
+          <li><strong>Cleanup and Modernization</strong><p>A batch of historically lenient behaviors were tightened or removed; 4.x opened R&#x27;s deliberate modernization phase.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v3.5" style="--lang-color: #276dc3">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>3.5</h2>
+          <span class="release-tag">ALTREP</span>
+          <time>2018-04</time>
+        </header>
+        <p class="summary">ALTREP: an abstraction revolution for vector representation.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Alternative Representations</strong><p>Vectors may exist in alternative forms: sequence vectors need no materialization, strings convert lazily, sparse structures expand on demand — memory and time costs of many common operations dropped by orders of magnitude.</p></li>
+          
+          <li><strong>Serialization v3</strong><p>The default serialization format was upgraded to the more compact version 3, optimizing the size and compatibility of saveRDS output.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v3.0" style="--lang-color: #276dc3">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>3.0</h2>
+          <span class="release-tag">Long Vectors</span>
+          <time>2013-04</time>
+        </header>
+        <p class="summary">A version leap toward the era of big data.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Long Vectors</strong><p>The vector element limit rose from 2^31 to 2^52; with enough memory, datasets with billions of observations are no longer blocked by the index type — R&#x27;s first formal response to the big data era.</p></li>
+          
+          <li><strong>Ecosystem at Scale</strong><p>The major-version leap was completed while staying 2.x compatible; with thousands of packages on CRAN by then, flagship libraries like data.table and ggplot2 brought R into the mainstream of statistical computing.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v2.0" style="--lang-color: #276dc3">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>2.0</h2>
+          <span class="release-tag">Lazy Loading</span>
+          <time>2004-10</time>
+        </header>
+        <p class="summary">Performance foundations and a step change in the scale of the package ecosystem.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Lazy Loading</strong><p>Packages and datasets became lazily loaded, so attached packages are no longer fully loaded at startup; memory usage dropped sharply, giving CRAN&#x27;s exponential package growth a supportable technical foundation.</p></li>
+          
+          <li><strong>Performance Foundations</strong><p>Continuous improvements to memory management and internal data structures provided the runtime guarantee for the 2.x era&#x27;s ecosystem expansion.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+    <article class="release" id="v1.0" style="--lang-color: #276dc3">
+      <span class="release-dot"></span>
+      <div class="release-card">
+        <header>
+          <h2>1.0</h2>
+          <span class="release-tag">First Stable</span>
+          <time>2000-02-29</time>
+        </header>
+        <p class="summary">The first official stable release, published on a leap day.</p>
+        
+        <ul class="feature-list">
+          
+          <li><strong>Official 1.0 Release</strong><p>The experimental project Ihaka and Gentleman started in 1993 was officially declared stable after seven years of evolution; the release date happened to fall on the once-every-four-years leap day, becoming a fun footnote in language history.</p></li>
+          
+          <li><strong>S Language Semantics</strong><p>The S language&#x27;s statistical computing model — vectors, factors, formulas — was inherited in full; vectorized thinking has been R&#x27;s core mental model from day one.</p></li>
+          
+          <li><strong>Statistics and Graphics</strong><p>The base graphics system and statistical modeling functions are built into the language; out-of-the-box capability established R&#x27;s long-term position in statistics.</p></li>
+          
+        </ul>
+        
+      </div>
+    </article>
+    
+  </section>
+</main>
+
+
+
+  <footer class="footer">
+  <p>Data is hand-curated. Contributions welcome. · <a href="https://pl-tl.com">pl-tl.com</a></p>
+</footer>
+
+  <script src="/js/theme.js?v=2f4f0139" defer></script>
+  
+<script src="/js/detail.js?v=6854bf03" defer></script>
+
+</body>
+</html>
