@@ -1,0 +1,89 @@
+{
+  "id": "operator-overloading",
+  "name": "运算符重载",
+  "nameEn": "Operator Overloading",
+  "summary": "运算符重载让自定义类型复用中缀运算符的语法：+ - * / 对向量、矩阵、分数等类型获得自然的数学记法。各语言在「自由度 vs 可读性」上的取舍各不相同，Java/Dart 的克制与 Scala/Julia 的开放是两个极端。",
+  "aliases": [
+    "运算符重载",
+    "操作符重载",
+    "operator overloading"
+  ],
+  "code": {
+    "cpp": {
+      "since": "Cfront 时代",
+      "date": "1985-10",
+      "lines": [
+        "Vec operator+(const Vec& a, const Vec& b) {",
+        "    return {a.x + b.x, a.y + b.y};",
+        "}"
+      ]
+    },
+    "python": {
+      "since": "1.0",
+      "date": "1991-02",
+      "lines": [
+        "def __add__(self, other):",
+        "    return Vec(self.x + other.x, self.y + other.y)"
+      ]
+    },
+    "rust": {
+      "since": "1.0",
+      "date": "2015-05-15",
+      "lines": [
+        "impl std::ops::Add for Vec2 {",
+        "    type Output = Vec2;",
+        "    fn add(self, o: Vec2) -> Vec2 { Vec2(self.0 + o.0, self.1 + o.1) }",
+        "}"
+      ]
+    },
+    "scala": {
+      "since": "1.0",
+      "date": "2004",
+      "lines": [
+        "def +(other: Vec) =",
+        "    Vec(x + other.x, y + other.y)"
+      ]
+    },
+    "kotlin": {
+      "since": "1.0",
+      "date": "2016-02-15",
+      "lines": [
+        "operator fun plus(other: Vec) =",
+        "    Vec(x + other.x, y + other.y)"
+      ]
+    },
+    "haskell": {
+      "since": "1.0",
+      "date": "1990-04",
+      "lines": [
+        "instance Num Vec where",
+        "  (Vec x1 y1) + (Vec x2 y2) = Vec (x1 + x2) (y1 + y2)"
+      ]
+    },
+    "julia": {
+      "since": "0.1",
+      "date": "2012-02",
+      "lines": [
+        "import Base: +",
+        "+(a::Vec, b::Vec) = Vec(a.x + b.x, a.y + b.y)"
+      ]
+    },
+    "ruby": {
+      "since": "1.0",
+      "date": "1996-12-25",
+      "lines": [
+        "def +(other)",
+        "  Vec.new(x + other.x, y + other.y)",
+        "end"
+      ]
+    },
+    "dart": {
+      "since": "1.0",
+      "date": "2013-11",
+      "lines": [
+        "Vec operator +(Vec other) =>",
+        "    Vec(x + other.x, y + other.y);"
+      ]
+    }
+  }
+}

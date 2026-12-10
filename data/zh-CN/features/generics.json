@@ -1,0 +1,104 @@
+{
+  "id": "generics",
+  "name": "泛型",
+  "nameEn": "Generics",
+  "summary": "泛型让类型成为参数：容器与算法一次定义、按类型安全地复用。C++ 模板在编译期单态化，JVM/C# 在运行时具化并保留类型信息，Go/Rust/Swift 用约束描述类型需要的能力——同一目标，多种取舍。",
+  "aliases": [
+    "泛型",
+    "类型参数",
+    "type parameters",
+    "generics",
+    "generic",
+    "templates"
+  ],
+  "code": {
+    "cpp": {
+      "since": "Cfront 3.0",
+      "date": "1991",
+      "lines": [
+        "template <class T>  // typename 是 C++98 关键字",
+        "T max(T a, T b) { return a > b ? a : b; }"
+      ]
+    },
+    "java": {
+      "since": "5",
+      "date": "2004-09-30",
+      "lines": [
+        "// 菱形 <> 是 Java 7 的，5 需写全类型",
+        "List<String> names = new ArrayList<String>();"
+      ]
+    },
+    "csharp": {
+      "since": "2.0",
+      "date": "2005-11-07",
+      "lines": [
+        "// 目标类型 new() 是 C# 9 的，2.0 需写全",
+        "List<int> nums = new List<int>();"
+      ]
+    },
+    "go": {
+      "since": "1.18",
+      "date": "2022-03-15",
+      "lines": [
+        "func First[T any](xs []T) T {",
+        "    return xs[0]",
+        "}"
+      ]
+    },
+    "rust": {
+      "since": "1.0",
+      "date": "2015-05-15",
+      "lines": [
+        "fn max<T: Ord>(a: T, b: T) -> T {",
+        "    if a > b { a } else { b }",
+        "}"
+      ]
+    },
+    "typescript": {
+      "since": "0.9",
+      "date": "2013-06",
+      "lines": [
+        "function first<T>(xs: T[]): T {",
+        "    return xs[0];",
+        "}"
+      ]
+    },
+    "swift": {
+      "since": "1.0",
+      "date": "2014-09-09",
+      "lines": [
+        "func first<T>(_ xs: [T]) -> T { xs[0] }"
+      ]
+    },
+    "kotlin": {
+      "since": "1.0",
+      "date": "2016-02-15",
+      "lines": [
+        "fun <T> first(xs: List<T>): T = xs[0]"
+      ]
+    },
+    "haskell": {
+      "since": "1.0",
+      "date": "1990-04",
+      "lines": [
+        "-- 参数化多态：类型变量由推断得到",
+        "first :: [a] -> a",
+        "first (x:_) = x"
+      ]
+    },
+    "scala": {
+      "since": "1.0",
+      "date": "2004",
+      "lines": [
+        "def first[T](xs: List[T]): T = xs.head"
+      ]
+    },
+    "dart": {
+      "since": "1.0",
+      "date": "2013-11",
+      "lines": [
+        "T first<T>(List<T> xs) => xs.first;"
+      ]
+    }
+  }
+}

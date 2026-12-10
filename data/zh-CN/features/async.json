@@ -1,0 +1,83 @@
+{
+  "id": "async",
+  "name": "async/await",
+  "nameEn": "Async / Await",
+  "summary": "async/await 用同步的书写风格表达异步计算：编译器把函数变换为状态机，await 处即挂起点。由 C# 5.0 首创，此后十年席卷 JavaScript、Python、Rust、Swift、Kotlin 与 C++。",
+  "aliases": [
+    "async",
+    "await",
+    "async/await",
+    "异步"
+  ],
+  "code": {
+    "csharp": {
+      "since": "5.0",
+      "date": "2012-08-15",
+      "lines": [
+        "var html = await client.GetStringAsync(url);"
+      ]
+    },
+    "javascript": {
+      "since": "ES2017",
+      "date": "2017-06",
+      "lines": [
+        "// 顶层 await 是 ES2022，ES2017 需在 async 函数内",
+        "async function load(url) {",
+        "    const res = await fetch(url);",
+        "    return await res.json();",
+        "}"
+      ]
+    },
+    "python": {
+      "since": "3.5",
+      "date": "2015-09-13",
+      "lines": [
+        "// async with 是 3.7 的，3.5 只有 async def / await",
+        "async def fetch(url):",
+        "    data = await download(url)",
+        "    return data"
+      ]
+    },
+    "rust": {
+      "since": "1.39",
+      "date": "2019-11-07",
+      "lines": [
+        "async fn fetch(url: &str) -> Result<String> {",
+        "    client.get(url).send().await?.text().await",
+        "}"
+      ]
+    },
+    "swift": {
+      "since": "5.5",
+      "date": "2021-09-20",
+      "lines": [
+        "let (data, _) = try await URLSession.shared",
+        "    .data(from: url)"
+      ]
+    },
+    "kotlin": {
+      "since": "1.1",
+      "date": "2017-03",
+      "lines": [
+        "val user = withContext(Dispatchers.IO) {",
+        "    api.getUser(id)",
+        "}"
+      ]
+    },
+    "cpp": {
+      "since": "C++20",
+      "date": "2020-12",
+      "lines": [
+        "// 协程：co_await 处即挂起点",
+        "auto data = co_await socket.read();"
+      ]
+    },
+    "dart": {
+      "since": "1.9",
+      "date": "2016-03",
+      "lines": [
+        "final data = await http.read(Uri.parse(url));"
+      ]
+    }
+  }
+}

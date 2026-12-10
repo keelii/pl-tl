@@ -74,7 +74,7 @@ func (c *Config) path(elem ...string) string {
 // ============================ 内容 ============================
 
 // store 保存一个 locale 的全部 JSON 数据。
-// key 为相对 data/{locale}/ 的路径（如 "languages/python"）。
+// key 为相对 data/{locale}/ 的路径（如 "language/python"）。
 // 不建业务 Struct、不做业务校验（方案 §5.5）。
 type store struct {
 	locale string
@@ -112,7 +112,30 @@ func loadLocale(localeDir string) (*store, error) {
 // get 按路径 key 取数据。
 func (s *store) get(key string) any { return s.data[key] }
 
-// tree 返回嵌套 map 形式的全部数据（"languages/python" → tree.languages.python）。
+// collection 返回 {dir}/ 下全部数据项（dir/*.json 逐文件聚合，按文件名排序）。
+// 数据文件与其页面一一对应：data/{locale}/{dir}/{id}.json ↔ /{dir}/{id}/。
+func (s *store) collection(dir string) []map[string]any {
+	var items []map[string]any
+	for _, key := range s.keys() {
+		if !strings.HasPrefix(key, dir+"/") {
+			continue
+		}
+		id := strings.TrimPrefix(key, dir+"/")
+		if strings.Contains(id, "/") || id == "index" {
+			continue
+		}
+		if m, ok := s.data[key].(map[string]any); ok {
+			m["id"] = id // 文件名即 id，路由与链接统一以此为准
+			items = append(items, m)
+		}
+	}
+	return items
+}
+
+// topics 特性主题列表（features/*.json）。
+func (s *store) topics() []map[string]any { return s.collection("features") }
+
+// tree 返回嵌套 map 形式的全部数据（"language/python" → tree.language.python）。
 func (s *store) tree() map[string]any {
 	root := map[string]any{}
 	for key, v := range s.data {
@@ -151,11 +174,11 @@ func (s *store) ui() map[string]any {
 	return map[string]any{}
 }
 
-// languages 返回语言列表（languages/*.json 逐文件聚合，按 born 排序）。
+// languages 返回语言列表（language/*.json 逐文件聚合，按 born 排序）。
 func (s *store) languages() []any {
 	var langs []any
 	for _, key := range s.keys() {
-		if strings.HasPrefix(key, "languages/") && key != "languages/index" {
+		if strings.HasPrefix(key, "language/") && key != "language/index" {
 			if m, ok := s.data[key].(map[string]any); ok {
 				langs = append(langs, m)
 			}
@@ -239,10 +262,10 @@ func joinBase(baseURL, path string) string {
 
 // engine 封装 MiniJinja：模板从 {root}/pages 与 {root}/templates 读取。
 type engine struct {
-	env       *minijinja.Environment
-	ui        map[string]any   // t() 过滤器读取的界面文案
-	root      string           // 项目根（static/ 资源版本哈希用）
-	versions  map[string]string // 资源路径 → ?v=哈希（内容寻址缓存）
+	env      *minijinja.Environment
+	ui       map[string]any    // t() 过滤器读取的界面文案
+	root     string            // 项目根（static/ 资源版本哈希用）
+	versions map[string]string // 资源路径 → ?v=哈希（内容寻址缓存）
 }
 
 // assetVersion 返回资源的缓存版本参数（"?v=内容哈希前 8 位"）；文件缺失返回空串。
@@ -337,10 +360,10 @@ type alternate struct {
 }
 
 type sitemapURLSet struct {
-	XMLName xml.Name     `xml:"urlset"`
-	XMLNS   string       `xml:"xmlns,attr"`
-	XMLNSXHTML string    `xml:"xmlns:xhtml,attr"` // xhtml:link 前缀的命名空间（缺失则 XML 无效）
-	URLs    []sitemapURL `xml:"url"`
+	XMLName    xml.Name     `xml:"urlset"`
+	XMLNS      string       `xml:"xmlns,attr"`
+	XMLNSXHTML string       `xml:"xmlns:xhtml,attr"` // xhtml:link 前缀的命名空间（缺失则 XML 无效）
+	URLs       []sitemapURL `xml:"url"`
 }
 
 type sitemapURL struct {
@@ -415,29 +438,18 @@ func discoverPages(pagesDir string) ([]page, error) {
 	return pages, nil
 }
 
-// dynamicIDs 动态段 [id] 的取值：路径前缀对应的数据 id 列表（按 store 当前 locale）。
-func dynamicIDs(st *store, prefix string) []string {
-	switch prefix {
-	case "/language/":
-		var ids []string
-		for _, l := range st.languages() {
-			if id, _ := mustMap(l)["id"].(string); id != "" {
+// dynamicIDs 动态段 [id] 的取值：[id] 所在目录对应 data/{locale}/{dir}/ 下的文件名。
+// 对应关系：pages/[locale]/{dir}/[id]/ ↔ data/{locale}/{dir}/{id}.json ↔ /{dir}/{id}/。
+func dynamicIDs(st *store, dir string) []string {
+	var ids []string
+	for _, key := range st.keys() {
+		if strings.HasPrefix(key, dir+"/") {
+			if id := strings.TrimPrefix(key, dir+"/"); !strings.Contains(id, "/") && id != "index" {
 				ids = append(ids, id)
 			}
 		}
-		return ids
-	case "/features/":
-		var ids []string
-		if topics, ok := st.get("features/topics").(map[string]any); ok {
-			for _, t := range mustSlice(topics["topics"]) {
-				if id, _ := mustMap(t)["id"].(string); id != "" {
-					ids = append(ids, id)
-				}
-			}
-		}
-		return ids
 	}
-	return nil
+	return ids
 }
 
 // expandPages 按当前 locale 数据把 [id] 动态页展开为具体页面。
@@ -448,14 +460,15 @@ func expandPages(pages []page, st *store) []page {
 			out = append(out, p)
 			continue
 		}
-		prefix, rest, found := strings.Cut(strings.TrimPrefix(p.pagePath, "/"), "[id]/")
+		dir, rest, found := strings.Cut(strings.TrimPrefix(p.pagePath, "/"), "[id]/")
+		dir = strings.TrimSuffix(dir, "/")
 		if !found || rest != "" {
-			return nil // 结构意外，交由上层报错处理不现实；直接忽略段后路径
+			continue // 段后还有路径：暂不支持嵌套动态段
 		}
-		for _, id := range dynamicIDs(st, "/"+prefix) {
+		for _, id := range dynamicIDs(st, dir) {
 			out = append(out, page{
 				template: p.template,
-				pagePath: "/" + prefix + id + "/",
+				pagePath: "/" + dir + "/" + id + "/",
 			})
 		}
 	}
@@ -604,39 +617,27 @@ func assembleContext(cfg *Config, r rule, p page, st *store, rules []rule, pages
 		pageCtx["languages"] = langs
 	case strings.HasPrefix(p.pagePath, "/language/"):
 		id := pathID(p.pagePath)
-		for _, l := range langs {
-			if m, _ := l.(map[string]any); m != nil && m["id"] == id {
-				pageCtx["language"] = m
-				// 特性模块：主题 chips 与「查看对比」链接（SSR，替代 detail.js 匹配）
-				topics, _ := st.get("features/topics").(map[string]any)
-				items, _ := topics["topics"].([]any)
-				pageCtx["topicChips"] = langTopicChips(items, m)
-				pageCtx["featureLinks"] = langFeatureLinks(items, m)
-			}
+		if m, _ := st.get("language/" + id).(map[string]any); m != nil {
+			pageCtx["language"] = m
+			// 特性模块：主题 chips 与「查看对比」链接（SSR，替代 detail.js 匹配）
+			pageCtx["topicChips"] = langTopicChips(st.topics(), m)
+			pageCtx["featureLinks"] = langFeatureLinks(st.topics(), m)
 		}
 		pageCtx["langList"] = idNameList(langs)
 	case strings.HasPrefix(p.pagePath, "/features/"):
-		if topics, ok := st.get("features/topics").(map[string]any); ok {
-			if items, ok := topics["topics"].([]any); ok {
-				if p.pagePath == "/features/" {
-					// 索引页：主题卡片（含各语言命中数）
-					cards := make([]map[string]any, 0, len(items))
-					for _, t := range items {
-						if m, _ := t.(map[string]any); m != nil {
-							cards = append(cards, topicCard(m, len(topicEntries(m, langs))))
-						}
-					}
-					pageCtx["topicCards"] = cards
-				} else {
-					// 详情页：主题 + 各语言引入条目（SSR 渲染，替代 JS 端匹配）
-					id := pathID(p.pagePath)
-					for _, t := range items {
-						if m, _ := t.(map[string]any); m != nil && m["id"] == id {
-							pageCtx["topic"] = m
-							pageCtx["topicEntries"] = topicEntries(m, langs)
-						}
-					}
-				}
+		if p.pagePath == "/features/" {
+			// 索引页：主题卡片（含各语言命中数）
+			cards := make([]map[string]any, 0)
+			for _, t := range st.topics() {
+				cards = append(cards, topicCard(t, len(topicEntries(t, langs))))
+			}
+			pageCtx["topicCards"] = cards
+		} else {
+			// 详情页：data/{locale}/features/{id}.json + 各语言引入条目
+			topic, _ := st.get("features/" + pathID(p.pagePath)).(map[string]any)
+			if topic != nil {
+				pageCtx["topic"] = topic
+				pageCtx["topicEntries"] = topicEntries(topic, langs)
 			}
 		}
 	}
@@ -672,13 +673,9 @@ func idNameList(langs []any) []map[string]any {
 
 // langTopicChips 语言详情页的主题 chips：主题在该语言有代码片段，或任一版本的
 // 特性名命中主题别名（与 detail.js renderTopicNavChips 逻辑一致）。
-func langTopicChips(topics []any, lang map[string]any) []map[string]any {
+func langTopicChips(topics []map[string]any, lang map[string]any) []map[string]any {
 	var out []map[string]any
-	for _, t := range topics {
-		topic, _ := t.(map[string]any)
-		if topic == nil {
-			continue
-		}
+	for _, topic := range topics {
 		if !langHasTopic(topic, lang) {
 			continue
 		}
@@ -708,7 +705,7 @@ func langHasTopic(topic map[string]any, lang map[string]any) bool {
 
 // langFeatureLinks 特性名 → 主题 id（「查看对比」链接；每名取首个命中主题，
 // 与 detail.js linkFeatureItems 一致）。模板按 f.name 查表。
-func langFeatureLinks(topics []any, lang map[string]any) map[string]any {
+func langFeatureLinks(topics []map[string]any, lang map[string]any) map[string]any {
 	links := map[string]any{}
 	releases, _ := lang["releases"].([]any)
 	for _, r := range releases {
@@ -720,11 +717,7 @@ func langFeatureLinks(topics []any, lang map[string]any) map[string]any {
 			if _, done := links[name]; done {
 				continue
 			}
-			for _, t := range topics {
-				topic, _ := t.(map[string]any)
-				if topic == nil {
-					continue
-				}
+			for _, topic := range topics {
 				if matchAlias(topic["aliases"], name) {
 					links[name] = topic["id"]
 					break
@@ -748,15 +741,15 @@ func mustMap(v any) map[string]any {
 // timeline.js render() 的 Go 移植：默认视图（fitAll 聚焦版本区间）、全语言泳道、
 // 标称宽度 1280。JS 加载后按实际像素宽重渲染替换，此标记服务 SEO 与无 JS 场景。
 const (
-	tlLabelW   = 132
-	tlLaneH    = 46
-	tlDotR     = 5.5
-	tlPeopleDY = 11.5
-	tlPadTop   = 34
-	tlPadRight = 36
+	tlLabelW    = 132
+	tlLaneH     = 46
+	tlDotR      = 5.5
+	tlPeopleDY  = 11.5
+	tlPadTop    = 34
+	tlPadRight  = 36
 	tlPadBottom = 22
-	tlPadLeft  = 18
-	tlW        = 1280 // 标称宽度：SVG 经 viewBox 缩放到容器
+	tlPadLeft   = 18
+	tlW         = 1280 // 标称宽度：SVG 经 viewBox 缩放到容器
 )
 
 func timelineScene(langs []any) map[string]any {
@@ -884,7 +877,7 @@ func timelineScene(langs []any) map[string]any {
 			}
 			version, _ := rel["version"].(string)
 			tag, _ := rel["tag"].(string)
-			half := (float64(len(version))*5.6 + boolLen(tag)*6+6) / 2
+			half := (float64(len(version))*5.6 + boolLen(tag)*6 + 6) / 2
 			fmt.Fprintf(&b, `<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s" class="dot" data-version="%s" data-date="%s" data-tag="%s"/>`,
 				px, cy, tlDotR, color, html.EscapeString(version), html.EscapeString(str(rel["date"])), html.EscapeString(tag))
 			if x := px - half; x > lastLabelRight+4 && px+half < plotRight-4 {

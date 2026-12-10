@@ -1,0 +1,123 @@
+{
+  "id": "traits",
+  "name": "Type Abstraction & Polymorphism",
+  "nameEn": "",
+  "summary": "Polymorphism through type contracts without inheritance: callers depend only on what a type can do, not what it is. The shapes vary — Go/Java interfaces, Rust/Swift traits and protocols, Haskell type classes, PHP traits (a code-reuse variant) — with Haskell's type classes the common conceptual ancestor.",
+  "aliases": [
+    "trait",
+    "traits",
+    "协议扩展",
+    "protocol extension",
+    "默认接口",
+    "default interface",
+    "default method",
+    "默认方法",
+    "type class",
+    "类型类",
+    "协议类型",
+    "defprotocol"
+  ],
+  "code": {
+    "haskell": {
+      "since": "1.0",
+      "date": "1990-04",
+      "lines": [
+        "class Eq a where",
+        "  (==) :: a -> a -> Bool"
+      ]
+    },
+    "rust": {
+      "since": "1.0",
+      "date": "2015-05-15",
+      "lines": [
+        "trait Greet {",
+        "    fn hi(&self) -> String { \"hi\".into() }",
+        "}",
+        "",
+        "impl Greet for Cat {}"
+      ]
+    },
+    "swift": {
+      "since": "2.0",
+      "date": "2015-09",
+      "lines": [
+        "protocol Greet {",
+        "    func hi() -> String",
+        "}",
+        "",
+        "extension Greet {",
+        "    func hi() -> String { \"hello\" }",
+        "}"
+      ]
+    },
+    "java": {
+      "since": "8",
+      "date": "2014-03-18",
+      "lines": [
+        "interface Greet {",
+        "    default String hi() { return \"hi\"; }",
+        "}"
+      ]
+    },
+    "csharp": {
+      "since": "8.0",
+      "date": "2019-09-23",
+      "lines": [
+        "interface IGreet {",
+        "    string Hi() => \"hi\";",
+        "}"
+      ]
+    },
+    "scala": {
+      "since": "1.0",
+      "date": "2004",
+      "lines": [
+        "trait Greet {",
+        "    def hi: String = \"hi\"",
+        "}"
+      ]
+    },
+    "kotlin": {
+      "since": "1.0",
+      "date": "2016-02-15",
+      "lines": [
+        "interface Greet {",
+        "    fun hi(): String = \"hi\"",
+        "}"
+      ]
+    },
+    "elixir": {
+      "since": "1.2",
+      "date": "2016-01",
+      "lines": [
+        "defprotocol Size do",
+        "  @doc \"Returns the size\"",
+        "  def size(data)",
+        "end"
+      ]
+    },
+    "clojure": {
+      "since": "1.2",
+      "date": "2010-08",
+      "lines": [
+        "(defprotocol Shape (area [this]))",
+        "",
+        "(defrecord Circle [r])",
+        "",
+        "(extend-protocol Shape",
+        "  Circle",
+        "  (area [c] (* 3.14 (:r c) (:r c))))"
+      ]
+    },
+    "go": {
+      "since": "1.0",
+      "date": "2012-03-28",
+      "lines": [
+        "type Greet interface { Hi() string }",
+        "",
+        "// a type implementing Hi() satisfies Greet automatically",
+        "func hello(x Greet) string { return x.Hi() }"
+      ]
+    }
+  }
+}

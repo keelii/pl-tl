@@ -1,0 +1,115 @@
+{
+  "id": "pattern-matching",
+  "name": "模式匹配",
+  "nameEn": "Pattern Matching",
+  "summary": "模式匹配按数据的结构进行分支与解构，而非一连串 if-else：检查形状的同时取出组成部分。它是函数式语言的核心机制，近十年陆续进入主流语言。",
+  "aliases": [
+    "模式匹配",
+    "match",
+    "pattern matching",
+    "解构"
+  ],
+  "code": {
+    "haskell": {
+      "since": "1.0",
+      "date": "1990-04",
+      "lines": [
+        "len :: [a] -> Int",
+        "len []     = 0",
+        "len (_:xs) = 1 + len xs"
+      ]
+    },
+    "rust": {
+      "since": "1.0",
+      "date": "2015-05-15",
+      "lines": [
+        "match msg {",
+        "    Some(Message::Quit) => break,",
+        "    Message::Move { x, y } => go(x, y),",
+        "    None => retry(),",
+        "}"
+      ]
+    },
+    "scala": {
+      "since": "1.0",
+      "date": "2004",
+      "lines": [
+        "xs match {",
+        "  case Nil       => 0",
+        "  case head :: _ => head",
+        "}"
+      ]
+    },
+    "python": {
+      "since": "3.10",
+      "date": "2021-10-04",
+      "lines": [
+        "match point:",
+        "    case (0, 0):",
+        "        print('原点')",
+        "    case (x, 0):",
+        "        print(f'x 轴 {x}')"
+      ]
+    },
+    "csharp": {
+      "since": "7.0",
+      "date": "2017-03-07",
+      "lines": [
+        "// and 模式是 C# 9 的，7.0 只有声明模式",
+        "if (obj is int n) {",
+        "    Console.WriteLine($\"整数 {n}\");",
+        "}"
+      ]
+    },
+    "swift": {
+      "since": "1.0",
+      "date": "2014-09-09",
+      "lines": [
+        "switch shape {",
+        "case .circle(let r):",
+        "    return .pi * r * r",
+        "case .rect(let w, let h):",
+        "    return w * h",
+        "}"
+      ]
+    },
+    "elixir": {
+      "since": "1.0",
+      "date": "2014-09",
+      "lines": [
+        "case user do",
+        "  %{role: :admin} -> :full_access",
+        "  _ -> :read_only",
+        "end"
+      ]
+    },
+    "ruby": {
+      "since": "2.7",
+      "date": "2019-12-25",
+      "lines": [
+        "case config",
+        "in {name: String, port: Integer}",
+        "  :ok",
+        "end"
+      ]
+    },
+    "clojure": {
+      "since": "1.0",
+      "date": "2009-05",
+      "lines": [
+        "(let [{:keys [name port]} config]",
+        "  name)"
+      ]
+    },
+    "kotlin": {
+      "since": "1.0",
+      "date": "2016-02-15",
+      "lines": [
+        "when (shape) {",
+        "    is Circle -> shape.r",
+        "    is Rect -> shape.w",
+        "}"
+      ]
+    }
+  }
+}

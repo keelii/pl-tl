@@ -1,0 +1,33 @@
+{
+  "id": "multiple-dispatch",
+  "name": "Multiple Dispatch",
+  "nameEn": "",
+  "summary": "Methods are selected by the runtime types of all arguments combined, not by the receiver alone. Julia's core design: functions belong to no class, and behavior is determined by argument combinations — which lets scientific computing libraries freely overload built-in operators.",
+  "aliases": [
+    "多重派发",
+    "multiple dispatch",
+    "multimethod"
+  ],
+  "code": {
+    "julia": {
+      "since": "0.1",
+      "date": "2012-02",
+      "lines": [
+        "meet(a::Cat, b::Dog) = \"chase!\"",
+        "meet(a::Dog, b::Cat) = \"bark!\"",
+        "",
+        "meet(Cat(), Dog()) # \"chase!\""
+      ]
+    },
+    "clojure": {
+      "since": "1.0",
+      "date": "2009-05",
+      "lines": [
+        "(defmulti meet (fn [a b] [(type a) (type b)]))",
+        "(defmethod meet [Cat Dog] [a b] :chase)",
+        "",
+        "(meet (->Cat) (->Dog)) ; => :chase"
+      ]
+    }
+  }
+}

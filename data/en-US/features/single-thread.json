@@ -1,0 +1,26 @@
+{
+  "id": "single-thread",
+  "name": "Single-Threaded Event Loop",
+  "nameEn": "",
+  "summary": "One language, one thread: JavaScript's execution model is a single-threaded event loop, where concurrency comes from queuing asynchronous tasks rather than multiple threads — lock-free, but any blocking call freezes the whole program.",
+  "aliases": [
+    "单线程",
+    "single-threaded",
+    "事件循环",
+    "event loop"
+  ],
+  "code": {
+    "javascript": {
+      "since": "ES1",
+      "date": "1997-06",
+      "lines": [
+        "// one thread, one call stack",
+        "console.log('a');",
+        "setTimeout(() => console.log('c'), 0);",
+        "console.log('b');",
+        "// output: a b c"
+      ],
+      "verified": "ES2015"
+    }
+  }
+}

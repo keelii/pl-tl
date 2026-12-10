@@ -135,23 +135,23 @@
   <div class="topic-nav" id="topic-nav" style="--lang-color: #00599c">
     <h2 class="topic-nav-title">特性</h2>
     
-    <a class="topic-chip" href="../../features/closure/?lang=cpp" title="闭包是捕获了其词法环境变量的函数值：函数作为一等公民四处传递的同时，仍能引用定义处的作用域。它是回调、延迟计算与函数式风格的基础构件，也是各语言演进中反复出现的主题。">闭包</a>
-    
-    <a class="topic-chip" href="../../features/generics/?lang=cpp" title="泛型让类型成为参数：容器与算法一次定义、按类型安全地复用。C++ 模板在编译期单态化，JVM&#x2f;C# 在运行时具化并保留类型信息，Go&#x2f;Rust&#x2f;Swift 用约束描述类型需要的能力——同一目标，多种取舍。">泛型</a>
+    <a class="topic-chip" href="../../features/adt/?lang=cpp" title="枚举与代数数据类型（ADT）用「和类型」精确建模互斥的取值：每个变体可携带不同的数据，配合模式匹配实现穷尽分支。C 时代的整型枚举是其最朴素的形态，Swift&#x2f;Rust&#x2f;Haskell 的 enum&#x2f;data 则是完整体。">枚举与代数数据类型</a>
     
     <a class="topic-chip" href="../../features/async/?lang=cpp" title="async&#x2f;await 用同步的书写风格表达异步计算：编译器把函数变换为状态机，await 处即挂起点。由 C# 5.0 首创，此后十年席卷 JavaScript、Python、Rust、Swift、Kotlin 与 C++。">async&#x2f;await</a>
     
+    <a class="topic-chip" href="../../features/closure/?lang=cpp" title="闭包是捕获了其词法环境变量的函数值：函数作为一等公民四处传递的同时，仍能引用定义处的作用域。它是回调、延迟计算与函数式风格的基础构件，也是各语言演进中反复出现的主题。">闭包</a>
+    
     <a class="topic-chip" href="../../features/coroutines/?lang=cpp" title="协程与生成器是可暂停&#x2f;恢复的函数：yield 处交出控制权，下次进入时从暂停点继续。生成器产出惰性序列，协程支撑协作式并发；从 Lua 的 stackful 协程到 goroutine，各语言对「可暂停的执行体」给出了不同答案。">协程与生成器</a>
     
-    <a class="topic-chip" href="../../features/null-safety/?lang=cpp" title="空安全用类型系统回答「这个值可能不存在吗」：可能缺失的值必须显式建模（Optional&#x2f;?&#x2f;Maybe），访问前必须处理。从 Tony Hoare 自嘲的「十亿美元错误」出发，各语言交出了可选类型、可空引用标注与安全访问运算符等不同答卷。">空安全</a>
-    
-    <a class="topic-chip" href="../../features/type-inference/?lang=cpp" title="类型推断让编译器从上下文推导类型：少写类型标注，保留静态检查。Haskell 的 Hindley-Milner 是完全推断的理论标杆；C++&#x2f;Java&#x2f;C# 以局部推断的克制形态落地；Go&#x2f;Rust&#x2f;Swift&#x2f;Kotlin 则把推断作为默认体验。">类型推断</a>
-    
-    <a class="topic-chip" href="../../features/adt/?lang=cpp" title="枚举与代数数据类型（ADT）用「和类型」精确建模互斥的取值：每个变体可携带不同的数据，配合模式匹配实现穷尽分支。C 时代的整型枚举是其最朴素的形态，Swift&#x2f;Rust&#x2f;Haskell 的 enum&#x2f;data 则是完整体。">枚举与代数数据类型</a>
+    <a class="topic-chip" href="../../features/generics/?lang=cpp" title="泛型让类型成为参数：容器与算法一次定义、按类型安全地复用。C++ 模板在编译期单态化，JVM&#x2f;C# 在运行时具化并保留类型信息，Go&#x2f;Rust&#x2f;Swift 用约束描述类型需要的能力——同一目标，多种取舍。">泛型</a>
     
     <a class="topic-chip" href="../../features/macros/?lang=cpp" title="宏在编译期生成与变换代码：普通函数变换值，宏变换程序本身。从 C 预处理的文本替换，到 Lisp 系的 quote&#x2f;unquote，再到 Rust 的模式宏与 Swift 的 attached macro，表达力与卫生性逐级演进。">宏与元编程</a>
     
+    <a class="topic-chip" href="../../features/null-safety/?lang=cpp" title="空安全用类型系统回答「这个值可能不存在吗」：可能缺失的值必须显式建模（Optional&#x2f;?&#x2f;Maybe），访问前必须处理。从 Tony Hoare 自嘲的「十亿美元错误」出发，各语言交出了可选类型、可空引用标注与安全访问运算符等不同答卷。">空安全</a>
+    
     <a class="topic-chip" href="../../features/operator-overloading/?lang=cpp" title="运算符重载让自定义类型复用中缀运算符的语法：+ - * &#x2f; 对向量、矩阵、分数等类型获得自然的数学记法。各语言在「自由度 vs 可读性」上的取舍各不相同，Java&#x2f;Dart 的克制与 Scala&#x2f;Julia 的开放是两个极端。">运算符重载</a>
+    
+    <a class="topic-chip" href="../../features/type-inference/?lang=cpp" title="类型推断让编译器从上下文推导类型：少写类型标注，保留静态检查。Haskell 的 Hindley-Milner 是完全推断的理论标杆；C++&#x2f;Java&#x2f;C# 以局部推断的克制形态落地；Go&#x2f;Rust&#x2f;Swift&#x2f;Kotlin 则把推断作为默认体验。">类型推断</a>
     
   </div>
   

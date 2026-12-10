@@ -1,0 +1,35 @@
+{
+  "id": "actor",
+  "name": "Actor Model",
+  "nameEn": "",
+  "summary": "The basic unit of concurrency is the Actor: a lightweight process with private state, communicating with others only through asynchronous messages and sharing no memory. This is the foundation of fault-tolerant concurrency in the BEAM/Erlang lineage, and Ruby 3 introduced a similar model with Ractor.",
+  "aliases": [
+    "actor",
+    "actors",
+    "ractor",
+    "actor 模型"
+  ],
+  "code": {
+    "elixir": {
+      "since": "1.0",
+      "date": "2014-09",
+      "lines": [
+        "parent = self()",
+        "spawn(fn -> send(parent, {:ok, 42}) end)",
+        "",
+        "receive do",
+        "  {:ok, v} -> v",
+        "end # => 42"
+      ]
+    },
+    "ruby": {
+      "since": "3.0",
+      "date": "2020-12-25",
+      "lines": [
+        "r = Ractor.new { Ractor.receive }",
+        "r.send(:hi)",
+        "r.take # => :hi"
+      ]
+    }
+  }
+}

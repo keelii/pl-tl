@@ -1,0 +1,92 @@
+{
+  "id": "type-inference",
+  "name": "类型推断",
+  "nameEn": "Type Inference",
+  "summary": "类型推断让编译器从上下文推导类型：少写类型标注，保留静态检查。Haskell 的 Hindley-Milner 是完全推断的理论标杆；C++/Java/C# 以局部推断的克制形态落地；Go/Rust/Swift/Kotlin 则把推断作为默认体验。",
+  "aliases": [
+    "类型推断",
+    "type inference",
+    "var",
+    "auto 与范围"
+  ],
+  "code": {
+    "haskell": {
+      "since": "1.0",
+      "date": "1990-04",
+      "lines": [
+        "-- Hindley-Milner 完整推断",
+        "compose f g x = f (g x)",
+        "-- 推断为 (b -> c) -> (a -> b) -> a -> c"
+      ]
+    },
+    "cpp": {
+      "since": "C++11",
+      "date": "2011-09",
+      "lines": [
+        "auto x = 1 + 2;",
+        "for (auto& item : items) { /* ... */ }"
+      ]
+    },
+    "csharp": {
+      "since": "3.0",
+      "date": "2007-11-19",
+      "lines": [
+        "var xs = new List<int>();"
+      ]
+    },
+    "java": {
+      "since": "10",
+      "date": "2018-03-20",
+      "lines": [
+        "var names = new ArrayList<String>();"
+      ]
+    },
+    "go": {
+      "since": "1.0",
+      "date": "2012-03-28",
+      "lines": [
+        "n := 42",
+        "p := struct{ x, y int }{1, 2}"
+      ]
+    },
+    "rust": {
+      "since": "1.0",
+      "date": "2015-05-15",
+      "lines": [
+        "let xs = vec![1, 2, 3];",
+        "let m = xs.iter().max();"
+      ]
+    },
+    "kotlin": {
+      "since": "1.0",
+      "date": "2016-02-15",
+      "lines": [
+        "val xs = listOf(1, 2, 3)",
+        "val doubled = xs.map { it * 2 }"
+      ]
+    },
+    "swift": {
+      "since": "1.0",
+      "date": "2014-09-09",
+      "lines": [
+        "let xs = [1, 2, 3]",
+        "let doubled = xs.map { $0 * 2 }"
+      ]
+    },
+    "scala": {
+      "since": "1.0",
+      "date": "2004",
+      "lines": [
+        "val xs = List(1, 2, 3)",
+        "val doubled = xs.map(_ * 2)"
+      ]
+    },
+    "typescript": {
+      "since": "0.8",
+      "date": "2012-10",
+      "lines": [
+        "const xs = [1, 2, 3]; // number[]"
+      ]
+    }
+  }
+}

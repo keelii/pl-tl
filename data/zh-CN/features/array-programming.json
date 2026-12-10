@@ -1,0 +1,32 @@
+{
+  "id": "array-programming",
+  "name": "数组编程",
+  "nameEn": "Array Programming",
+  "summary": "以整个数组/向量为操作单位，循环隐含在运算符里——APL 一脉的思想。R 与 Julia 的科学计算底色：向量化表达贴近数学记法，也便于底层优化。",
+  "aliases": [
+    "数组编程",
+    "向量化",
+    "vectorized",
+    "array programming"
+  ],
+  "code": {
+    "r": {
+      "since": "1.0",
+      "date": "2000-02-29",
+      "lines": [
+        "xs <- c(1, 2, 3, 4)",
+        "log(xs)          # 整列求对数",
+        "sum(xs[xs > 2])  # 条件聚合"
+      ]
+    },
+    "julia": {
+      "since": "0.1",
+      "date": "2012-02",
+      "lines": [
+        "xs = [1, 2, 3, 4]",
+        "log.(xs)         # 广播：逐元素",
+        "sum(xs[xs .> 2]) # 条件聚合"
+      ]
+    }
+  }
+}

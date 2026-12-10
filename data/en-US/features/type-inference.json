@@ -1,0 +1,92 @@
+{
+  "id": "type-inference",
+  "name": "Type Inference",
+  "nameEn": "",
+  "summary": "Type inference lets the compiler derive types from context: fewer type annotations while keeping static checking. Haskell's Hindley-Milner is the theoretical benchmark of complete inference; C++/Java/C# adopted it in a restrained, local form; Go/Rust/Swift/Kotlin make inference the default experience.",
+  "aliases": [
+    "类型推断",
+    "type inference",
+    "var",
+    "auto 与范围"
+  ],
+  "code": {
+    "haskell": {
+      "since": "1.0",
+      "date": "1990-04",
+      "lines": [
+        "-- Hindley-Milner complete inference",
+        "compose f g x = f (g x)",
+        "-- inferred as (b -> c) -> (a -> b) -> a -> c"
+      ]
+    },
+    "cpp": {
+      "since": "C++11",
+      "date": "2011-09",
+      "lines": [
+        "auto x = 1 + 2;",
+        "for (auto& item : items) { /* ... */ }"
+      ]
+    },
+    "csharp": {
+      "since": "3.0",
+      "date": "2007-11-19",
+      "lines": [
+        "var xs = new List<int>();"
+      ]
+    },
+    "java": {
+      "since": "10",
+      "date": "2018-03-20",
+      "lines": [
+        "var names = new ArrayList<String>();"
+      ]
+    },
+    "go": {
+      "since": "1.0",
+      "date": "2012-03-28",
+      "lines": [
+        "n := 42",
+        "p := struct{ x, y int }{1, 2}"
+      ]
+    },
+    "rust": {
+      "since": "1.0",
+      "date": "2015-05-15",
+      "lines": [
+        "let xs = vec![1, 2, 3];",
+        "let m = xs.iter().max();"
+      ]
+    },
+    "kotlin": {
+      "since": "1.0",
+      "date": "2016-02-15",
+      "lines": [
+        "val xs = listOf(1, 2, 3)",
+        "val doubled = xs.map { it * 2 }"
+      ]
+    },
+    "swift": {
+      "since": "1.0",
+      "date": "2014-09-09",
+      "lines": [
+        "let xs = [1, 2, 3]",
+        "let doubled = xs.map { $0 * 2 }"
+      ]
+    },
+    "scala": {
+      "since": "1.0",
+      "date": "2004",
+      "lines": [
+        "val xs = List(1, 2, 3)",
+        "val doubled = xs.map(_ * 2)"
+      ]
+    },
+    "typescript": {
+      "since": "0.8",
+      "date": "2012-10",
+      "lines": [
+        "const xs = [1, 2, 3]; // number[]"
+      ]
+    }
+  }
+}

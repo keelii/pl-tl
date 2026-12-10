@@ -1,0 +1,69 @@
+{
+  "id": "jit",
+  "name": "Just-In-Time Compilation",
+  "nameEn": "",
+  "summary": "JIT compilation compiles hot code into machine code at runtime, combining interpreter startup speed with the peak performance of static compilation. Python 3.13, PHP 8, and Ruby YJIT adopted it in turn, while Java, JavaScript, Julia, and C# were born built on JIT.",
+  "aliases": [
+    "JIT",
+    "即时编译"
+  ],
+  "code": {
+    "python": {
+      "since": "3.13",
+      "date": "2024-10-07",
+      "lines": [
+        "# 3.13: enable the experimental JIT at build time",
+        "$ ./configure --enable-experimental-jit"
+      ]
+    },
+    "php": {
+      "since": "8.0",
+      "date": "2020-11-26",
+      "lines": [
+        "; php.ini",
+        "opcache.jit_buffer_size=100M",
+        "opcache.jit=tracing"
+      ]
+    },
+    "ruby": {
+      "since": "2.6",
+      "date": "2018-12-25",
+      "lines": [
+        "# 3.2+: enable YJIT via env var",
+        "$ RUBY_YJIT_ENABLE=1 ruby app.rb"
+      ]
+    },
+    "julia": {
+      "since": "0.1",
+      "date": "2012-02",
+      "lines": [
+        "# inspect the JIT-compiled output",
+        "julia> @code_llvm sort([3, 1, 2])"
+      ]
+    },
+    "javascript": {
+      "since": "V8 (2008)",
+      "date": "2008-09",
+      "lines": [
+        "$ node --trace-opt app.js",
+        "# watch V8 optimize hot code"
+      ]
+    },
+    "java": {
+      "since": "HotSpot (Java 1.3)",
+      "date": "2000-05",
+      "lines": [
+        "$ java -XX:+PrintCompilation App",
+        "# watch HotSpot's JIT compilation log"
+      ]
+    },
+    "csharp": {
+      "since": "1.0",
+      "date": "2002-02-13",
+      "lines": [
+        "# .NET tiered JIT is on by default",
+        "$ DOTNET_TieredCompilation=1 dotnet app"
+      ]
+    }
+  }
+}

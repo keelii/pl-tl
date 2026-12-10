@@ -1,0 +1,22 @@
+{
+  "id": "embeddable",
+  "name": "可嵌入",
+  "nameEn": "Embeddable",
+  "summary": "解释器小到可以嵌进任何宿主程序：宿主语言提供 C API，Lua 提供脚本层。这是 Lua 的立身之本——游戏、Redis、Nginx/OpenResty 里的扩展语言都是它。",
+  "aliases": [
+    "可嵌入",
+    "embeddable",
+    "嵌入式脚本"
+  ],
+  "code": {
+    "lua": {
+      "since": "5.0",
+      "date": "2003-04",
+      "lines": [
+        "/* 宿主 C 程序内嵌 Lua（5.x C API） */",
+        "lua_State *L = luaL_newstate();",
+        "luaL_dofile(L, \"script.lua\");"
+      ]
+    }
+  }
+}

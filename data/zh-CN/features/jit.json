@@ -1,0 +1,69 @@
+{
+  "id": "jit",
+  "name": "JIT 编译",
+  "nameEn": "Just-In-Time Compilation",
+  "summary": "JIT 编译在运行时把热点代码编译为机器码，兼具解释器的启动速度与静态编译的峰值性能。Python 3.13、PHP 8、Ruby YJIT 先后引入，而 Java、JavaScript、Julia、C# 则生而构建于 JIT 之上。",
+  "aliases": [
+    "JIT",
+    "即时编译"
+  ],
+  "code": {
+    "python": {
+      "since": "3.13",
+      "date": "2024-10-07",
+      "lines": [
+        "# 3.13：构建时启用实验性 JIT",
+        "$ ./configure --enable-experimental-jit"
+      ]
+    },
+    "php": {
+      "since": "8.0",
+      "date": "2020-11-26",
+      "lines": [
+        "; php.ini",
+        "opcache.jit_buffer_size=100M",
+        "opcache.jit=tracing"
+      ]
+    },
+    "ruby": {
+      "since": "2.6",
+      "date": "2018-12-25",
+      "lines": [
+        "# 3.2+：环境变量开启 YJIT",
+        "$ RUBY_YJIT_ENABLE=1 ruby app.rb"
+      ]
+    },
+    "julia": {
+      "since": "0.1",
+      "date": "2012-02",
+      "lines": [
+        "# 查看即时编译产物",
+        "julia> @code_llvm sort([3, 1, 2])"
+      ]
+    },
+    "javascript": {
+      "since": "V8 (2008)",
+      "date": "2008-09",
+      "lines": [
+        "$ node --trace-opt app.js",
+        "# 观察 V8 优化编译热点"
+      ]
+    },
+    "java": {
+      "since": "HotSpot (Java 1.3)",
+      "date": "2000-05",
+      "lines": [
+        "$ java -XX:+PrintCompilation App",
+        "# 观察 HotSpot 的即时编译日志"
+      ]
+    },
+    "csharp": {
+      "since": "1.0",
+      "date": "2002-02-13",
+      "lines": [
+        "# .NET 分层 JIT 默认开启",
+        "$ DOTNET_TieredCompilation=1 dotnet app"
+      ]
+    }
+  }
+}

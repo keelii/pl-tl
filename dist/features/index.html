@@ -66,51 +66,9 @@
     <div class="topic-cards" id="topic-cards">
       
       <div class="topic-card">
-        <h2><a href="closure/">闭包</a><span class="en">Closures</span></h2>
-        <p>闭包是捕获了其词法环境变量的函数值：函数作为一等公民四处传递的同时，仍能引用定义处的作用域。它是回调、延迟计算与函数式风格的基础构件，也是各语言演进中反复出现的主题。</p>
-        <span class="count">19 种语言</span>
-      </div>
-      
-      <div class="topic-card">
-        <h2><a href="generics/">泛型</a><span class="en">Generics</span></h2>
-        <p>泛型让类型成为参数：容器与算法一次定义、按类型安全地复用。C++ 模板在编译期单态化，JVM&#x2f;C# 在运行时具化并保留类型信息，Go&#x2f;Rust&#x2f;Swift 用约束描述类型需要的能力——同一目标，多种取舍。</p>
-        <span class="count">14 种语言</span>
-      </div>
-      
-      <div class="topic-card">
-        <h2><a href="async/">async&#x2f;await</a><span class="en">Async &#x2f; Await</span></h2>
-        <p>async&#x2f;await 用同步的书写风格表达异步计算：编译器把函数变换为状态机，await 处即挂起点。由 C# 5.0 首创，此后十年席卷 JavaScript、Python、Rust、Swift、Kotlin 与 C++。</p>
-        <span class="count">9 种语言</span>
-      </div>
-      
-      <div class="topic-card">
-        <h2><a href="coroutines/">协程与生成器</a><span class="en">Coroutines &amp; Generators</span></h2>
-        <p>协程与生成器是可暂停&#x2f;恢复的函数：yield 处交出控制权，下次进入时从暂停点继续。生成器产出惰性序列，协程支撑协作式并发；从 Lua 的 stackful 协程到 goroutine，各语言对「可暂停的执行体」给出了不同答案。</p>
-        <span class="count">10 种语言</span>
-      </div>
-      
-      <div class="topic-card">
-        <h2><a href="pattern-matching/">模式匹配</a><span class="en">Pattern Matching</span></h2>
-        <p>模式匹配按数据的结构进行分支与解构，而非一连串 if-else：检查形状的同时取出组成部分。它是函数式语言的核心机制，近十年陆续进入主流语言。</p>
-        <span class="count">15 种语言</span>
-      </div>
-      
-      <div class="topic-card">
-        <h2><a href="null-safety/">空安全</a><span class="en">Null Safety</span></h2>
-        <p>空安全用类型系统回答「这个值可能不存在吗」：可能缺失的值必须显式建模（Optional&#x2f;?&#x2f;Maybe），访问前必须处理。从 Tony Hoare 自嘲的「十亿美元错误」出发，各语言交出了可选类型、可空引用标注与安全访问运算符等不同答卷。</p>
-        <span class="count">12 种语言</span>
-      </div>
-      
-      <div class="topic-card">
-        <h2><a href="type-inference/">类型推断</a><span class="en">Type Inference</span></h2>
-        <p>类型推断让编译器从上下文推导类型：少写类型标注，保留静态检查。Haskell 的 Hindley-Milner 是完全推断的理论标杆；C++&#x2f;Java&#x2f;C# 以局部推断的克制形态落地；Go&#x2f;Rust&#x2f;Swift&#x2f;Kotlin 则把推断作为默认体验。</p>
-        <span class="count">10 种语言</span>
-      </div>
-      
-      <div class="topic-card">
-        <h2><a href="traits/">类型抽象与多态</a><span class="en">Type Abstraction &amp; Polymorphism</span></h2>
-        <p>以类型契约实现无继承的多态：调用方只依赖「能做什么」而非「是什么」。形态各异——Go&#x2f;Java 的 interface、Rust&#x2f;Swift 的 trait&#x2f;protocol、Haskell 的 type class、PHP 的 trait（代码复用变体）——Haskell 类型类是概念上的共同鼻祖。</p>
-        <span class="count">12 种语言</span>
+        <h2><a href="actor/">Actor 模型</a><span class="en">Actor Model</span></h2>
+        <p>并发的基本单位是 Actor：拥有私有状态的轻量进程，彼此只通过异步消息通信，不共享内存。这是 BEAM&#x2f;Erlang 一脉语言容错并发的根基，Ruby 3 也以 Ractor 引入了类似模型。</p>
+        <span class="count">3 种语言</span>
       </div>
       
       <div class="topic-card">
@@ -120,15 +78,39 @@
       </div>
       
       <div class="topic-card">
-        <h2><a href="macros/">宏与元编程</a><span class="en">Macros &amp; Metaprogramming</span></h2>
-        <p>宏在编译期生成与变换代码：普通函数变换值，宏变换程序本身。从 C 预处理的文本替换，到 Lisp 系的 quote&#x2f;unquote，再到 Rust 的模式宏与 Swift 的 attached macro，表达力与卫生性逐级演进。</p>
-        <span class="count">8 种语言</span>
+        <h2><a href="array-programming/">数组编程</a><span class="en">Array Programming</span></h2>
+        <p>以整个数组&#x2f;向量为操作单位，循环隐含在运算符里——APL 一脉的思想。R 与 Julia 的科学计算底色：向量化表达贴近数学记法，也便于底层优化。</p>
+        <span class="count">2 种语言</span>
       </div>
       
       <div class="topic-card">
-        <h2><a href="operator-overloading/">运算符重载</a><span class="en">Operator Overloading</span></h2>
-        <p>运算符重载让自定义类型复用中缀运算符的语法：+ - * &#x2f; 对向量、矩阵、分数等类型获得自然的数学记法。各语言在「自由度 vs 可读性」上的取舍各不相同，Java&#x2f;Dart 的克制与 Scala&#x2f;Julia 的开放是两个极端。</p>
+        <h2><a href="async/">async&#x2f;await</a><span class="en">Async &#x2f; Await</span></h2>
+        <p>async&#x2f;await 用同步的书写风格表达异步计算：编译器把函数变换为状态机，await 处即挂起点。由 C# 5.0 首创，此后十年席卷 JavaScript、Python、Rust、Swift、Kotlin 与 C++。</p>
         <span class="count">9 种语言</span>
+      </div>
+      
+      <div class="topic-card">
+        <h2><a href="closure/">闭包</a><span class="en">Closures</span></h2>
+        <p>闭包是捕获了其词法环境变量的函数值：函数作为一等公民四处传递的同时，仍能引用定义处的作用域。它是回调、延迟计算与函数式风格的基础构件，也是各语言演进中反复出现的主题。</p>
+        <span class="count">19 种语言</span>
+      </div>
+      
+      <div class="topic-card">
+        <h2><a href="coroutines/">协程与生成器</a><span class="en">Coroutines &amp; Generators</span></h2>
+        <p>协程与生成器是可暂停&#x2f;恢复的函数：yield 处交出控制权，下次进入时从暂停点继续。生成器产出惰性序列，协程支撑协作式并发；从 Lua 的 stackful 协程到 goroutine，各语言对「可暂停的执行体」给出了不同答案。</p>
+        <span class="count">10 种语言</span>
+      </div>
+      
+      <div class="topic-card">
+        <h2><a href="embeddable/">可嵌入</a><span class="en">Embeddable</span></h2>
+        <p>解释器小到可以嵌进任何宿主程序：宿主语言提供 C API，Lua 提供脚本层。这是 Lua 的立身之本——游戏、Redis、Nginx&#x2f;OpenResty 里的扩展语言都是它。</p>
+        <span class="count">1 种语言</span>
+      </div>
+      
+      <div class="topic-card">
+        <h2><a href="generics/">泛型</a><span class="en">Generics</span></h2>
+        <p>泛型让类型成为参数：容器与算法一次定义、按类型安全地复用。C++ 模板在编译期单态化，JVM&#x2f;C# 在运行时具化并保留类型信息，Go&#x2f;Rust&#x2f;Swift 用约束描述类型需要的能力——同一目标，多种取舍。</p>
+        <span class="count">14 种语言</span>
       </div>
       
       <div class="topic-card">
@@ -144,9 +126,9 @@
       </div>
       
       <div class="topic-card">
-        <h2><a href="actor/">Actor 模型</a><span class="en">Actor Model</span></h2>
-        <p>并发的基本单位是 Actor：拥有私有状态的轻量进程，彼此只通过异步消息通信，不共享内存。这是 BEAM&#x2f;Erlang 一脉语言容错并发的根基，Ruby 3 也以 Ractor 引入了类似模型。</p>
-        <span class="count">3 种语言</span>
+        <h2><a href="macros/">宏与元编程</a><span class="en">Macros &amp; Metaprogramming</span></h2>
+        <p>宏在编译期生成与变换代码：普通函数变换值，宏变换程序本身。从 C 预处理的文本替换，到 Lisp 系的 quote&#x2f;unquote，再到 Rust 的模式宏与 Swift 的 attached macro，表达力与卫生性逐级演进。</p>
+        <span class="count">8 种语言</span>
       </div>
       
       <div class="topic-card">
@@ -156,21 +138,39 @@
       </div>
       
       <div class="topic-card">
-        <h2><a href="array-programming/">数组编程</a><span class="en">Array Programming</span></h2>
-        <p>以整个数组&#x2f;向量为操作单位，循环隐含在运算符里——APL 一脉的思想。R 与 Julia 的科学计算底色：向量化表达贴近数学记法，也便于底层优化。</p>
-        <span class="count">2 种语言</span>
+        <h2><a href="null-safety/">空安全</a><span class="en">Null Safety</span></h2>
+        <p>空安全用类型系统回答「这个值可能不存在吗」：可能缺失的值必须显式建模（Optional&#x2f;?&#x2f;Maybe），访问前必须处理。从 Tony Hoare 自嘲的「十亿美元错误」出发，各语言交出了可选类型、可空引用标注与安全访问运算符等不同答卷。</p>
+        <span class="count">12 种语言</span>
       </div>
       
       <div class="topic-card">
-        <h2><a href="embeddable/">可嵌入</a><span class="en">Embeddable</span></h2>
-        <p>解释器小到可以嵌进任何宿主程序：宿主语言提供 C API，Lua 提供脚本层。这是 Lua 的立身之本——游戏、Redis、Nginx&#x2f;OpenResty 里的扩展语言都是它。</p>
-        <span class="count">1 种语言</span>
+        <h2><a href="operator-overloading/">运算符重载</a><span class="en">Operator Overloading</span></h2>
+        <p>运算符重载让自定义类型复用中缀运算符的语法：+ - * &#x2f; 对向量、矩阵、分数等类型获得自然的数学记法。各语言在「自由度 vs 可读性」上的取舍各不相同，Java&#x2f;Dart 的克制与 Scala&#x2f;Julia 的开放是两个极端。</p>
+        <span class="count">9 种语言</span>
+      </div>
+      
+      <div class="topic-card">
+        <h2><a href="pattern-matching/">模式匹配</a><span class="en">Pattern Matching</span></h2>
+        <p>模式匹配按数据的结构进行分支与解构，而非一连串 if-else：检查形状的同时取出组成部分。它是函数式语言的核心机制，近十年陆续进入主流语言。</p>
+        <span class="count">15 种语言</span>
       </div>
       
       <div class="topic-card">
         <h2><a href="single-thread/">单线程</a><span class="en">Single-Threaded Event Loop</span></h2>
         <p>一门语言一个线程：JavaScript 的执行模型是单线程事件循环，并发靠异步任务排队而非多线程——免锁，但任何阻塞都会冻结整个程序。</p>
         <span class="count">1 种语言</span>
+      </div>
+      
+      <div class="topic-card">
+        <h2><a href="traits/">类型抽象与多态</a><span class="en">Type Abstraction &amp; Polymorphism</span></h2>
+        <p>以类型契约实现无继承的多态：调用方只依赖「能做什么」而非「是什么」。形态各异——Go&#x2f;Java 的 interface、Rust&#x2f;Swift 的 trait&#x2f;protocol、Haskell 的 type class、PHP 的 trait（代码复用变体）——Haskell 类型类是概念上的共同鼻祖。</p>
+        <span class="count">12 种语言</span>
+      </div>
+      
+      <div class="topic-card">
+        <h2><a href="type-inference/">类型推断</a><span class="en">Type Inference</span></h2>
+        <p>类型推断让编译器从上下文推导类型：少写类型标注，保留静态检查。Haskell 的 Hindley-Milner 是完全推断的理论标杆；C++&#x2f;Java&#x2f;C# 以局部推断的克制形态落地；Go&#x2f;Rust&#x2f;Swift&#x2f;Kotlin 则把推断作为默认体验。</p>
+        <span class="count">10 种语言</span>
       </div>
       
     </div>

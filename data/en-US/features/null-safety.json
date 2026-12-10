@@ -1,0 +1,119 @@
+{
+  "id": "null-safety",
+  "name": "Null Safety",
+  "nameEn": "",
+  "summary": "Null safety uses the type system to answer 'might this value be absent?': possibly missing values must be modeled explicitly (Optional/?/Maybe) and handled before use. Starting from Tony Hoare's self-mocking 'billion-dollar mistake', languages have produced different answers — option types, nullable reference annotations, and safe-access operators.",
+  "aliases": [
+    "空安全",
+    "null safety",
+    "可空引用",
+    "可空类型",
+    "nullable",
+    "optional chaining",
+    "可选链",
+    "空值合并",
+    "空值检查",
+    "nullish",
+    "可选类型"
+  ],
+  "code": {
+    "kotlin": {
+      "since": "1.0",
+      "date": "2016-02-15",
+      "lines": [
+        "val name: String? = null",
+        "val len = name?.length ?: 0"
+      ]
+    },
+    "swift": {
+      "since": "1.0",
+      "date": "2014-09-09",
+      "lines": [
+        "let name: String? = nil",
+        "let len = name?.count ?? 0"
+      ]
+    },
+    "rust": {
+      "since": "1.0",
+      "date": "2015-05-15",
+      "lines": [
+        "let name: Option<&str> = None;",
+        "let len = name.map(str::len).unwrap_or(0);"
+      ]
+    },
+    "typescript": {
+      "since": "2.0",
+      "date": "2016-09",
+      "lines": [
+        "// ?. and ?? are 3.7/ES2020; 2.0 uses the ternary",
+        "// under --strictNullChecks, name may be absent",
+        "const len = name ? name.length : 0;"
+      ]
+    },
+    "csharp": {
+      "since": "8.0",
+      "date": "2019-09-23",
+      "lines": [
+        "string? name = null;",
+        "int len = name?.Length ?? 0;"
+      ]
+    },
+    "dart": {
+      "since": "2.12",
+      "date": "2021-03",
+      "lines": [
+        "String? name;",
+        "final len = name?.length ?? 0;"
+      ]
+    },
+    "javascript": {
+      "since": "ES2020",
+      "date": "2020-06",
+      "lines": [
+        "const len = name?.length ?? 0;"
+      ]
+    },
+    "php": {
+      "since": "8.0",
+      "date": "2020-11-26",
+      "lines": [
+        "$len = $user?->name?->length() ?? 0;"
+      ]
+    },
+    "haskell": {
+      "since": "1.0",
+      "date": "1990-04",
+      "lines": [
+        "data Maybe a = Nothing | Just a",
+        "",
+        "-- no null exists: absence must be modeled explicitly"
+      ]
+    },
+    "scala": {
+      "since": "1.0",
+      "date": "2004",
+      "lines": [
+        "val name: Option[String] = None",
+        "val len = name.map(_.length).getOrElse(0)"
+      ]
+    },
+    "java": {
+      "since": "8",
+      "date": "2014-03-18",
+      "lines": [
+        "Optional<String> name = Optional.ofNullable(get());",
+        "int len = name.map(String::length).orElse(0);"
+      ]
+    },
+    "cpp": {
+      "since": "C++17",
+      "date": "2017-12",
+      "lines": [
+        "std::optional<std::string> name;",
+        "",
+        "// transform is C++23; C++17 uses operators",
+        "auto len = name ? name->size() : 0;"
+      ]
+    }
+  }
+}

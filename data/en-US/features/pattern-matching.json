@@ -1,0 +1,115 @@
+{
+  "id": "pattern-matching",
+  "name": "Pattern Matching",
+  "nameEn": "",
+  "summary": "Pattern matching branches on and destructures data by structure rather than through chains of if-else, checking the shape while extracting its parts. A core mechanism of functional languages, it has been steadily entering mainstream languages over the past decade.",
+  "aliases": [
+    "模式匹配",
+    "match",
+    "pattern matching",
+    "解构"
+  ],
+  "code": {
+    "haskell": {
+      "since": "1.0",
+      "date": "1990-04",
+      "lines": [
+        "len :: [a] -> Int",
+        "len []     = 0",
+        "len (_:xs) = 1 + len xs"
+      ]
+    },
+    "rust": {
+      "since": "1.0",
+      "date": "2015-05-15",
+      "lines": [
+        "match msg {",
+        "    Some(Message::Quit) => break,",
+        "    Message::Move { x, y } => go(x, y),",
+        "    None => retry(),",
+        "}"
+      ]
+    },
+    "scala": {
+      "since": "1.0",
+      "date": "2004",
+      "lines": [
+        "xs match {",
+        "  case Nil       => 0",
+        "  case head :: _ => head",
+        "}"
+      ]
+    },
+    "python": {
+      "since": "3.10",
+      "date": "2021-10-04",
+      "lines": [
+        "match point:",
+        "    case (0, 0):",
+        "        print('origin')",
+        "    case (x, 0):",
+        "        print(f'x axis: {x}')"
+      ]
+    },
+    "csharp": {
+      "since": "7.0",
+      "date": "2017-03-07",
+      "lines": [
+        "// and patterns came in C# 9; 7.0 had only declaration patterns",
+        "if (obj is int n) {",
+        "    Console.WriteLine($\"integer {n}\");",
+        "}"
+      ]
+    },
+    "swift": {
+      "since": "1.0",
+      "date": "2014-09-09",
+      "lines": [
+        "switch shape {",
+        "case .circle(let r):",
+        "    return .pi * r * r",
+        "case .rect(let w, let h):",
+        "    return w * h",
+        "}"
+      ]
+    },
+    "elixir": {
+      "since": "1.0",
+      "date": "2014-09",
+      "lines": [
+        "case user do",
+        "  %{role: :admin} -> :full_access",
+        "  _ -> :read_only",
+        "end"
+      ]
+    },
+    "ruby": {
+      "since": "2.7",
+      "date": "2019-12-25",
+      "lines": [
+        "case config",
+        "in {name: String, port: Integer}",
+        "  :ok",
+        "end"
+      ]
+    },
+    "clojure": {
+      "since": "1.0",
+      "date": "2009-05",
+      "lines": [
+        "(let [{:keys [name port]} config]",
+        "  name)"
+      ]
+    },
+    "kotlin": {
+      "since": "1.0",
+      "date": "2016-02-15",
+      "lines": [
+        "when (shape) {",
+        "    is Circle -> shape.r",
+        "    is Rect -> shape.w",
+        "}"
+      ]
+    }
+  }
+}

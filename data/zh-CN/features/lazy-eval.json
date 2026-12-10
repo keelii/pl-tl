@@ -1,0 +1,62 @@
+{
+  "id": "lazy-eval",
+  "name": "惰性求值",
+  "nameEn": "Lazy Evaluation",
+  "summary": "值只有在真正被用到时才计算：定义不求值，取值才触发。Haskell 把惰性作为默认语义，Clojure/Elixir/Scala 则以惰性序列/Stream 的形式提供按需计算。",
+  "aliases": [
+    "惰性求值",
+    "惰性序列",
+    "惰性枚举",
+    "lazy evaluation"
+  ],
+  "code": {
+    "haskell": {
+      "since": "1.0",
+      "date": "1990-04",
+      "lines": [
+        "-- 无限列表：取多少算多少",
+        "nats = [0..]",
+        "",
+        "take 5 nats -- [0,1,2,3,4]"
+      ]
+    },
+    "clojure": {
+      "since": "1.0",
+      "date": "2009-05",
+      "lines": [
+        ";; 惰性无限序列",
+        "(take 5 (range))",
+        ";; => (0 1 2 3 4)"
+      ]
+    },
+    "elixir": {
+      "since": "1.0",
+      "date": "2014-09",
+      "lines": [
+        "stream = 1..100_000 |> Stream.map(&(&1 * 2))",
+        "",
+        "stream |> Enum.take(3) # [2, 4, 6]"
+      ]
+    },
+    "scala": {
+      "since": "2.13",
+      "date": "2019-06",
+      "lines": [
+        "val nats: LazyList[Int] = LazyList.from(0)",
+        "nats.take(5).toList // List(0, 1, 2, 3, 4)",
+        "",
+        "lazy val x = expensive() // 首次访问才求值"
+      ]
+    },
+    "ruby": {
+      "since": "1.9",
+      "date": "2007-12",
+      "lines": [
+        "# Enumerator::Lazy 链上按需计算",
+        "(1..Float::INFINITY).lazy",
+        "  .map { |i| i * 2 }",
+        "  .first(3) # => [2, 4, 6]"
+      ]
+    }
+  }
+}

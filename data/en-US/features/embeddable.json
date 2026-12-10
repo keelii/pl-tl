@@ -1,0 +1,22 @@
+{
+  "id": "embeddable",
+  "name": "Embeddable",
+  "nameEn": "",
+  "summary": "An interpreter small enough to embed in any host program: the host language provides the C API, and Lua provides the scripting layer. This is what Lua is built on — it is the extension language inside games, Redis, and Nginx/OpenResty.",
+  "aliases": [
+    "可嵌入",
+    "embeddable",
+    "嵌入式脚本"
+  ],
+  "code": {
+    "lua": {
+      "since": "5.0",
+      "date": "2003-04",
+      "lines": [
+        "/* a host C program embedding Lua (5.x C API) */",
+        "lua_State *L = luaL_newstate();",
+        "luaL_dofile(L, \"script.lua\");"
+      ]
+    }
+  }
+}

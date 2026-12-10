@@ -1,0 +1,92 @@
+{
+  "id": "macros",
+  "name": "Macros & Metaprogramming",
+  "nameEn": "",
+  "summary": "Macros generate and transform code at compile time: ordinary functions transform values, macros transform the program itself. From text substitution in the C preprocessor, to quote/unquote in the Lisp family, to Rust's pattern macros and Swift's attached macros — expressiveness and hygiene advance step by step.",
+  "aliases": [
+    "宏",
+    "macro",
+    "macros",
+    "元编程",
+    "metaprogramming",
+    "defmacro"
+  ],
+  "code": {
+    "clojure": {
+      "since": "1.0",
+      "date": "2009-05",
+      "lines": [
+        "(defmacro unless [test body]",
+        "  `(if ~test nil ~body))",
+        "",
+        "(unless false (println \"hi\"))"
+      ]
+    },
+    "elixir": {
+      "since": "1.0",
+      "date": "2014-09",
+      "lines": [
+        "defmodule M do",
+        "  defmacro unless(test, do: body) do",
+        "    quote do",
+        "      if unquote(test), do: nil, else: unquote(body)",
+        "    end",
+        "  end",
+        "end"
+      ]
+    },
+    "rust": {
+      "since": "1.0",
+      "date": "2015-05-15",
+      "lines": [
+        "macro_rules! squares {",
+        "    ($($x:expr),*) => { vec![$($x * $x),*] };",
+        "}",
+        "",
+        "squares![1, 2, 3]; // [1, 4, 9]"
+      ]
+    },
+    "julia": {
+      "since": "0.1",
+      "date": "2012-02",
+      "lines": [
+        "macro twice(x)",
+        "    return :($x + $x)",
+        "end",
+        "",
+        "@twice(21) # 42"
+      ]
+    },
+    "scala": {
+      "since": "3.0",
+      "date": "2021-05",
+      "lines": [
+        "// inline and macros: expanded at compile time",
+        "inline def twice(x: Double): Double = x + x"
+      ]
+    },
+    "cpp": {
+      "since": "K&R C",
+      "date": "1978-02",
+      "lines": [
+        "#define MAX(a, b) ((a) > (b) ? (a) : (b))"
+      ]
+    },
+    "swift": {
+      "since": "5.9",
+      "date": "2023-09-18",
+      "lines": [
+        "// attached macro: generates code at compile time",
+        "#expect(sum(1, 2) == 3)"
+      ]
+    },
+    "haskell": {
+      "since": "Template Haskell",
+      "date": "2002",
+      "lines": [
+        "-- Template Haskell",
+        "makeLenses ''Config"
+      ]
+    }
+  }
+}

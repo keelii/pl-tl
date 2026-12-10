@@ -1,0 +1,92 @@
+{
+  "id": "adt",
+  "name": "Enums & Algebraic Data Types",
+  "nameEn": "",
+  "summary": "Enums and algebraic data types (ADTs) model mutually exclusive values precisely with sum types: each variant can carry different data, and pattern matching enables exhaustive branching. C-era integer enums are the plainest form; Swift/Rust/Haskell enums and data declarations are the full form.",
+  "aliases": [
+    "枚举",
+    "sealed",
+    "密封",
+    "代数数据",
+    "union types"
+  ],
+  "code": {
+    "c": {
+      "since": "C89",
+      "date": "1989-12",
+      "lines": [
+        "enum Color { RED, GREEN, BLUE };"
+      ]
+    },
+    "cpp": {
+      "since": "C++11",
+      "date": "2011-09",
+      "lines": [
+        "enum class Color { Red, Green, Blue };"
+      ]
+    },
+    "java": {
+      "since": "5",
+      "date": "2004-09-30",
+      "lines": [
+        "enum Status { OK, ERROR }"
+      ]
+    },
+    "rust": {
+      "since": "1.0",
+      "date": "2015-05-15",
+      "lines": [
+        "enum Shape {",
+        "    Circle { r: f64 },",
+        "    Rect { w: f64, h: f64 },",
+        "}"
+      ]
+    },
+    "swift": {
+      "since": "1.0",
+      "date": "2014-09-09",
+      "lines": [
+        "enum Shape {",
+        "    case circle(r: Double)",
+        "    case rect(w: Double, h: Double)",
+        "}"
+      ]
+    },
+    "haskell": {
+      "since": "1.0",
+      "date": "1990-04",
+      "lines": [
+        "data Shape",
+        "  = Circle Double",
+        "  | Rect Double Double",
+        "  deriving (Show)"
+      ]
+    },
+    "kotlin": {
+      "since": "1.5",
+      "date": "2021-05",
+      "lines": [
+        "sealed interface Shape",
+        "data class Circle(val r: Double) : Shape",
+        "data class Rect(val w: Double, val h: Double) : Shape"
+      ]
+    },
+    "scala": {
+      "since": "3.0",
+      "date": "2021-05",
+      "lines": [
+        "enum Shape:",
+        "  case Circle(r: Double)",
+        "  case Rect(w: Double, h: Double)"
+      ]
+    },
+    "typescript": {
+      "since": "1.4",
+      "date": "2015-01",
+      "lines": [
+        "// literal types are 2.0; 1.4 had unions",
+        "type NumberOrString = number | string;"
+      ]
+    }
+  }
+}

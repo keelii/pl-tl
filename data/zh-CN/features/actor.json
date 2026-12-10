@@ -1,0 +1,35 @@
+{
+  "id": "actor",
+  "name": "Actor 模型",
+  "nameEn": "Actor Model",
+  "summary": "并发的基本单位是 Actor：拥有私有状态的轻量进程，彼此只通过异步消息通信，不共享内存。这是 BEAM/Erlang 一脉语言容错并发的根基，Ruby 3 也以 Ractor 引入了类似模型。",
+  "aliases": [
+    "actor",
+    "actors",
+    "ractor",
+    "actor 模型"
+  ],
+  "code": {
+    "elixir": {
+      "since": "1.0",
+      "date": "2014-09",
+      "lines": [
+        "parent = self()",
+        "spawn(fn -> send(parent, {:ok, 42}) end)",
+        "",
+        "receive do",
+        "  {:ok, v} -> v",
+        "end # => 42"
+      ]
+    },
+    "ruby": {
+      "since": "3.0",
+      "date": "2020-12-25",
+      "lines": [
+        "r = Ractor.new { Ractor.receive }",
+        "r.send(:hi)",
+        "r.take # => :hi"
+      ]
+    }
+  }
+}

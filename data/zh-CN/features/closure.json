@@ -1,0 +1,198 @@
+{
+  "id": "closure",
+  "name": "闭包",
+  "nameEn": "Closures",
+  "summary": "闭包是捕获了其词法环境变量的函数值：函数作为一等公民四处传递的同时，仍能引用定义处的作用域。它是回调、延迟计算与函数式风格的基础构件，也是各语言演进中反复出现的主题。",
+  "aliases": [
+    "闭包",
+    "lambda",
+    "lambdas",
+    "箭头函数",
+    "匿名方法",
+    "匿名函数",
+    "anonymous function",
+    "anonymous method",
+    "function expression",
+    "函数字面量",
+    "内部类",
+    "inner class"
+  ],
+  "code": {
+    "python": {
+      "since": "2.2",
+      "date": "2001-12-21",
+      "lines": [
+        "def make_adder(n):",
+        "    def add(x):",
+        "        return x + n   # 捕获外层变量",
+        "    return add"
+      ]
+    },
+    "javascript": {
+      "since": "ES2015",
+      "date": "2015-06",
+      "lines": [
+        "let n = 0;",
+        "const inc = () => ++n;",
+        "",
+        "inc(); // 1"
+      ]
+    },
+    "rust": {
+      "since": "1.0",
+      "date": "2015-05-15",
+      "lines": [
+        "let mut n = 0;",
+        "let mut inc = || {",
+        "    n += 1;",
+        "    n",
+        "};",
+        "inc(); // 1"
+      ]
+    },
+    "java": {
+      "since": "8",
+      "date": "2014-03-18",
+      "lines": [
+        "Supplier<Integer> counter() {",
+        "    int[] n = {0};",
+        "    return () -> ++n[0];",
+        "}"
+      ]
+    },
+    "csharp": {
+      "since": "2.0",
+      "date": "2005-11-07",
+      "lines": [
+        "Func<int> Counter() {",
+        "    int n = 0;",
+        "    return delegate { return ++n; };  // 2.0 匿名方法",
+        "}"
+      ]
+    },
+    "go": {
+      "since": "1.0",
+      "date": "2012-03-28",
+      "lines": [
+        "func counter() func() int {",
+        "    n := 0",
+        "    return func() int {",
+        "        n++",
+        "        return n",
+        "    }",
+        "}"
+      ]
+    },
+    "cpp": {
+      "since": "C++11",
+      "date": "2011-09",
+      "lines": [
+        "int n = 0;",
+        "auto inc = [n]() mutable { return ++n; };"
+      ]
+    },
+    "ruby": {
+      "since": "1.0",
+      "date": "1996-12-25",
+      "lines": [
+        "n = 0",
+        "inc = lambda { n += 1 }  # -> 字面量是 1.9 语法",
+        "",
+        "inc.call # => 1"
+      ]
+    },
+    "swift": {
+      "since": "1.0",
+      "date": "2014-09-09",
+      "lines": [
+        "func counter() -> () -> Int {",
+        "    var n = 0",
+        "    return { n += 1; return n }",
+        "}"
+      ]
+    },
+    "haskell": {
+      "since": "1.0",
+      "date": "1990-04",
+      "lines": [
+        "-- 函数天生是柯里化的闭包",
+        "add :: Int -> Int -> Int",
+        "add x y = x + y",
+        "",
+        "add10 = add 10"
+      ]
+    },
+    "dart": {
+      "since": "1.0",
+      "date": "2013-11",
+      "lines": [
+        "var n = 0;",
+        "final inc = () => ++n;"
+      ]
+    },
+    "julia": {
+      "since": "0.1",
+      "date": "2012-02",
+      "lines": [
+        "let n = 0",
+        "    global inc = () -> (n += 1)",
+        "end",
+        "",
+        "inc() # 1"
+      ]
+    },
+    "elixir": {
+      "since": "1.0",
+      "date": "2014-09",
+      "lines": [
+        "n = 10",
+        "double = fn x -> x * n end",
+        "",
+        "double.(4) # => 40"
+      ]
+    },
+    "clojure": {
+      "since": "1.0",
+      "date": "2009-05",
+      "lines": [
+        "(defn make-counter []",
+        "  (let [n (atom 0)]",
+        "    #(swap! n inc)))"
+      ]
+    },
+    "php": {
+      "since": "5.3",
+      "date": "2009-06-30",
+      "lines": [
+        "$counter = function () {",
+        "    $n = 0;",
+        "    return function () use (&$n) {",
+        "        return ++$n;",
+        "    };",
+        "};"
+      ]
+    },
+    "kotlin": {
+      "since": "1.0",
+      "date": "2016-02-15",
+      "lines": [
+        "fun counter(): () -> Int {",
+        "    var n = 0",
+        "    return { n++; n }",
+        "}"
+      ]
+    },
+    "perl": {
+      "since": "5.0",
+      "date": "1994-10",
+      "lines": [
+        "sub make_counter {",
+        "    my $n = 0;",
+        "    return sub { ++$n };",
+        "}",
+        "my $next = make_counter();",
+        "$next->(); # 1"
+      ]
+    }
+  }
+}

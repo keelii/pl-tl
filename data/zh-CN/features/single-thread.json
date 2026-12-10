@@ -1,0 +1,26 @@
+{
+  "id": "single-thread",
+  "name": "单线程",
+  "nameEn": "Single-Threaded Event Loop",
+  "summary": "一门语言一个线程：JavaScript 的执行模型是单线程事件循环，并发靠异步任务排队而非多线程——免锁，但任何阻塞都会冻结整个程序。",
+  "aliases": [
+    "单线程",
+    "single-threaded",
+    "事件循环",
+    "event loop"
+  ],
+  "code": {
+    "javascript": {
+      "since": "ES1",
+      "date": "1997-06",
+      "lines": [
+        "// 一个线程，一个调用栈",
+        "console.log('a');",
+        "setTimeout(() => console.log('c'), 0);",
+        "console.log('b');",
+        "// 输出：a b c"
+      ],
+      "verified": "ES2015"
+    }
+  }
+}

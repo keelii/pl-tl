@@ -1,0 +1,33 @@
+{
+  "id": "multiple-dispatch",
+  "name": "多重派发",
+  "nameEn": "Multiple Dispatch",
+  "summary": "方法按全部参数的运行时类型组合选择，而非仅由接收者单方面决定。Julia 的核心设计：函数不属于任何类，行为由参数组合决定——科学计算库因此可以自由重载内置运算。",
+  "aliases": [
+    "多重派发",
+    "multiple dispatch",
+    "multimethod"
+  ],
+  "code": {
+    "julia": {
+      "since": "0.1",
+      "date": "2012-02",
+      "lines": [
+        "meet(a::Cat, b::Dog) = \"chase!\"",
+        "meet(a::Dog, b::Cat) = \"bark!\"",
+        "",
+        "meet(Cat(), Dog()) # \"chase!\""
+      ]
+    },
+    "clojure": {
+      "since": "1.0",
+      "date": "2009-05",
+      "lines": [
+        "(defmulti meet (fn [a b] [(type a) (type b)]))",
+        "(defmethod meet [Cat Dog] [a b] :chase)",
+        "",
+        "(meet (->Cat) (->Dog)) ; => :chase"
+      ]
+    }
+  }
+}

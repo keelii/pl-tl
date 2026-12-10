@@ -277,9 +277,9 @@ func TestMatchAlias(t *testing.T) {
 // 动态页 [id]：按 locale 数据展开为具体路由。
 func TestExpandPages(t *testing.T) {
 	st := &store{data: map[string]any{
-		"languages/python": map[string]any{"id": "python"},
-		"languages/rust":   map[string]any{"id": "rust"},
-		"features/topics":  map[string]any{"topics": []any{map[string]any{"id": "closure"}}},
+		"language/python":  map[string]any{"id": "python"},
+		"language/rust":    map[string]any{"id": "rust"},
+		"features/closure": map[string]any{"id": "closure"},
 	}}
 	pages := []page{
 		{template: "pages/index.html", pagePath: "/"},

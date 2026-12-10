@@ -1,0 +1,111 @@
+{
+  "id": "coroutines",
+  "name": "协程与生成器",
+  "nameEn": "Coroutines & Generators",
+  "summary": "协程与生成器是可暂停/恢复的函数：yield 处交出控制权，下次进入时从暂停点继续。生成器产出惰性序列，协程支撑协作式并发；从 Lua 的 stackful 协程到 goroutine，各语言对「可暂停的执行体」给出了不同答案。",
+  "aliases": [
+    "协程",
+    "生成器",
+    "yield",
+    "迭代器",
+    "fiber",
+    "generator",
+    "generators",
+    "coroutine",
+    "coroutines",
+    "iterator"
+  ],
+  "code": {
+    "python": {
+      "since": "2.2",
+      "date": "2001-12-21",
+      "lines": [
+        "def countdown(n):",
+        "    while n > 0:",
+        "        yield n",
+        "        n -= 1"
+      ]
+    },
+    "csharp": {
+      "since": "2.0",
+      "date": "2005-11-07",
+      "lines": [
+        "IEnumerable<int> Countdown(int n) {",
+        "    while (n > 0) yield return n--;",
+        "}"
+      ]
+    },
+    "javascript": {
+      "since": "ES2015",
+      "date": "2015-06",
+      "lines": [
+        "function* countdown(n) {",
+        "    while (n > 0) yield n--;",
+        "}"
+      ]
+    },
+    "php": {
+      "since": "5.5",
+      "date": "2013-06-20",
+      "lines": [
+        "// 参数类型声明是 7.0 的，5.5 不用",
+        "function countdown($n) {",
+        "    while ($n > 0) yield $n--;",
+        "}"
+      ]
+    },
+    "lua": {
+      "since": "5.0",
+      "date": "2003-04",
+      "lines": [
+        "local co = coroutine.create(function()",
+        "    coroutine.yield(1)",
+        "    coroutine.yield(2)",
+        "end)",
+        "",
+        "coroutine.resume(co) -- 1"
+      ]
+    },
+    "go": {
+      "since": "1.0",
+      "date": "2012-03-28",
+      "lines": [
+        "ch := make(chan int)",
+        "go func() { ch <- compute() }()",
+        "result := <-ch"
+      ]
+    },
+    "ruby": {
+      "since": "1.9",
+      "date": "2007-12",
+      "lines": [
+        "fiber = Fiber.new do",
+        "  Fiber.yield 1",
+        "  Fiber.yield 2",
+        "end",
+        "",
+        "fiber.resume # => 1"
+      ]
+    },
+    "julia": {
+      "since": "0.1",
+      "date": "2012-02",
+      "lines": [
+        "// Channel(func) 是 1.3 的 API，0.1 用 Task",
+        "t = Task(() -> sum(1:100))",
+        "schedule(t)",
+        "wait(t)  # 协作式调度"
+      ]
+    },
+    "kotlin": {
+      "since": "1.0",
+      "date": "2016-02-15",
+      "lines": [
+        "val naturals = sequence {",
+        "    var i = 1",
+        "    while (true) yield(i++)",
+        "}"
+      ]
+    }
+  }
+}

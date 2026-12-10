@@ -1,0 +1,104 @@
+{
+  "id": "generics",
+  "name": "Generics",
+  "nameEn": "",
+  "summary": "Generics make types themselves parameters: containers and algorithms are defined once and reused type-safely. C++ templates monomorphize at compile time, JVM/C# generics are reified at runtime with type information preserved, and Go/Rust/Swift use constraints to describe what a type must provide — one goal, many trade-offs.",
+  "aliases": [
+    "泛型",
+    "类型参数",
+    "type parameters",
+    "generics",
+    "generic",
+    "templates"
+  ],
+  "code": {
+    "cpp": {
+      "since": "Cfront 3.0",
+      "date": "1991",
+      "lines": [
+        "template <class T>  // typename is a C++98 keyword",
+        "T max(T a, T b) { return a > b ? a : b; }"
+      ]
+    },
+    "java": {
+      "since": "5",
+      "date": "2004-09-30",
+      "lines": [
+        "// the diamond <> is Java 7; 5 requires the full type",
+        "List<String> names = new ArrayList<String>();"
+      ]
+    },
+    "csharp": {
+      "since": "2.0",
+      "date": "2005-11-07",
+      "lines": [
+        "// target-typed new() is C# 9; 2.0 requires the full type",
+        "List<int> nums = new List<int>();"
+      ]
+    },
+    "go": {
+      "since": "1.18",
+      "date": "2022-03-15",
+      "lines": [
+        "func First[T any](xs []T) T {",
+        "    return xs[0]",
+        "}"
+      ]
+    },
+    "rust": {
+      "since": "1.0",
+      "date": "2015-05-15",
+      "lines": [
+        "fn max<T: Ord>(a: T, b: T) -> T {",
+        "    if a > b { a } else { b }",
+        "}"
+      ]
+    },
+    "typescript": {
+      "since": "0.9",
+      "date": "2013-06",
+      "lines": [
+        "function first<T>(xs: T[]): T {",
+        "    return xs[0];",
+        "}"
+      ]
+    },
+    "swift": {
+      "since": "1.0",
+      "date": "2014-09-09",
+      "lines": [
+        "func first<T>(_ xs: [T]) -> T { xs[0] }"
+      ]
+    },
+    "kotlin": {
+      "since": "1.0",
+      "date": "2016-02-15",
+      "lines": [
+        "fun <T> first(xs: List<T>): T = xs[0]"
+      ]
+    },
+    "haskell": {
+      "since": "1.0",
+      "date": "1990-04",
+      "lines": [
+        "-- parametric polymorphism: type variables are inferred",
+        "first :: [a] -> a",
+        "first (x:_) = x"
+      ]
+    },
+    "scala": {
+      "since": "1.0",
+      "date": "2004",
+      "lines": [
+        "def first[T](xs: List[T]): T = xs.head"
+      ]
+    },
+    "dart": {
+      "since": "1.0",
+      "date": "2013-11",
+      "lines": [
+        "T first<T>(List<T> xs) => xs.first;"
+      ]
+    }
+  }
+}
