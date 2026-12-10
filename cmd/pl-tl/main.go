@@ -374,12 +374,14 @@ func buildSitemap(baseURL string, urls []sitemapURL) ([]byte, error) {
 // ========================== 页面生成 =========================
 
 // page 一个被发现的页面源文件；目录结构即路由（方案 §7.2）。
+// dynamic 为 true 时 pagePath 含 [id] 占位段，构建时按 locale 数据展开。
 type page struct {
 	template string // 模板名（相对 pages/，含 "pages/" 前缀）
-	pagePath string // URL 路径，如 /language/python/
+	pagePath string // URL 路径，如 /language/python/ 或 /language/[id]/
+	dynamic  bool   // 含 [id] 段的动态页（每 locale 按数据展开）
 }
 
-// discoverPages 递归扫描 pages/ 下的 index.html。
+// discoverPages 递归扫描 pages/ 下的 index.html（含 [id] 动态页占位）。
 func discoverPages(pagesDir string) ([]page, error) {
 	var pages []page
 	err := filepath.WalkDir(pagesDir, func(path string, d fs.DirEntry, err error) error {
@@ -391,10 +393,12 @@ func discoverPages(pagesDir string) ([]page, error) {
 			return err
 		}
 		rel = filepath.ToSlash(rel)
-		pages = append(pages, page{
+		p := page{
 			template: "pages/" + rel,
 			pagePath: "/" + strings.TrimSuffix(rel, "index.html"),
-		})
+		}
+		p.dynamic = strings.Contains(p.pagePath, "[id]")
+		pages = append(pages, p)
 		return nil
 	})
 	if err != nil {
@@ -405,6 +409,54 @@ func discoverPages(pagesDir string) ([]page, error) {
 	}
 	sort.Slice(pages, func(i, j int) bool { return pages[i].pagePath < pages[j].pagePath })
 	return pages, nil
+}
+
+// dynamicIDs 动态段 [id] 的取值：路径前缀对应的数据 id 列表（按 store 当前 locale）。
+func dynamicIDs(st *store, prefix string) []string {
+	switch prefix {
+	case "/language/":
+		var ids []string
+		for _, l := range st.languages() {
+			if id, _ := mustMap(l)["id"].(string); id != "" {
+				ids = append(ids, id)
+			}
+		}
+		return ids
+	case "/features/":
+		var ids []string
+		if topics, ok := st.get("features/topics").(map[string]any); ok {
+			for _, t := range mustSlice(topics["topics"]) {
+				if id, _ := mustMap(t)["id"].(string); id != "" {
+					ids = append(ids, id)
+				}
+			}
+		}
+		return ids
+	}
+	return nil
+}
+
+// expandPages 按当前 locale 数据把 [id] 动态页展开为具体页面。
+func expandPages(pages []page, st *store) []page {
+	out := make([]page, 0, len(pages))
+	for _, p := range pages {
+		if !p.dynamic {
+			out = append(out, p)
+			continue
+		}
+		prefix, rest, found := strings.Cut(strings.TrimPrefix(p.pagePath, "/"), "[id]/")
+		if !found || rest != "" {
+			return nil // 结构意外，交由上层报错处理不现实；直接忽略段后路径
+		}
+		for _, id := range dynamicIDs(st, "/"+prefix) {
+			out = append(out, page{
+				template: p.template,
+				pagePath: "/" + prefix + id + "/",
+			})
+		}
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].pagePath < out[j].pagePath })
+	return out
 }
 
 // build 执行完整构建（原子输出：临时目录全部成功后替换 dist，方案 §11.2）。
@@ -441,6 +493,8 @@ func build(cfg *Config) (int, error) {
 		if err != nil {
 			return 0, err
 		}
+		// 动态页 [id] 按 locale 数据展开（不同 locale 可有不同的数据集）
+		pages := expandPages(pages, st)
 
 		for _, p := range pages {
 			html, err := eng.render(p.template, assembleContext(cfg, r, p, st, rules, pages))

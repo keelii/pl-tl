@@ -40,10 +40,10 @@ make serve ADDR=127.0.0.1:8911
 ├── data/
 │   ├── zh-CN/          # 中文内容（完整数据：24 语言 + 特性主题 + UI 字典）
 │   └── en-US/          # 英文（完整内容，en-US → /en-US/ 前缀）
-├── pages/              # 页面模板 = 路由（目录结构严格映射 URL）
+├── pages/              # 页面模板 = 路由（目录映射 URL；[id] 目录按数据展开）
 │   ├── index.html      # → /
-│   ├── language/{id}/  # → /language/python/
-│   └── features/{id}/  # → /features/closure/
+│   ├── language/       # index.html → /language/；[id]/ 共享模板 → /language/python/ 等 24 页
+│   └── features/      # index.html → /features/；[id]/ 共享模板 → /features/closure/ 等 18 页
 ├── templates/          # layouts/base.html + partials
 ├── static/             # css / js / images（原样复制到 dist）
 ├── site.json           # baseURL / defaultLocale / locales
@@ -52,7 +52,7 @@ make serve ADDR=127.0.0.1:8911
 
 ## 架构要点
 
-- **pages/ 即路由**：递归扫描 `index.html`，目录结构严格映射 URL，零路由注册表
+- **pages/ 即路由**：递归扫描 `index.html`，目录映射 URL，零路由注册表；`[id]` 目录为共享模板，按 locale 数据展开（language/features 各一）
 - **每个 locale 完整数据**：`data/{locale}/` 独立维护，不做运行时合并与回退
 - **SSG 服务端渲染**：语言详情页等内容为构建期完整 HTML；JS 只负责交互增强（时间轴缩放拖拽、筛选、tooltip）
 - **数据注入替代 fetch**：页面数据经 `<script type="application/json">` 注入（如 `#pl-data`），JS 岛零网络请求
@@ -98,8 +98,7 @@ UI 文案 `data/{locale}/index.json`：站点标题与界面字典。
 ## 新增语言
 
 1. 创建 `data/zh-CN/languages/{id}.json`（照抄现有文件格式）
-2. 创建 `pages/language/{id}/index.html`（复制任一现有语言页模板，内容相同）
-3. 重新构建
+2. 重新构建（路由由 `pages/language/[id]/index.html` 共享模板自动展开）
 
 ## 部署
 

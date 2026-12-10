@@ -273,3 +273,37 @@ func TestMatchAlias(t *testing.T) {
 		}
 	}
 }
+
+// 动态页 [id]：按 locale 数据展开为具体路由。
+func TestExpandPages(t *testing.T) {
+	st := &store{data: map[string]any{
+		"languages/python": map[string]any{"id": "python"},
+		"languages/rust":   map[string]any{"id": "rust"},
+		"features/topics":  map[string]any{"topics": []any{map[string]any{"id": "closure"}}},
+	}}
+	pages := []page{
+		{template: "pages/index.html", pagePath: "/"},
+		{template: "pages/language/[id]/index.html", pagePath: "/language/[id]/", dynamic: true},
+		{template: "pages/features/[id]/index.html", pagePath: "/features/[id]/", dynamic: true},
+	}
+	out := expandPages(pages, st)
+	var paths []string
+	for _, p := range out {
+		paths = append(paths, p.pagePath)
+	}
+	want := []string{"/", "/features/closure/", "/language/python/", "/language/rust/"}
+	if len(paths) != len(want) {
+		t.Fatalf("展开结果: %v", paths)
+	}
+	for i := range want {
+		if paths[i] != want[i] {
+			t.Fatalf("paths[%d] = %s, want %s（全部: %v）", i, paths[i], want[i], paths)
+		}
+	}
+	// 模板名保留占位模板（渲染时按 pagePath 找数据）
+	for _, p := range out {
+		if p.pagePath == "/language/python/" && p.template != "pages/language/[id]/index.html" {
+			t.Fatalf("模板名应保留: %s", p.template)
+		}
+	}
+}
