@@ -307,3 +307,28 @@ func TestExpandPages(t *testing.T) {
 		}
 	}
 }
+
+// [locale] 目录：pagePath 剥离该段（每 locale 各渲染一份），模板路径保留字面量。
+func TestDiscoverLocaleDir(t *testing.T) {
+	root := setupTestRoot(t, map[string]string{
+		"pages/[locale]/index.html":               `HI`,
+		"pages/[locale]/language/[id]/index.html": `LANG`,
+	})
+	pages, err := discoverPages(filepath.Join(root, "pages"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]string{}
+	for _, p := range pages {
+		got[p.pagePath] = p.template
+	}
+	if got["/"] != "pages/[locale]/index.html" {
+		t.Fatalf("首页 pagePath/template 错误: %v", got)
+	}
+	if got["/language/[id]/"] != "pages/[locale]/language/[id]/index.html" {
+		t.Fatalf("动态页 pagePath/template 错误: %v", got)
+	}
+	if len(pages) != 2 {
+		t.Fatalf("页面数应为 2: %v", got)
+	}
+}

@@ -40,10 +40,11 @@ make serve ADDR=127.0.0.1:8911
 ├── data/
 │   ├── zh-CN/          # 中文内容（完整数据：24 语言 + 特性主题 + UI 字典）
 │   └── en-US/          # 英文（完整内容，en-US → /en-US/ 前缀）
-├── pages/              # 页面模板 = 路由（目录映射 URL；[id] 目录按数据展开）
-│   ├── index.html      # → /
-│   ├── language/       # index.html → /language/；[id]/ 共享模板 → /language/python/ 等 24 页
-│   └── features/      # index.html → /features/；[id]/ 共享模板 → /features/closure/ 等 18 页
+├── pages/              # 页面模板 = 路由（[locale]/[id] 目录按数据展开）
+│   └── [locale]/       # 全 locale 共享模板（每 locale 渲染一份）
+│       ├── index.html  # → / 与 /en-US/
+│       ├── language/   # index.html → 列表页；[id]/ → /language/python/ 等 24 页
+│       └── features/   # index.html → 索引页；[id]/ → /features/closure/ 等 18 页
 ├── templates/          # layouts/base.html + partials
 ├── static/             # css / js / images（原样复制到 dist）
 ├── site.json           # baseURL / defaultLocale / locales
@@ -52,7 +53,7 @@ make serve ADDR=127.0.0.1:8911
 
 ## 架构要点
 
-- **pages/ 即路由**：递归扫描 `index.html`，目录映射 URL，零路由注册表；`[id]` 目录为共享模板，按 locale 数据展开（language/features 各一）
+- **pages/ 即路由**：递归扫描 `index.html`，零路由注册表；`[locale]` 目录全 locale 共享（每 locale 渲染一份），`[id]` 目录按 locale 数据展开
 - **每个 locale 完整数据**：`data/{locale}/` 独立维护，不做运行时合并与回退
 - **SSG 服务端渲染**：语言详情页等内容为构建期完整 HTML；JS 只负责交互增强（时间轴缩放拖拽、筛选、tooltip）
 - **数据注入替代 fetch**：页面数据经 `<script type="application/json">` 注入（如 `#pl-data`），JS 岛零网络请求

@@ -381,7 +381,9 @@ type page struct {
 	dynamic  bool   // 含 [id] 段的动态页（每 locale 按数据展开）
 }
 
-// discoverPages 递归扫描 pages/ 下的 index.html（含 [id] 动态页占位）。
+// discoverPages 递归扫描 pages/ 下的 index.html。
+// [locale] 目录 = 全 locale 共享模板（pagePath 剥离该段，每 locale 各渲染一份）；
+// [id] 目录 = 数据驱动动态段（构建时按 locale 数据展开）。
 func discoverPages(pagesDir string) ([]page, error) {
 	var pages []page
 	err := filepath.WalkDir(pagesDir, func(path string, d fs.DirEntry, err error) error {
@@ -393,9 +395,11 @@ func discoverPages(pagesDir string) ([]page, error) {
 			return err
 		}
 		rel = filepath.ToSlash(rel)
+		pagePath := "/" + strings.TrimSuffix(rel, "index.html")
+		pagePath = strings.Replace(pagePath, "/[locale]/", "/", 1) // 模板路径保留字面量目录
 		p := page{
 			template: "pages/" + rel,
-			pagePath: "/" + strings.TrimSuffix(rel, "index.html"),
+			pagePath: pagePath,
 		}
 		p.dynamic = strings.Contains(p.pagePath, "[id]")
 		pages = append(pages, p)
