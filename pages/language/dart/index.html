@@ -2,10 +2,6 @@
 
 {% block title %}{{ page.language.name }} {{ "releaseTimeline" | t }} · PL-TL{% endblock %}
 
-{% block head %}
-<script>window.PL_UI = {{ page.ui | tojson }};</script>
-{% endblock %}
-
 {% block header_actions %}
 <div class="topbar-actions">
   <select id="lang-switcher" class="select" aria-label="{{ "switchLang" | t }}">

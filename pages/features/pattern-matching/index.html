@@ -2,10 +2,6 @@
 
 {% block title %}{{ page.topic.name }}{% if page.topic.nameEn %}（{{ page.topic.nameEn }}）{% endif %}{{ "topicCompareSuffix" | t }} · PL-TL{% endblock %}
 
-{% block head %}
-<script>window.PL_UI = {{ page.ui | tojson }};</script>
-{% endblock %}
-
 {% block header_actions %}
 <div class="topbar-actions">
   <input id="topic-search" class="search topic-search" type="search" placeholder="{{ "searchPlaceholder" | t }}" autocomplete="off" spellcheck="false">
@@ -20,7 +16,8 @@
     <h1 class="topic-title" id="topic-title">{{ page.topic.name }}{% if page.topic.nameEn %}<span class="en">{{ page.topic.nameEn }}</span>{% endif %}</h1>
     <p class="topic-summary" id="topic-summary">{{ page.topic.summary }}</p>
     <p class="topic-count-line" id="topic-count">{{ page.topicEntries | length }} {{ "statsSuffix" | t }} · {{ "sortByIntro" | t }}</p>
-    <ol class="topic-list" id="topic-entries">
+    <ol class="topic-list" id="topic-entries" data-current-lang="{{ "currentLang" | t }}"
+     data-paren-l="{{ "parenL" | t }}" data-paren-r="{{ "parenR" | t }}" data-pinned="{{ "pinnedSuffix" | t }}">
       {% for e in page.topicEntries %}
       <li class="topic-entry" data-lang-id="{{ e.langId }}" style="--lang-color: {{ e.color }}">
         <div class="topic-entry-head">

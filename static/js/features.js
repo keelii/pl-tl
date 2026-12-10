@@ -1,18 +1,9 @@
 /* 特性对比页：内容已 SSG 渲染，本脚本只做交互增强
    - 索引页：搜索框实时过滤卡片（支持 ?q= 预填、?topic= 旧链接跳转）
-   - 主题页：?lang= 来源语言条目置顶；搜索输入跳回索引页继续过滤 */
+   - 主题页：?lang= 来源语言条目置顶（文案由 SSG 以 data-* 注入）；搜索输入跳回索引页继续过滤 */
 'use strict';
 
 (function () {
-
-  var UI = window.PL_UI || {};
-  function t(key) { return UI[key] || key; }
-
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
 
   var cardsEl = document.getElementById('topic-cards');
   var searchEl = document.getElementById('topic-search');
@@ -57,18 +48,19 @@
   if (lang) {
     var pinned = entriesEl.querySelector('.topic-entry[data-lang-id="' + CSS.escape(lang) + '"]');
     if (pinned) {
+      var D = entriesEl.dataset;
       pinned.classList.add('pinned');
       var head = pinned.querySelector('.topic-entry-head');
       if (head && !head.querySelector('.pin-badge')) {
         var badge = document.createElement('span');
         badge.className = 'pin-badge';
-        badge.textContent = t('currentLang');
+        badge.textContent = D.currentLang;
         head.appendChild(badge);
       }
       entriesEl.insertBefore(pinned, entriesEl.firstChild);
       if (countEl) {
         countEl.textContent = countEl.textContent +
-          t('parenL') + pinned.querySelector('.topic-entry-head a').textContent + ' ' + t('pinnedSuffix') + t('parenR');
+          (D.parenL || '(') + pinned.querySelector('.topic-entry-head a').textContent + ' ' + (D.pinned || '') + (D.parenR || ')');
       }
     }
   }
@@ -81,3 +73,4 @@
     });
   }
 })();
+

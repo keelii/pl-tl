@@ -5,13 +5,12 @@
 {% block header_actions %}
 <div class="topbar-actions">
   <input id="search" class="search" type="search" placeholder="{{ "searchPlaceholder" | t }}" autocomplete="off" spellcheck="false">
-  <button id="theme-toggle" class="icon-btn" type="button" aria-label="{{ "themeToggle" | t }}">🌙</button>
+  <button id="theme-toggle" class="icon-btn" type="button" aria-label="{{ "themeToggle" | t }}" data-light="{{ "themeLight" | t }}" data-dark="{{ "themeDark" | t }}">🌙</button>
 </div>
 {% endblock %}
 
 {% block head %}
 <script id="pl-data" type="application/json">{{ page.timeline | tojson }}</script>
-<script>window.PL_UI = {{ page.ui | tojson }}; window.PL_LOCALE = {{ page.locale | tojson }};</script>
 {% endblock %}
 
 {% block content %}
@@ -22,7 +21,7 @@
     {% endfor %}
   </div>
   <div class="toolbar-right">
-    <span class="stats" id="stats">{{ page.timelineStats.langs }} {{ "statsSuffix" | t }} · {{ page.timelineStats.releases }} {{ "versionsSuffix" | t }}</span>
+    <span class="stats" id="stats"><span id="stat-langs">{{ page.timelineStats.langs }}</span> {{ "statsSuffix" | t }} · <span id="stat-releases">{{ page.timelineStats.releases }}</span> {{ "versionsSuffix" | t }}</span>
     <div class="zoom-controls">
       <button id="zoom-out" type="button" aria-label="{{ "zoomOut" | t }}">−</button>
       <button id="zoom-in" type="button" aria-label="{{ "zoomIn" | t }}">+</button>
@@ -32,7 +31,18 @@
   </div>
 </div>
 
-<main class="timeline-wrap" id="timeline-wrap">
+<main class="timeline-wrap" id="timeline-wrap"
+  data-ui-nomatch="{{ "noMatch" | t }}"
+  data-ui-view="{{ "viewDetails" | t }}"
+  data-ui-creator="{{ "creator" | t }}"
+  data-ui-born="{{ "bornEvent" | t }}"
+  data-ui-died="{{ "diedEvent" | t }}"
+  data-ui-age="{{ "age" | t }}"
+  data-ui-origin="{{ "origin" | t }}"
+  data-ui-colon="{{ "colon" | t }}"
+  data-ui-nodata="{{ "noTimelineData" | t }}"
+  data-ui-parse-error="{{ "timelineParseError" | t }}"
+  data-ui-server-hint="{{ "localServerHint" | t }}">
   <svg id="timeline" role="img" aria-label="{{ "timelineAria" | t }}" viewBox="0 0 {{ page.scene.width }} {{ page.scene.height }}" preserveAspectRatio="xMidYMin meet" style="width:100%; height:auto; display:block">{{ page.scene.inner | safe }}</svg>
   <div class="tooltip" id="tooltip"></div>
 </main>

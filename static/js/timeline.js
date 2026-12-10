@@ -6,7 +6,6 @@
 (function () {
 
   /* ---------- 常量 ---------- */
-  var DATA_URL = 'data/index.json';
   var SVGNS = 'http://www.w3.org/2000/svg';
 
   var LABEL_W = 132;                                  // 左侧语言名区宽度
@@ -19,22 +18,23 @@
   var CLICK_SLOP = 5;                                 // 拖拽多少像素内仍算点击
   var CAN_HOVER = window.matchMedia('(hover: hover)').matches;   // 桌面有 hover，触屏没有
 
-  // 筛选 chips 的固定顺序：类型系统 → 执行模型 → 定位 → 范式
-  // （更细粒度的语言特征放在特性主题 topics.json 中；chipOrder 来自 UI 字典，随 locale 变化）
-  var UI = window.PL_UI || {};
-  function t(key) { return UI[key] || key; }
-  var ALL_LABEL = (UI.chipOrder && UI.chipOrder[0]) || '全部';
-  var CATEGORY_ORDER = (UI.chipOrder && UI.chipOrder.length > 1)
-    ? UI.chipOrder.slice(1)
-    : ['静态类型', '动态类型', '编译型', '解释型', '脚本语言', '系统语言', '函数式', '面向对象'];
-
   /* ---------- DOM ---------- */
   var svg = document.getElementById('timeline');
   var wrap = document.getElementById('timeline-wrap');
   var tooltip = document.getElementById('tooltip');
   var chipsEl = document.getElementById('chips');
   var searchEl = document.getElementById('search');
-  var statsEl = document.getElementById('stats');
+  var statLangsEl = document.getElementById('stat-langs');
+  var statRelEl = document.getElementById('stat-releases');
+
+  // UI 文案由 SSG 以 data-* 属性注入（wrap 上），语言数据由 #pl-data 注入
+  var UI = wrap.dataset;
+
+  // 筛选 chips：由 SSG 渲染（顺序与文案随 locale 固定），此处只维护 active 态
+  var activeCategory = (function () {
+    var el = chipsEl.querySelector('.chip.active');
+    return el ? el.textContent : '';
+  })();
 
   /* ---------- 状态 ---------- */
   var langs = [];                 // 全部语言
@@ -42,7 +42,6 @@
   var view = null;                // 当前可视范围 { start, end }（十进制年）
   var range = { min: Infinity, max: -Infinity };        // 可视边界：版本 + 创始人生卒点（允许平移缩放到）
   var releaseRange = { min: Infinity, max: -Infinity }; // 仅版本发布：默认视图聚焦于此
-  var activeCategory = ALL_LABEL;
   var searchTerm = '';
   var drag = null;                // 拖拽状态
   var dragMovedPx = 0;
@@ -205,7 +204,7 @@
 
     if (!visible.length) {
       var empty = el('text', { x: W / 2, y: Math.max(H / 2, 60), class: 'empty', 'text-anchor': 'middle' }, svg);
-      empty.textContent = t('noMatch');
+      empty.textContent = UI.uiNomatch;
     }
   }
 
@@ -236,7 +235,7 @@
     tooltip.innerHTML =
       '<strong>' + esc(lang.name) + ' ' + esc(rel.version) + '</strong>' +
       '<span class="tooltip-date">' + esc(rel.date) + (rel.tag ? ' · ' + esc(rel.tag) : '') + '</span>' +
-      (activeLink ? '<a class="tooltip-link" href="' + esc(activeLink) + '">' + esc(t('viewDetails')) + '</a>' : '');
+      (activeLink ? '<a class="tooltip-link" href="' + esc(activeLink) + '">' + esc(UI.uiView) + '</a>' : '');
     tooltip.classList.add('show');
     positionTip(node);
   }
@@ -244,18 +243,18 @@
   function showPersonTip(lang, person, kind, node) {
     var detail;
     if (kind === 'born') {
-      detail = t('bornEvent') + ' ' + person.born;
+      detail = UI.uiBorn + ' ' + person.born;
     } else {
-      detail = t('diedEvent') + ' ' + person.died;
+      detail = UI.uiDied + ' ' + person.died;
       if (person.born) {
         var age = Number(String(person.died).slice(0, 4)) - Number(String(person.born).slice(0, 4));
-        if (!isNaN(age) && age >= 0) detail += ' · ' + t('age') + ' ' + age;
+        if (!isNaN(age) && age >= 0) detail += ' · ' + UI.uiAge + ' ' + age;
       }
     }
     activeLink = null;
     tooltip.innerHTML =
       '<strong>' + esc(person.name) + '</strong>' +
-      '<span class="tooltip-date">' + esc(lang.name) + ' ' + esc(t('creator')) + ' · ' + detail + '</span>';
+      '<span class="tooltip-date">' + esc(lang.name) + ' ' + esc(UI.uiCreator) + ' · ' + detail + '</span>';
     tooltip.classList.add('show');
     positionTip(node);
   }
@@ -285,7 +284,7 @@
     }, parent);
     node.addEventListener('pointerenter', function (ev) {
       tooltip.innerHTML =
-        '<strong>' + esc(lang.name) + ' · ' + esc(t('origin')) + ' ✦</strong>' +
+        '<strong>' + esc(lang.name) + ' · ' + esc(UI.uiOrigin) + ' ✦</strong>' +
         '<span class="tooltip-date">' + esc(origin.date) + '</span>' +
         '<span class="tooltip-story">' + esc(origin.text) + '</span>';
       activeLink = null;
@@ -296,7 +295,7 @@
     node.addEventListener('click', function () {
       if (dragMovedPx >= CLICK_SLOP) return;
       tooltip.innerHTML =
-        '<strong>' + esc(lang.name) + ' · ' + esc(t('origin')) + ' ✦</strong>' +
+        '<strong>' + esc(lang.name) + ' · ' + esc(UI.uiOrigin) + ' ✦</strong>' +
         '<span class="tooltip-date">' + esc(origin.date) + '</span>' +
         '<span class="tooltip-story">' + esc(origin.text) + '</span>';
       activeLink = null;
@@ -407,46 +406,34 @@
   }
 
   /* ---------- 筛选 ---------- */
+  var allChip = chipsEl.querySelector('.chip');   // 第一个 chip 即「全部」
+
   function applyFilter() {
     var term = searchTerm.toLowerCase();
     var extTerm = term.charAt(0) === '.' ? term.slice(1) : term;   // 支持 ".py" 写法
     visible = langs.filter(function (l) {
-      if (activeCategory !== ALL_LABEL && (l.categories || []).indexOf(activeCategory) < 0) return false;
+      if (activeCategory !== allChip.textContent && (l.categories || []).indexOf(activeCategory) < 0) return false;
       if (!term) return true;
       if (l.name.toLowerCase().indexOf(term) >= 0) return true;
       if (l.id.indexOf(term) >= 0) return true;
       return (l.ext || []).indexOf(extTerm) >= 0;   // 按扩展名精确匹配（py / rs / m）
     });
     var count = visible.reduce(function (n, l) { return n + l.releases.length; }, 0);
-    statsEl.textContent = visible.length + ' ' + t('statsSuffix') + ' · ' + count + ' ' + t('versionsSuffix');
+    // 统计行文案为 SSG 输出，JS 只更新数字
+    statLangsEl.textContent = visible.length;
+    statRelEl.textContent = count;
     render();
   }
 
-  function buildChips() {
-    var seen = {};
-    langs.forEach(function (l) {
-      (l.categories || []).forEach(function (c) { seen[c] = true; });
-    });
-    var cats = [ALL_LABEL].concat(Object.keys(seen).sort(function (a, b) {
-      var ia = CATEGORY_ORDER.indexOf(a);
-      var ib = CATEGORY_ORDER.indexOf(b);
-      if (ia < 0) ia = CATEGORY_ORDER.length;
-      if (ib < 0) ib = CATEGORY_ORDER.length;
-      return ia - ib;
-    }));
-    chipsEl.replaceChildren.apply(chipsEl, cats.map(function (c) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'chip' + (c === activeCategory ? ' active' : '');
-      b.textContent = c;
-      b.addEventListener('click', function () {
-        activeCategory = c;
-        buildChips();
-        applyFilter();
-      });
-      return b;
-    }));
-  }
+  // chips 由 SSG 渲染；点击切换 active 态并重新筛选
+  chipsEl.addEventListener('click', function (e) {
+    var chip = e.target.closest('.chip');
+    if (!chip) return;
+    chipsEl.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('active'); });
+    chip.classList.add('active');
+    activeCategory = chip.textContent;
+    applyFilter();
+  });
 
   searchEl.addEventListener('input', function () {
     searchTerm = searchEl.value.trim();
@@ -495,21 +482,20 @@
 
   function fail(msg) {
     wrap.innerHTML = '<div class="error"><p>' + esc(msg) + '</p>' +
-      '<p>' + t('localServerHint') + '</p></div>';
+      '<p>' + UI.uiServerHint + '</p></div>';
   }
 
   // 数据由 SSG 注入（#pl-data）；JS 只负责交互（方案 §10）
   (function () {
     var el = document.getElementById('pl-data');
-    if (!el) return fail(t('noTimelineData'));
+    if (!el) return fail(UI.uiNodata);
     var data;
     try { data = JSON.parse(el.textContent); }
-    catch (e) { return fail(t('timelineParseError') + t('colon') + e.message); }
+    catch (e) { return fail(UI.uiParseError + UI.uiColon + e.message); }
     langs = data.languages || [];
     if (langs.length) {
       computeRange();
       fitAll();
-      buildChips();
       applyFilter();
     }
   })();

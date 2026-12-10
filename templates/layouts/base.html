@@ -44,7 +44,7 @@
         {% endfor %}
       </select>
       {% block header_actions %}
-      <button id="theme-toggle" class="icon-btn" type="button" aria-label="{{ "themeToggle" | t }}">🌙</button>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="{{ "themeToggle" | t }}" data-light="{{ "themeLight" | t }}" data-dark="{{ "themeDark" | t }}">🌙</button>
       {% endblock %}
     </div>
   </header>
