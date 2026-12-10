@@ -339,6 +339,7 @@ type alternate struct {
 type sitemapURLSet struct {
 	XMLName xml.Name     `xml:"urlset"`
 	XMLNS   string       `xml:"xmlns,attr"`
+	XMLNSXHTML string    `xml:"xmlns:xhtml,attr"` // xhtml:link 前缀的命名空间（缺失则 XML 无效）
 	URLs    []sitemapURL `xml:"url"`
 }
 
@@ -359,7 +360,11 @@ func buildSitemap(baseURL string, urls []sitemapURL) ([]byte, error) {
 			urls[i].Alternates[j].Href = joinBase(baseURL, urls[i].Alternates[j].Href)
 		}
 	}
-	out, err := xml.MarshalIndent(sitemapURLSet{XMLNS: "http://www.sitemaps.org/schemas/sitemap/0.9", URLs: urls}, "", "  ")
+	out, err := xml.MarshalIndent(sitemapURLSet{
+		XMLNS:      "http://www.sitemaps.org/schemas/sitemap/0.9",
+		XMLNSXHTML: "http://www.w3.org/1999/xhtml",
+		URLs:       urls,
+	}, "", "  ")
 	if err != nil {
 		return nil, err
 	}
