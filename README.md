@@ -37,9 +37,9 @@ make serve ADDR=127.0.0.1:8911
 │   ├── template/      # MiniJinja-Go 封装（t()/asset_url()/自动转义）
 │   ├── seo/           # canonical/hreflang/sitemap/robots
 │   └── server/         # 静态预览服务
-├── data/
-│   ├── zh-CN/          # 中文内容（完整数据：24 语言 + 特性主题 + UI 字典）
-│   └── en-US/          # 英文（完整内容，en-US → /en-US/ 前缀）
+├── data/              # 数据 ↔ 页面对应：data/{locale}/{dir}/{id}.json ↔ /{dir}/{id}/
+│   ├── zh-CN/          # 中文内容（language/*.json + features/*.json + index.json）
+│   └── en-US/          # 英文（同构）
 ├── pages/              # 页面模板 = 路由（[locale]/[id] 目录按数据展开）
 │   └── [locale]/       # 全 locale 共享模板（每 locale 渲染一份）
 │       ├── index.html  # → / 与 /en-US/
@@ -62,7 +62,7 @@ make serve ADDR=127.0.0.1:8911
 
 ## 数据格式
 
-每种语言一个 JSON（`data/{locale}/languages/{id}.json`）：
+每种语言一个 JSON（`data/{locale}/language/{id}.json`，文件名即路由 id）：
 
 ```json
 {
@@ -92,14 +92,22 @@ make serve ADDR=127.0.0.1:8911
 }
 ```
 
-特性主题 `data/{locale}/features/topics.json`：跨语言特性对比（闭包、泛型、async/await 等 18 个主题），每语言含代码片段。
+每个特性主题一个 JSON（`data/{locale}/features/{id}.json`）：跨语言特性对比（闭包、泛型、async/await 等 18 个主题），每语言含代码片段。
 
-UI 文案 `data/{locale}/index.json`：站点标题与界面字典。
+UI 文案 `data/{locale}/index.json`：站点标题与界面字典（对应首页模板）。
+
+**对应关系一览**：
+
+| 数据 | 模板 | URL |
+|---|---|---|
+| `data/{locale}/index.json` | `pages/[locale]/index.html` | `/` |
+| `data/{locale}/language/*.json` | `pages/[locale]/language/[id]/` | `/language/{id}/` |
+| `data/{locale}/features/*.json` | `pages/[locale]/features/[id]/` | `/features/{id}/` |
 
 ## 新增语言
 
-1. 创建 `data/zh-CN/languages/{id}.json`（照抄现有文件格式）
-2. 重新构建（路由由 `pages/language/[id]/index.html` 共享模板自动展开）
+1. 在对应目录创建一个 JSON 文件（照抄现有格式）：`data/zh-CN/language/{id}.json` 或 `data/zh-CN/features/{id}.json`
+2. `make` 重建——路由、列表页、sitemap 由文件名自动展开
 
 ## 部署
 
