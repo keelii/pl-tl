@@ -538,8 +538,7 @@ func assembleContext(cfg *Config, r rule, p page, st *store, rules []rule, pages
 	langs := st.languages()
 	switch {
 	case p.pagePath == "/":
-		pageCtx["timeline"] = map[string]any{"languages": langs}
-		// 首页 SVG 首屏 SSR（SEO/无 JS 可见；交互仍由 timeline.js 以 #pl-data 重渲染）
+		// 首页 SVG 首屏 SSR（数据随泳道 data-* 属性注入 DOM；JS 从 DOM 提取后交互）
 		pageCtx["scene"] = timelineScene(langs)
 		pageCtx["timelineChips"] = timelineChips(langs, st.ui())
 		pageCtx["timelineStats"] = map[string]any{"langs": len(langs), "releases": countReleases(langs)}
@@ -794,6 +793,14 @@ func timelineScene(langs []any) map[string]any {
 	for i, l := range langs {
 		lang := mustMap(l)
 		cy := float64(tlPadTop + i*tlLaneH + tlLaneH/2)
+		id, _ := lang["id"].(string)
+		name, _ := lang["name"].(string)
+		color, _ := lang["color"].(string)
+		// 泳道组携带语言数据（JS 交互从 DOM 提取，替代 #pl-data 数据岛）
+		fmt.Fprintf(&b, `<g class="lane" data-id="%s" data-name="%s" data-color="%s" data-categories="%s" data-ext="%s">`,
+			html.EscapeString(id), html.EscapeString(name), html.EscapeString(color),
+			html.EscapeString(strings.Join(strSlice(mustSlice(lang["categories"])), ",")),
+			html.EscapeString(strings.Join(strSlice(mustSlice(lang["ext"])), ",")))
 		if i > 0 {
 			fmt.Fprintf(&b, `<line x1="%d" y1="%.1f" x2="%.1f" y2="%.1f" class="lane-sep"/>`,
 				tlLabelW, cy-tlLaneH/2, plotRight, cy-tlLaneH/2)
@@ -802,13 +809,10 @@ func timelineScene(langs []any) map[string]any {
 			plotLeft, cy, plotRight, cy)
 
 		// 左侧语言名（真实 <a>，利于 SEO 与无障碍）
-		id, _ := lang["id"].(string)
-		name, _ := lang["name"].(string)
-		color, _ := lang["color"].(string)
 		fmt.Fprintf(&b, `<a href="language/%s/"><g class="lane-label"><circle cx="16" cy="%.1f" r="5" fill="%s"/><text x="30" y="%.1f">%s</text></g></a>`,
 			url.PathEscape(id), cy, color, cy+4, html.EscapeString(name))
 
-		// 版本圆点 + 版本号标签（相邻重叠时省略）
+		// 版本圆点 + 版本号标签（相邻重叠时省略）；data-* 供 JS tooltip/跳转
 		lastLabelRight := plotLeft - 4
 		for _, r := range mustSlice(lang["releases"]) {
 			rel := mustMap(r)
@@ -823,7 +827,8 @@ func timelineScene(langs []any) map[string]any {
 			version, _ := rel["version"].(string)
 			tag, _ := rel["tag"].(string)
 			half := (float64(len(version))*5.6 + boolLen(tag)*6+6) / 2
-			fmt.Fprintf(&b, `<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s" class="dot"/>`, px, cy, tlDotR, color)
+			fmt.Fprintf(&b, `<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s" class="dot" data-version="%s" data-date="%s" data-tag="%s"/>`,
+				px, cy, tlDotR, color, html.EscapeString(version), html.EscapeString(str(rel["date"])), html.EscapeString(tag))
 			if x := px - half; x > lastLabelRight+4 && px+half < plotRight-4 {
 				lastLabelRight = px + half
 				fmt.Fprintf(&b, `<text x="%.1f" y="%.1f" class="version-label" text-anchor="middle">%s`,
@@ -835,9 +840,12 @@ func timelineScene(langs []any) map[string]any {
 			}
 		}
 
-		// 创始人纪念点 ◇/◆（泳道线下方）
+		// 创始人纪念点 ◇/◆（泳道线下方）；data-* 供 JS tooltip
 		for _, p := range mustSlice(lang["people"]) {
 			person := mustMap(p)
+			pname, _ := person["name"].(string)
+			pborn, _ := person["born"].(string)
+			pdied, _ := person["died"].(string)
 			for _, kind := range []string{"born", "died"} {
 				date, _ := person[kind].(string)
 				if date == "" {
@@ -852,14 +860,13 @@ func timelineScene(langs []any) map[string]any {
 				if kind == "died" {
 					fill, class = color, "person-mark person-died"
 				}
-				pname, _ := person["name"].(string)
-				fmt.Fprintf(&b, `<path d="M %.1f %.1f L %.1f %.1f L %.1f %.1f L %.1f %.1f Z" class="%s" fill="%s" stroke="%s" stroke-width="1.8"><title>%s</title></path>`,
+				fmt.Fprintf(&b, `<path d="M %.1f %.1f L %.1f %.1f L %.1f %.1f L %.1f %.1f Z" class="%s" fill="%s" stroke="%s" stroke-width="1.8" data-kind="%s" data-pname="%s" data-pborn="%s" data-pdied="%s"><title>%s</title></path>`,
 					px, cy+tlPeopleDY-s, px+s, cy+tlPeopleDY, px, cy+tlPeopleDY+s, px-s, cy+tlPeopleDY,
-					class, fill, color, html.EscapeString(pname))
+					class, fill, color, kind, html.EscapeString(pname), html.EscapeString(pborn), html.EscapeString(pdied), html.EscapeString(pname))
 			}
 		}
 
-		// 起源事件 ✦（泳道线上方）
+		// 起源事件 ✦（泳道线上方）；data-* 供 JS tooltip
 		for _, o := range mustSlice(lang["origins"]) {
 			origin := mustMap(o)
 			date, _ := origin["date"].(string)
@@ -881,9 +888,11 @@ func timelineScene(langs []any) map[string]any {
 				pts = append(pts, fmt.Sprintf("%.2f,%.2f", px+r*math.Cos(a), (cy-tlPeopleDY)+r*math.Sin(a)))
 			}
 			text, _ := origin["text"].(string)
-			fmt.Fprintf(&b, `<path d="M %s Z" class="person-mark origin-mark" fill="%s" stroke="var(--card)" stroke-width="1"><title>%s ✦ %s</title></path>`,
-				strings.Join(pts, " L "), color, html.EscapeString(name), html.EscapeString(text))
+			fmt.Fprintf(&b, `<path d="M %s Z" class="person-mark origin-mark" fill="%s" stroke="var(--card)" stroke-width="1" data-odate="%s" data-otext="%s"><title>%s ✦ %s</title></path>`,
+				strings.Join(pts, " L "), color, html.EscapeString(date), html.EscapeString(text),
+				html.EscapeString(name), html.EscapeString(text))
 		}
+		b.WriteString(`</g>`)
 	}
 
 	return map[string]any{"width": tlW, "height": H, "inner": b.String()}
@@ -939,6 +948,22 @@ func boolLen(s string) float64 {
 		return 0
 	}
 	return float64(len(s))
+}
+
+func str(v any) string {
+	s, _ := v.(string)
+	return s
+}
+
+// strSlice []any → []string（跳过非字符串项）。
+func strSlice(arr []any) []string {
+	out := make([]string, 0, len(arr))
+	for _, v := range arr {
+		if s, ok := v.(string); ok {
+			out = append(out, s)
+		}
+	}
+	return out
 }
 
 // topicCard 索引页卡片字段（模板直接拼 HTML）。

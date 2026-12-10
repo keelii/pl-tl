@@ -112,6 +112,10 @@
     var W = Math.max(wrap.clientWidth, 320);
     var H = PAD.top + visible.length * LANE_H + PAD.bottom;
     if (!visible.length) H = Math.max(H, 140);   // 空状态预留显示空间
+    // 清除 SSG 首屏的 viewBox/自适应样式：JS 按实际像素接管坐标系统
+    svg.removeAttribute('viewBox');
+    svg.removeAttribute('preserveAspectRatio');
+    svg.removeAttribute('style');
     svg.setAttribute('width', W);
     svg.setAttribute('height', H);
     svg.replaceChildren();
@@ -485,19 +489,42 @@
       '<p>' + UI.uiServerHint + '</p></div>';
   }
 
-  // 数据由 SSG 注入（#pl-data）；JS 只负责交互（方案 §10）
+  // 语言数据由 SSG 渲染进 SVG（泳道 g.lane 的 data-*，圆点/纪念点各自携带），
+  // 此处一次性提取到内存——之后 render() 会重建 SVG 内容，DOM 即唯一数据源
+  function extractLangs() {
+    var out = [];
+    svg.querySelectorAll('g.lane').forEach(function (lane) {
+      var d = lane.dataset;
+      var lang = {
+        id: d.id, name: d.name, color: d.color,
+        categories: (d.categories || '').split(',').filter(Boolean),
+        ext: (d.ext || '').split(',').filter(Boolean),
+        releases: [], people: [], origins: []
+      };
+      lane.querySelectorAll('circle.dot').forEach(function (dot) {
+        lang.releases.push({ version: dot.dataset.version, date: dot.dataset.date, tag: dot.dataset.tag || '' });
+      });
+      var seen = {};
+      lane.querySelectorAll('.person-mark[data-pname]').forEach(function (m) {
+        var p = m.dataset;
+        if (seen[p.pname]) return;   // 诞生/逝世两个标记共享同一个人
+        seen[p.pname] = true;
+        lang.people.push({ name: p.pname, born: p.pborn, died: p.pdied });
+      });
+      lane.querySelectorAll('.origin-mark[data-odate]').forEach(function (m) {
+        lang.origins.push({ date: m.dataset.odate, text: m.dataset.otext });
+      });
+      out.push(lang);
+    });
+    return out;
+  }
+
   (function () {
-    var el = document.getElementById('pl-data');
-    if (!el) return fail(UI.uiNodata);
-    var data;
-    try { data = JSON.parse(el.textContent); }
-    catch (e) { return fail(UI.uiParseError + UI.uiColon + e.message); }
-    langs = data.languages || [];
-    if (langs.length) {
-      computeRange();
-      fitAll();
-      applyFilter();
-    }
+    langs = extractLangs();
+    if (!langs.length) { fail(UI.uiNodata); return; }
+    computeRange();
+    fitAll();
+    applyFilter();
   })();
 
 })();
