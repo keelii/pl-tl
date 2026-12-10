@@ -2,164 +2,164 @@
   "id": "dart",
   "name": "Dart",
   "color": "#0175c2",
-  "categories": ["静态类型","编译型","面向对象"],
+  "categories": ["Statically typed","Compiled","Object-oriented"],
   "creator": "Lars Bak, Kasper Lund (Google)",
   "born": 2011,
   "ext": ["dart"],
   "website": "https://dart.dev",
-  "governance": "治理：Google 主导，语言变更经 GitHub 提案与 DEP（Dart Enhancement Process）评审。发布机制：与 Flutter 稳定版同轨发布（季度节奏），3.0 起主版本号随语言级破坏性变更。",
-  "description": "Google 推出的客户端优先语言，拥有健全的类型系统与可预测的高性能。它是 Flutter 框架的官方语言，也是 Fuchsia 系统的基石；一套代码可编译到移动端、桌面、WebAssembly 与后端，以流畅 UI 与高效开发为核心目标。",
+  "governance": "Governance: led by Google; language changes go through GitHub proposals and DEP (Dart Enhancement Process) review. Release cadence: released in step with Flutter stable versions (quarterly rhythm), with major version numbers from 3.0 tracking language-level breaking changes.",
+  "description": "A client-optimized language from Google with a sound type system and predictable high performance. It is the official language of the Flutter framework and the cornerstone of the Fuchsia OS; one codebase compiles to mobile, desktop, WebAssembly, and the backend, with fluid UI and productive development as its core goals.",
   "releases": [
     {
       "version": "1.0",
       "date": "2013-11",
-      "tag": "稳定 SDK",
-      "summary": "首个稳定版 SDK 发布。",
+      "tag": "stable SDK",
+      "summary": "The first stable SDK release.",
       "features": [
-        { "name": "稳定版 SDK (Stable SDK)", "description": "语言、核心库与工具链（分析器、pub 包管理、dart2js 编译器）首次达到 1.0 稳定承诺。" },
-        { "name": "结构化 Web 开发 (Structured Web Programming)", "description": "类、接口、可选类型与熟悉的 C 系语法，面向大型 Web 应用提供工程化替代方案。" },
-        { "name": "dart2js 编译器 (dart2js)", "description": "将 Dart 编译为紧凑高效的 JavaScript，浏览器兼容性由编译器兜底。" }
+        { "name": "Stable SDK", "description": "The language, core libraries, and tooling (analyzer, pub package manager, dart2js compiler) reached the 1.0 stability promise for the first time." },
+        { "name": "Structured Web Programming", "description": "Classes, interfaces, optional types, and familiar C-family syntax offered an engineering-grade alternative for large web apps." },
+        { "name": "dart2js", "description": "Compiled Dart to compact, efficient JavaScript, with the compiler guaranteeing browser compatibility." }
       ]
     },
     {
       "version": "2.0",
       "date": "2018-08",
-      "tag": "健全类型",
-      "summary": "类型系统彻底重做为健全强类型。",
+      "tag": "sound types",
+      "summary": "The type system was completely rebuilt as sound and strong.",
       "features": [
-        { "name": "健全类型系统 (Sound Type System)", "description": "类型系统重做为静态健全（sound & strong）：泛型默认协变且运行时可校验，非健全的可选类型模式被移除，类型即保障。" },
-        { "name": "为 UI 优化 (Optimized for UI)", "description": "与 Flutter 深度绑定，语言与核心库的设计全面转向快速、可预测的界面渲染场景。" }
+        { "name": "Sound Type System", "description": "The type system was rebuilt as statically sound and strong: generics are covariant by default with runtime checks, the unsound optional-types mode was removed — the type is the guarantee." },
+        { "name": "Optimized for UI", "description": "Deeply tied to Flutter, the design of the language and core libraries pivoted entirely toward fast, predictable UI rendering." }
       ]
     },
     {
       "version": "2.3",
       "date": "2019-05",
-      "tag": "展开运算符",
-      "summary": "面向 UI 的集合语法：展开运算符与集合 if。",
+      "tag": "spread operator",
+      "summary": "UI-oriented collection syntax: the spread operator and collection-if.",
       "features": [
-        { "name": "展开运算符 (Spread Operator)", "description": "...list 把子项直接嵌入集合字面量，嵌套的 UI 结构可以一行表达，声明式 UI 代码大幅简化。" },
-        { "name": "集合 if (Collection-If)", "description": "在列表与映射字面量内部用 if 条件决定元素是否包含，条件渲染逻辑不必再拆出变量。" }
+        { "name": "Spread Operator", "description": "...list embeds child items directly in collection literals, so nested UI structures can be expressed in one line — declarative UI code got far simpler." },
+        { "name": "Collection-If", "description": "Inside list and map literals, if conditions decide whether elements are included, so conditional rendering logic no longer has to be pulled out into variables." }
       ]
     },
     {
       "version": "2.5",
       "date": "2019-09",
       "tag": "dart:ffi",
-      "summary": "dart:ffi 预览开启原生互操作。",
+      "summary": "The dart:ffi preview opened up native interop.",
       "features": [
-        { "name": "dart:ffi 预览 (dart:ffi Preview)", "description": "直接调用 C/C++ 原生库的机制首次提供预览，为后来的平台插件与 Rust、Go 互操作打下基础。" },
-        { "name": "ML 代码补全 (ML-Complete Code Completion)", "description": "基于机器学习的代码补全，长 API 名称零成本完成输入。" }
+        { "name": "dart:ffi Preview", "description": "A mechanism for calling C/C++ native libraries directly got its first preview, laying the groundwork for later platform plugins and interop with Rust and Go." },
+        { "name": "ML-Complete Code Completion", "description": "Machine-learning-based code completion, making long API names effortless to type." }
       ]
     },
     {
       "version": "2.12",
       "date": "2021-03",
-      "tag": "空安全",
-      "summary": "空安全正式落地，生态随 Flutter 2.0 整体迁移。",
+      "tag": "null safety",
+      "summary": "Null safety officially landed, and the ecosystem migrated wholesale alongside Flutter 2.0.",
       "features": [
-        { "name": "空安全 (Null Safety)", "description": "健全的空安全转正：类型默认非空，可空类型显式标注并强制安全处理，空引用错误被消灭在编译期。" },
-        { "name": "dart:ffi 转正 (Stable dart:ffi)", "description": "原生互操作机制正式可用，C 库成为 Dart 生态的一等公民。" }
+        { "name": "Null Safety", "description": "Sound null safety went stable: types are non-nullable by default, nullable types are explicitly marked and require safe handling — null reference errors are eliminated at compile time." },
+        { "name": "Stable dart:ffi", "description": "The native interop mechanism became officially available, making C libraries first-class citizens of the Dart ecosystem." }
       ]
     },
     {
       "version": "2.14",
       "date": "2021-09",
       "tag": "Apple Silicon",
-      "summary": "Apple Silicon 原生支持与 FFI 增强。",
+      "summary": "Native Apple Silicon support and FFI enhancements.",
       "features": [
-        { "name": "Apple Silicon 支持 (Apple Silicon Support)", "description": "SDK 提供原生 arm64 二进制，Mac 上的构建与开发速度显著提升。" },
-        { "name": "结构体按值传递 (Structs by Value in FFI)", "description": "FFI 支持结构体按值传参与返回，可调用的 C API 范围进一步扩大。" }
+        { "name": "Apple Silicon Support", "description": "The SDK shipped native arm64 binaries, notably speeding up builds and development on the Mac." },
+        { "name": "Structs by Value in FFI", "description": "FFI gained support for passing and returning structs by value, widening the range of callable C APIs." }
       ]
     },
     {
       "version": "2.15",
       "date": "2021-12",
-      "tag": "构造器引用",
-      "summary": "构造器引用与 isolate 组。",
+      "tag": "constructor tear-offs",
+      "summary": "Constructor tear-offs and isolate groups.",
       "features": [
-        { "name": "构造器引用 (Constructor Tear-Offs)", "description": "List.filled 这样的构造器可以直接作为函数值传递，泛型方法的实例化能力同步增强。" },
-        { "name": "Isolate 组 (Isolate Groups)", "description": "同组 isolate 共享代码与堆，创建开销大幅降低，轻量并发隔离真正可用。" }
+        { "name": "Constructor Tear-Offs", "description": "Constructors like List.filled can be passed directly as function values, with generic method instantiation capabilities enhanced in step." },
+        { "name": "Isolate Groups", "description": "Isolates in the same group share code and the heap, slashing creation overhead and making lightweight concurrent isolation truly practical." }
       ]
     },
     {
       "version": "2.17",
       "date": "2022-05",
-      "tag": "增强枚举",
-      "summary": "增强枚举与 super 参数。",
+      "tag": "enhanced enums",
+      "summary": "Enhanced enums and super parameters.",
       "features": [
-        { "name": "增强枚举 (Enhanced Enums)", "description": "枚举可以带字段、构造器与方法，与普通类几乎同构，建模能力对齐主流语言。" },
-        { "name": "super 参数 (Super Parameters)", "description": "构造器参数简写转发给父类构造器，继承样板代码减半。" }
+        { "name": "Enhanced Enums", "description": "Enums can carry fields, constructors, and methods — nearly isomorphic with ordinary classes, aligning modeling power with mainstream languages." },
+        { "name": "Super Parameters", "description": "A constructor-parameter shorthand forwarded to the superclass constructor, halving inheritance boilerplate." }
       ]
     },
     {
       "version": "2.19",
       "date": "2023-01",
       "tag": "Records",
-      "summary": "Dart 3 新语言特性首次以实验形式亮相。",
+      "summary": "Dart 3's new language features made their first appearance as experiments.",
       "features": [
-        { "name": "Records 预览 (Records, experimental)", "description": "语言级的记录/元组类型首次可用，函数返回多个值成为可能。" },
-        { "name": "Patterns 预览 (Patterns, experimental)", "description": "结构匹配与解构语法预览，与 records 共同构成 Dart 3 的核心语言能力。" }
+        { "name": "Records, experimental", "description": "Language-level record/tuple types became available for the first time, making it possible for functions to return multiple values." },
+        { "name": "Patterns, experimental", "description": "A preview of structural matching and destructuring syntax, which together with records form Dart 3's core language capabilities." }
       ]
     },
     {
       "version": "3.0",
       "date": "2023-05",
-      "tag": "模式匹配",
-      "summary": "Records、patterns 与类修饰符，健全的 Dart 3 时代。",
+      "tag": "pattern matching",
+      "summary": "Records, patterns, and class modifiers — the sound Dart 3 era.",
       "features": [
-        { "name": "Records (Records)", "description": "一等记录类型落地，多返回值一步到位，元组式的轻量数据建模成为惯用法。" },
-        { "name": "模式匹配 (Patterns and Switch Expressions)", "description": "结构化模式匹配全面落地，switch 升级为表达式，解构赋值改变数据处理代码的形态。" },
-        { "name": "类修饰符 (Class Modifiers)", "description": "sealed、final、base、interface 控制类的实现边界，代数数据类型建模成为可能。" },
-        { "name": "100% 健全空安全 (100% Sound Null Safety)", "description": "移除非空安全的遗留运行模式，健全性成为唯一模式。" }
+        { "name": "Records", "description": "First-class record types landed, enabling multiple return values in one step; tuple-style lightweight data modeling became idiomatic." },
+        { "name": "Patterns and Switch Expressions", "description": "Structural pattern matching landed in full, switch was upgraded to an expression, and destructuring assignment changed the shape of data-processing code." },
+        { "name": "Class Modifiers", "description": "sealed, final, base, and interface control the implementation boundaries of classes, making algebraic data type modeling possible." },
+        { "name": "100% Sound Null Safety", "description": "The legacy unsound execution mode was removed — soundness is the only mode." }
       ]
     },
     {
       "version": "3.2",
       "date": "2023-11",
       "tag": "WasmGC",
-      "summary": "WasmGC 编译目标进入预览。",
+      "summary": "The WasmGC compilation target entered preview.",
       "features": [
-        { "name": "WebAssembly 预览 (WasmGC Preview)", "description": "基于 WasmGC 的 Web 编译目标进入预览阶段，Dart 值对象直接映射为 GC 引用，摆脱 JS 胶水层。" },
-        { "name": "Web 工具链优化 (Web Tooling Improvements)", "description": "dart2js 产物体积与开发编译体验持续优化。" }
+        { "name": "WasmGC Preview", "description": "The WasmGC-based web compilation target entered preview: Dart value objects map directly to GC references, escaping the JS glue layer." },
+        { "name": "Web Tooling Improvements", "description": "dart2js output size and the development compile experience kept improving." }
       ]
     },
     {
       "version": "3.3",
       "date": "2024-02",
-      "tag": "扩展类型",
-      "summary": "扩展类型转正。",
+      "tag": "extension types",
+      "summary": "Extension types went stable.",
       "features": [
-        { "name": "扩展类型 (Extension Types)", "description": "编译期零开销的包装类型转正，替代此前的 inline class 实验，为 JS/Wasm 互操作与零成本抽象服务。" },
-        { "name": "JS 互操作 (JavaScript Interop)", "description": "dart:js_interop 成为面向 Wasm 未来的统一 JS 互操作模型。" }
+        { "name": "Extension Types", "description": "Compile-time zero-cost wrapper types went stable, replacing the earlier inline class experiment — serving JS/Wasm interop and zero-cost abstraction." },
+        { "name": "JavaScript Interop", "description": "dart:js_interop became the unified JS interop model for the Wasm future." }
       ]
     },
     {
       "version": "3.5",
       "date": "2024-08",
-      "tag": "Wasm 转正",
-      "summary": "WebAssembly 支持进入稳定阶段。",
+      "tag": "Wasm stable",
+      "summary": "WebAssembly support reached the stable stage.",
       "features": [
-        { "name": "WebAssembly 转正 (WebAssembly Stable)", "description": "与 Flutter 3.24 一道，Wasm 编译目标进入稳定阶段，Web 应用的性能上限显著抬升。" },
-        { "name": "ICU4X 国际化 (ICU4X-Powered Intl)", "description": "本地化数据引擎换用 Rust 编写的 ICU4X，体积更小、性能更好。" }
+        { "name": "WebAssembly Stable", "description": "Alongside Flutter 3.24, the Wasm compilation target went stable, significantly raising the performance ceiling of web apps." },
+        { "name": "ICU4X-Powered Intl", "description": "The localization data engine switched to ICU4X, written in Rust — smaller and faster." }
       ]
     },
     {
       "version": "3.6",
       "date": "2024-12",
-      "tag": "数字分隔符",
-      "summary": "数字分隔符等语言细节补全。",
+      "tag": "digit separators",
+      "summary": "Digit separators and other language refinements.",
       "features": [
-        { "name": "数字分隔符 (Digit Separators)", "description": "1_000_000 下划线分隔提高大数可读性，历经多年提案终于落地。" },
-        { "name": "Wasm 支持扩展 (Wasm Expansions)", "description": "Wasm 编译目标增强对 Node.js 等非浏览器运行环境的支持。" }
+        { "name": "Digit Separators", "description": "Underscore separators like 1_000_000 improve the readability of large numbers, finally landing after years of proposals." },
+        { "name": "Wasm Expansions", "description": "The Wasm compilation target extended support to non-browser runtimes like Node.js." }
       ]
     },
     {
       "version": "3.14",
       "date": "2026-10",
-      "tag": "季度演进",
-      "summary": "3.7~3.14 与 Flutter 同轨的季度演进（节选收录）。",
+      "tag": "quarterly evolution",
+      "summary": "The quarterly 3.7–3.14 evolution in step with Flutter (selected highlights).",
       "features": [
-        { "name": "季度演进 (Quarterly Evolution)", "description": "语言小步迭代、Wasm 与工具链持续打磨；文档自动化迁移（automated SDK migrations）等工程能力增强。" }
+        { "name": "Quarterly Evolution", "description": "The language iterates in small steps, with continued Wasm and toolchain polish; engineering capabilities like automated SDK migrations were strengthened." }
       ]
     }
   ]

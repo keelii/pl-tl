@@ -2,144 +2,144 @@
   "id": "elixir",
   "name": "Elixir",
   "color": "#6e4a7e",
-  "categories": ["动态类型","编译型","函数式"],
+  "categories": ["Dynamically typed","Compiled","Functional"],
   "creator": "José Valim",
   "born": 2011,
   "ext": ["ex","exs"],
   "website": "https://elixir-lang.org",
-  "governance": "治理：José Valim 与核心团队主导，提案经 GitHub PR 与邮件列表讨论。发布机制：约每季一个次要版本，破坏性变更极少，与 Erlang/OTP 版本兼容矩阵清晰。",
-  "description": "构建于 Erlang 虚拟机（BEAM）之上的动态函数式语言，用 Ruby 般亲和的语法封装 Erlang 的并发与容错能力。不可变数据、Actor 模型与监督树使其成为高并发 Web 与实时系统的利器，Phoenix、LiveView 与 Nx/机器学习生态让它持续保持活力。",
+  "governance": "Governance: led by José Valim and the core team, with proposals discussed via GitHub PRs and the mailing list. Releases: roughly one minor version per quarter, breaking changes are rare, and the Erlang/OTP compatibility matrix is clear.",
+  "description": "A dynamic functional language built on the Erlang virtual machine (BEAM), wrapping Erlang's concurrency and fault tolerance in Ruby-friendly syntax. Immutable data, the Actor model, and supervision trees make it a formidable tool for highly concurrent web and real-time systems, while Phoenix, LiveView, and the Nx/machine-learning ecosystem keep it thriving.",
   "origins": [
-    {"date":"2011","text":"Rails 核心团队的 José Valim 在探索 Ruby 并发瓶颈时，决定为 Erlang VM 打造一门更现代的语言。"}
+    {"date":"2011","text":"While exploring Ruby's concurrency limits, Rails core team member José Valim decided to build a more modern language for the Erlang VM."}
   ],
   "releases": [
     {
       "version": "1.0",
       "date": "2014-09",
-      "tag": "管道操作符",
-      "summary": "首个稳定版：语言与生态同时成形。",
+      "tag": "Pipe operator",
+      "summary": "The first stable release: language and ecosystem took shape together.",
       "features": [
-        { "name": "语言核心 (Core Language)", "description": "模式匹配、不可变数据、高阶函数与文档化约定齐备，Ruby 风格的亲和外观与 Erlang 的函数式内核合而为一。" },
-        { "name": "管道操作符 (Pipe Operator |>)", "description": "value |> f() |> g() 的管道语法将嵌套调用摊平为线性数据流，成为 Elixir 最具辨识度的标志。" },
-        { "name": "元编程 (Metaprogramming)", "description": "宏系统与协议（Protocol）提供 Lisp 式的语法抽象能力，DSL 驱动的框架文化由此生根。" },
-        { "name": "OTP 集成 (OTP Integration)", "description": "GenServer、Supervisor 等行为模式开箱即用，Erlang 三十余年的容错工程直接成为 Elixir 的底座。" },
-        { "name": "Mix 与 Hex (Mix and Hex)", "description": "一等公民的构建工具与包管理器同时落地，依赖管理、测试与发布流程从第一天起就高度完整。" }
+        { "name": "Core Language", "description": "Pattern matching, immutable data, higher-order functions, and documentation conventions all in place — a Ruby-friendly look fused with an Erlang functional core." },
+        { "name": "Pipe Operator |>", "description": "The value |> f() |> g() pipe syntax flattens nested calls into a linear data flow, becoming Elixir's most recognizable signature." },
+        { "name": "Metaprogramming", "description": "The macro system and protocols provide Lisp-grade syntactic abstraction, where the DSL-driven framework culture took root." },
+        { "name": "OTP Integration", "description": "Behaviours like GenServer and Supervisor work out of the box — thirty-plus years of Erlang's fault-tolerance engineering became Elixir's foundation." },
+        { "name": "Mix and Hex", "description": "A first-class build tool and package manager landed together; dependency management, testing, and release workflows were remarkably complete from day one." }
       ]
     },
     {
       "version": "1.2",
       "date": "2016-01",
       "tag": "with",
-      "summary": "语言人体工学的第一轮打磨。",
+      "summary": "The first round of ergonomic polishing.",
       "features": [
-        { "name": "with 特殊形式 (with Special Form)", "description": "with 串联合并可选项的子句，用线性结构表达「成功才继续」的链式逻辑，多步匹配从此不再陷入嵌套 case。" },
-        { "name": "多别名简写 (Multi-alias Syntax)", "description": "alias Foo.{Bar, Baz} 一行起多个别名，模块引用的噪音大幅减少。" }
+        { "name": "with Special Form", "description": "with chains composable clauses, expressing keep-going-on-success logic in a linear structure — multi-step matching no longer sinks into nested case." },
+        { "name": "Multi-alias Syntax", "description": "alias Foo.{Bar, Baz} aliases multiple modules in one line, sharply reducing reference noise." }
       ]
     },
     {
       "version": "1.3",
       "date": "2016-06",
-      "tag": "时间类型",
-      "summary": "时间类型进入标准库。",
+      "tag": "Date & time types",
+      "summary": "Date and time types enter the standard library.",
       "features": [
-        { "name": "日期时间类型 (Date, Time, DateTime)", "description": "Date、Time、NaiveDateTime、DateTime 四类时间类型落地，时间处理从 Erlang 元组裸奔时代进入结构化时代。" },
-        { "name": "Calendar 模块 (Calendar Module)", "description": "统一的日历抽象为时间类型的构建与换算提供标准接口，时区与历法的边界首次清晰。" },
-        { "name": "mix xref (mix xref)", "description": "交叉引用分析工具可检视模块与依赖关系，死代码与循环依赖第一次可被系统性发现。" }
+        { "name": "Date, Time, DateTime", "description": "Four date-time types — Date, Time, NaiveDateTime, DateTime — landed, moving time handling from the raw Erlang-tuple era into the structured era." },
+        { "name": "Calendar Module", "description": "A unified calendar abstraction provides a standard interface for building and converting date-time types, drawing clear boundaries around time zones and calendars for the first time." },
+        { "name": "mix xref", "description": "The cross-reference analysis tool inspects module and dependency relationships — dead code and circular dependencies could be discovered systematically for the first time." }
       ]
     },
     {
       "version": "1.5",
       "date": "2017-07",
-      "tag": "IEx 增强",
-      "summary": "开发者体验的大版本。",
+      "tag": "IEx enhancements",
+      "summary": "A big release for developer experience.",
       "features": [
-        { "name": "IEx 自动补全 (IEx Autocomplete)", "description": "表达式内部、局部变量与函数的全方位补全让 IEx 从简单 shell 升级为探索式开发环境。" },
-        { "name": "IEx 断点 (IEx.break)", "description": "在任意函数处设置断点并在触发时直接进入交互式检查，纯 BEAM 环境第一次拥有流畅的调试体验。" }
+        { "name": "IEx Autocomplete", "description": "Full completion inside expressions, for local variables and functions, upgraded IEx from a simple shell into an exploratory development environment." },
+        { "name": "IEx.break", "description": "Set a breakpoint at any function and drop into an interactive inspection when it triggers — the pure BEAM world got a smooth debugging experience for the first time." }
       ]
     },
     {
       "version": "1.9",
       "date": "2019-06",
       "tag": "mix release",
-      "summary": "发布流程并入语言核心。",
+      "summary": "Releases join the language core.",
       "features": [
-        { "name": "mix release (mix release)", "description": "自包含发布产物（release）的构建能力进入 Mix 核心，不再依赖第三方工具即可产出可直接部署的完整系统，运维故事彻底补全。" },
-        { "name": "运行时配置 (Config Providers)", "description": "发布产物可在启动时通过配置提供者读取外部配置，配置从编译期常量转变为部署期决策。" }
+        { "name": "mix release", "description": "Building self-contained releases entered Mix core, producing fully deployable systems without third-party tools — the operations story was completed." },
+        { "name": "Config Providers", "description": "Releases can read external configuration at boot via config providers, turning configuration from a compile-time constant into a deployment-time decision." }
       ]
     },
     {
       "version": "1.12",
       "date": "2021-05",
-      "summary": "语言细节与数据结构表达力增强。",
+      "summary": "Polished language details and more expressive data structures.",
       "features": [
-        { "name": "带步长区间 (Step Ranges)", "description": "1..10//2 的步长区间语法进入语言核心，配合 Date.range 让数值与日期的等差序列表达完整。" },
-        { "name": "tap 与 then (tap/2 and then/2)", "description": "tap 副作用插桩、then 链式变换，管道操作中的两类高频操作有了标准入口。" }
+        { "name": "Step Ranges", "description": "The 1..10//2 stepped-range syntax entered the language; paired with Date.range, arithmetic progressions of numbers and dates are both covered." },
+        { "name": "tap/2 and then/2", "description": "tap for side-effect taps and then for chained transforms give the two most common pipe operations standard entry points." }
       ]
     },
     {
       "version": "1.13",
       "date": "2021-12",
       "tag": "dbg",
-      "summary": "调试体验的标志性改进。",
+      "summary": "An iconic improvement to the debugging experience.",
       "features": [
-        { "name": "dbg 宏 (dbg)", "description": "管道友好的调试宏直观展示求值过程与数据流，println 调试终于有了一等公民的形态。" },
-        { "name": "mix format --migrate (mix format --migrate)", "description": "格式化器获得自动迁移弃用语法的能力，语言演进的清理成本被大幅摊薄。" }
+        { "name": "dbg", "description": "The pipe-friendly debugging macro shows evaluation and data flow at a glance — println debugging finally got a first-class form." },
+        { "name": "mix format --migrate", "description": "The formatter gained the ability to auto-migrate deprecated syntax, greatly diluting the cleanup cost of language evolution." }
       ]
     },
     {
       "version": "1.14",
       "date": "2022-09",
-      "summary": "编译诊断与测试体验并进。",
+      "summary": "Compiler diagnostics and the testing experience advance together.",
       "features": [
-        { "name": "诊断与错误信息 (Improved Diagnostics)", "description": "编译诊断更精确地指向问题位置，警告与错误信息持续向「可行动」标准看齐。" },
-        { "name": "ExUnit 增强 (ExUnit Enhancements)", "description": "失败重试、断言差异等测试治理工具补齐，flaky 测试的诊断与稳定化有了系统方案。" }
+        { "name": "Improved Diagnostics", "description": "Compiler diagnostics point more precisely to problem locations, with warnings and errors steadily approaching an 'actionable' standard." },
+        { "name": "ExUnit Enhancements", "description": "Test governance tools like rerunning failures and assertion diffs filled in, giving flaky tests a systematic path to diagnosis and stabilization." }
       ]
     },
     {
       "version": "1.15",
       "date": "2023-06",
-      "summary": "跟进 OTP 26，编译体验优化。",
+      "summary": "Tracking OTP 26 with compilation improvements.",
       "features": [
-        { "name": "编译体验改进 (Compilation Improvements)", "description": "编译流程与诊断链路进一步理顺，增量编译与错误定位体验持续提升。" },
-        { "name": "OTP 26 支持 (OTP 26 Support)", "description": "与 Erlang/OTP 26 全面适配，新运行时特性与改进随平台升级进入生态。" }
+        { "name": "Compilation Improvements", "description": "The compilation pipeline and diagnostics flow were further streamlined, with incremental compilation and error location steadily improving." },
+        { "name": "OTP 26 Support", "description": "Full compatibility with Erlang/OTP 26, bringing the runtime's new features and improvements into the ecosystem." }
       ]
     },
     {
       "version": "1.16",
       "date": "2023-12",
-      "summary": "为类型系统铺路的稳健版本。",
+      "summary": "A steady release paving the way for the type system.",
       "features": [
-        { "name": "警告与错误改进 (Warnings and Errors)", "description": "编译器警告更精确、误报更少，为后续类型系统引入后的诊断体验提前打底。" },
-        { "name": "类型系统地基 (Groundwork for Types)", "description": "围绕即将到来的类型系统的编译器内部重构持续推进，语言进入大变革前夜。" }
+        { "name": "Warnings and Errors", "description": "Compiler warnings became more precise with fewer false positives, laying groundwork for diagnostics once the type system arrives." },
+        { "name": "Groundwork for Types", "description": "Internal compiler refactoring for the upcoming type system continued, on the eve of the language's biggest change." }
       ]
     },
     {
       "version": "1.17",
       "date": "2024-06",
-      "tag": "集合论类型",
-      "summary": "类型系统第一阶段正式亮相。",
+      "tag": "Set-theoretic types",
+      "summary": "The first phase of the type system officially debuts.",
       "features": [
-        { "name": "集合论类型第一阶段 (Set-theoretic Types, Phase 1)", "description": "基于集合论语义的渐进类型系统落地：编译器从模式与守卫中推断类型，对标准库标注类型并对明显错误发出警告，是 Elixir 十年来最大的语言变革。" },
-        { "name": "OTP 27 支持 (OTP 27 Support)", "description": "与 Erlang/OTP 27 的特性与改进全面同步。" }
+        { "name": "Set-theoretic Types, Phase 1", "description": "A gradual type system based on set-theoretic semantics landed: the compiler infers types from patterns and guards, annotates the standard library, and warns on evident mistakes — Elixir's biggest language change in a decade." },
+        { "name": "OTP 27 Support", "description": "Full sync with Erlang/OTP 27 features and improvements." }
       ]
     },
     {
       "version": "1.18",
       "date": "2025-01",
-      "tag": "自定义类型",
-      "summary": "类型系统第二阶段：用户定义类型。",
+      "tag": "User-defined types",
+      "summary": "Type system phase two: user-defined types.",
       "features": [
-        { "name": "集合论类型第二阶段 (Set-theoretic Types, Phase 2)", "description": "模块内可定义自己的类型并在函数签名中使用，类型检查能力从标准库扩展到应用代码，渐进式类型系统迈出关键一步。" },
-        { "name": "进程标签 (Process Labels)", "description": "为进程打上可读标签并在观测工具中识别，海量进程下的可观测性显著增强。" }
+        { "name": "Set-theoretic Types, Phase 2", "description": "Modules can define their own types and use them in function signatures, extending type checking from the standard library to application code — a key step for the gradual type system." },
+        { "name": "Process Labels", "description": "Processes can carry human-readable labels that observability tools recognize, greatly improving observability with huge process counts." }
       ]
     },
     {
       "version": "1.20",
       "date": "2026-06-03",
-      "tag": "渐进类型",
-      "summary": "渐进类型系统全面应用：所有程序默认接受类型检查。",
+      "tag": "Gradual typing",
+      "summary": "The gradual type system fully applied: every program is type-checked by default.",
       "features": [
-        { "name": "默认渐进类型检查 (Gradual Typing by Default)", "description": "集合论类型系统覆盖全部语言构造：每个程序默认被类型检查，捕获已证实的 bug 与类型违规——多年类型系统工程的里程碑。" }
+        { "name": "Gradual Typing by Default", "description": "The set-theoretic type system covers all language constructs: every program is type-checked by default, catching proven bugs and type violations — the milestone of years of type-system work." }
       ]
     }
   ]

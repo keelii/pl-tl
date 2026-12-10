@@ -2,7 +2,7 @@
   "id": "ruby",
   "name": "Ruby",
   "color": "#cc342d",
-  "categories": ["动态类型","解释型","脚本语言","面向对象"],
+  "categories": ["Dynamically typed","Interpreted","Scripting","Object-oriented"],
   "creator": "Yukihiro \"Matz\" Matsumoto",
   "people": [
     {"name":"Yukihiro Matsumoto","born":"1965-04-14"}
@@ -11,159 +11,159 @@
   "born": 1995,
   "ext": ["rb"],
   "website": "https://www.ruby-lang.org",
-  "governance": "治理：Matz（松本行弘）作为语言设计者拥有最终裁决（Ruby 之父模式），ruby-core 团队实现，特性经红票/工单讨论。发布机制：每年圣诞（12 月 25 日）发布年度版本，偶有 preview 预览版。",
-  "description": "一门为「程序员的快乐」设计的纯面向对象动态语言，一切皆对象，块与迭代器是其灵魂。语法优雅表达力强，因 Ruby on Rails 框架在 Web 领域广为人知；近年通过 YJIT、Ractor 与类型工具持续刷新性能与工程化能力。",
+  "governance": "Governance: Matz (Yukihiro Matsumoto), the language's designer, has the final say (the \"father of the language\" model); the ruby-core team handles implementation, and features are debated through Redmine tickets. Release process: an annual version ships every Christmas (December 25), with occasional preview releases.",
+  "description": "A purely object-oriented dynamic language designed for \"programmer happiness\" — everything is an object, and blocks and iterators are its soul. With elegant, expressive syntax, it became widely known on the Web through Ruby on Rails, and in recent years has kept renewing its performance and engineering capabilities with YJIT, Ractor, and typing tools.",
   "origins": [
-    {"date":"1993-02-24","text":"松本行弘开始开发 Ruby：想要一门「比 Perl 更强大、比 Python 更面向对象」的脚本语言。这一天被 Matz 视为 Ruby 的诞生日。"}
+    {"date":"1993-02-24","text":"Yukihiro Matsumoto began developing Ruby: he wanted a scripting language \"more powerful than Perl and more object-oriented than Python.\" Matz regards this day as Ruby's birthday."}
   ],
   "releases": [
     {
       "version": "1.0",
       "date": "1996-12-25",
-      "tag": "纯面向对象",
-      "summary": "圣诞夜首发，Ruby 正式走向世界。",
+      "tag": "Pure OOP",
+      "summary": "First released on Christmas night, Ruby officially goes out into the world.",
       "features": [
-        { "name": "核心语言形态 (Core Language)", "description": "纯面向对象——整数与 nil 也是对象；块与迭代器、模块 mixin、动态类型、异常处理与垃圾回收一应俱全。" },
-        { "name": "快乐编程哲学 (Programmer Happiness)", "description": "matz 融合 Perl 的实用、Smalltalk 的纯粹与 Lisp 的灵活，设计目标始终是让程序员用得开心、写得自然。" }
+        { "name": "Core Language", "description": "Purely object-oriented — integers and nil are objects too; blocks and iterators, module mixins, dynamic typing, exception handling, and garbage collection are all there." },
+        { "name": "Programmer Happiness", "description": "Matz blended Perl's pragmatism, Smalltalk's purity, and Lisp's flexibility; the design goal has always been making programmers happy and code natural to write." }
       ]
     },
     {
       "version": "1.8",
       "date": "2003-08",
       "tag": "Rails",
-      "summary": "支撑 Rails 崛起的时代版本，系列维护近十年。",
+      "summary": "The era-defining release that carried Rails' rise, maintained for nearly a decade.",
       "features": [
-        { "name": "Rails 时代基石 (The Rails Era)", "description": "2004 年 Ruby on Rails 横空出世，1.8 系列随之成为 Web 2.0 时代的明星组合，并被 Mac OS X Tiger 预装。" },
-        { "name": "生态标准化 (RubyGems and Rake)", "description": "包管理器 RubyGems 与构建工具 rake 在同期诞生并普及，「gem 装包」的开发工作流成型，为 1.9 起官方捆绑铺路。" }
+        { "name": "The Rails Era", "description": "Ruby on Rails burst onto the scene in 2004; the 1.8 series became the star pairing of the Web 2.0 era and was even preinstalled on Mac OS X Tiger." },
+        { "name": "RubyGems and Rake", "description": "The package manager RubyGems and the build tool rake were born and spread in the same period; the \"gem install\" workflow took shape, paving the way for official bundling from 1.9 onward." }
       ]
     },
     {
       "version": "1.9",
       "date": "2007-12-25",
       "tag": "YARV",
-      "summary": "YARV 虚拟机带来数倍提速，语言进入现代形态。",
+      "summary": "The YARV virtual machine brought several-fold speedups, ushering the language into its modern form.",
       "features": [
-        { "name": "YARV 虚拟机 (YARV)", "description": "解释器换成字节码虚拟机，执行速度成倍提升，是 Ruby 性能史的分水岭。" },
-        { "name": "新字面量语法 (New Literal Syntax)", "description": "{name: \"matz\"} 的 Symbol 键简写哈希与 ->(x){} 的 lambda 字面量诞生，沿用至今的惯用写法确立。" },
-        { "name": "多编码支持 (Character Encodings)", "description": "每个字符串对象自带编码标记，正则引擎更换为 Oniguruma，国际化文本处理能力大幅增强。" },
-        { "name": "块作用域修正 (Block Scoping)", "description": "块内变量不再泄漏到外层作用域，语义回归直觉；RubyGems 与 Rake 也自此随发行版捆绑。" }
+        { "name": "YARV", "description": "The interpreter was replaced by a bytecode virtual machine, multiplying execution speed — a watershed in Ruby's performance history." },
+        { "name": "New Literal Syntax", "description": "The Symbol-keyed hash shorthand {name: \"matz\"} and the ->(x){} lambda literal were born, establishing idioms still in use today." },
+        { "name": "Character Encodings", "description": "Every string object carries its own encoding tag, and the regex engine was switched to Oniguruma, greatly strengthening international text processing." },
+        { "name": "Block Scoping", "description": "Block-local variables no longer leak into the outer scope, restoring intuitive semantics; RubyGems and Rake have also been bundled with the distribution since then." }
       ]
     },
     {
       "version": "2.0",
       "date": "2013-02-24",
-      "tag": "关键字参数",
-      "summary": "二十周年纪念版：关键字参数与 prepend。",
+      "tag": "Keyword Arguments",
+      "summary": "Twentieth-anniversary release: keyword arguments and prepend.",
       "features": [
-        { "name": "关键字参数 (Keyword Arguments)", "description": "def foo(key: default) 的具名参数成为语言级特性，此前靠哈希模拟的惯例正式转正。" },
-        { "name": "Module#prepend (Module#prepend)", "description": "在继承链之前插入模块，方法包装、日志与 AOP 风格扩展的标准利器。" },
-        { "name": "惰性枚举器 (Enumerator::Lazy)", "description": "each_lazy 让无限序列可以惰性求值，函数式管道不再被内存卡住。" },
-        { "name": "Refinements (Refinements, experimental)", "description": "限定作用域内的类扩展首次亮相，是猴子补丁的安全替代方案。" },
-        { "name": "默认 UTF-8 (Default UTF-8)", "description": "源码编码默认改为 UTF-8，国际化项目省去大量编码声明。" }
+        { "name": "Keyword Arguments", "description": "Named parameters in the form def foo(key: default) became a language-level feature; the old convention of simulating them with hashes was made official." },
+        { "name": "Module#prepend", "description": "Inserts a module ahead of the inheritance chain — the standard tool for method wrapping, logging, and AOP-style extensions." },
+        { "name": "Enumerator::Lazy", "description": "each_lazy allows infinite sequences to be evaluated lazily, so functional pipelines are no longer stuck on memory." },
+        { "name": "Refinements (experimental)", "description": "Scoped class extensions debuted, a safe alternative to monkey patching." },
+        { "name": "Default UTF-8", "description": "The default source encoding switched to UTF-8, sparing international projects plenty of encoding declarations." }
       ]
     },
     {
       "version": "2.1",
       "date": "2013-12-25",
-      "tag": "分代 GC",
-      "summary": "分代垃圾回收，性能新时代开启。",
+      "tag": "Generational GC",
+      "summary": "Generational garbage collection opens a new performance era.",
       "features": [
-        { "name": "分代垃圾回收 (Generational GC)", "description": "RGenGC 引入分代收集，长生命周期对象不再被反复扫描，Web 请求吞吐显著提升。" },
-        { "name": "Rational 与 Complex 字面量 (Rational and Complex Literals)", "description": "r 与 i 后缀让有理数与复数成为一等字面量，科学计算代码更自然。" },
-        { "name": "必选关键字参数 (Required Keyword Arguments)", "description": "def foo(name:) 不带默认值即必填，参数约束表达更精确。" }
+        { "name": "Generational GC", "description": "RGenGC introduced generational collection: long-lived objects are no longer repeatedly scanned, markedly improving Web request throughput." },
+        { "name": "Rational and Complex Literals", "description": "The r and i suffixes made rationals and complexes first-class literals, making scientific computing code more natural." },
+        { "name": "Required Keyword Arguments", "description": "def foo(name:) without a default value is mandatory, allowing more precise parameter constraints." }
       ]
     },
     {
       "version": "2.3",
       "date": "2015-12-25",
-      "tag": "安全导航",
-      "summary": "安全导航符与 did_you_mean，开发者体验导向的版本。",
+      "tag": "Safe Navigation",
+      "summary": "The safe navigation operator and did_you_mean — a developer-experience-oriented release.",
       "features": [
-        { "name": "安全导航运算符 (Safe Navigation Operator &.)", "description": "obj&.foo 与 C#、Swift 的 ?. 一致，nil 链式调用不再炸裂。" },
-        { "name": "did_you_mean (did_you_mean)", "description": "拼写错误建议进入发行版核心，NameError 时提示「是不是想用……？」，是 Ruby 友好错误体验的代表。" },
-        { "name": "frozen 字符串注释 (frozen_string_literal Magic Comment)", "description": "按文件启用字符串冻结，向未来的不可变字符串时代迈出第一步。" },
-        { "name": "dig 方法 (dig)", "description": "Hash#dig 与 Array#dig 安全地嵌套取值，多层判断与 rescue NoMethodError 成为历史。" }
+        { "name": "Safe Navigation Operator &.", "description": "obj&.foo matches ?. in C# and Swift; chained calls on nil no longer blow up." },
+        { "name": "did_you_mean", "description": "Spelling suggestions entered the core distribution: on NameError it hints \"Did you mean...?\" — emblematic of Ruby's friendly error experience." },
+        { "name": "frozen_string_literal Magic Comment", "description": "Enables string freezing per file, a first step toward a future of immutable strings." },
+        { "name": "dig", "description": "Hash#dig and Array#dig safely fetch nested values; layered nil checks and rescue NoMethodError become history." }
       ]
     },
     {
       "version": "2.6",
       "date": "2018-12-25",
       "tag": "MJIT",
-      "summary": "首个 JIT 编译器 MJIT 亮相。",
+      "summary": "The first JIT compiler, MJIT, makes its debut.",
       "features": [
-        { "name": "MJIT 编译器 (MJIT, experimental)", "description": "官方首个 JIT 编译器登场，开启 Ruby 3 性能路线图的落地阶段。" },
-        { "name": "无限范围 (Endless Ranges)", "description": "(1..) 式无上界 Range 对象成为字面量，无限序列与步进表达更简洁。" },
-        { "name": "Kernel#then (Kernel#then)", "description": "yield_self 的更顺口别名，链式数据变换管道读起来更自然。" }
+        { "name": "MJIT (experimental)", "description": "The first official JIT compiler arrived, kicking off the delivery phase of the Ruby 3 performance roadmap." },
+        { "name": "Endless Ranges", "description": "Unbounded Range objects like (1..) became literals, making infinite sequences and step expressions more concise." },
+        { "name": "Kernel#then", "description": "A smoother-reading alias for yield_self, making chained data-transformation pipelines read more naturally." }
       ]
     },
     {
       "version": "2.7",
       "date": "2019-12-25",
-      "tag": "模式匹配",
-      "summary": "模式匹配预演与 GC 压缩，3.0 前的过渡版本。",
+      "tag": "Pattern Matching",
+      "summary": "A pattern-matching preview and GC compaction — a transitional release before 3.0.",
       "features": [
-        { "name": "模式匹配 (Pattern Matching, experimental)", "description": "case/in 结构化匹配首次亮相，数组、哈希与对象都可以作为模式进行解构。" },
-        { "name": "GC 压缩 (GC Compaction)", "description": "GC.compact 整理堆内存碎片，长驻进程的内存健康有了语言级工具。" },
-        { "name": "无头范围 (Beginless Ranges)", "description": "(..10) 式无下界 Range 补齐范围表达力。" },
-        { "name": "参数转发 (...)", "description": "def foo(...) 一行转发全部实参与块，包装方法样板清零。" }
+        { "name": "Pattern Matching (experimental)", "description": "Structured matching with case/in debuted: arrays, hashes, and objects can all serve as patterns for destructuring." },
+        { "name": "GC Compaction", "description": "GC.compact defragments the heap, giving long-running processes a language-level tool for memory health." },
+        { "name": "Beginless Ranges", "description": "Lower-bound-free Ranges like (..10) complete the expressiveness of ranges." },
+        { "name": "Argument Forwarding (...)", "description": "def foo(...) forwards all arguments and the block in one line, wiping out wrapper-method boilerplate." }
       ]
     },
     {
       "version": "3.0",
       "date": "2020-12-25",
       "tag": "Ractor",
-      "summary": "并行（Ractor）、类型（RBS）与性能三大方向同时落地。",
+      "summary": "Parallelism (Ractor), types (RBS), and performance land all at once.",
       "features": [
-        { "name": "Ractor (Ractor, experimental)", "description": "Actor 风格的并行执行模型，以不共享可变状态的方式绕开 GVL，实现真正的多核并行。" },
-        { "name": "Fiber 调度器 (Fiber Scheduler)", "description": "阻塞操作可以透明地调度到 Fiber 上，为 Ruby 版 async/await 生态打下语言级地基。" },
-        { "name": "RBS 与 TypeProf (RBS and TypeProf)", "description": "官方类型签名语言 RBS 与类型推导工具 TypeProf 进入发行版，Ruby 正式拥抱静态类型分析。" },
-        { "name": "关键字参数彻底分离 (Separation of Keywords and Positional Arguments)", "description": "2.7 预警的不兼容变更最终落地，关键字参数不再能被普通哈希隐式替代。" }
+        { "name": "Ractor (experimental)", "description": "An Actor-style parallel execution model that avoids the GVL by not sharing mutable state, achieving true multi-core parallelism." },
+        { "name": "Fiber Scheduler", "description": "Blocking operations can be transparently scheduled onto Fibers, laying a language-level foundation for a Ruby async/await ecosystem." },
+        { "name": "RBS and TypeProf", "description": "The official type signature language RBS and the type inference tool TypeProf entered the distribution, as Ruby formally embraced static type analysis." },
+        { "name": "Separation of Keywords and Positional Arguments", "description": "The breaking change flagged in 2.7 finally landed: keyword arguments can no longer be implicitly replaced by ordinary hashes." }
       ]
     },
     {
       "version": "3.2",
       "date": "2022-12-25",
       "tag": "YJIT",
-      "summary": "YJIT 生产可用，WebAssembly 目标登场。",
+      "summary": "YJIT reaches production readiness, and a WebAssembly target arrives.",
       "features": [
-        { "name": "YJIT (YJIT)", "description": "Shopify 团队贡献的 JIT 编译器达到生产可用，Rails 官方基准最高提速约 1.4 倍。" },
-        { "name": "WebAssembly 支持 (WebAssembly/WASI)", "description": "官方支持编译到 WASI，Ruby 脚本可以运行在浏览器与边缘计算环境。" },
-        { "name": "Data 类 (Data Class)", "description": "Data.define 提供不可变的轻量值对象，比 Struct 更适合只读数据建模。" },
-        { "name": "正则超时 (Regexp.timeout)", "description": "正则匹配超时的全局设置，防御 ReDoS 有了语言级答案。" }
+        { "name": "YJIT", "description": "The JIT compiler contributed by the Shopify team became production-ready, with up to roughly 1.4x speedups on official Rails benchmarks." },
+        { "name": "WebAssembly/WASI", "description": "Official support for compiling to WASI lets Ruby scripts run in browsers and edge computing environments." },
+        { "name": "Data Class", "description": "Data.define provides immutable, lightweight value objects — better suited than Struct for read-only data modeling." },
+        { "name": "Regexp.timeout", "description": "A global setting for regex match timeouts gives a language-level answer to defending against ReDoS." }
       ]
     },
     {
       "version": "3.3",
       "date": "2023-12-25",
       "tag": "Prism",
-      "summary": "Prism 解析器与 M:N 线程调度器落地。",
+      "summary": "The Prism parser and an M:N thread scheduler arrive.",
       "features": [
-        { "name": "Prism 解析器 (Prism Parser)", "description": "全新维护友好、容错更强的解析器随版本发行并达到生产可用，为 LSP、RuboCop 等工具链生态提供坚实底座。" },
-        { "name": "M:N 线程调度器 (M:N Thread Scheduler)", "description": "用更少的真实线程调度大量 Ruby 线程，线程创建与切换成本大幅降低。" },
-        { "name": "YJIT 持续改进 (YJIT Improvements)", "description": "编译速度、内存占用与提速比例全面改善。" },
-        { "name": "Lrama (Lrama)", "description": "解析器生成器从 bison 迁移到维护活跃的 Lrama，老化的工具链换新。" }
+        { "name": "Prism Parser", "description": "A brand-new, maintenance-friendly, more fault-tolerant parser shipped with the release and reached production quality, providing a solid foundation for tooling ecosystems such as LSP and RuboCop." },
+        { "name": "M:N Thread Scheduler", "description": "Schedules many Ruby threads onto fewer native threads, sharply reducing thread creation and switching costs." },
+        { "name": "YJIT Improvements", "description": "Compilation speed, memory footprint, and speedup ratios all improved." },
+        { "name": "Lrama", "description": "The parser generator moved from bison to the actively maintained Lrama, refreshing an aging toolchain." }
       ]
     },
     {
       "version": "3.4",
       "date": "2024-12-25",
       "tag": "it",
-      "summary": "it 块参数与 Prism 默认化。",
+      "summary": "The it block parameter and Prism becoming the default.",
       "features": [
-        { "name": "it 块参数 (it)", "description": "无名块参数有了官方写法，[1, 2, 3].map { it * 2 } 不再需要竖线参数样板。" },
-        { "name": "Prism 成为默认解析器 (Prism as Default Parser)", "description": "默认解析器切换为 Prism，旧 parse.y 仍可通过开关临时回退。" },
-        { "name": "模块化 GC (Modular GC, experimental)", "description": "垃圾回收算法可以通过扩展替换，为未来引入多种 GC 策略打开大门。" }
+        { "name": "it", "description": "The anonymous block parameter gained an official spelling: [1, 2, 3].map { it * 2 } needs no |param| boilerplate." },
+        { "name": "Prism as Default Parser", "description": "The default parser switched to Prism; the old parse.y can still be temporarily re-enabled via a flag." },
+        { "name": "Modular GC (experimental)", "description": "The garbage collection algorithm becomes replaceable via extensions, opening the door to multiple GC strategies in the future." }
       ]
     },
     {
       "version": "4.0",
       "date": "2025-12-25",
       "tag": "Ruby Box",
-      "summary": "大版本跃迁：Ruby Box 隔离、ZJIT 新一代编译器、Ractor::Port。",
+      "summary": "A major-version leap: Ruby Box isolation, the next-generation ZJIT compiler, and Ractor::Port.",
       "features": [
-        { "name": "Ruby Box 隔离 (Ruby Box)", "description": "实验性隔离机制（RUBY_BOX=1）：Box 内的 monkey patch、全局变量、类定义与加载的库同主程序隔离——单进程并行多应用、蓝绿部署与未来包 API 的地基。" },
-        { "name": "ZJIT 编译器 (ZJIT)", "description": "YJIT 的下一代 JIT：更大的编译单元与 SSA IR，方法级编译器设计更易外部贡献，目标 4.1 超越 YJIT。" },
-        { "name": "Ractor::Port", "description": "Ractor 间通信的新原语，替代旧消息传递 API——Ractor 摘掉实验帽的前奏。" }
+        { "name": "Ruby Box", "description": "An experimental isolation mechanism (RUBY_BOX=1): monkey patches, global variables, class definitions, and loaded libraries inside a Box are isolated from the main program — the groundwork for running multiple applications in parallel in a single process, blue-green deployment, and a future package API." },
+        { "name": "ZJIT", "description": "The next-generation JIT after YJIT: larger compilation units and an SSA IR; its method-level compiler design is easier for external contributors, aiming to surpass YJIT in 4.1." },
+        { "name": "Ractor::Port", "description": "A new primitive for communication between Ractors, replacing the old message-passing API — a prelude to Ractor shedding its experimental label." }
       ]    }
   ]
 }

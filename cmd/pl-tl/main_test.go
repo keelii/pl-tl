@@ -139,3 +139,32 @@ func TestURLMapping(t *testing.T) {
 		}
 	}
 }
+
+// 嵌套 key（如 "features/topics"）必须落在嵌套位置而非根层。
+func TestTreeNestedKeys(t *testing.T) {
+	s := &store{data: map[string]any{
+		"index":           map[string]any{"site": "x"},
+		"features/topics": map[string]any{"id": "closure"},
+		"languages/python": map[string]any{"id": "python"},
+	}}
+	tree := s.tree()
+	if tree["index"].(map[string]any)["site"] != "x" {
+		t.Fatal("index.site 丢失")
+	}
+	feats, ok := tree["features"].(map[string]any)
+	if !ok {
+		t.Fatalf("features 不是 map: %T", tree["features"])
+	}
+	if feats["topics"].(map[string]any)["id"] != "closure" {
+		t.Fatalf("features.topics 错位: %v", tree)
+	}
+	if langs, ok := tree["languages"].(map[string]any); !ok || langs["python"] == nil {
+		t.Fatalf("languages.python 错位: %v", tree)
+	}
+	// 旧 bug：根层不应残留末段 key
+	for _, stray := range []string{"topics", "python"} {
+		if _, exists := tree[stray]; exists {
+			t.Fatalf("key %q 错落在根层: %v", stray, tree)
+		}
+	}
+}

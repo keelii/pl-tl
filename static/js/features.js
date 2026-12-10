@@ -18,6 +18,9 @@
   var entryCache = {};
 
   /* ---------- 工具 ---------- */
+  var UI = window.PL_UI || {};
+  function t(key) { return UI[key] || key; }
+
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -112,9 +115,11 @@
     var count = buildEntries(topic).length;
     var href = "features/" + encodeURIComponent(topic.id) + "/"
     return '<div class="topic-card" >' +
-      '<h2><a href="'+ href +'">' + esc(topic.name) + '</a><span class="en">' + esc(topic.nameEn) + '</span></h2>' +
+      '<h2><a href="'+ href +'">' + esc(topic.name) + '</a>' +
+      (topic.nameEn && topic.nameEn !== topic.name ? '<span class="en">' + esc(topic.nameEn) + '</span>' : '') +
+      '</h2>' +
       '<p>' + esc(topic.summary) + '</p>' +
-      '<span class="count">' + count + ' 种语言</span>' +
+      '<span class="count">' + count + ' ' + t('statsSuffix') + '</span>' +
       '</div>';
   }
 
@@ -122,14 +127,14 @@
     indexView.hidden = false;
     topicView.hidden = true;
     errorView.hidden = true;
-    document.title = '特性对比 · PL-TL';
+    document.title = t('featuresTitle') + ' · PL-TL';
     var term = (searchEl.value || '').trim().toLowerCase();
     var shown = allTopics.filter(function (t) {
       if (!term) return true;
       return (t.name + ' ' + t.nameEn + ' ' + t.summary).toLowerCase().indexOf(term) >= 0;
     });
     cardsEl.innerHTML = shown.map(cardHtml).join('') ||
-      '<p class="empty-note">没有匹配的特性。</p>';
+      '<p class="empty-note">' + esc(t('noMatchFeature')) + '</p>';
   }
 
   function entryHtml(e, isPinned) {
@@ -141,9 +146,9 @@
     var code = (e.lines && e.lines.length)
       ? '<pre class="code"><code>' + esc(e.lines.join('\n')) + '</code></pre>'
       : '';
-    var badge = isPinned ? '<span class="pin-badge">当前语言</span>' : '';
+    var badge = isPinned ? '<span class="pin-badge">' + esc(t('currentLang')) + '</span>' : '';
     var verified = e.verified
-      ? '<span class="code-verified">示例写法验证于 ' + esc(e.verified) + '（特性首次支持：' + esc(e.version || e.since || '—') + '）</span>'
+      ? '<span class="code-verified">' + esc(t('verifiedOn')) + ' ' + esc(e.verified) + t('parenL') + esc(t('firstSupport')) + t('colon') + esc(e.version || e.since || '—') + t('parenR') + '</span>'
       : '';
     return '<li class="topic-entry' + (isPinned ? ' pinned' : '') + '" style="--lang-color:' + esc(e.color) + '">' +
       '<div class="topic-entry-head">' +
@@ -160,8 +165,9 @@
     indexView.hidden = true;
     topicView.hidden = false;
     errorView.hidden = true;
-    document.title = topic.name + ' · 特性对比 · PL-TL';
-    titleEl.innerHTML = esc(topic.name) + '<span class="en">' + esc(topic.nameEn) + '</span>';
+    document.title = topic.name + ' · ' + t('featuresTitle') + ' · PL-TL';
+    titleEl.innerHTML = esc(topic.name) +
+      (topic.nameEn && topic.nameEn !== topic.name ? '<span class="en">' + esc(topic.nameEn) + '</span>' : '');
     summaryEl.textContent = topic.summary || '';
     var entries = buildEntries(topic);
 
@@ -176,8 +182,8 @@
       }
     }
     var ordered = pinned ? [pinned].concat(entries) : entries;
-    countEl.textContent = ordered.length + ' 种语言 · 按引入时间排序' +
-      (pinned ? '（' + pinned.langName + ' 置顶）' : '');
+    countEl.textContent = ordered.length + ' ' + t('statsSuffix') + ' · ' + t('sortByIntro') +
+      (pinned ? t('parenL') + pinned.langName + ' ' + t('pinnedSuffix') + t('parenR') : '');
     entriesEl.innerHTML = ordered.map(function (e) {
       return entryHtml(e, e === pinned);
     }).join('');
@@ -188,7 +194,7 @@
     topicView.hidden = true;
     errorView.hidden = false;
     errorView.innerHTML = '<p>' + esc(msg) + '</p>' +
-      '<a class="back" href="index.html">← 返回总览</a>';
+      '<a class="back" href="index.html">' + esc(t('backToOverview')) + '</a>';
   }
 
   /* ---------- 初始化 ---------- */
@@ -197,7 +203,7 @@
       .then(function (results) {
         allTopics = results[0];
         langData = results[1];
-        if (!allTopics.length) { fail('特性数据为空。'); return; }
+        if (!allTopics.length) { fail(t('emptyTopics')); return; }
 
         searchEl.addEventListener('input', renderIndex);
 
@@ -213,7 +219,7 @@
         else renderIndex();   // 未知特性：回退到索引
       })
       .catch(function (err) {
-        fail('数据加载失败：' + err.message);
+        fail(t('loadFailed') + t('colon') + err.message);
       });
   }
 

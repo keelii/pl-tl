@@ -1,6 +1,6 @@
 {% extends "layouts/base.html" %}
 
-{% block title %}{{ data.index.site.subtitle }} · 特性对比 · PL-TL{% endblock %}
+{% block title %}{{ data.index.site.subtitle }} · {{ "featuresTitle" | t }} · PL-TL{% endblock %}
 
 {% block header_actions %}
 <div class="topbar-actions">
@@ -13,8 +13,8 @@
 <main class="page">
   <section id="index-view">
     <div class="features-head">
-      <h1>特性对比</h1>
-      <p class="muted">按语言特性横向对比：同一特性在不同语言中的引入时间与写法。</p>
+      <h1>{{ "featuresTitle" | t }}</h1>
+      <p class="muted">{{ "featuresIntro" | t }}</p>
     </div>
     <div class="topic-cards" id="topic-cards"></div>
   </section>

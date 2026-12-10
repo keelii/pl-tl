@@ -17,8 +17,9 @@
     var icon = function () {
       var theme = document.documentElement.dataset.theme ||
         (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var UI = window.PL_UI || {};
       btn.textContent = theme === 'dark' ? '☀️' : '🌙';
-      btn.setAttribute('aria-label', theme === 'dark' ? '切换到浅色模式' : '切换到深色模式');
+      btn.setAttribute('aria-label', theme === 'dark' ? UI.themeLight || '切换到浅色模式' : UI.themeDark || '切换到深色模式');
     };
 
     btn.addEventListener('click', function () {

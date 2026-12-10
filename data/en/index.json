@@ -37,6 +37,23 @@
     "notFound": "Not found",
     "verifiedOn": "Example verified on",
     "firstSupport": "first supported",
-    "footerNote": "Data is hand-curated. Contributions welcome."
+    "footerNote": "Data is hand-curated. Contributions welcome.",
+    "featuresTitle": "Feature Comparison",
+    "featuresIntro": "Compare language features side by side: when and how the same feature landed in different languages.",
+    "topicCompareSuffix": " · Cross-language comparison",
+    "emptyTopics": "Feature data is empty.",
+    "releaseTimeline": "Release Timeline",
+    "timelineAria": "Programming language timeline",
+    "chipOrder": ["All", "Statically typed", "Dynamically typed", "Compiled", "Interpreted", "Scripting", "Systems", "Functional", "Object-oriented"],
+    "localServerHint": "Please access via a local static server (e.g. <code style=\"font-family:var(--mono)\">python3 -m http.server</code>); opening the HTML file directly won't load data.",
+    "noTimelineData": "Timeline data missing on the page.",
+    "timelineParseError": "Failed to parse timeline data",
+    "parenL": " (",
+    "parenR": ")",
+    "colon": ": ",
+    "themeLight": "Switch to light mode",
+    "themeDark": "Switch to dark mode",
+    "langListTitle": "Programming Languages",
+    "langList": "All programming languages"
   }
 }

@@ -2,161 +2,161 @@
   "id": "swift",
   "name": "Swift",
   "color": "#f05138",
-  "categories": ["静态类型","编译型"],
+  "categories": ["Statically typed","Compiled"],
   "creator": "Chris Lattner (Apple)",
   "born": 2014,
   "ext": ["swift"],
   "website": "https://www.swift.org",
-  "governance": "治理：苹果发起并开源，Swift Evolution（SE 提案，GitHub 公开评审）驱动演进，苹果主导实现。发布机制：与 WWDC 节奏对齐的年度版本（6.0 起与 Xcode 同步）。",
-  "description": "Apple 推出的现代系统语言，由 LLVM 之父 Chris Lattner 发起。以安全、表达力与性能并重为理念，凭借 Optional、值类型与自动引用计数消除整类错误，是 Apple 全平台应用与服务端开发的新基石，开源后亦向 Linux 等平台扩展。",
+  "governance": "Governance: originated and open-sourced by Apple; evolution is driven by Swift Evolution (SE proposals, public review on GitHub), with Apple leading the implementation. Release cadence: annual releases aligned with WWDC (in sync with Xcode from 6.0 on).",
+  "description": "A modern systems language from Apple, started by Chris Lattner, the father of LLVM. Balancing safety, expressiveness, and performance, it eliminates whole classes of bugs with Optionals, value types, and automatic reference counting. It is the new foundation for app and server-side development across all Apple platforms, and after being open-sourced it expanded to Linux and other platforms.",
   "origins": [
-    {"date":"2010","text":"LLVM 之父 Chris Lattner 在苹果内部启动 Swift 设计，先以个人项目孵化近四年才公开。"}
+    {"date":"2010","text":"Chris Lattner, the father of LLVM, started designing Swift inside Apple, incubating it as a personal project for nearly four years before it was revealed publicly."}
   ],
   "releases": [
     {
       "version": "1.0",
       "date": "2014-09-09",
       "tag": "Optional",
-      "summary": "1.0 版随 Xcode 6 GM 发布，Apple 平台语言新篇开启。",
+      "summary": "1.0 shipped with the Xcode 6 GM, opening a new chapter for Apple platform languages.",
       "features": [
-        { "name": "Optional 类型 (Optionals)", "description": "可能缺席的值必须显式标注 ?，解包前无法使用，「nil 指向错误」这类崩溃在编译期被拦截，是 Swift 安全性的第一支柱。" },
-        { "name": "现代语法 (Modern Syntax)", "description": "类型推断、泛型、闭包与元组构成的简洁表达力，对标脚本语言的书写体验配编译语言的性能，直指 Objective-C 的历史包袱。" },
-        { "name": "与 Objective-C 互操作 (Objective-C Interoperability)", "description": "与既有 Cocoa 生态零成本互通、共享 ARC 与 LLVM 工具链，迁移可以逐文件进行，新语言的冷启动问题被工程化解决。" },
-        { "name": "Playground (Playgrounds)", "description": "实时反馈的交互式编程环境，结果随代码即时呈现，学习与原型成本大降。" }
+        { "name": "Optionals", "description": "Values that might be absent must be explicitly marked ? and cannot be used until unwrapped, so \"nil pointer\" crashes are caught at compile time — the first pillar of Swift's safety." },
+        { "name": "Modern Syntax", "description": "Concise expressiveness built from type inference, generics, closures, and tuples — the writing experience of a scripting language with the performance of a compiled one, aimed straight at Objective-C's historical baggage." },
+        { "name": "Objective-C Interoperability", "description": "Zero-friction interop with the existing Cocoa ecosystem, sharing ARC and the LLVM toolchain; migration could proceed file by file, solving the cold-start problem of a new language through engineering." },
+        { "name": "Playgrounds", "description": "An interactive coding environment with live feedback, where results appear as you type — the cost of learning and prototyping dropped sharply." }
       ]
     },
     {
       "version": "2.0",
       "date": "2015-09",
-      "tag": "协议扩展",
-      "summary": "错误处理与协议扩展，同年宣布开源。",
+      "tag": "protocol extensions",
+      "summary": "Error handling and protocol extensions; open-sourcing announced the same year.",
       "features": [
-        { "name": "错误处理 (Error Handling)", "description": "throws 函数配合 try/do/catch 的错误传播模型确立，可失败的路径在签名中显式可见，与 Optional 一起构成错误处理的双轨。" },
-        { "name": "协议扩展 (Protocol Extensions)", "description": "协议可提供默认实现并按条件约束，「面向协议编程」成为可能，值类型获得了堪比继承的复用机制，是 Swift 类型设计的分水岭。" },
-        { "name": "guard 与 defer (guard & defer)", "description": "guard 提前退出让主逻辑免于嵌套金字塔；defer 声明作用域退出时必然执行的清理，资源管理更可靠。" },
-        { "name": "开源与 Linux (Open Source & Linux)", "description": "同年 12 月以 Apache 2.0 开源并落地 swift.org，编译器与标准库公开演进，社区提案机制随之起步。" }
+        { "name": "Error Handling", "description": "The error propagation model of throws functions paired with try/do/catch was established; fallible paths became explicit in signatures, forming a two-track error handling scheme together with Optionals." },
+        { "name": "Protocol Extensions", "description": "Protocols can provide default implementations and conditional constraints, making \"protocol-oriented programming\" possible and giving value types a reuse mechanism rivaling inheritance — a watershed in Swift's type design." },
+        { "name": "guard & defer", "description": "guard's early exit keeps main logic free of nesting pyramids; defer declares cleanup that always runs on scope exit, making resource management more reliable." },
+        { "name": "Open Source & Linux", "description": "In December of the same year, the language was open-sourced under Apache 2.0 with swift.org launched; the compiler and standard library evolved in public, and the community proposal process began." }
       ]
     },
     {
       "version": "3.0",
       "date": "2016-09",
-      "tag": "大改名",
-      "summary": "Swift Evolution 与 API 大改名，社区化定型。",
+      "tag": "grand renaming",
+      "summary": "Swift Evolution and the grand API renaming — the community-driven direction took shape.",
       "features": [
-        { "name": "Swift Evolution (Swift Evolution Process)", "description": "公开提案评审流程确立，语言变更经由 SE 提案与社区讨论驱动，Swift 从 Apple 的语言走向社区的语言。" },
-        { "name": "API 大改名 (The Grand Renaming)", "description": "核心库按 Swift 设计规范系统改名，去掉 NS 前缀、动词先行、参数标签化，Cocoa API 从此说 Swift 语。" },
-        { "name": "移除 C 风格语法 (Removal of C-style Constructs)", "description": "++/--、C 风格 for 循环与旧式指针 API 相继退场，UnsafePointer 全面重设计，语言减脂瘦身。" }
+        { "name": "Swift Evolution Process", "description": "The public proposal review process was established; language changes are driven by SE proposals and community discussion, turning Swift from Apple's language into the community's language." },
+        { "name": "The Grand Renaming", "description": "Core libraries were systematically renamed per the Swift API Design Guidelines — dropping NS prefixes, leading with verbs, labeling parameters — so Cocoa APIs now speak Swift." },
+        { "name": "Removal of C-style Constructs", "description": "++/--, C-style for loops, and legacy pointer APIs were retired in turn, and UnsafePointer was fully redesigned — the language slimmed down." }
       ]
     },
     {
       "version": "4.0",
       "date": "2017-09",
       "tag": "Codable",
-      "summary": "Codable 与所有权，API 稳定性起步。",
+      "summary": "Codable and ownership — API stability gets its start.",
       "features": [
-        { "name": "Codable (Codable)", "description": "一行声明即可在 JSON 等格式与类型间自动编解码，序列化样板代码全面谢幕，是标准库设计的标杆之作。" },
-        { "name": "String 再设计 (String Overhaul)", "description": "String 重新实现为基于 UTF-8 的双向集合，统一 Unicode 语义，字符计数与切片行为不再反直觉。" },
-        { "name": "所有权与独占访问 (Ownership & Exclusive Access)", "description": "引入独占访问法则（Enforced Exclusivity），为后续 move 语义与内存优化铺路。" },
-        { "name": "Key Path (Key Paths)", "description": "\\Person.name 类型化键路径支持读写与引用，KVO 式动态访问有了编译期安全的现代形态。" }
+        { "name": "Codable", "description": "A single declaration enables automatic encoding and decoding between types and formats like JSON; serialization boilerplate took a final bow — a benchmark of standard library design." },
+        { "name": "String Overhaul", "description": "String was reimplemented as a bidirectional collection over UTF-8, unifying Unicode semantics so character counting and slicing are no longer counterintuitive." },
+        { "name": "Ownership & Exclusive Access", "description": "Introduced the law of exclusivity (Enforced Exclusivity), paving the way for later move semantics and memory optimizations." },
+        { "name": "Key Paths", "description": "\\Person.name typed key paths support reading, writing, and references, giving KVO-style dynamic access a compile-time-safe modern form." }
       ]
     },
     {
       "version": "5.0",
       "date": "2019-03-25",
-      "tag": "ABI 稳定",
-      "summary": "ABI 稳定，Swift 迈入成熟。",
+      "tag": "ABI stability",
+      "summary": "ABI stable — Swift reaches maturity.",
       "features": [
-        { "name": "ABI 稳定 (ABI Stability)", "description": "二进制接口冻结，编译产物与运行时解耦，Swift 运行时随操作系统分发，App 体积与框架兼容性同时受益，Swift 基础设施的关键基石。" },
-        { "name": "原始字符串 (Raw String Literals)", "description": "#\"...\"# 号分隔的原始字符串让正则表达式与路径不再需要双重转义。" },
-        { "name": "标准库增强 (Standard Library Additions)", "description": "Result 类型的引入统一了错误传递手法，isMultiple(of:) 等一批更直观的 API 落地。" }
+        { "name": "ABI Stability", "description": "The binary interface is frozen, decoupling compiled artifacts from the runtime; the Swift runtime ships with the operating system, benefiting app size and framework compatibility at once — a key cornerstone of Swift's infrastructure." },
+        { "name": "Raw String Literals", "description": "Raw strings delimited by #\"...\"# spare regexes and file paths from double escaping." },
+        { "name": "Standard Library Additions", "description": "The introduction of Result unified error propagation, and a batch of more intuitive APIs like isMultiple(of:) landed." }
       ]
     },
     {
       "version": "5.5",
       "date": "2021-09-20",
       "tag": "async/await",
-      "summary": "async/await 与 actor，并发范式革新。",
+      "summary": "async/await and actors — a concurrency paradigm shift.",
       "features": [
-        { "name": "async/await (async/await)", "description": "结构化异步成为语言级语法，函数可标记 async、调用处以 await 挂起，回调金字塔被彻底铲平。" },
-        { "name": "结构化并发 (Structured Concurrency)", "description": "Task 与任务组（async let、TaskGroup）让并发任务的生命周期与作用域绑定，子任务不逃逸、错误可汇总，并发管理有了纪律。" },
-        { "name": "Actor (Actors)", "description": "actor 类型将状态封装为串行访问的数据域，编译器静态禁止跨 actor 直接触碰可变状态，数据竞争从源头设防。" },
-        { "name": "异步序列 (Async Sequences)", "description": "for await 循环与 AsyncStream 让按需推送的数据流也享受 async/await 的书写模型。" }
+        { "name": "async/await", "description": "Structured asynchrony became language-level syntax: functions marked async, call sites suspending with await — the callback pyramid was flattened for good." },
+        { "name": "Structured Concurrency", "description": "Tasks and task groups (async let, TaskGroup) bind the lifecycle of concurrent work to scopes — child tasks cannot escape, errors can be aggregated, and concurrency gained discipline." },
+        { "name": "Actors", "description": "Actors encapsulate state in serially accessed domains, and the compiler statically forbids touching mutable state directly across actors — data races are defended at the source." },
+        { "name": "Async Sequences", "description": "for await loops and AsyncStream bring the async/await model to on-demand, pushed data streams." }
       ]
     },
     {
       "version": "5.7",
       "date": "2022-09",
-      "tag": "正则表达式",
-      "summary": "正则表达式与泛型易用性双升级。",
+      "tag": "regex",
+      "summary": "A double upgrade for regex and generics ergonomics.",
       "features": [
-        { "name": "正则表达式 (Regex Literals & RegexBuilder)", "description": "语言级正则字面量配合类型安全的 RegexBuilder DSL，运行时引擎统一各方言，正则从字符串魔法变为编译期可验证的值。" },
-        { "name": "不透明参数 (Opaque Parameter Declarations)", "description": "func f(_ items: some Sequence) 反向泛型让 API 既泛型又轻量，泛型函数的调用方与实现方同时减负。" },
-        { "name": "存在类型简化 (Existential Improvements)", "description": "any P 拼写、隐式打开存在类型与 if let 简写等一批泛型可用性提案落地，多年诟病的协议痛点集中松绑。" }
+        { "name": "Regex Literals & RegexBuilder", "description": "Language-level regex literals paired with the type-safe RegexBuilder DSL, plus a runtime engine unifying dialects — regex went from string magic to compile-time verifiable values." },
+        { "name": "Opaque Parameter Declarations", "description": "Reverse generics like func f(_ items: some Sequence) make APIs both generic and lightweight, easing the burden on callers and implementers of generic functions alike." },
+        { "name": "Existential Improvements", "description": "A batch of generics-usability proposals landed — the any P spelling, implicit opening of existentials, and shorthand if let — loosening protocol pain points long complained about." }
       ]
     },
     {
       "version": "5.9",
       "date": "2023-09-18",
-      "tag": "宏系统",
-      "summary": "宏与参数包，元编程与泛型双突破。",
+      "tag": "macros",
+      "summary": "Macros and parameter packs — twin breakthroughs in metaprogramming and generics.",
       "features": [
-        { "name": "宏 (Macros)", "description": "基于 SwiftSyntax 的编译期宏体系落地，@attached/@freestanding 宏可生成声明与代码，样板代码消灭者正式入伍（Swift 6 起进入默认可用）。" },
-        { "name": "参数包 (Parameter Packs)", "description": "变参泛型让函数与类型可接受任意个数异构类型参数，forEach 与元组转换等模式获得零样板写法，泛型系统的多年补完。" },
-        { "name": "if/switch 表达式 (if & switch Expressions)", "description": "if 与 switch 可直接作为表达式求值并返回值，配合隐式 return，函数体书写更紧凑。" }
+        { "name": "Macros", "description": "A compile-time macro system built on SwiftSyntax: @attached/@freestanding macros generate declarations and code — the boilerplate slayer formally enlisted (available by default from Swift 6)." },
+        { "name": "Parameter Packs", "description": "Variadic generics let functions and types accept any number of heterogeneous type parameters; patterns like forEach and tuple conversion get zero-boilerplate spellings — a years-in-coming completion of the generics system." },
+        { "name": "if & switch Expressions", "description": "if and switch can now be evaluated as expressions that return values; with implicit return, function bodies get more compact." }
       ]
     },
     {
       "version": "6.0",
       "date": "2024-09-16",
-      "tag": "数据竞争安全",
-      "summary": "编译期数据竞争安全，Swift 6 语言模式。",
+      "tag": "data race safety",
+      "summary": "Compile-time data race safety with the Swift 6 language mode.",
       "features": [
-        { "name": "数据竞争安全 (Compile-Time Data Race Safety)", "description": "Swift 6 语言模式全面启用 Sendable 检查与区域隔离分析，并发错误在编译期报错，多年并发投资的收官之作；升级渐进可选，旧模式仍可运行。" },
-        { "name": "类型化 throws (Typed Throws)", "description": "throws E 明确声明失败类型，调用方可精确处理，错误处理与泛型代码（如 Result 风格）之间不再有类型鸿沟。" },
-        { "name": "嵌入式 Swift (Embedded Swift)", "description": "面向无操作系统环境的受限子集持续演进，配合更严格的裁剪能力向 MCU 等嵌入式平台拓展。" }
+        { "name": "Compile-Time Data Race Safety", "description": "The Swift 6 language mode fully enables Sendable checking and region isolation analysis, turning concurrency errors into compile-time errors — the capstone of years of concurrency investment. Upgrading is gradual and optional; older modes still run." },
+        { "name": "Typed Throws", "description": "throws E explicitly declares the failure type so callers can handle it precisely — the type gap between error handling and generic code (Result-style) is gone." },
+        { "name": "Embedded Swift", "description": "A restricted subset for environments without an operating system keeps evolving, and with stricter trimming capabilities it extends to embedded platforms like MCUs." }
       ]
     },
     {
       "version": "6.1",
       "date": "2025-03-31",
-      "tag": "人体工学",
-      "summary": "并发与错误处理的人体工学小版本。",
+      "tag": "ergonomics",
+      "summary": "A minor release for concurrency and error handling ergonomics.",
       "features": [
-        { "name": "包内默认导入 (Internal Imports by Default)", "description": "同包内类型默认互相可见，import 样板显著减少。" },
-        { "name": "工具链改进 (Tooling)", "description": "编译诊断与 Expression Macros 场景持续打磨。" }
+        { "name": "Internal Imports by Default", "description": "Types within the same package are visible to each other by default, notably reducing import boilerplate." },
+        { "name": "Tooling", "description": "Continued polishing of compiler diagnostics and Expression Macros support." }
       ]
     },
     {
       "version": "6.2",
       "date": "2025-09-15",
-      "tag": "并发人体工学",
-      "summary": "让每个 Swift 开发者更高效：易用并发、InlineArray/Span 与 Wasm。",
+      "tag": "concurrency ergonomics",
+      "summary": "Making every Swift developer more productive: approachable concurrency, InlineArray/Span, and Wasm.",
       "features": [
-        { "name": "易用并发 (Approachable Concurrency)", "description": "脚本与 UI 目标默认 MainActor 隔离、async 函数在调用方上下文执行、@concurrent 显式并行——数据竞争安全的日常可用性大幅提升。" },
-        { "name": "InlineArray 与 Span (Safe Systems Programming)", "description": "固定大小栈分配数组 InlineArray 与连续内存安全访问的 Span 类型，安全系统编程的新基石；C++ 互操作更安全，严格内存安全检查可选。" },
-        { "name": "WebAssembly 支持 (Wasm)", "description": "官方支持构建面向 Wasm 运行时的客户端与服务端应用。" }
+        { "name": "Approachable Concurrency", "description": "MainActor isolation by default for scripting and UI targets, async functions running in the caller's context, and explicit parallelism with @concurrent — the everyday usability of data race safety greatly improved." },
+        { "name": "Safe Systems Programming", "description": "InlineArray, a fixed-size stack-allocated array, and Span, safe access to contiguous memory — a new foundation for safe systems programming; safer C++ interop, with strict memory safety checking optional." },
+        { "name": "Wasm", "description": "Official support for building client and server applications targeting Wasm runtimes." }
       ]
     },
     {
       "version": "6.3",
       "date": "2026-03-24",
-      "tag": "C 互操作",
-      "summary": "C 互操作、Android 官方 SDK 与 Swift Build 预览。",
+      "tag": "C interop",
+      "summary": "C interop, an official Android SDK, and Swift Build previews.",
       "features": [
-        { "name": "@c 属性 (C Interoperability)", "description": "Swift 函数与枚举可直接暴露给 C 代码，配合 @implementation 在 Swift 中实现 C 头文件声明。" },
-        { "name": "Android 官方 SDK (Official Android SDK)", "description": "首个官方 Android SDK，原生开发并可经 Swift Java 与 Kotlin/Java 应用集成。" },
-        { "name": "性能控制属性 (Performance Attributes)", "description": "@specialize 预特化泛型实现、@inline(always) 保证内联，库作者获得优化工具。" }
+        { "name": "C Interoperability", "description": "Swift functions and enums can be exposed directly to C code, with @implementation implementing C header declarations in Swift." },
+        { "name": "Official Android SDK", "description": "The first official Android SDK — native development, with integration into Kotlin/Java apps via Swift Java." },
+        { "name": "Performance Attributes", "description": "@specialize pre-specializes generic implementations and @inline(always) guarantees inlining — optimization tools for library authors." }
       ]
     },
     {
       "version": "6.4",
       "date": "2026-09-15",
-      "tag": "统一构建",
-      "summary": "Swift Build 统一构建、Subprocess 1.0、Wasm 提速。",
+      "tag": "unified builds",
+      "summary": "Unified builds with Swift Build, Subprocess 1.0, and a faster Wasm.",
       "features": [
-        { "name": "Swift Build 统一构建 (Unified Builds)", "description": "Swift Build 成为 SwiftPM 默认构建引擎，Linux/macOS/Windows 三平台构建一致。" },
-        { "name": "Subprocess 1.0", "description": "基于 Swift 并发的稳定跨平台子进程库。" },
-        { "name": "WebAssembly 提速 (Faster Wasm)", "description": "JavaScriptKit 桥接提速至 40 倍，Wasm SDK 官方分发。" }
+        { "name": "Unified Builds", "description": "Swift Build becomes SwiftPM's default build engine, giving consistent builds across Linux, macOS, and Windows." },
+        { "name": "Subprocess 1.0", "description": "A stable cross-platform subprocess library built on Swift concurrency." },
+        { "name": "Faster Wasm", "description": "The JavaScriptKit bridge got up to 40x faster, and the Wasm SDK is officially distributed." }
       ]
     }
   ]

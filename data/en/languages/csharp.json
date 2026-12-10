@@ -2,7 +2,7 @@
   "id": "csharp",
   "name": "C#",
   "color": "#512bd4",
-  "categories": ["静态类型","编译型","面向对象"],
+  "categories": ["Statically typed","Compiled","Object-oriented"],
   "creator": "Anders Hejlsberg (Microsoft)",
   "people": [
     {"name":"Anders Hejlsberg","born":"1960"}
@@ -11,174 +11,174 @@
   "born": 2000,
   "ext": ["cs"],
   "website": "https://dotnet.microsoft.com/languages/csharp",
-  "governance": "治理：微软主导设计与实现（Roslyn 编译器开源），无独立标准组织（ECMA-334 早期标准已停止演进）。发布机制：2020 年起随 .NET 每年 11 月年度发布（.NET 5→C# 9 起），语言提案在 dotnet/csharplang 仓库公开。",
-  "description": "运行于 .NET 之上的强类型托管语言，由 Turbo Pascal 与 Delphi 之父 Anders Hejlsberg 主导设计。兼具面向对象与函数式风格，从 LINQ 到 async/await 持续引领语言设计风潮，是企业后端、桌面应用与游戏开发（Unity）的主力语言。",
+  "governance": "Governance: Microsoft leads design and implementation (the Roslyn compiler is open source); there is no independent standards body (the early ECMA-334 standard is no longer evolving). Release process: since 2020 an annual November release alongside .NET (from .NET 5 → C# 9), with language proposals open in the dotnet/csharplang repo.",
+  "description": "A strongly typed managed language running on .NET, designed under the leadership of Anders Hejlsberg — the father of Turbo Pascal and Delphi. Blending object-oriented and functional styles, it has kept leading language-design trends from LINQ to async/await, and is a mainstay of enterprise backends, desktop apps, and game development (Unity).",
   "origins": [
-    {"date":"1999","text":"微软内部代号 Cool 的项目开始成形——Anders Hejlsberg 的团队为 .NET 平台打造这门新语言，2000 年更名为 C#。"}
+    {"date":"1999","text":"Microsoft's internal project codenamed \"Cool\" took shape — Anders Hejlsberg's team built this new language for the .NET platform, renamed C# in 2000."}
   ],
   "releases": [
     {
       "version": "1.0",
       "date": "2002-02-13",
-      "tag": "属性与事件",
-      "summary": "随 .NET Framework 1.0 与 Visual Studio .NET 首发亮相。",
+      "tag": "Properties & events",
+      "summary": "Debuts alongside .NET Framework 1.0 and Visual Studio .NET.",
       "features": [
-        { "name": "属性与事件 (Properties & Events)", "description": "get/set 访问器把字段与逻辑封装统一在声明中，事件与委托一起构成组件化编程的基本词汇，彻底告别 Java 式 getter/setter 样板。" },
-        { "name": "委托 (Delegates)", "description": "类型安全的函数引用作为语言一等公民，为事件模型与后来的函数式演进打下地基。" },
-        { "name": "统一类型系统 (Unified Type System)", "description": "一切类型派生自 object，值类型与引用类型经装箱/拆箱互通，foreach、索引器与 attribute 让日常开发顺滑。" }
+        { "name": "Properties & Events", "description": "get/set accessors unify fields and logic encapsulation in one declaration; together with events and delegates they form the basic vocabulary of component-based programming, fully retiring Java-style getter/setter boilerplate." },
+        { "name": "Delegates", "description": "Type-safe function references as first-class language citizens, laying the groundwork for the event model and the later functional evolution." },
+        { "name": "Unified Type System", "description": "All types derive from object, value and reference types interoperate via boxing/unboxing, and foreach, indexers, and attributes make everyday development smooth." }
       ]
     },
     {
       "version": "2.0",
       "date": "2005-11-07",
-      "tag": "泛型",
-      "summary": "泛型落地，类型系统迈出关键一步。",
+      "tag": "Generics",
+      "summary": "Generics land — a key step forward for the type system.",
       "features": [
-        { "name": "泛型 (Generics)", "description": "CLR 级具化泛型（非擦除）在运行期保留类型信息，性能无损且比 Java 擦除式泛型更完备，List<T> 取代成片的强转集合。" },
-        { "name": "可空值类型 (Nullable Value Types)", "description": "int? 用 Nullable<T> 包装值类型，数据库与表单中的「无值」终于有了类型安全的表达。" },
-        { "name": "迭代器 (Iterators)", "description": "yield return 让编译器自动生成状态机，实现 IEnumerable 只需描述如何逐个产出元素。" },
-        { "name": "匿名方法与分部类 (Anonymous Methods & Partial Classes)", "description": "delegate 内联编写回调逻辑；partial 把生成代码与手写代码分文件共存，为设计器与 ORM 铺路。" }
+        { "name": "Generics", "description": "CLR-level reified generics (not erasure) keep type information at runtime — no performance loss and more complete than Java's erased generics; List<T> replaced seas of cast-heavy collections." },
+        { "name": "Nullable Value Types", "description": "int? wraps value types in Nullable<T>, finally giving a type-safe expression for \"no value\" in databases and forms." },
+        { "name": "Iterators", "description": "yield return has the compiler generate a state machine — implementing IEnumerable only requires describing how to produce elements one by one." },
+        { "name": "Anonymous Methods & Partial Classes", "description": "delegate writes callback logic inline; partial lets generated code and handwritten code coexist in separate files, paving the way for designers and ORMs." }
       ]
     },
     {
       "version": "3.0",
       "date": "2007-11-19",
       "tag": "LINQ",
-      "summary": "LINQ 登场，语言集成查询改变一切。",
+      "summary": "LINQ arrives — language-integrated query changes everything.",
       "features": [
-        { "name": "LINQ (Language Integrated Query)", "description": "对集合、数据库、XML 用统一的查询语法操作，查询成为语言的一部分，数据访问范式被重写，是 C# 历史上最深远的一次设计。" },
-        { "name": "Lambda 表达式 (Lambda Expressions)", "description": "比匿名方法更轻的闭包语法配合 =>，配合 Func/Action 让函数式风格全面进入 C#。" },
-        { "name": "扩展方法 (Extension Methods)", "description": "不改源码即可为既有类型添加方法，IEnumerable 的流式 API 与 LINQ 的语法糖皆建立其上。" },
-        { "name": "隐式类型与匿名类型 (var & Anonymous Types)", "description": "var 局部推断与投影用的匿名类型为查询结果的书写减负，也开启了对动态语言表达力的吸收。" },
-        { "name": "表达式树 (Expression Trees)", "description": "把代码表示为数据结构，LINQ to SQL 等提供方借此把 lambda 翻译为 SQL，元编程的种子就此埋下。" }
+        { "name": "Language Integrated Query", "description": "A unified query syntax operates on collections, databases, and XML; queries become part of the language and the data-access paradigm is rewritten — the most far-reaching design in C# history." },
+        { "name": "Lambda Expressions", "description": "A lighter closure syntax than anonymous methods, paired with => and Func/Action, brings functional style fully into C#." },
+        { "name": "Extension Methods", "description": "Add methods to existing types without touching their source — IEnumerable's fluent API and LINQ's syntactic sugar are both built on this." },
+        { "name": "var & Anonymous Types", "description": "var local inference and projection-friendly anonymous types reduce the ceremony of query results, opening the absorption of dynamic-language expressiveness." },
+        { "name": "Expression Trees", "description": "Representing code as data lets providers like LINQ to SQL translate lambdas into SQL — the seed of metaprogramming is planted." }
       ]
     },
     {
       "version": "4.0",
       "date": "2010-04-12",
       "tag": "dynamic",
-      "summary": "dynamic 与互操作能力增强。",
+      "summary": "dynamic and stronger interoperability.",
       "features": [
-        { "name": "动态绑定 (Dynamic Binding)", "description": "dynamic 类型把绑定推迟到运行期，与 IronPython、COM 对象等动态环境交互不再需要成片反射代码。" },
-        { "name": "命名参数与可选参数 (Named & Optional Arguments)", "description": "参数可设默认值、可按名传递，Office 互操作中成排的 Type.Missing 终成历史。" },
-        { "name": "泛型协变与逆变 (Generic Co/Contravariance)", "description": "接口与委托声明 in/out 型变修饰符，IEnumerable<string> 可直接当作 IEnumerable<object> 使用，泛型体系更完整。" }
+        { "name": "Dynamic Binding", "description": "The dynamic type defers binding to runtime — interacting with dynamic environments like IronPython and COM objects no longer needs swathes of reflection code." },
+        { "name": "Named & Optional Arguments", "description": "Parameters can have defaults and be passed by name — rows of Type.Missing in Office interop finally become history." },
+        { "name": "Generic Co/Contravariance", "description": "Interfaces and delegates accept in/out variance modifiers; IEnumerable<string> can be used directly as IEnumerable<object>, completing the generics system." }
       ]
     },
     {
       "version": "5.0",
       "date": "2012-08-15",
       "tag": "async/await",
-      "summary": "async/await 引爆异步编程革命。",
+      "summary": "async/await ignites the asynchronous programming revolution.",
       "features": [
-        { "name": "async/await (Async/Await)", "description": "编译器把异步代码改写为状态机，以同步书写获得异步性能，回调地狱被连根拔除，此语法随后被几乎所有主流语言效仿。" },
-        { "name": "调用方信息 (Caller Information Attributes)", "description": "编译期自动注入 CallerMemberName 等调用位置信息，INotifyPropertyChanged 等模式的样板代码大幅减少。" }
+        { "name": "Async/Await", "description": "The compiler rewrites async code into a state machine — asynchronous performance with synchronous readability, callback hell pulled out by the roots; the syntax was subsequently imitated by nearly every mainstream language." },
+        { "name": "Caller Information Attributes", "description": "The compiler automatically injects call-site info like CallerMemberName, greatly reducing boilerplate in patterns like INotifyPropertyChanged." }
       ]
     },
     {
       "version": "6.0",
       "date": "2015-07-20",
-      "tag": "字符串插值",
-      "summary": "语法全面打磨，开发体验焕新。",
+      "tag": "String interpolation",
+      "summary": "All-around syntax polish — a refreshed development experience.",
       "features": [
-        { "name": "字符串插值 (String Interpolation)", "description": "$\"Hello {name}\" 取代成串的 Format 占位符，C# 最常用特性之一。" },
-        { "name": "null 条件运算符 (Null-Conditional Operators)", "description": "?. 与 ?[] 在链式访问中安全处理 null，一行代替层层 if 判断。" },
-        { "name": "nameof 与表达式体成员 (nameof & Expression-Bodied Members)", "description": "nameof 以编译期检查取代魔法字符串；方法与属性支持 => 箭头单行定义，轻量成员书写更简洁。" },
-        { "name": "异常筛选器与属性初始化 (Exception Filters & Auto-Property Initializers)", "description": "catch (ex) when (...) 精确过滤；自动属性可直接初始化，只读属性场景不再需要构造器赋值。" }
+        { "name": "String Interpolation", "description": "$\"Hello {name}\" replaces strings of Format placeholders — one of C#'s most-used features." },
+        { "name": "Null-Conditional Operators", "description": "?. and ?[] handle null safely in chained access — one line instead of layer upon layer of if checks." },
+        { "name": "nameof & Expression-Bodied Members", "description": "nameof replaces magic strings with compile-time checks; methods and properties support one-line => definitions, making lightweight members more concise." },
+        { "name": "Exception Filters & Auto-Property Initializers", "description": "catch (ex) when (...) filters precisely; auto-properties can be initialized inline — readonly-property scenarios no longer need constructor assignment." }
       ]
     },
     {
       "version": "7.0",
       "date": "2017-03-07",
-      "tag": "模式匹配",
-      "summary": "元组与模式匹配，函数式风潮渐起。",
+      "tag": "Pattern matching",
+      "summary": "Tuples and pattern matching — the functional wave rises.",
       "features": [
-        { "name": "元组与解构 (Tuples & Deconstruction)", "description": "(int x, int y) 值元组与 var (x, y) = p 解构，多值返回不必再定义专门类型。" },
-        { "name": "模式匹配 (Pattern Matching)", "description": "is 类型模式与 switch 按类型/常量/属性匹配，配合 when 子句，判别式代码的可读性质变，后续版本持续增强。" },
-        { "name": "局部函数与 ref 返回 (Local Functions & ref Returns)", "description": "函数内定义函数、按引用返回，算法密集代码的书写与性能同时受益。" },
-        { "name": "7.x 系列演进 (The 7.x Series)", "description": "2017–2018 年间 7.1 至 7.3 渐进更新：async Main、readonly struct、in 参数、private protected 与支持 Span<T> 的 ref struct 等，小步快跑节奏开启。" }
+        { "name": "Tuples & Deconstruction", "description": "(int x, int y) value tuples and var (x, y) = p deconstruction — multi-value returns no longer need dedicated types." },
+        { "name": "Pattern Matching", "description": "is type patterns and switch matching by type/constant/property with when clauses transform the readability of discriminating code, with continuous enhancement in later versions." },
+        { "name": "Local Functions & ref Returns", "description": "Functions inside functions and returns by reference — algorithm-dense code gains in both writing and performance." },
+        { "name": "The 7.x Series", "description": "Progressive updates 7.1–7.3 across 2017–2018: async Main, readonly struct, in parameters, private protected, and ref struct supporting Span<T> — the small-fast-steps cadence begins." }
       ]
     },
     {
       "version": "8.0",
       "date": "2019-09-23",
-      "tag": "可空引用类型",
-      "summary": "可空引用类型直面「十亿美元错误」。",
+      "tag": "Nullable reference types",
+      "summary": "Nullable reference types face the \"billion-dollar mistake\" head-on.",
       "features": [
-        { "name": "可空引用类型 (Nullable Reference Types)", "description": "string? 与流分析在编译期警告可能的 null 解引用，三十年悬而未决的空引用问题获得渐进式解法，是 C# 最大的类型系统革新。" },
-        { "name": "switch 表达式 (Switch Expressions)", "description": "switch 化为可赋值的表达式并支持递归属性模式，配合 7.0 的类型模式，模式匹配体系基本成型。" },
-        { "name": "默认接口方法 (Default Interface Methods)", "description": "接口可携带默认实现，接口演化不再天然破坏既有实现，向 Java 看齐的一次取舍。" },
-        { "name": "异步流 (Async Streams)", "description": "await foreach 与 IAsyncEnumerable<T> 异步逐项产出数据流，分页拉取等场景有了标准形态。" },
-        { "name": "索引与范围 (Indices & Ranges)", "description": "^1 末位索引与 a[..3] 范围切片，集合访问语法更现代。" }
+        { "name": "Nullable Reference Types", "description": "string? and flow analysis warn about possible null dereferences at compile time — a gradual solution to a thirty-year-old null-reference problem, and C#'s biggest type-system innovation." },
+        { "name": "Switch Expressions", "description": "switch becomes an assignable expression with recursive property patterns; combined with 7.0's type patterns, the pattern-matching system takes its basic shape." },
+        { "name": "Default Interface Methods", "description": "Interfaces can carry default implementations, so interface evolution no longer inherently breaks existing implementations — a trade-off moving toward Java." },
+        { "name": "Async Streams", "description": "await foreach and IAsyncEnumerable<T> produce data streams item by item asynchronously — a standard shape for paginated fetching and similar scenarios." },
+        { "name": "Indices & Ranges", "description": "^1 end-indexing and a[..3] range slicing make collection access syntax more modern." }
       ]
     },
     {
       "version": "9.0",
       "date": "2020-11-10",
       "tag": "record",
-      "summary": "record 与顶层语句，现代 C# 成型。",
+      "summary": "records and top-level statements — modern C# takes shape.",
       "features": [
-        { "name": "record 记录类型 (Records)", "description": "一行声明基于值的不可变引用类型，自动生成相等比较与 with 克隆语法，DTO 样板代码全面谢幕。" },
-        { "name": "init 与 with 表达式 (Init-Only Setters & with Expressions)", "description": "init 限定只能在构造期赋值，配合 with 非破坏性修改，不可变数据建模补齐最后一块。" },
-        { "name": "顶层语句 (Top-Level Statements)", "description": "Hello World 从一团 Main 样板变为一行 Console.WriteLine，初学与脚本场景门槛大降。" },
-        { "name": "模式匹配增强 (Relational & Logical Patterns)", "description": "关系模式（> 18）、逻辑模式（and/or/not）与目标类型 new 等让表达式更轻。" }
+        { "name": "Records", "description": "One line declares a value-based immutable reference type with auto-generated equality and with-clone syntax — DTO boilerplate takes a full bow." },
+        { "name": "Init-Only Setters & with Expressions", "description": "init restricts assignment to construction time; paired with with for non-destructive modification, immutable data modeling gets its final piece." },
+        { "name": "Top-Level Statements", "description": "Hello World goes from a pile of Main boilerplate to one line of Console.WriteLine — much lower barrier for beginners and scripts." },
+        { "name": "Relational & Logical Patterns", "description": "Relational patterns (> 18), logical patterns (and/or/not), and target-typed new lighten expressions further." }
       ]
     },
     {
       "version": "10",
       "date": "2021-11-08",
-      "tag": "全局 using",
-      "summary": "样板代码削减，生产力导向。",
+      "tag": "Global usings",
+      "summary": "Boilerplate reduction, productivity-oriented.",
       "features": [
-        { "name": "全局 using 与文件范围命名空间 (Global Usings & File-Scoped Namespaces)", "description": "using 收敛为一次全局声明；namespace Foo; 一行免掉一层缩进，每个文件瘦身两截。" },
-        { "name": "record struct (Record Structs)", "description": "record 家族补上值类型形态，栈分配的小型不可变数据免装箱。" },
-        { "name": "Lambda 增强 (Lambda Improvements)", "description": "Lambda 拥有自然类型、可标注返回类型与特性，函数式 API 与高阶工具的书写更顺畅。" },
-        { "name": "内插字符串处理器 (Interpolated String Handlers)", "description": "自定义处理器接管 $\"\" 的构造过程，实现按需拼接的零开销日志，是高性能库的关键设施。" }
+        { "name": "Global Usings & File-Scoped Namespaces", "description": "using condenses into one global declaration; namespace Foo; saves a level of indentation — every file slims down by two cuts." },
+        { "name": "Record Structs", "description": "The record family gains its value-type form — small immutable data on the stack, spared from boxing." },
+        { "name": "Lambda Improvements", "description": "Lambdas get natural types, inferable return types, and attributes — smoother writing of functional APIs and higher-order tools." },
+        { "name": "Interpolated String Handlers", "description": "Custom handlers take over the construction of $\"\", enabling on-demand zero-overhead logging — key infrastructure for high-performance libraries." }
       ]
     },
     {
       "version": "11",
       "date": "2022-11-08",
-      "tag": "泛型数学",
-      "summary": "泛型数学与原始字符串，性能与表达力并进。",
+      "tag": "Generic math",
+      "summary": "Generic math and raw strings — performance and expressiveness together.",
       "features": [
-        { "name": "原始字符串字面量 (Raw String Literals)", "description": "\"\"\"...\"\"\" 三引号原样保留内容，正则、JSON、路径中的转义噩梦终结。" },
-        { "name": "泛型数学 (Generic Math via static abstract members)", "description": "接口可声明静态抽象成员，运算符入接口，泛型代码终于能写 x + y，数值库一次实现对全部数值类型通用。" },
-        { "name": "required 成员 (Required Members)", "description": "required 标记属性必须由对象初始化器提供，编译器兜底防漏，不可变对象初始化更安全。" },
-        { "name": "列表模式 (List Patterns)", "description": "[1, .., 3] 模式直接匹配集合元素与切片，模式匹配覆盖到序列。" }
+        { "name": "Raw String Literals", "description": "\"\"\"...\"\"\" triple quotes keep content verbatim — the escaping nightmare in regex, JSON, and paths is over." },
+        { "name": "Generic Math via static abstract members", "description": "Interfaces can declare static abstract members, operators enter interfaces, and generic code can finally write x + y — numerical libraries implement once and work for all numeric types." },
+        { "name": "Required Members", "description": "required marks properties that must be provided by the object initializer, with the compiler guarding against omissions — safer immutable-object initialization." },
+        { "name": "List Patterns", "description": "[1, .., 3] patterns match collection elements and slices directly, extending pattern matching to sequences." }
       ]
     },
     {
       "version": "12",
       "date": "2023-11-14",
-      "tag": "主构造函数",
-      "summary": "主构造函数与集合表达式。",
+      "tag": "Primary constructors",
+      "summary": "Primary constructors and collection expressions.",
       "features": [
-        { "name": "主构造函数 (Primary Constructors)", "description": "class Point(int x, int y) 的声明式构造参数直接用于全类，构造器样板再减一层。" },
-        { "name": "集合表达式 (Collection Expressions)", "description": "[1, 2, ..others] 统一初始化数组、List 与 Span 等各种集合，目标类型推断贯穿始终。" },
-        { "name": "任意类型别名 (Alias Any Type)", "description": "using 可为元组、指针、数组等任意类型起名，复杂签名的可读性问题有了官方解法。" },
-        { "name": "内联数组 (Inline Arrays)", "description": "为 struct 提供固定长度缓冲的语言级支持，安全代码也能写出高性能固定缓冲区。" }
+        { "name": "Primary Constructors", "description": "class Point(int x, int y) — declarative constructor parameters usable across the whole class, one less layer of constructor boilerplate." },
+        { "name": "Collection Expressions", "description": "[1, 2, ..others] uniformly initializes arrays, List, Span, and other collections, with target-type inference throughout." },
+        { "name": "Alias Any Type", "description": "using can name tuples, pointers, arrays, and any other type — an official answer to the readability of complex signatures." },
+        { "name": "Inline Arrays", "description": "Language-level support for fixed-length buffers in structs — safe code can now write high-performance fixed buffers." }
       ]
     },
     {
       "version": "13",
       "date": "2024-11-12",
-      "tag": "params 集合",
-      "summary": "params 集合与新型 lock。",
+      "tag": "params collections",
+      "summary": "params collections and the new Lock.",
       "features": [
-        { "name": "params 集合 (params Collections)", "description": "params 不再局限于数组，Span<T>、IEnumerable<T> 等皆可接收可变参数，热路径免分配成为可能。" },
-        { "name": "新 lock 类型 (System.Threading.Lock)", "description": "专用 Lock 对象配合 lock 语句提供更高效的加锁实现，lock (obj) 语义未变而性能更优。" },
-        { "name": "部分属性与事件 (Partial Properties)", "description": "partial 扩展到属性与事件成员，源生成器可为属性生成实现，生成器生态继续扩张。" }
+        { "name": "params Collections", "description": "params is no longer limited to arrays — Span<T>, IEnumerable<T>, and more can receive variadic arguments, making allocation-free hot paths possible." },
+        { "name": "System.Threading.Lock", "description": "A dedicated Lock object with the lock statement provides a more efficient locking implementation — same lock (obj) semantics, better performance." },
+        { "name": "Partial Properties", "description": "partial extends to property and event members — source generators can generate implementations for properties, and the generator ecosystem keeps expanding." }
       ]
     },
     {
       "version": "14",
       "date": "2025-11",
-      "tag": "field 关键字",
-      "summary": "随 .NET 10 发布：扩展成员与 field 上下文关键字。",
+      "tag": "field keyword",
+      "summary": "Ships with .NET 10: extension members and the field contextual keyword.",
       "features": [
-        { "name": "扩展成员 (Extension Members)", "description": "全新的 extension 块统一并取代扩展方法语法，可为类型添加静态成员与实例成员（属性、方法），无需继承。" },
-        { "name": "field 上下文关键字 (field Keyword)", "description": "属性访问器内用 field 直接引用编译器生成的后备字段，属性逻辑不再需要手工声明字段。" },
-        { "name": "null 条件赋值 (Null-Conditional Assignment)", "description": "obj?.Prop = value 在 obj 为空时安全跳过赋值，链式调用代码更整洁。" }
+        { "name": "Extension Members", "description": "A brand-new extension block unifies and replaces extension-method syntax, adding static and instance members (properties, methods) to types without inheritance." },
+        { "name": "field Keyword", "description": "Inside property accessors, field refers directly to the compiler-generated backing field — property logic no longer needs a hand-declared field." },
+        { "name": "Null-Conditional Assignment", "description": "obj?.Prop = value safely skips the assignment when obj is null — cleaner chained-call code." }
       ]
     }
   ]

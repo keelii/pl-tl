@@ -2,124 +2,124 @@
   "id": "r",
   "name": "R",
   "color": "#276dc3",
-  "categories": ["动态类型","解释型","脚本语言"],
+  "categories": ["Dynamically typed","Interpreted","Scripting"],
   "creator": "Ross Ihaka, Robert Gentleman",
   "born": 1993,
   "ext": ["r"],
   "website": "https://www.r-project.org",
-  "governance": "治理：R Core Team（约 20 人的委员会）维护，变更经 R-devel 邮件列表与 Bugzilla。发布机制：每年 4 月左右一个 x.0 版本，奇数版本为开发线、偶数为稳定线。",
-  "description": "面向统计计算与图形绘制的自由开源语言，S 语言的 GNU 实现。向量优先的语义、公式建模的接口与 CRAN 上两万多个统计软件包使其统治学术统计与数据科学领域，ggplot2 与 tidyverse 更是定义了现代数据可视化的语法范式。",
+  "governance": "Governance: maintained by the R Core Team (a committee of about 20), with changes going through the R-devel mailing list and Bugzilla. Release process: an x.0 release around April each year; odd-numbered minor versions are the development line, even-numbered ones the stable line.",
+  "description": "A free, open-source language for statistical computing and graphics, and a GNU implementation of the S language. Vector-first semantics, a formula-based modeling interface, and more than twenty thousand statistical packages on CRAN give it dominance in academic statistics and data science; ggplot2 and the tidyverse went further and defined the grammar of modern data visualization.",
   "origins": [
-    {"date":"1993","text":"Ross Ihaka 与 Robert Gentleman 在奥克兰大学开始实现这门 S 语言的 GNU 方言，R 之名来自两人名字的首字母。"}
+    {"date":"1993","text":"Ross Ihaka and Robert Gentleman began implementing this GNU dialect of the S language at the University of Auckland; the name R comes from the pair's first initials."}
   ],
   "releases": [
     {
       "version": "1.0",
       "date": "2000-02-29",
-      "tag": "首个稳定版",
-      "summary": "闰日发布的首个正式稳定版。",
+      "tag": "First Stable",
+      "summary": "The first official stable release, published on a leap day.",
       "features": [
-        { "name": "首个正式版 (Official 1.0 Release)", "description": "由 Ihaka 与 Gentleman 1993 年起步的实验项目经过七年演化正式宣告稳定，发布日期恰逢四年一遇的闰日，成为语言史上的一桩趣谈。" },
-        { "name": "S 语言语义 (S Language Semantics)", "description": "向量、因子、公式等 S 语言的统计计算模型完整继承，向量化思维从第一天起就是 R 的核心心智模型。" },
-        { "name": "统计与绘图一体 (Statistics and Graphics)", "description": "base 绘图系统与统计建模函数内建于语言，开箱即用的能力边界确立了 R 长期深耕统计领域的定位。" }
+        { "name": "Official 1.0 Release", "description": "The experimental project Ihaka and Gentleman started in 1993 was officially declared stable after seven years of evolution; the release date happened to fall on the once-every-four-years leap day, becoming a fun footnote in language history." },
+        { "name": "S Language Semantics", "description": "The S language's statistical computing model — vectors, factors, formulas — was inherited in full; vectorized thinking has been R's core mental model from day one." },
+        { "name": "Statistics and Graphics", "description": "The base graphics system and statistical modeling functions are built into the language; out-of-the-box capability established R's long-term position in statistics." }
       ]
     },
     {
       "version": "2.0",
       "date": "2004-10",
-      "tag": "惰性加载",
-      "summary": "性能基础与包生态的规模扩张。",
+      "tag": "Lazy Loading",
+      "summary": "Performance foundations and a step change in the scale of the package ecosystem.",
       "features": [
-        { "name": "惰性加载 (Lazy Loading)", "description": "包与数据集改为惰性加载，附加包不再在启动时全量载入，内存占用大幅下降，CRAN 包数量的指数增长有了可承载的技术基础。" },
-        { "name": "内部性能改进 (Performance Foundations)", "description": "内存管理与内部数据结构的持续改进，为 2.x 时代生态扩张提供了运行时保障。" }
+        { "name": "Lazy Loading", "description": "Packages and datasets became lazily loaded, so attached packages are no longer fully loaded at startup; memory usage dropped sharply, giving CRAN's exponential package growth a supportable technical foundation." },
+        { "name": "Performance Foundations", "description": "Continuous improvements to memory management and internal data structures provided the runtime guarantee for the 2.x era's ecosystem expansion." }
       ]
     },
     {
       "version": "3.0",
       "date": "2013-04",
-      "tag": "长向量",
-      "summary": "面向大数据时代的版本跨越。",
+      "tag": "Long Vectors",
+      "summary": "A version leap toward the era of big data.",
       "features": [
-        { "name": "长向量 (Long Vectors)", "description": "向量元素上限从 2^31 提升到 2^52，内存够用时十亿级观测的数据集不再被索引类型卡死，R 向大数据时代的第一次正式回应。" },
-        { "name": "生态成熟节点 (Ecosystem at Scale)", "description": "在保持 2.x 兼容的前提下完成大版本跨越，彼时 CRAN 已有数千包，data.table、ggplot2 等标志库带动 R 进入统计计算的主流视野。" }
+        { "name": "Long Vectors", "description": "The vector element limit rose from 2^31 to 2^52; with enough memory, datasets with billions of observations are no longer blocked by the index type — R's first formal response to the big data era." },
+        { "name": "Ecosystem at Scale", "description": "The major-version leap was completed while staying 2.x compatible; with thousands of packages on CRAN by then, flagship libraries like data.table and ggplot2 brought R into the mainstream of statistical computing." }
       ]
     },
     {
       "version": "3.5",
       "date": "2018-04",
       "tag": "ALTREP",
-      "summary": "ALTREP：向量表示的抽象革命。",
+      "summary": "ALTREP: an abstraction revolution for vector representation.",
       "features": [
-        { "name": "ALTREP (Alternative Representations)", "description": "允许向量以替代形式存在：序列向量无需物化、字符串延迟转换、稀疏结构按需展开，大量常见操作的内存与时间开销出现数量级下降。" },
-        { "name": "序列化格式升级 (Serialization v3)", "description": "默认序列化格式升级为更紧凑的第 3 版，saveRDS 产物的体积与兼容性得到优化。" }
+        { "name": "Alternative Representations", "description": "Vectors may exist in alternative forms: sequence vectors need no materialization, strings convert lazily, sparse structures expand on demand — memory and time costs of many common operations dropped by orders of magnitude." },
+        { "name": "Serialization v3", "description": "The default serialization format was upgraded to the more compact version 3, optimizing the size and compatibility of saveRDS output." }
       ]
     },
     {
       "version": "4.0",
       "date": "2020-04",
       "tag": "stringsAsFactors",
-      "summary": "标志性默认行为的翻转。",
+      "summary": "A reversal of the language's most iconic default.",
       "features": [
-        { "name": "stringsAsFactors 默认关闭 (stringsAsFactors = FALSE)", "description": "延续二十余年的「字符串自动转因子」默认行为被推翻，数据导入的直觉性显著改善，是 R 历史上最著名的一次默认值变革。" },
-        { "name": "语言清理与现代化 (Cleanup and Modernization)", "description": "一批历史宽松行为被收紧或移除，4.x 开启了 R 有意识的现代化阶段。" }
+        { "name": "stringsAsFactors = FALSE", "description": "The 20-plus-year default of automatically converting strings to factors was overturned, markedly improving the intuitiveness of data imports — the most famous change of a default value in R's history." },
+        { "name": "Cleanup and Modernization", "description": "A batch of historically lenient behaviors were tightened or removed; 4.x opened R's deliberate modernization phase." }
       ]
     },
     {
       "version": "4.1",
       "date": "2021-05",
-      "tag": "原生管道",
-      "summary": "base R 迎来管道与匿名函数。",
+      "tag": "Native Pipe",
+      "summary": "Base R gains a pipe and anonymous-function shorthand.",
       "features": [
-        { "name": "原生管道操作符 (Native Pipe Operator |>)", "description": "基础 R 引入 |> 管道运算符，嵌套调用可以摊平为线性数据流，无需依赖 magrittr 即可获得 tidyverse 风格的表达力。" },
-        { "name": "lambda 简写 (Lambda Shorthand \\(x))", "description": "\\(x) x + 1 简写取代 function(x) x + 1，匿名函数的书写噪音大幅降低。" }
+        { "name": "Native Pipe Operator |>", "description": "Base R introduced the |> pipe operator; nested calls can be flattened into linear data flows, delivering tidyverse-style expressiveness without depending on magrittr." },
+        { "name": "Lambda Shorthand \\(x)", "description": "\\(x) x + 1 replaces function(x) x + 1, greatly reducing the noise of writing anonymous functions." }
       ]
     },
     {
       "version": "4.2",
       "date": "2022-04",
-      "tag": "平台现代化",
-      "summary": "平台现代化的关键一跃。",
+      "tag": "Platform Modernization",
+      "summary": "A crucial leap in platform modernization.",
       "features": [
-        { "name": "Windows 转向 UCRT 与 UTF-8 (UCRT and UTF-8 on Windows)", "description": "Windows 构建转向 UCRT 运行时并以 UTF-8 为原生编码，中文等非 ASCII 文本在 Windows 上的乱码顽疾从根源上被治理。" },
-        { "name": "Apple Silicon 原生支持 (Apple Silicon Builds)", "description": "官方提供 arm64 macOS 原生构建，M 系列芯片用户获得一等公民待遇。" },
-        { "name": "更严格的条件语义 (Stricter if Conditions)", "description": "if 与 while 的条件长度大于 1 从警告升级为错误，隐式取首元素的隐患被根除。" }
+        { "name": "UCRT and UTF-8 on Windows", "description": "Windows builds moved to the UCRT runtime with UTF-8 as the native encoding, curing the chronic garbled-text problem for non-ASCII languages like Chinese on Windows at the root." },
+        { "name": "Apple Silicon Builds", "description": "Official native arm64 macOS builds gave Apple M-series users first-class treatment." },
+        { "name": "Stricter if Conditions", "description": "Conditions of length greater than 1 in if and while were upgraded from warning to error, rooting out the hidden danger of implicit first-element use." }
       ]
     },
     {
       "version": "4.3",
       "date": "2023-04",
       "tag": "Unicode",
-      "summary": "文本与语言语义的持续收紧。",
+      "summary": "Continued tightening of text and language semantics.",
       "features": [
-        { "name": "Unicode 文本语义 (Unicode Text Semantics)", "description": "字符串比较与大小写转换等基础文本操作在更多平台遵循 Unicode 标准，非 ASCII 数据的行为跨平台一致。" },
-        { "name": "语言细节收紧 (Stricter Semantics)", "description": "部分名称匹配等历史宽松行为开始收敛，代码质量门槛持续提高。" }
+        { "name": "Unicode Text Semantics", "description": "Basic text operations like string comparison and case conversion follow the Unicode standard on more platforms, making non-ASCII data behave consistently across platforms." },
+        { "name": "Stricter Semantics", "description": "Historically lenient behaviors such as partial name matching began to be reined in, steadily raising the bar for code quality." }
       ]
     },
     {
       "version": "4.4",
       "date": "2024-04",
-      "summary": "一致性与清理的稳健版本。",
+      "summary": "A solid release of consistency and cleanup.",
       "features": [
-        { "name": "行为一致性 (Consistency and Cleanups)", "description": "持续修正边界情况、收紧历史宽松行为，语言的可预测性稳步提升。" },
-        { "name": "图形与统计更新 (Graphics and Statistics Updates)", "description": "基础图形与统计函数获得增强与修复，年度演进的常规大版本。" }
+        { "name": "Consistency and Cleanups", "description": "Edge cases kept being fixed and historically lenient behaviors tightened, steadily improving language predictability." },
+        { "name": "Graphics and Statistics Updates", "description": "Base graphics and statistical functions gained enhancements and fixes — a regular major release in the annual cadence." }
       ]
     },
     {
       "version": "4.5",
       "date": "2025-04",
-      "summary": "延续编码与平台统一路线。",
+      "summary": "Continuing the route of encoding and platform unification.",
       "features": [
-        { "name": "编码与平台统一 (Encoding and Platform Work)", "description": "延续 4.2 以来的编码与平台统一路线，文本处理行为在更多平台上保持一致。" },
-        { "name": "年度节奏与生态同步 (Annual Cadence)", "description": "保持「每年四月一个大版本」的稳定节奏，与 CRAN 生态同步演进。" }
+        { "name": "Encoding and Platform Work", "description": "Continuing the encoding and platform unification effort begun in 4.2, keeping text-processing behavior consistent across more platforms." },
+        { "name": "Annual Cadence", "description": "Maintaining the steady rhythm of \"one major release every April\", evolving in step with the CRAN ecosystem." }
       ]
     },
     {
       "version": "4.6",
       "date": "2026-10-29",
-      "tag": "年度版",
-      "summary": "R 4.6 Diversified Portfolio：年度常规版本。",
+      "tag": "Annual Release",
+      "summary": "R 4.6 Diversified Portfolio: the regular annual release.",
       "features": [
-        { "name": "年度演进 (Annual Evolution)", "description": "延续 4.x 的年度发布节奏的常规版本（4.6.2 为最新补丁）。" }
+        { "name": "Annual Evolution", "description": "A regular release continuing the 4.x annual cadence (4.6.2 is the latest patch)." }
       ]
     }
   ]

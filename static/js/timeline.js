@@ -20,11 +20,13 @@
   var CAN_HOVER = window.matchMedia('(hover: hover)').matches;   // 桌面有 hover，触屏没有
 
   // 筛选 chips 的固定顺序：类型系统 → 执行模型 → 定位 → 范式
-  // （更细粒度的语言特征放在特性主题 topics.json 中）
-  var CATEGORY_ORDER = [
-    '静态类型', '动态类型', '编译型', '解释型', '脚本语言', '系统语言',
-    '函数式', '面向对象',
-  ];
+  // （更细粒度的语言特征放在特性主题 topics.json 中；chipOrder 来自 UI 字典，随 locale 变化）
+  var UI = window.PL_UI || {};
+  function t(key) { return UI[key] || key; }
+  var ALL_LABEL = (UI.chipOrder && UI.chipOrder[0]) || '全部';
+  var CATEGORY_ORDER = (UI.chipOrder && UI.chipOrder.length > 1)
+    ? UI.chipOrder.slice(1)
+    : ['静态类型', '动态类型', '编译型', '解释型', '脚本语言', '系统语言', '函数式', '面向对象'];
 
   /* ---------- DOM ---------- */
   var svg = document.getElementById('timeline');
@@ -40,7 +42,7 @@
   var view = null;                // 当前可视范围 { start, end }（十进制年）
   var range = { min: Infinity, max: -Infinity };        // 可视边界：版本 + 创始人生卒点（允许平移缩放到）
   var releaseRange = { min: Infinity, max: -Infinity }; // 仅版本发布：默认视图聚焦于此
-  var activeCategory = '全部';
+  var activeCategory = ALL_LABEL;
   var searchTerm = '';
   var drag = null;                // 拖拽状态
   var dragMovedPx = 0;
@@ -203,7 +205,7 @@
 
     if (!visible.length) {
       var empty = el('text', { x: W / 2, y: Math.max(H / 2, 60), class: 'empty', 'text-anchor': 'middle' }, svg);
-      empty.textContent = '没有匹配的语言';
+      empty.textContent = t('noMatch');
     }
   }
 
@@ -234,7 +236,7 @@
     tooltip.innerHTML =
       '<strong>' + esc(lang.name) + ' ' + esc(rel.version) + '</strong>' +
       '<span class="tooltip-date">' + esc(rel.date) + (rel.tag ? ' · ' + esc(rel.tag) : '') + '</span>' +
-      (activeLink ? '<a class="tooltip-link" href="' + esc(activeLink) + '">查看特性详情 →</a>' : '');
+      (activeLink ? '<a class="tooltip-link" href="' + esc(activeLink) + '">' + esc(t('viewDetails')) + '</a>' : '');
     tooltip.classList.add('show');
     positionTip(node);
   }
@@ -242,18 +244,18 @@
   function showPersonTip(lang, person, kind, node) {
     var detail;
     if (kind === 'born') {
-      detail = '诞生 ' + person.born;
+      detail = t('bornEvent') + ' ' + person.born;
     } else {
-      detail = '逝世 ' + person.died;
+      detail = t('diedEvent') + ' ' + person.died;
       if (person.born) {
         var age = Number(String(person.died).slice(0, 4)) - Number(String(person.born).slice(0, 4));
-        if (!isNaN(age) && age >= 0) detail += ' · 享年 ' + age;
+        if (!isNaN(age) && age >= 0) detail += ' · ' + t('age') + ' ' + age;
       }
     }
     activeLink = null;
     tooltip.innerHTML =
       '<strong>' + esc(person.name) + '</strong>' +
-      '<span class="tooltip-date">' + esc(lang.name) + ' 创造者 · ' + detail + '</span>';
+      '<span class="tooltip-date">' + esc(lang.name) + ' ' + esc(t('creator')) + ' · ' + detail + '</span>';
     tooltip.classList.add('show');
     positionTip(node);
   }
@@ -283,7 +285,7 @@
     }, parent);
     node.addEventListener('pointerenter', function (ev) {
       tooltip.innerHTML =
-        '<strong>' + esc(lang.name) + ' · 起源 ✦</strong>' +
+        '<strong>' + esc(lang.name) + ' · ' + esc(t('origin')) + ' ✦</strong>' +
         '<span class="tooltip-date">' + esc(origin.date) + '</span>' +
         '<span class="tooltip-story">' + esc(origin.text) + '</span>';
       activeLink = null;
@@ -294,7 +296,7 @@
     node.addEventListener('click', function () {
       if (dragMovedPx >= CLICK_SLOP) return;
       tooltip.innerHTML =
-        '<strong>' + esc(lang.name) + ' · 起源 ✦</strong>' +
+        '<strong>' + esc(lang.name) + ' · ' + esc(t('origin')) + ' ✦</strong>' +
         '<span class="tooltip-date">' + esc(origin.date) + '</span>' +
         '<span class="tooltip-story">' + esc(origin.text) + '</span>';
       activeLink = null;
@@ -409,14 +411,14 @@
     var term = searchTerm.toLowerCase();
     var extTerm = term.charAt(0) === '.' ? term.slice(1) : term;   // 支持 ".py" 写法
     visible = langs.filter(function (l) {
-      if (activeCategory !== '全部' && (l.categories || []).indexOf(activeCategory) < 0) return false;
+      if (activeCategory !== ALL_LABEL && (l.categories || []).indexOf(activeCategory) < 0) return false;
       if (!term) return true;
       if (l.name.toLowerCase().indexOf(term) >= 0) return true;
       if (l.id.indexOf(term) >= 0) return true;
       return (l.ext || []).indexOf(extTerm) >= 0;   // 按扩展名精确匹配（py / rs / m）
     });
     var count = visible.reduce(function (n, l) { return n + l.releases.length; }, 0);
-    statsEl.textContent = visible.length + ' 种语言 · ' + count + ' 个版本';
+    statsEl.textContent = visible.length + ' ' + t('statsSuffix') + ' · ' + count + ' ' + t('versionsSuffix');
     render();
   }
 
@@ -425,7 +427,7 @@
     langs.forEach(function (l) {
       (l.categories || []).forEach(function (c) { seen[c] = true; });
     });
-    var cats = ['全部'].concat(Object.keys(seen).sort(function (a, b) {
+    var cats = [ALL_LABEL].concat(Object.keys(seen).sort(function (a, b) {
       var ia = CATEGORY_ORDER.indexOf(a);
       var ib = CATEGORY_ORDER.indexOf(b);
       if (ia < 0) ia = CATEGORY_ORDER.length;
@@ -493,17 +495,16 @@
 
   function fail(msg) {
     wrap.innerHTML = '<div class="error"><p>' + esc(msg) + '</p>' +
-      '<p>请通过本地静态服务器访问（如 <code style="font-family:var(--mono)">python3 -m http.server</code>），' +
-      '直接双击 HTML 文件无法加载数据。</p></div>';
+      '<p>' + t('localServerHint') + '</p></div>';
   }
 
   // 数据由 SSG 注入（#pl-data）；JS 只负责交互（方案 §10）
   (function () {
     var el = document.getElementById('pl-data');
-    if (!el) return fail('页面缺少时间线数据。');
+    if (!el) return fail(t('noTimelineData'));
     var data;
     try { data = JSON.parse(el.textContent); }
-    catch (e) { return fail('时间线数据解析失败：' + e.message); }
+    catch (e) { return fail(t('timelineParseError') + t('colon') + e.message); }
     langs = data.languages || [];
     if (langs.length) {
       computeRange();

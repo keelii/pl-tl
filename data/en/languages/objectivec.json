@@ -2,7 +2,7 @@
   "id": "objectivec",
   "name": "Objective-C",
   "color": "#438eff",
-  "categories": ["静态类型","编译型","面向对象"],
+  "categories": ["Statically typed","Compiled","Object-oriented"],
   "creator": "Brad Cox, Tom Love",
   "people": [
     {"name":"Brad Cox","born":"1944","died":"2021"}
@@ -11,115 +11,115 @@
   "born": 1984,
   "ext": ["m","mm"],
   "website": "https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/",
-  "governance": "治理：苹果独家主导，无公开标准化流程（早年 Brad Cox 的 Stepstone 与 NeXT 时代已终结）。发布机制：完全绑定 Apple 平台与 Xcode 工具链，随 macOS/iOS SDK 年度更新，2014 年后演进重心让位于 Swift。",
-  "description": "在 C 语言之上嫁接 Smalltalk 式消息传递的面向对象扩展，以 @interface/@implementation 声明和方括号消息语法为标志。设计哲学是给 C 加上尽可能薄的对象层：完全兼容 C，把动态派发交给运行时。从 NeXTSTEP 一脉相承演化为 Cocoa，长期作为 macOS 与 iOS 原生开发的主力语言，深刻影响 Swift 的设计。",
+  "governance": "Governance: exclusively driven by Apple, with no open standardization process (the earlier eras of Brad Cox's Stepstone and NeXT are long over). Releases: fully tied to Apple platforms and the Xcode toolchain, updated annually with the macOS/iOS SDKs; after 2014 the focus of evolution shifted to Swift.",
+  "description": "An object-oriented extension of C grafted with Smalltalk-style messaging, marked by @interface/@implementation declarations and bracketed message syntax. Its design philosophy: add the thinnest possible object layer to C — fully C-compatible, with dynamic dispatch delegated to the runtime. Evolved in a straight line from NeXTSTEP into Cocoa, long the primary native language of macOS and iOS development, and a deep influence on Swift's design.",
   "origins": [
-    {"date":"1981","text":"Brad Cox 在 ITT 开始研究：能否把 Smalltalk 的对象与消息机制嫁接到 C 上——这项研究成了 Objective-C。"}
+    {"date":"1981","text":"At ITT, Brad Cox began researching whether Smalltalk's objects and messaging could be grafted onto C — that research became Objective-C."}
   ],
   "releases": [
     {
       "version": "1.0",
       "date": "1984",
-      "tag": "消息传递",
-      "summary": "Brad Cox 与 Tom Love 创造 Objective-C，把 Smalltalk 的对象模型嫁接到 C 上。",
+      "tag": "Message passing",
+      "summary": "Brad Cox and Tom Love created Objective-C, grafting Smalltalk's object model onto C.",
       "features": [
-        { "name": "消息传递语法 (Message Passing)", "description": "[obj doSomething:arg] 方括号消息语法直接取自 Smalltalk，方法调用是运行时的消息派发而非静态绑定，晚期绑定成为语言的灵魂。" },
-        { "name": "C 的严格超集 (Strict Superset of C)", "description": "任何合法 C 程序都是合法 Objective-C 程序，对象机制只是对 C 的轻量扩展，C 程序员零成本上手。" },
-        { "name": "接口与实现分离 (@interface/@implementation)", "description": "类声明与实现文件分离的语法源自 Smalltalk，成为此后四十年 Cocoa 代码的基本组织形态。" }
+        { "name": "Message Passing", "description": "The [obj doSomething:arg] bracket message syntax comes straight from Smalltalk; method calls are runtime message dispatch rather than static binding, and late binding became the soul of the language." },
+        { "name": "Strict Superset of C", "description": "Any valid C program is a valid Objective-C program; the object mechanism is a lightweight extension of C, so C programmers start at zero cost." },
+        { "name": "@interface/@implementation", "description": "The syntax separating class declaration from implementation files comes from Smalltalk and became the basic organization of Cocoa code for the next forty years." }
       ]
     },
     {
       "version": "NeXTSTEP",
       "date": "1988",
       "tag": "Interface Builder",
-      "summary": "NeXT 取得 Objective-C 授权，把它变成 NeXTSTEP 操作系统与开发框架的核心语言。",
+      "summary": "NeXT licensed Objective-C and made it the core language of the NeXTSTEP operating system and its development frameworks.",
       "features": [
-        { "name": "操作系统级绑定 (NeXTSTEP)", "description": "Objective-C 不是孤立语言，而是与 NeXTSTEP 的框架和工具链深度绑定，AppKit 展示了框架驱动开发的范式。" },
-        { "name": "Interface Builder", "description": "图形化拖拽搭建 UI 并序列化为 nib 文件，对象图可视化连接的做法深刻影响了后来的 Xib 与 Storyboard。" }
+        { "name": "NeXTSTEP", "description": "Objective-C was never a standalone language but deeply bound to NeXTSTEP's frameworks and toolchain; AppKit demonstrated the framework-driven development paradigm." },
+        { "name": "Interface Builder", "description": "UIs were assembled graphically by drag and drop and serialized to nib files; visually wiring object graphs deeply influenced the later Xib and Storyboard." }
       ]
     },
     {
       "version": "OpenStep",
       "date": "1994",
-      "tag": "开放规范",
-      "summary": "NeXT 与 Sun 联合发布 OpenStep 开放规范，Objective-C 框架第一次成为跨平台标准。",
+      "tag": "Open specification",
+      "summary": "NeXT and Sun jointly published the OpenStep specification, and Objective-C frameworks became a cross-platform standard for the first time.",
       "features": [
-        { "name": "开放 API 规范 (OpenStep Specification)", "description": "框架 API 与具体实现解耦，Solaris 等其他系统也可以实现，这份规范日后演化为 Mac OS X 的 Cocoa。" },
-        { "name": "GNUstep", "description": "自由软件社区基于规范启动 GNUstep 实现，Objective-C 开发延伸到 Linux/BSD 世界。" }
+        { "name": "OpenStep Specification", "description": "The framework APIs were decoupled from any one implementation so other systems like Solaris could implement them; this specification later evolved into Mac OS X's Cocoa." },
+        { "name": "GNUstep", "description": "The free software community launched GNUstep based on the specification, extending Objective-C development to the Linux/BSD world." }
       ]
     },
     {
       "version": "Cocoa (Mac OS X)",
       "date": "2001-03-24",
       "tag": "Objective-C++",
-      "summary": "Apple 收购 NeXT 后推出 Mac OS X，Objective-C 成为消费级操作系统的原生开发语言。",
+      "summary": "After Apple acquired NeXT and launched Mac OS X, Objective-C became the native development language of a consumer operating system.",
       "features": [
-        { "name": "Cocoa 框架 (Cocoa)", "description": "Foundation 与 AppKit 演化为 Cocoa，Objective-C 藉主流操作系统获得前所未有的开发者规模。" },
-        { "name": "Objective-C++", "description": ".mm 源文件允许 Objective-C 与 C++ 在同一翻译单元混编，旧 C++ 代码库得以与 Cocoa 渐进整合。" }
+        { "name": "Cocoa", "description": "Foundation and AppKit evolved into Cocoa, and via a mainstream operating system Objective-C gained a developer base of unprecedented scale." },
+        { "name": "Objective-C++", "description": ".mm source files allow Objective-C and C++ to mix in the same translation unit, letting legacy C++ codebases integrate with Cocoa incrementally." }
       ]
     },
     {
       "version": "Objective-C 2.0",
       "date": "2007-10-26",
       "tag": "@property",
-      "summary": "随 Mac OS X 10.5 Leopard 发布的 Objective-C 2.0，是二十余年来语言层最大的一次更新。",
+      "summary": "Shipped with Mac OS X 10.5 Leopard, Objective-C 2.0 was the language's biggest update in over twenty years.",
       "features": [
-        { "name": "声明式属性 (Declared Properties)", "description": "@property/@synthesize 取代手写 getter/setter 样板代码，点语法访问属性沿用至今。" },
-        { "name": "快速枚举 (Fast Enumeration)", "description": "for (NSString *s in array) 语法基于 NSFastEnumeration 协议，性能与可读性兼得。" },
-        { "name": "垃圾回收 (Garbage Collection)", "description": "可选的保守式 GC 首次引入，但因暂停与互操作开销最终被 ARC 取代并弃用。" },
-        { "name": "非脆弱实例变量 (Non-fragile ivars)", "description": "新运行时下实例变量布局偏移由编译器与运行时协商，子类新增 ivar 不再要求父类重编译。" }
+        { "name": "Declared Properties", "description": "@property/@synthesize replaced hand-written getter/setter boilerplate; dot-syntax property access is still in use today." },
+        { "name": "Fast Enumeration", "description": "The for (NSString *s in array) syntax, based on the NSFastEnumeration protocol, delivers both performance and readability." },
+        { "name": "Garbage Collection", "description": "An optional conservative GC was introduced for the first time, but pauses and interop overheads led to its replacement by ARC and eventual deprecation." },
+        { "name": "Non-fragile ivars", "description": "Under the new runtime, instance variable layout offsets are negotiated between compiler and runtime, so a subclass adding ivars no longer forces the superclass to recompile." }
       ]
     },
     {
-      "version": "Blocks 与 GCD",
+      "version": "Blocks and GCD",
       "date": "2009-08-28",
       "tag": "GCD",
-      "summary": "Snow Leopard 引入 Blocks 闭包与 Grand Central Dispatch（次年随 iOS 4 登陆移动端），Objective-C 全面拥抱多核并发。",
+      "summary": "Snow Leopard introduced Blocks closures and Grand Central Dispatch (reaching mobile with iOS 4 the following year), and Objective-C fully embraced multicore concurrency.",
       "features": [
-        { "name": "Blocks 闭包 (Blocks)", "description": "^{ ... } 闭包字面量作为 C 级扩展进入语言，栈/堆 block 与 __block 修饰符构成完整的闭包语义。" },
-        { "name": "Grand Central Dispatch (GCD)", "description": "系统级 dispatch queue 管理并发任务，block 作为一等公民传入，成为 iOS/macOS 并发编程的标准范式。" }
+        { "name": "Blocks", "description": "The ^{ ... } closure literal entered the language as a C-level extension, with stack/heap blocks and the __block qualifier forming complete closure semantics." },
+        { "name": "Grand Central Dispatch (GCD)", "description": "System-level dispatch queues manage concurrent tasks, with blocks passed as first-class citizens — the standard paradigm for iOS/macOS concurrent programming." }
       ]
     },
     {
       "version": "ARC",
       "date": "2011-10",
       "tag": "ARC",
-      "summary": "WWDC 2011 宣布的自动引用计数随 Xcode 4.2 与 iOS 5 落地，手动 retain/release 时代终结。",
+      "summary": "Automatic Reference Counting, announced at WWDC 2011, landed with Xcode 4.2 and iOS 5, ending the era of manual retain/release.",
       "features": [
-        { "name": "自动引用计数 (Automatic Reference Counting)", "description": "编译器在编译期静态插入 retain/release/autorelease，无 GC 暂停、无额外运行时开销，手动内存管理样板从此消失。" },
-        { "name": "所有权修饰符 (Ownership Qualifiers)", "description": "__strong/__weak/__unsafe_unretained/__autoreleasing 显式表达对象生命周期关系，weak 引用在对象销毁时自动置 nil。" },
-        { "name": "取代垃圾回收 (From GC to ARC)", "description": "2007 年引入的 GC 被官方放弃，ARC 确立为唯一内存模型，2012 年的 Mountain Lion 正式弃用 GC。" }
+        { "name": "Automatic Reference Counting", "description": "The compiler statically inserts retain/release/autorelease at compile time — no GC pauses, no extra runtime overhead, and manual memory-management boilerplate disappeared." },
+        { "name": "Ownership Qualifiers", "description": "__strong/__weak/__unsafe_unretained/__autoreleasing explicitly express object lifetime relationships, with weak references automatically set to nil when the object deallocates." },
+        { "name": "From GC to ARC", "description": "The GC introduced in 2007 was officially abandoned as ARC became the sole memory model; Mountain Lion in 2012 formally deprecated GC." }
       ]
     },
     {
       "version": "Modern Objective-C",
       "date": "2012-07",
-      "tag": "字面量",
-      "summary": "WWDC 2012 推出的语法现代化改造随 Xcode 4.4 落地，啰嗦的写法成为历史。",
+      "tag": "Literals",
+      "summary": "The syntax modernization introduced at WWDC 2012 landed with Xcode 4.4, consigning verbose idioms to history.",
       "features": [
-        { "name": "字面量语法 (Literals)", "description": "@42、@(x)、@[a, b]、@{k: v} 直接生成 NSNumber/NSArray/NSDictionary 字面量，装箱代码大幅缩减。" },
-        { "name": "下标访问 (Subscripting)", "description": "array[i]、dict[key] 取代 objectAtIndex:/objectForKey:，自定义类实现下标方法即可获得同样语法。" },
-        { "name": "属性自动合成 (Auto-synthesis)", "description": "@property 默认自动合成实例变量与访问器，@synthesize 声明不再是必需代码。" }
+        { "name": "Literals", "description": "@42, @(x), @[a, b], @{k: v} directly produce NSNumber/NSArray/NSDictionary literals, dramatically cutting boxing code." },
+        { "name": "Subscripting", "description": "array[i] and dict[key] replace objectAtIndex:/objectForKey:; custom classes get the same syntax by implementing the subscripting methods." },
+        { "name": "Auto-synthesis", "description": "@property auto-synthesizes instance variables and accessors by default, making @synthesize declarations unnecessary." }
       ]
     },
     {
       "version": "Modules",
       "date": "2013-09",
       "tag": "@import",
-      "summary": "Xcode 5 引入 @import 模块机制并全面转向 Clang，工具链进入单编译器时代。",
+      "summary": "Xcode 5 introduced @import modules and fully switched to Clang, entering the single-compiler era.",
       "features": [
-        { "name": "模块 (Modules, @import)", "description": "预编译的模块化导入取代 #import 的重复头文件解析，编译更快更省内存，无需手动维护 pch。" },
-        { "name": "Clang 一统工具链 (Clang-only Toolchain)", "description": "Xcode 5 移除 GCC 构建选项，Apple 平台的 Objective-C 编译从此由 LLVM/Clang 独家承担。" }
+        { "name": "Modules, @import", "description": "Precompiled modular imports replaced #import's repeated header parsing — faster, more memory-efficient compilation with no manual pch maintenance." },
+        { "name": "Clang-only Toolchain", "description": "Xcode 5 removed the GCC build option; Objective-C compilation on Apple platforms has been carried by LLVM/Clang alone ever since." }
       ]
     },
     {
-      "version": "轻量泛型 (Lightweight Generics)",
+      "version": "Lightweight Generics",
       "date": "2015-09",
       "tag": "Nullability",
-      "summary": "Xcode 7 为 Objective-C 引入轻量泛型与 Nullability 注解，为与 Swift 互操作铺路。",
+      "summary": "Xcode 7 brought lightweight generics and nullability annotations to Objective-C, paving the way for Swift interoperability.",
       "features": [
-        { "name": "轻量泛型 (Lightweight Generics)", "description": "NSArray<NSString *>、NSDictionary<Key, Value> 在声明处表达集合元素类型，桥接 Swift 时自动携带泛型信息。" },
-        { "name": "Nullability 注解 (Nullability Annotations)", "description": "nullable/nonnull 标注 API 的空语义，消除与 Swift 交互时满屏的隐式解包可选类型。" }
+        { "name": "Lightweight Generics", "description": "NSArray<NSString *> and NSDictionary<Key, Value> express element types at the declaration site, automatically carrying generic information when bridging to Swift." },
+        { "name": "Nullability Annotations", "description": "nullable/nonnull annotate an API's null semantics, eliminating screens full of implicitly unwrapped optionals when talking to Swift." }
       ]
     }
   ]

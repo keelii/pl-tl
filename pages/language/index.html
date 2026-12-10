@@ -1,6 +1,6 @@
 {% extends "layouts/base.html" %}
 
-{% block title %}编程语言列表 · PL-TL{% endblock %}
+{% block title %}{{ "langListTitle" | t }} · PL-TL{% endblock %}
 
 {% block header_actions %}
 <div class="topbar-actions">
@@ -12,7 +12,7 @@
 <main class="page">
   <a class="back" href="{{ "/" | asset_url }}">{{ "backToOverview" | t }}</a>
   <div class="features-head">
-    <h1>{{ "site.langList" | t }}</h1>
+    <h1>{{ "langList" | t }}</h1>
     <p class="muted">{{ page.languages | length }} {{ "statsSuffix" | t }}</p>
   </div>
   <div class="topic-cards">

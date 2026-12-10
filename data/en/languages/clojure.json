@@ -2,123 +2,123 @@
   "id": "clojure",
   "name": "Clojure",
   "color": "#5881d8",
-  "categories": ["动态类型","编译型","函数式"],
+  "categories": ["Dynamically typed","Compiled","Functional"],
   "creator": "Rich Hickey",
   "born": 2007,
   "ext": ["clj","cljc","edn"],
   "website": "https://clojure.org",
-  "governance": "治理：Rich Hickey（Cognitect）个人主导，语言变更经 Clojure JIRA/GitHub 讨论，Rich 对设计哲学有最终裁决。发布机制：不定版本节奏，功能极少而精，破坏性变更罕见。",
-  "description": "运行于 JVM 之上的现代 Lisp 方言，以函数式编程、不可变数据与「简单胜于复杂」的哲学著称。结构共享的持久数据结构、 Lisp 宏带来的同像性以及与 Java 的无缝互操作，使其在数据处理与大型系统（Nubank、Netflix 等）中被广泛采用。",
+  "governance": "Governance: personally led by Rich Hickey (Cognitect); language changes are discussed on Clojure's JIRA/GitHub, with Rich holding final say over design philosophy. Releases: no fixed cadence, few but polished features, breaking changes are rare.",
+  "description": "A modern Lisp dialect running on the JVM, known for functional programming, immutable data, and the philosophy that simple beats complex. Structural-sharing persistent data structures, the homoiconicity of Lisp macros, and seamless Java interoperability earned it wide adoption in data processing and large systems (Nubank, Netflix, and others).",
   "origins": [
-    {"date":"2005","text":"Rich Hickey 花了约两年时间独立设计这门 Lisp 方言，2007 年才对外发布——期间他写下的音频/视频处理代码孕育了它。"}
+    {"date":"2005","text":"Rich Hickey spent about two years designing this Lisp dialect on his own before releasing it publicly in 2007 — the audio/video processing code he wrote along the way nurtured it."}
   ],
   "releases": [
     {
       "version": "1.0",
       "date": "2009-05",
-      "tag": "持久数据结构",
-      "summary": "首个正式稳定版，语言的核心模型齐备。",
+      "tag": "Persistent data structures",
+      "summary": "The first official stable release, with the language's core model complete.",
       "features": [
-        { "name": "持久数据结构 (Persistent Data Structures)", "description": "vector、map、set 等核心结构均为结构共享的不可变值，更新操作只产生增量而不复制，让「默认不可变」成为可行的工程选择。" },
-        { "name": "引用类型与 STM (Refs, Atoms, Agents and STM)", "description": "软件事务内存协调多个 Ref 的同步变更，Atom 管理独立状态、Agent 管理异步更新，按并发场景各司其职。" },
-        { "name": "Lisp 宏与 REPL (Macros and the REPL)", "description": "代码即数据的同像性让开发者可以编写改变语言本身的宏，配合交互式 REPL 形成独特的探索式开发流。" },
-        { "name": "Java 互操作 (Java Interoperability)", "description": "直接调用 JVM 类库与生成 JVM 字节码，Clojure 程序从第一天起就能复用整个 Java 生态。" }
+        { "name": "Persistent Data Structures", "description": "Core structures like vector, map, and set are immutable values with structural sharing; updates produce deltas instead of copies, making 'immutable by default' a viable engineering choice." },
+        { "name": "Refs, Atoms, Agents and STM", "description": "Software transactional memory coordinates synchronized changes across multiple Refs, Atoms manage independent state, and Agents handle async updates — each playing its part by concurrency scenario." },
+        { "name": "Macros and the REPL", "description": "Code-as-data homoiconicity lets developers write macros that change the language itself; combined with an interactive REPL it forms a distinct exploratory workflow." },
+        { "name": "Java Interoperability", "description": "Direct calls to JVM libraries and JVM bytecode generation meant Clojure programs could reuse the entire Java ecosystem from day one." }
       ]
     },
     {
       "version": "1.2",
       "date": "2010-08",
-      "tag": "协议",
-      "summary": "协议与类型：性能多态的抽象机制落地。",
+      "tag": "Protocols",
+      "summary": "Protocols and types: a high-performance polymorphism mechanism arrives.",
       "features": [
-        { "name": "协议 (Protocols)", "description": "defprotocol 定义的多态接口不依赖类继承，为已有类型扩展新行为（solve the expression problem），同时保持高性能分派。" },
-        { "name": "数据类型 (deftype and defrecord)", "description": "deftype/defrecord 提供比 map 更轻量或更适合领域建模的自定义类型，与协议配合构成完整的抽象工具箱。" },
-        { "name": "reify", "description": "在表达式内匿名实现协议或接口，行为内联于使用处，摆脱临时类的噪音。" }
+        { "name": "Protocols", "description": "Polymorphic interfaces defined with defprotocol don't rely on class inheritance, extending existing types with new behavior (solving the expression problem) while keeping dispatch fast." },
+        { "name": "deftype and defrecord", "description": "deftype/defrecord provide custom types that are lighter than maps or better suited to domain modeling; combined with protocols they complete the abstraction toolbox." },
+        { "name": "reify", "description": "Anonymously implement a protocol or interface inside an expression, inlining behavior at its point of use and escaping throwaway-class noise." }
       ]
     },
     {
       "version": "1.3",
       "date": "2011-09",
       "tag": "ex-info",
-      "summary": "异常与算术语义的规范化。",
+      "summary": "Exceptions and arithmetic semantics brought to order.",
       "features": [
-        { "name": "ex-info 与 ex-data (ex-info and ex-data)", "description": "标准化的携带结构化数据的异常类型，错误信息从字符串进入数据世界，异常处理与日志分析都更为可靠。" },
-        { "name": "算术语义改进 (Arithmetic Improvements)", "description": "整数运算溢出默认抛出异常，同时提供 +'、-* 等显式自动提升变体，性能与安全各得其所。" }
+        { "name": "ex-info and ex-data", "description": "Standardized exception types carrying structured data moved error reporting from strings into the world of data, making exception handling and log analysis far more reliable." },
+        { "name": "Arithmetic Improvements", "description": "Integer overflow throws by default, with explicitly auto-promoting variants like +' and -* available — performance and safety each in their place." }
       ]
     },
     {
       "version": "1.5",
       "date": "2013-01",
       "tag": "Reducers",
-      "summary": "Reducers 与线程宏，函数式数据处理成型。",
+      "summary": "Reducers and threading macros: functional data processing takes shape.",
       "features": [
-        { "name": "Reducers 库 (Reducers)", "description": "fold 以可组合的 reducing 函数描述变换，与输入表示解耦，为惰性序列之外的并行数据处理开辟道路（transducers 的前身）。" },
-        { "name": "线程宏扩展 (New Threading Macros)", "description": "cond->、some->、as-> 等新线程宏覆盖条件串联、空值保护与自定义占位等场景，thread-first 风格的表达力大幅扩展。" },
-        { "name": "clojure.edn (edn Reader)", "description": "edn 数据表示法进入标准库，Clojure 的数据字面量成为跨进程交换格式。" }
+        { "name": "Reducers", "description": "fold describes transformations as composable reducing functions, decoupled from input representations, opening a path to parallel data processing beyond lazy sequences (the precursor of transducers)." },
+        { "name": "New Threading Macros", "description": "New threading macros like cond->, some->, and as-> cover conditional chaining, nil protection, and custom placeholders, greatly expanding the expressiveness of thread-first style." },
+        { "name": "clojure.edn", "description": "The edn data notation entered the standard library, making Clojure data literals a cross-process exchange format." }
       ]
     },
     {
       "version": "1.7",
       "date": "2015-06",
       "tag": "transducers",
-      "summary": "transducers 登场，变换与上下文解耦。",
+      "summary": "Transducers arrive, decoupling transformation from context.",
       "features": [
-        { "name": "转换器 (Transducers)", "description": "从 reducing 函数中提炼出与数据源无关的变换算法，同一份 map/filter 逻辑可复用于惰性序列、通道、可变数组乃至流式处理，是 Clojure 抽象能力的代表作。" },
-        { "name": "读取器条件 (Reader Conditionals)", "description": "#? :clj / #? :cljs 条件读取语法与 .cljc 文件让同一份源码在 Clojure 与 ClojureScript 中共享，全栈共享代码成为常态。" },
-        { "name": "核心 API 增补 (New Core APIs)", "description": "update、volatile! 等进入 core，日常数据处理与性能工具进一步补全。" }
+        { "name": "Transducers", "description": "Transformation algorithms independent of data source are distilled from reducing functions — the same map/filter logic is reused across lazy sequences, channels, mutable arrays, even stream processing; the crown jewel of Clojure's abstraction." },
+        { "name": "Reader Conditionals", "description": "The #? :clj / #? :cljs conditional reader syntax and .cljc files let one source file be shared between Clojure and ClojureScript, making full-stack code sharing the norm." },
+        { "name": "New Core APIs", "description": "update, volatile!, and more entered core, further rounding out everyday data processing and performance tools." }
       ]
     },
     {
       "version": "1.8",
       "date": "2016-01",
-      "tag": "直接链接",
-      "summary": "性能与运维体验版本。",
+      "tag": "Direct linking",
+      "summary": "A release for performance and operations.",
       "features": [
-        { "name": "直接链接 (Direct Linking)", "description": "编译选项可将 var 间接调用直接链接为方法调用，消除 var 查找开销，关键路径与启动性能显著提升。" },
-        { "name": "Socket REPL (Socket Server REPL)", "description": "内嵌 socket 服务让远程连接 REPL 成为标准能力，生产环境与嵌入式场景的运维调试更便捷。" },
-        { "name": "clojure.string 扩充 (clojure.string Additions)", "description": "starts-with?、ends-with?、index-of 等常用字符串函数补齐。" }
+        { "name": "Direct Linking", "description": "A compiler option links var indirection straight to method calls, eliminating var lookup overhead and noticeably improving hot paths and startup." },
+        { "name": "Socket Server REPL", "description": "A built-in socket server makes remotely connecting to a REPL a standard capability, easing debugging in production and embedded settings." },
+        { "name": "clojure.string Additions", "description": "Common string functions like starts-with?, ends-with?, and index-of were filled in." }
       ]
     },
     {
       "version": "1.9",
       "date": "2017-12",
       "tag": "spec",
-      "summary": "clojure.spec：数据规格即一等公民。",
+      "summary": "clojure.spec: data specifications as first-class citizens.",
       "features": [
-        { "name": "clojure.spec", "description": "描述、校验、解构与生成数据的规格库，函数签名与数据结构都可携带机器可读的契约，配合生成式测试从根源提升正确性，是 Clojure 生态近十年最重要的创新。" },
-        { "name": "命名空间映射 (Namespaced Maps)", "description": "#:person{:name ...} 语法为整张映射默认限定命名空间，领域数据的自描述性更强。" },
-        { "name": "谓词与规范工具 (Predicate and Spec Utilities)", "description": "inst?、uuid? 等一批谓词随 spec 体系进入 core。" }
+        { "name": "clojure.spec", "description": "A specification library for describing, validating, destructuring, and generating data — function signatures and data structures can carry machine-readable contracts, and with generative testing it improves correctness at the root; the most important innovation in the Clojure ecosystem in a decade." },
+        { "name": "Namespaced Maps", "description": "The #:person{:name ...} syntax namespace-qualifies a whole map by default, making domain data more self-describing." },
+        { "name": "Predicate and Spec Utilities", "description": "A batch of predicates like inst? and uuid? entered core along with the spec system." }
       ]
     },
     {
       "version": "1.10",
       "date": "2019-06",
-      "tag": "错误信息",
-      "summary": "错误处理体验的全面翻新。",
+      "tag": "Error messages",
+      "summary": "A complete overhaul of the error experience.",
       "features": [
-        { "name": "错误信息改进 (Improved Error Messages)", "description": "重新设计的错误报告管道按阶段（读取、宏展开、编译）解释错误，Clojure 新手最大的痛点被系统性缓解。" },
-        { "name": "Java 8 基线 (Java 8 Baseline)", "description": "正式要求 Java 8 及以上运行环境，库与工具链得以放心使用现代 JVM 特性。" }
+        { "name": "Improved Error Messages", "description": "A redesigned error reporting pipeline explains errors by phase (reading, macroexpansion, compilation), systematically easing Clojure beginners' biggest pain point." },
+        { "name": "Java 8 Baseline", "description": "Java 8 or later became a formal requirement, letting libraries and toolchains confidently use modern JVM features." }
       ]
     },
     {
       "version": "1.11",
       "date": "2022-03",
       "tag": "clojure.math",
-      "summary": "标准库的实用主义扩充。",
+      "summary": "A pragmatic expansion of the standard library.",
       "features": [
-        { "name": "clojure.math (clojure.math)", "description": "floor、round、sin、log 等数学函数进入标准库，JVM 与 ClojureScript 行为对齐。" },
-        { "name": "update-keys 与 update-vals (update-keys and update-vals)", "description": "对映射批量变换键与值的两个函数补齐了一块高频拼图。" },
-        { "name": "iteration", "description": "以函数驱动的惰性迭代构造器，分页拉取等场景有了标准写法。" }
+        { "name": "clojure.math", "description": "Math functions like floor, round, sin, and log entered the standard library, aligning behavior across the JVM and ClojureScript." },
+        { "name": "update-keys and update-vals", "description": "Two functions for batch-transforming a map's keys and values filled in a frequently needed gap." },
+        { "name": "iteration", "description": "A function-driven lazy iteration construct gives scenarios like paginated fetching a standard idiom." }
       ]
     },
     {
       "version": "1.12",
       "date": "2024-09",
-      "tag": "Java 互操作",
-      "summary": "Java 互操作再进化。",
+      "tag": "Java interop",
+      "summary": "Java interoperability evolves again.",
       "features": [
-        { "name": "Java 方法值 (Qualified Method Values)", "description": "String/.length 这样的限定方法名可以直接作为函数值传递给 map/filter，Java 方法与 Clojure 高阶函数的边界基本消失。" },
-        { "name": "REPL 动态依赖 (add-lib and sync-deps)", "description": "在运行中的 REPL 里直接通过工具链添加依赖库，探索式开发的最后一块摩擦被抹平。" }
+        { "name": "Qualified Method Values", "description": "Qualified method names like String/.length can be passed directly as function values to map/filter — the boundary between Java methods and Clojure higher-order functions has essentially vanished." },
+        { "name": "add-lib and sync-deps", "description": "Add dependency libraries into a running REPL straight from the toolchain, smoothing away the last bit of friction in exploratory development." }
       ]
     }
   ]

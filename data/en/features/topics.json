@@ -2,9 +2,9 @@
   "topics": [
     {
       "id": "closure",
-      "name": "闭包",
-      "nameEn": "Closures",
-      "summary": "闭包是捕获了其词法环境变量的函数值：函数作为一等公民四处传递的同时，仍能引用定义处的作用域。它是回调、延迟计算与函数式风格的基础构件，也是各语言演进中反复出现的主题。",
+      "name": "Closures",
+      "nameEn": "",
+      "summary": "A closure is a function value that captures variables from its lexical environment: passed around as a first-class citizen, it can still refer to the scope where it was defined. It is a fundamental building block for callbacks, deferred computation, and functional style — and a recurring theme across language evolution.",
       "aliases": [
         "闭包",
         "lambda",
@@ -26,7 +26,7 @@
           "lines": [
             "def make_adder(n):",
             "    def add(x):",
-            "        return x + n   # 捕获外层变量",
+            "        return x + n   # captures the outer variable",
             "    return add"
           ]
         },
@@ -68,7 +68,7 @@
           "lines": [
             "Func<int> Counter() {",
             "    int n = 0;",
-            "    return delegate { return ++n; };  // 2.0 匿名方法",
+            "    return delegate { return ++n; };  // 2.0 anonymous method",
             "}"
           ]
         },
@@ -98,7 +98,7 @@
           "date": "1996-12-25",
           "lines": [
             "n = 0",
-            "inc = lambda { n += 1 }  # -> 字面量是 1.9 语法",
+            "inc = lambda { n += 1 }  # -> literal is 1.9 syntax",
             "",
             "inc.call # => 1"
           ]
@@ -117,7 +117,7 @@
           "since": "1.0",
           "date": "1990-04",
           "lines": [
-            "-- 函数天生是柯里化的闭包",
+            "-- functions are curried closures by nature",
             "add :: Int -> Int -> Int",
             "add x y = x + y",
             "",
@@ -200,9 +200,9 @@
     },
     {
       "id": "generics",
-      "name": "泛型",
-      "nameEn": "Generics",
-      "summary": "泛型让类型成为参数：容器与算法一次定义、按类型安全地复用。C++ 模板在编译期单态化，JVM/C# 在运行时具化并保留类型信息，Go/Rust/Swift 用约束描述类型需要的能力——同一目标，多种取舍。",
+      "name": "Generics",
+      "nameEn": "",
+      "summary": "Generics make types themselves parameters: containers and algorithms are defined once and reused type-safely. C++ templates monomorphize at compile time, JVM/C# generics are reified at runtime with type information preserved, and Go/Rust/Swift use constraints to describe what a type must provide — one goal, many trade-offs.",
       "aliases": [
         "泛型",
         "类型参数",
@@ -216,7 +216,7 @@
           "since": "Cfront 3.0",
           "date": "1991",
           "lines": [
-            "template <class T>  // typename 是 C++98 关键字",
+            "template <class T>  // typename is a C++98 keyword",
             "T max(T a, T b) { return a > b ? a : b; }"
           ]
         },
@@ -224,7 +224,7 @@
           "since": "5",
           "date": "2004-09-30",
           "lines": [
-            "// 菱形 <> 是 Java 7 的，5 需写全类型",
+            "// the diamond <> is Java 7; 5 requires the full type",
             "List<String> names = new ArrayList<String>();"
           ]
         },
@@ -232,7 +232,7 @@
           "since": "2.0",
           "date": "2005-11-07",
           "lines": [
-            "// 目标类型 new() 是 C# 9 的，2.0 需写全",
+            "// target-typed new() is C# 9; 2.0 requires the full type",
             "List<int> nums = new List<int>();"
           ]
         },
@@ -281,7 +281,7 @@
           "since": "1.0",
           "date": "1990-04",
           "lines": [
-            "-- 参数化多态：类型变量由推断得到",
+            "-- parametric polymorphism: type variables are inferred",
             "first :: [a] -> a",
             "first (x:_) = x"
           ]
@@ -304,9 +304,9 @@
     },
     {
       "id": "async",
-      "name": "async/await",
-      "nameEn": "Async / Await",
-      "summary": "async/await 用同步的书写风格表达异步计算：编译器把函数变换为状态机，await 处即挂起点。由 C# 5.0 首创，此后十年席卷 JavaScript、Python、Rust、Swift、Kotlin 与 C++。",
+      "name": "Async / Await",
+      "nameEn": "",
+      "summary": "async/await expresses asynchronous computation in synchronous style: the compiler turns functions into state machines, and each await is a suspension point. Pioneered by C# 5.0, it went on to sweep JavaScript, Python, Rust, Swift, Kotlin, and C++ over the following decade.",
       "aliases": [
         "async",
         "await",
@@ -325,7 +325,7 @@
           "since": "ES2017",
           "date": "2017-06",
           "lines": [
-            "// 顶层 await 是 ES2022，ES2017 需在 async 函数内",
+            "// top-level await is ES2022; ES2017 requires an async function",
             "async function load(url) {",
             "    const res = await fetch(url);",
             "    return await res.json();",
@@ -336,7 +336,7 @@
           "since": "3.5",
           "date": "2015-09-13",
           "lines": [
-            "// async with 是 3.7 的，3.5 只有 async def / await",
+            "// async with is 3.7; 3.5 has only async def / await",
             "async def fetch(url):",
             "    data = await download(url)",
             "    return data"
@@ -372,7 +372,7 @@
           "since": "C++20",
           "date": "2020-12",
           "lines": [
-            "// 协程：co_await 处即挂起点",
+            "// coroutine: each co_await is a suspension point",
             "auto data = co_await socket.read();"
           ]
         },
@@ -387,9 +387,9 @@
     },
     {
       "id": "coroutines",
-      "name": "协程与生成器",
-      "nameEn": "Coroutines & Generators",
-      "summary": "协程与生成器是可暂停/恢复的函数：yield 处交出控制权，下次进入时从暂停点继续。生成器产出惰性序列，协程支撑协作式并发；从 Lua 的 stackful 协程到 goroutine，各语言对「可暂停的执行体」给出了不同答案。",
+      "name": "Coroutines & Generators",
+      "nameEn": "",
+      "summary": "Coroutines and generators are functions that can pause and resume: they yield control at yield and continue from the suspension point on the next entry. Generators produce lazy sequences, and coroutines underpin cooperative concurrency — from Lua's stackful coroutines to goroutines, languages have answered 'a suspendable unit of execution' in different ways.",
       "aliases": [
         "协程",
         "生成器",
@@ -435,7 +435,7 @@
           "since": "5.5",
           "date": "2013-06-20",
           "lines": [
-            "// 参数类型声明是 7.0 的，5.5 不用",
+            "// parameter type declarations are 7.0; 5.5 didn't have them",
             "function countdown($n) {",
             "    while ($n > 0) yield $n--;",
             "}"
@@ -478,10 +478,10 @@
           "since": "0.1",
           "date": "2012-02",
           "lines": [
-            "// Channel(func) 是 1.3 的 API，0.1 用 Task",
+            "// Channel(func) is the 1.3 API; 0.1 uses Task",
             "t = Task(() -> sum(1:100))",
             "schedule(t)",
-            "wait(t)  # 协作式调度"
+            "wait(t)  # cooperative scheduling"
           ]
         },
         "kotlin": {
@@ -498,9 +498,9 @@
     },
     {
       "id": "pattern-matching",
-      "name": "模式匹配",
-      "nameEn": "Pattern Matching",
-      "summary": "模式匹配按数据的结构进行分支与解构，而非一连串 if-else：检查形状的同时取出组成部分。它是函数式语言的核心机制，近十年陆续进入主流语言。",
+      "name": "Pattern Matching",
+      "nameEn": "",
+      "summary": "Pattern matching branches on and destructures data by structure rather than through chains of if-else, checking the shape while extracting its parts. A core mechanism of functional languages, it has been steadily entering mainstream languages over the past decade.",
       "aliases": [
         "模式匹配",
         "match",
@@ -544,18 +544,18 @@
           "lines": [
             "match point:",
             "    case (0, 0):",
-            "        print('原点')",
+            "        print('origin')",
             "    case (x, 0):",
-            "        print(f'x 轴 {x}')"
+            "        print(f'x axis: {x}')"
           ]
         },
         "csharp": {
           "since": "7.0",
           "date": "2017-03-07",
           "lines": [
-            "// and 模式是 C# 9 的，7.0 只有声明模式",
+            "// and patterns came in C# 9; 7.0 had only declaration patterns",
             "if (obj is int n) {",
-            "    Console.WriteLine($\"整数 {n}\");",
+            "    Console.WriteLine($\"integer {n}\");",
             "}"
           ]
         },
@@ -613,9 +613,9 @@
     },
     {
       "id": "null-safety",
-      "name": "空安全",
-      "nameEn": "Null Safety",
-      "summary": "空安全用类型系统回答「这个值可能不存在吗」：可能缺失的值必须显式建模（Optional/?/Maybe），访问前必须处理。从 Tony Hoare 自嘲的「十亿美元错误」出发，各语言交出了可选类型、可空引用标注与安全访问运算符等不同答卷。",
+      "name": "Null Safety",
+      "nameEn": "",
+      "summary": "Null safety uses the type system to answer 'might this value be absent?': possibly missing values must be modeled explicitly (Optional/?/Maybe) and handled before use. Starting from Tony Hoare's self-mocking 'billion-dollar mistake', languages have produced different answers — option types, nullable reference annotations, and safe-access operators.",
       "aliases": [
         "空安全",
         "null safety",
@@ -658,8 +658,8 @@
           "since": "2.0",
           "date": "2016-09",
           "lines": [
-            "// ?. 与 ?? 是 3.7/ES2020 的，2.0 用三元",
-            "// --strictNullChecks 下 name 可能缺席",
+            "// ?. and ?? are 3.7/ES2020; 2.0 uses the ternary",
+            "// under --strictNullChecks, name may be absent",
             "const len = name ? name.length : 0;"
           ]
         },
@@ -699,7 +699,7 @@
           "lines": [
             "data Maybe a = Nothing | Just a",
             "",
-            "-- 不存在 null：缺失必须显式建模"
+            "-- no null exists: absence must be modeled explicitly"
           ]
         },
         "scala": {
@@ -724,7 +724,7 @@
           "lines": [
             "std::optional<std::string> name;",
             "",
-            "// transform 是 C++23 的，C++17 用运算符",
+            "// transform is C++23; C++17 uses operators",
             "auto len = name ? name->size() : 0;"
           ]
         }
@@ -732,9 +732,9 @@
     },
     {
       "id": "type-inference",
-      "name": "类型推断",
-      "nameEn": "Type Inference",
-      "summary": "类型推断让编译器从上下文推导类型：少写类型标注，保留静态检查。Haskell 的 Hindley-Milner 是完全推断的理论标杆；C++/Java/C# 以局部推断的克制形态落地；Go/Rust/Swift/Kotlin 则把推断作为默认体验。",
+      "name": "Type Inference",
+      "nameEn": "",
+      "summary": "Type inference lets the compiler derive types from context: fewer type annotations while keeping static checking. Haskell's Hindley-Milner is the theoretical benchmark of complete inference; C++/Java/C# adopted it in a restrained, local form; Go/Rust/Swift/Kotlin make inference the default experience.",
       "aliases": [
         "类型推断",
         "type inference",
@@ -746,9 +746,9 @@
           "since": "1.0",
           "date": "1990-04",
           "lines": [
-            "-- Hindley-Milner 完整推断",
+            "-- Hindley-Milner complete inference",
             "compose f g x = f (g x)",
-            "-- 推断为 (b -> c) -> (a -> b) -> a -> c"
+            "-- inferred as (b -> c) -> (a -> b) -> a -> c"
           ]
         },
         "cpp": {
@@ -824,9 +824,9 @@
     },
     {
       "id": "traits",
-      "name": "类型抽象与多态",
-      "nameEn": "Type Abstraction & Polymorphism",
-      "summary": "以类型契约实现无继承的多态：调用方只依赖「能做什么」而非「是什么」。形态各异——Go/Java 的 interface、Rust/Swift 的 trait/protocol、Haskell 的 type class、PHP 的 trait（代码复用变体）——Haskell 类型类是概念上的共同鼻祖。",
+      "name": "Type Abstraction & Polymorphism",
+      "nameEn": "",
+      "summary": "Polymorphism through type contracts without inheritance: callers depend only on what a type can do, not what it is. The shapes vary — Go/Java interfaces, Rust/Swift traits and protocols, Haskell type classes, PHP traits (a code-reuse variant) — with Haskell's type classes the common conceptual ancestor.",
       "aliases": [
         "trait",
         "traits",
@@ -915,7 +915,7 @@
           "date": "2016-01",
           "lines": [
             "defprotocol Size do",
-            "  @doc \"求大小\"",
+            "  @doc \"Returns the size\"",
             "  def size(data)",
             "end"
           ]
@@ -939,7 +939,7 @@
           "lines": [
             "type Greet interface { Hi() string }",
             "",
-            "// 实现了 Hi() 的类型即自动满足 Greet",
+            "// a type implementing Hi() satisfies Greet automatically",
             "func hello(x Greet) string { return x.Hi() }"
           ]
         }
@@ -947,9 +947,9 @@
     },
     {
       "id": "adt",
-      "name": "枚举与代数数据类型",
-      "nameEn": "Enums & Algebraic Data Types",
-      "summary": "枚举与代数数据类型（ADT）用「和类型」精确建模互斥的取值：每个变体可携带不同的数据，配合模式匹配实现穷尽分支。C 时代的整型枚举是其最朴素的形态，Swift/Rust/Haskell 的 enum/data 则是完整体。",
+      "name": "Enums & Algebraic Data Types",
+      "nameEn": "",
+      "summary": "Enums and algebraic data types (ADTs) model mutually exclusive values precisely with sum types: each variant can carry different data, and pattern matching enables exhaustive branching. C-era integer enums are the plainest form; Swift/Rust/Haskell enums and data declarations are the full form.",
       "aliases": [
         "枚举",
         "sealed",
@@ -1031,7 +1031,7 @@
           "since": "1.4",
           "date": "2015-01",
           "lines": [
-            "// 字面量类型是 2.0 的，1.4 的联合",
+            "// literal types are 2.0; 1.4 had unions",
             "type NumberOrString = number | string;"
           ]
         }
@@ -1039,9 +1039,9 @@
     },
     {
       "id": "macros",
-      "name": "宏与元编程",
-      "nameEn": "Macros & Metaprogramming",
-      "summary": "宏在编译期生成与变换代码：普通函数变换值，宏变换程序本身。从 C 预处理的文本替换，到 Lisp 系的 quote/unquote，再到 Rust 的模式宏与 Swift 的 attached macro，表达力与卫生性逐级演进。",
+      "name": "Macros & Metaprogramming",
+      "nameEn": "",
+      "summary": "Macros generate and transform code at compile time: ordinary functions transform values, macros transform the program itself. From text substitution in the C preprocessor, to quote/unquote in the Lisp family, to Rust's pattern macros and Swift's attached macros — expressiveness and hygiene advance step by step.",
       "aliases": [
         "宏",
         "macro",
@@ -1100,7 +1100,7 @@
           "since": "3.0",
           "date": "2021-05",
           "lines": [
-            "// inline 与宏：编译期展开",
+            "// inline and macros: expanded at compile time",
             "inline def twice(x: Double): Double = x + x"
           ]
         },
@@ -1115,7 +1115,7 @@
           "since": "5.9",
           "date": "2023-09-18",
           "lines": [
-            "// attached macro：编译期生成代码",
+            "// attached macro: generates code at compile time",
             "#expect(sum(1, 2) == 3)"
           ]
         },
@@ -1131,9 +1131,9 @@
     },
     {
       "id": "operator-overloading",
-      "name": "运算符重载",
-      "nameEn": "Operator Overloading",
-      "summary": "运算符重载让自定义类型复用中缀运算符的语法：+ - * / 对向量、矩阵、分数等类型获得自然的数学记法。各语言在「自由度 vs 可读性」上的取舍各不相同，Java/Dart 的克制与 Scala/Julia 的开放是两个极端。",
+      "name": "Operator Overloading",
+      "nameEn": "",
+      "summary": "Operator overloading lets custom types reuse infix operator syntax: + - * / gain natural mathematical notation for vectors, matrices, fractions, and the like. Languages strike different balances between freedom and readability — Java/Dart's restraint and Scala/Julia's openness are the two extremes.",
       "aliases": [
         "运算符重载",
         "操作符重载",
@@ -1141,7 +1141,7 @@
       ],
       "code": {
         "cpp": {
-          "since": "Cfront 时代",
+          "since": "Cfront Era",
           "date": "1985-10",
           "lines": [
             "Vec operator+(const Vec& a, const Vec& b) {",
@@ -1220,9 +1220,9 @@
     },
     {
       "id": "jit",
-      "name": "JIT 编译",
-      "nameEn": "Just-In-Time Compilation",
-      "summary": "JIT 编译在运行时把热点代码编译为机器码，兼具解释器的启动速度与静态编译的峰值性能。Python 3.13、PHP 8、Ruby YJIT 先后引入，而 Java、JavaScript、Julia、C# 则生而构建于 JIT 之上。",
+      "name": "Just-In-Time Compilation",
+      "nameEn": "",
+      "summary": "JIT compilation compiles hot code into machine code at runtime, combining interpreter startup speed with the peak performance of static compilation. Python 3.13, PHP 8, and Ruby YJIT adopted it in turn, while Java, JavaScript, Julia, and C# were born built on JIT.",
       "aliases": [
         "JIT",
         "即时编译"
@@ -1232,7 +1232,7 @@
           "since": "3.13",
           "date": "2024-10-07",
           "lines": [
-            "# 3.13：构建时启用实验性 JIT",
+            "# 3.13: enable the experimental JIT at build time",
             "$ ./configure --enable-experimental-jit"
           ]
         },
@@ -1249,7 +1249,7 @@
           "since": "2.6",
           "date": "2018-12-25",
           "lines": [
-            "# 3.2+：环境变量开启 YJIT",
+            "# 3.2+: enable YJIT via env var",
             "$ RUBY_YJIT_ENABLE=1 ruby app.rb"
           ]
         },
@@ -1257,7 +1257,7 @@
           "since": "0.1",
           "date": "2012-02",
           "lines": [
-            "# 查看即时编译产物",
+            "# inspect the JIT-compiled output",
             "julia> @code_llvm sort([3, 1, 2])"
           ]
         },
@@ -1266,7 +1266,7 @@
           "date": "2008-09",
           "lines": [
             "$ node --trace-opt app.js",
-            "# 观察 V8 优化编译热点"
+            "# watch V8 optimize hot code"
           ]
         },
         "java": {
@@ -1274,14 +1274,14 @@
           "date": "2000-05",
           "lines": [
             "$ java -XX:+PrintCompilation App",
-            "# 观察 HotSpot 的即时编译日志"
+            "# watch HotSpot's JIT compilation log"
           ]
         },
         "csharp": {
           "since": "1.0",
           "date": "2002-02-13",
           "lines": [
-            "# .NET 分层 JIT 默认开启",
+            "# .NET tiered JIT is on by default",
             "$ DOTNET_TieredCompilation=1 dotnet app"
           ]
         }
@@ -1289,9 +1289,9 @@
     },
     {
       "id": "lazy-eval",
-      "name": "惰性求值",
-      "nameEn": "Lazy Evaluation",
-      "summary": "值只有在真正被用到时才计算：定义不求值，取值才触发。Haskell 把惰性作为默认语义，Clojure/Elixir/Scala 则以惰性序列/Stream 的形式提供按需计算。",
+      "name": "Lazy Evaluation",
+      "nameEn": "",
+      "summary": "Values are computed only when actually used: definition doesn't evaluate, taking a value does. Haskell makes laziness the default semantics, while Clojure/Elixir/Scala offer on-demand computation as lazy sequences and Streams.",
       "aliases": [
         "惰性求值",
         "惰性序列",
@@ -1303,7 +1303,7 @@
           "since": "1.0",
           "date": "1990-04",
           "lines": [
-            "-- 无限列表：取多少算多少",
+            "-- infinite list: compute as much as you take",
             "nats = [0..]",
             "",
             "take 5 nats -- [0,1,2,3,4]"
@@ -1313,7 +1313,7 @@
           "since": "1.0",
           "date": "2009-05",
           "lines": [
-            ";; 惰性无限序列",
+            ";; lazy infinite sequence",
             "(take 5 (range))",
             ";; => (0 1 2 3 4)"
           ]
@@ -1334,14 +1334,14 @@
             "val nats: LazyList[Int] = LazyList.from(0)",
             "nats.take(5).toList // List(0, 1, 2, 3, 4)",
             "",
-            "lazy val x = expensive() // 首次访问才求值"
+            "lazy val x = expensive() // evaluated on first access"
           ]
         },
         "ruby": {
           "since": "1.9",
           "date": "2007-12",
           "lines": [
-            "# Enumerator::Lazy 链上按需计算",
+            "# on-demand computation along an Enumerator::Lazy chain",
             "(1..Float::INFINITY).lazy",
             "  .map { |i| i * 2 }",
             "  .first(3) # => [2, 4, 6]"
@@ -1351,9 +1351,9 @@
     },
     {
       "id": "actor",
-      "name": "Actor 模型",
-      "nameEn": "Actor Model",
-      "summary": "并发的基本单位是 Actor：拥有私有状态的轻量进程，彼此只通过异步消息通信，不共享内存。这是 BEAM/Erlang 一脉语言容错并发的根基，Ruby 3 也以 Ractor 引入了类似模型。",
+      "name": "Actor Model",
+      "nameEn": "",
+      "summary": "The basic unit of concurrency is the Actor: a lightweight process with private state, communicating with others only through asynchronous messages and sharing no memory. This is the foundation of fault-tolerant concurrency in the BEAM/Erlang lineage, and Ruby 3 introduced a similar model with Ractor.",
       "aliases": [
         "actor",
         "actors",
@@ -1386,9 +1386,9 @@
     },
     {
       "id": "multiple-dispatch",
-      "name": "多重派发",
-      "nameEn": "Multiple Dispatch",
-      "summary": "方法按全部参数的运行时类型组合选择，而非仅由接收者单方面决定。Julia 的核心设计：函数不属于任何类，行为由参数组合决定——科学计算库因此可以自由重载内置运算。",
+      "name": "Multiple Dispatch",
+      "nameEn": "",
+      "summary": "Methods are selected by the runtime types of all arguments combined, not by the receiver alone. Julia's core design: functions belong to no class, and behavior is determined by argument combinations — which lets scientific computing libraries freely overload built-in operators.",
       "aliases": [
         "多重派发",
         "multiple dispatch",
@@ -1419,9 +1419,9 @@
     },
     {
       "id": "array-programming",
-      "name": "数组编程",
-      "nameEn": "Array Programming",
-      "summary": "以整个数组/向量为操作单位，循环隐含在运算符里——APL 一脉的思想。R 与 Julia 的科学计算底色：向量化表达贴近数学记法，也便于底层优化。",
+      "name": "Array Programming",
+      "nameEn": "",
+      "summary": "Whole arrays or vectors are the unit of operation, with loops implied inside operators — an idea from the APL lineage. The scientific computing foundation of R and Julia: vectorized expressions read close to mathematical notation and invite low-level optimization.",
       "aliases": [
         "数组编程",
         "向量化",
@@ -1434,8 +1434,8 @@
           "date": "2000-02-29",
           "lines": [
             "xs <- c(1, 2, 3, 4)",
-            "log(xs)          # 整列求对数",
-            "sum(xs[xs > 2])  # 条件聚合"
+            "log(xs)          # log of the entire vector",
+            "sum(xs[xs > 2])  # conditional aggregation"
           ]
         },
         "julia": {
@@ -1443,17 +1443,17 @@
           "date": "2012-02",
           "lines": [
             "xs = [1, 2, 3, 4]",
-            "log.(xs)         # 广播：逐元素",
-            "sum(xs[xs .> 2]) # 条件聚合"
+            "log.(xs)         # broadcast: element-wise",
+            "sum(xs[xs .> 2]) # conditional aggregation"
           ]
         }
       }
     },
     {
       "id": "embeddable",
-      "name": "可嵌入",
-      "nameEn": "Embeddable",
-      "summary": "解释器小到可以嵌进任何宿主程序：宿主语言提供 C API，Lua 提供脚本层。这是 Lua 的立身之本——游戏、Redis、Nginx/OpenResty 里的扩展语言都是它。",
+      "name": "Embeddable",
+      "nameEn": "",
+      "summary": "An interpreter small enough to embed in any host program: the host language provides the C API, and Lua provides the scripting layer. This is what Lua is built on — it is the extension language inside games, Redis, and Nginx/OpenResty.",
       "aliases": [
         "可嵌入",
         "embeddable",
@@ -1464,7 +1464,7 @@
           "since": "5.0",
           "date": "2003-04",
           "lines": [
-            "/* 宿主 C 程序内嵌 Lua（5.x C API） */",
+            "/* a host C program embedding Lua (5.x C API) */",
             "lua_State *L = luaL_newstate();",
             "luaL_dofile(L, \"script.lua\");"
           ]
@@ -1473,9 +1473,9 @@
     },
     {
       "id": "single-thread",
-      "name": "单线程",
-      "nameEn": "Single-Threaded Event Loop",
-      "summary": "一门语言一个线程：JavaScript 的执行模型是单线程事件循环，并发靠异步任务排队而非多线程——免锁，但任何阻塞都会冻结整个程序。",
+      "name": "Single-Threaded Event Loop",
+      "nameEn": "",
+      "summary": "One language, one thread: JavaScript's execution model is a single-threaded event loop, where concurrency comes from queuing asynchronous tasks rather than multiple threads — lock-free, but any blocking call freezes the whole program.",
       "aliases": [
         "单线程",
         "single-threaded",
@@ -1487,11 +1487,11 @@
           "since": "ES1",
           "date": "1997-06",
           "lines": [
-            "// 一个线程，一个调用栈",
+            "// one thread, one call stack",
             "console.log('a');",
             "setTimeout(() => console.log('c'), 0);",
             "console.log('b');",
-            "// 输出：a b c"
+            "// output: a b c"
           ],
           "verified": "ES2015"
         }

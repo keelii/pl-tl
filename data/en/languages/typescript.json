@@ -2,7 +2,7 @@
   "id": "typescript",
   "name": "TypeScript",
   "color": "#3178c6",
-  "categories": ["静态类型","编译型"],
+  "categories": ["Statically typed","Compiled"],
   "creator": "Anders Hejlsberg (Microsoft)",
   "people": [
     {"name":"Anders Hejlsberg","born":"1960"}
@@ -11,216 +11,216 @@
   "born": 2012,
   "ext": ["ts","tsx"],
   "website": "https://www.typescriptlang.org",
-  "governance": "治理：微软主导，无正式标准组织；语言演进在 GitHub 上以提案 issue 与 PR 公开讨论，且以跟进 ECMAScript 与 C# 既有惯例为设计基准。发布机制：约每季一版（5.x 线）；2025 年起 6.x 为 JS 实现过渡线、7.x 为 Go 原生实现版本线。",
-  "description": "JavaScript 的类型化超集，编译为纯 JavaScript 执行，由 C# 与 Turbo Pascal 之父 Anders Hejlsberg 主导设计。以渐进式静态类型帮助大型项目在开发期捕获错误，同时完整跟随 ECMAScript 标准演进；如今已是大型 Web 前端与 Node.js 工程的事实标准。",
+  "governance": "Governance: Microsoft-led, with no formal standards body; language evolution is discussed openly on GitHub via proposal issues and PRs, with design anchored to following ECMAScript and established C# conventions. Release process: roughly quarterly (the 5.x line); from 2025, the 6.x line is the transition line for the JS implementation and the 7.x line is the native Go implementation.",
+  "description": "A typed superset of JavaScript that compiles to plain JavaScript, designed under the leadership of Anders Hejlsberg — the father of C# and Turbo Pascal. Gradual static typing helps large projects catch errors during development while fully tracking the ECMAScript standard; today it is the de facto standard for large web front ends and Node.js engineering.",
   "origins": [
-    {"date":"2010","text":"Anders Hejlsberg 的团队在微软内部启动这个「给 JavaScript 加类型」的项目，内部打磨近两年后于 2012 年公开。"}
+    {"date":"2010","text":"Anders Hejlsberg's team started this \"add types to JavaScript\" project inside Microsoft; after nearly two years of internal polishing it went public in 2012."}
   ],
   "releases": [
     {
       "version": "0.8",
       "date": "2012-10",
-      "tag": "静态类型",
-      "summary": "首个版本在 Goto 大会发布，JavaScript 的类型化超集面世。",
+      "tag": "Static typing",
+      "summary": "The first version debuts at the Goto conference — a typed superset of JavaScript is born.",
       "features": [
-        { "name": "静态类型超集 (Typed Superset of JavaScript)", "description": "在 JavaScript 之上叠加可选的静态类型、接口与模块，编译输出纯 JS；任何合法的 JS 代码都是合法的 TS 代码，存量项目可以零成本渐进迁移。" },
-        { "name": "类与模块 (Classes and Modules)", "description": "支持当时 ES 草案中的类、继承与模块语法，让习惯传统 OOP 的开发者能够平滑进入 Web 前端开发。" },
-        { "name": "工具链一体化 (First-Class Tooling)", "description": "编译器即语言服务的架构从第一天起就为 IDE 智能提示、重构与错误检查设计，并与 Visual Studio 深度集成。" }
+        { "name": "Typed Superset of JavaScript", "description": "Optional static types, interfaces, and modules layered on top of JavaScript, compiling to plain JS; any valid JS is valid TS, so existing projects can migrate gradually at zero cost." },
+        { "name": "Classes and Modules", "description": "Supported the class, inheritance, and module syntax of the then-current ES draft, letting developers from traditional OOP backgrounds enter front-end development smoothly." },
+        { "name": "First-Class Tooling", "description": "The compiler-as-language-service architecture was designed from day one for IDE completion, refactoring, and error checking, deeply integrated with Visual Studio." }
       ]
     },
     {
       "version": "0.9",
       "date": "2013-06",
-      "tag": "泛型",
-      "summary": "编译器大幅重写，补齐泛型这一关键拼图。",
+      "tag": "Generics",
+      "summary": "A major compiler rewrite adds the key missing piece: generics.",
       "features": [
-        { "name": "泛型 (Generics)", "description": "引入泛型类型与泛型函数，类型系统表达力大幅提升，容器与可复用抽象从此可以被精确描述。" },
-        { "name": "编译器重写 (Compiler Rewrite)", "description": "编译器经历首次大规模重写，为后续版本的类型检查能力与工具链性能打下基础。" }
+        { "name": "Generics", "description": "Generic types and generic functions greatly expanded the type system's expressiveness — containers and reusable abstractions could finally be described precisely." },
+        { "name": "Compiler Rewrite", "description": "The compiler underwent its first large-scale rewrite, laying the foundation for later versions' type-checking power and toolchain performance." }
       ]
     },
     {
       "version": "1.0",
       "date": "2014-04",
-      "tag": "生产可用",
-      "summary": "首个正式版，语言与工具链达到生产可用。",
+      "tag": "Production ready",
+      "summary": "The first official release — language and toolchain reach production quality.",
       "features": [
-        { "name": "生产可用 (Production Ready)", "description": "第一个稳定版本，语言核心与编译器 API 趋于稳定，微软内外的大型项目开始认真评估采用。" },
-        { "name": "声明文件生态 (Declaration Files)", "description": ".d.ts 声明文件与 DefinitelyTyped 社区仓库成型，为海量既有 JS 库提供类型描述的机制沿用至今。" },
-        { "name": "跨编辑器支持 (Editor Support)", "description": "语言服务架构让 Sublime、Vim、Emacs 等编辑器都能获得与 Visual Studio 同级的补全与错误提示。" }
+        { "name": "Production Ready", "description": "The first stable release; the language core and compiler API stabilized, and large projects inside and outside Microsoft began serious adoption evaluations." },
+        { "name": "Declaration Files", "description": ".d.ts declaration files and the DefinitelyTyped community repository took shape — the mechanism for typing the vast existing JS library ecosystem is still in use today." },
+        { "name": "Editor Support", "description": "The language-service architecture brought Sublime, Vim, Emacs, and other editors the same grade of completion and error hints as Visual Studio." }
       ]
     },
     {
       "version": "1.4",
       "date": "2015-01",
-      "tag": "联合类型",
-      "summary": "联合类型落地，类型系统迎来关键扩展。",
+      "tag": "Union types",
+      "summary": "Union types land — a pivotal expansion of the type system.",
       "features": [
-        { "name": "联合类型 (Union Types)", "description": "string | number 式的组合类型成为一等公民，是日后空值建模与可辨识联合的基石，也是 TS 类型系统的灵魂特性之一。" },
-        { "name": "类型别名 (Type Aliases)", "description": "type Name = ... 让复杂类型可以命名与复用，与接口形成互补。" },
-        { "name": "let 与 const (let and const)", "description": "支持 ES6 的块级作用域声明，并为 const 添加字面量收窄推断。" }
+        { "name": "Union Types", "description": "Combined types like string | number became first-class — the cornerstone of later null modeling and discriminated unions, and one of the soul features of the TS type system." },
+        { "name": "Type Aliases", "description": "type Name = ... lets complex types be named and reused, complementing interfaces." },
+        { "name": "let and const", "description": "Support for ES6 block-scoped declarations, with literal-narrowing inference added for const." }
       ]
     },
     {
       "version": "1.5",
       "date": "2015-07",
-      "tag": "ES6 模块",
-      "summary": "全面拥抱 ES6：模块、装饰器与 tsconfig 一同到来。",
+      "tag": "ES6 modules",
+      "summary": "A full embrace of ES6: modules, decorators, and tsconfig arrive together.",
       "features": [
-        { "name": "ES6 模块 (ES6 Modules)", "description": "原生支持 import/export 模块语法，并可以按需编译输出 CommonJS、AMD、UMD 等多种模块格式。" },
-        { "name": "装饰器 (Decorators)", "description": "引入实验性的 @decorator 语法，后来成为 Angular、NestJS 等框架的基石。" },
-        { "name": "tsconfig.json (tsconfig.json)", "description": "项目配置文件机制落地，编译器开始以项目为单位工作，团队协作与工程化有了标准入口。" }
+        { "name": "ES6 Modules", "description": "Native import/export module syntax, with compilation output selectable among CommonJS, AMD, UMD, and other module formats." },
+        { "name": "Decorators", "description": "Experimental @decorator syntax introduced — later the cornerstone of frameworks like Angular and NestJS." },
+        { "name": "tsconfig.json", "description": "The project configuration file landed; the compiler began working at project scale, giving team collaboration and engineering a standard entry point." }
       ]
     },
     {
       "version": "2.0",
       "date": "2016-09",
-      "tag": "空值检查",
-      "summary": "严格空值检查让 null 错误在编译期被拦截。",
+      "tag": "Null checks",
+      "summary": "Strict null checking intercepts null errors at compile time.",
       "features": [
-        { "name": "严格空值检查 (Strict Null Checks)", "description": "null 与 undefined 不再隐式兼容任意类型，「十亿美元的错误」从类型层面被拦截，是 TS 历史上最重要的版本分水岭之一。" },
-        { "name": "可辨识联合 (Tagged/Discriminated Unions)", "description": "依据字面量标签属性自动收窄联合类型，状态机式建模能力发生质变。" },
-        { "name": "控制流分析 (Control Flow Analysis)", "description": "类型收窄开始基于赋值与控制流自动进行，if/return 之后无需重复断言。" },
-        { "name": "never 与 readonly (never and readonly)", "description": "never 表示永不返回的分支类型；readonly 修饰符让不可变性可以被类型系统表达。" }
+        { "name": "Strict Null Checks", "description": "null and undefined are no longer implicitly compatible with every type — the \"billion-dollar mistake\" is intercepted at the type level; one of the most important watershed releases in TS history." },
+        { "name": "Tagged/Discriminated Unions", "description": "Automatic narrowing of unions by literal tag properties transformed state-machine-style modeling." },
+        { "name": "Control Flow Analysis", "description": "Type narrowing began happening automatically based on assignments and control flow — no repeated assertions after if/return." },
+        { "name": "never and readonly", "description": "never expresses the type of branches that never return; the readonly modifier lets immutability be expressed in the type system." }
       ]
     },
     {
       "version": "2.8",
       "date": "2018-03",
-      "tag": "条件类型",
-      "summary": "条件类型与 infer 开启类型元编程。",
+      "tag": "Conditional types",
+      "summary": "Conditional types and infer open the door to type-level metaprogramming.",
       "features": [
-        { "name": "条件类型 (Conditional Types)", "description": "T extends U ? X : Y 让类型层面的逻辑分支成为可能，是 TS 类型元编程的里程碑。" },
-        { "name": "infer 推断 (Type Inference in Conditional Types)", "description": "在条件类型中用 infer 声明待推断的类型变量，ReturnType 等经典工具类型的实现核心。" },
-        { "name": "内置条件工具类型 (Predefined Conditional Types)", "description": "Exclude、Extract、NonNullable 等官方工具类型落地，统一了此前社区各写一份的 Utilities。" }
+        { "name": "Conditional Types", "description": "T extends U ? X : Y enables logical branching at the type level — a milestone of TS type metaprogramming." },
+        { "name": "Type Inference in Conditional Types", "description": "Declaring infer type variables inside conditional types — the implementation core of classic utilities like ReturnType." },
+        { "name": "Predefined Conditional Types", "description": "Official utilities like Exclude, Extract, and NonNullable landed, unifying the previously community-fragmented Utilities." }
       ]
     },
     {
       "version": "3.0",
       "date": "2018-07",
-      "tag": "项目引用",
-      "summary": "项目引用与 unknown 类型，面向大型代码库。",
+      "tag": "Project references",
+      "summary": "Project references and the unknown type, aimed at large codebases.",
       "features": [
-        { "name": "项目引用 (Project References)", "description": "大仓库可以拆分为互相引用的子项目并支持增量构建，monorepo 工程化体验发生质变。" },
-        { "name": "unknown 类型 (unknown)", "description": "类型安全的 any，使用前必须先收窄，为库作者提供了语义正确的顶层类型。" },
-        { "name": "剩余参数中的元组 (Tuples in Rest Parameters)", "description": "元组类型可以展开到参数列表，函数组合与高阶函数的类型表达更精确。" }
+        { "name": "Project References", "description": "Large repos can split into inter-referencing subprojects with incremental builds — a qualitative change for monorepo engineering." },
+        { "name": "unknown", "description": "A type-safe any that must be narrowed before use, giving library authors a semantically correct top type." },
+        { "name": "Tuples in Rest Parameters", "description": "Tuple types can spread into parameter lists — more precise types for function composition and higher-order functions." }
       ]
     },
     {
       "version": "3.7",
       "date": "2019-11",
-      "tag": "可选链",
-      "summary": "可选链与空值合并与 JS 标准同步落地。",
+      "tag": "Optional chaining",
+      "summary": "Optional chaining and nullish coalescing land in sync with the JS standard.",
       "features": [
-        { "name": "可选链与空值合并 (Optional Chaining and Nullish Coalescing)", "description": "?. 与 ?? 落地；TS 深度参与这些语法的标准化过程，发布几乎与提案定稿同步。" },
-        { "name": "断言函数 (Assertion Functions)", "description": "assertIsString 这类签名让运行时校验结果可以反哺类型收窄。" },
-        { "name": "递归类型引用 (Recursive Type References)", "description": "类型可以引用自身，JSON、链表等递归数据结构终于可以精确建模。" }
+        { "name": "Optional Chaining and Nullish Coalescing", "description": "?. and ?? landed; TS was deeply involved in standardizing this syntax, shipping nearly in lockstep with the proposals' finalization." },
+        { "name": "Assertion Functions", "description": "Signatures like assertIsString let runtime validation results feed back into type narrowing." },
+        { "name": "Recursive Type References", "description": "Types can reference themselves — recursive data structures like JSON and linked lists can finally be modeled precisely." }
       ]
     },
     {
       "version": "4.0",
       "date": "2020-08",
-      "tag": "可变元组",
-      "summary": "可变元组类型让函数组合获得精确类型。",
+      "tag": "Variadic tuples",
+      "summary": "Variadic tuple types bring precise types to function composition.",
       "features": [
-        { "name": "可变元组类型 (Variadic Tuple Types)", "description": "[...T, ...U] 让元组可以拼接、切割与映射，curry、compose 等高阶模式的类型表达力发生质变。" },
-        { "name": "标注元组元素 (Labeled Tuple Elements)", "description": "[first: string, second: number] 让元组自带语义，可读性大幅提升。" },
-        { "name": "构造函数声明 (Class Constructor Declarations)", "description": ".d.ts 中允许 constructor() 形式的重载声明，描述重载构造函数不再需要取巧。" }
+        { "name": "Variadic Tuple Types", "description": "[...T, ...U] lets tuples be concatenated, sliced, and mapped — a qualitative leap in typing higher-order patterns like curry and compose." },
+        { "name": "Labeled Tuple Elements", "description": "[first: string, second: number] gives tuples built-in semantics and much better readability." },
+        { "name": "Class Constructor Declarations", "description": "Overload declarations in the constructor() form are allowed in .d.ts — no more tricks for describing overloaded constructors." }
       ]
     },
     {
       "version": "4.1",
       "date": "2020-11",
-      "tag": "模板字面量",
-      "summary": "模板字面量类型打开字符串类型编程的大门。",
+      "tag": "Template literals",
+      "summary": "Template literal types unlock string type programming.",
       "features": [
-        { "name": "模板字面量类型 (Template Literal Types)", "description": "字符串字面量类型获得模板语法，可以拼接、替换与模式匹配字符串，路由、事件名等字符串层 API 终于可以精确建模。" },
-        { "name": "键重映射 (Key Remapping in Mapped Types)", "description": "as 子句让映射类型可以改名与过滤键，配合模板字面量类型威力巨大。" },
-        { "name": "递归条件类型 (Recursive Conditional Types)", "description": "条件类型可以递归引用自身，DeepPartial 等复杂工具类型成为可能。" }
+        { "name": "Template Literal Types", "description": "String literal types gained template syntax — concatenating, replacing, and pattern-matching strings; string-level APIs like routes and event names can finally be modeled precisely." },
+        { "name": "Key Remapping in Mapped Types", "description": "The as clause lets mapped types rename and filter keys — hugely powerful combined with template literal types." },
+        { "name": "Recursive Conditional Types", "description": "Conditional types can reference themselves recursively, making complex utilities like DeepPartial possible." }
       ]
     },
     {
       "version": "5.0",
       "date": "2023-03",
-      "tag": "装饰器",
-      "summary": "标准化装饰器与 const 类型参数落地。",
+      "tag": "Decorators",
+      "summary": "Standardized decorators and const type parameters land.",
       "features": [
-        { "name": "标准化装饰器 (Standard Decorators)", "description": "与 TC39 Stage 3 提案对齐的装饰器落地，与旧实验性装饰器不兼容，框架生态随后逐步迁移。" },
-        { "name": "const 类型参数 (const Type Parameters)", "description": "const 修饰泛型参数让推断默认落在最窄的字面量类型上。" },
-        { "name": "模块解析 bundler (moduleResolution: bundler)", "description": "面向 esbuild、Vite 等现代打包器的模块解析策略，Node ESM 支持同步完善。" }
+        { "name": "Standard Decorators", "description": "Decorators aligned with the TC39 Stage 3 proposal landed — incompatible with the old experimental decorators, and framework ecosystems gradually migrated." },
+        { "name": "const Type Parameters", "description": "The const modifier on generic parameters makes inference default to the narrowest literal types." },
+        { "name": "moduleResolution: bundler", "description": "A module-resolution strategy for modern bundlers like esbuild and Vite, with Node ESM support improved in step." }
       ]
     },
     {
       "version": "5.2",
       "date": "2023-08",
-      "tag": "using 声明",
-      "summary": "using 声明支持自动资源管理。",
+      "tag": "using declarations",
+      "summary": "using declarations support automatic resource management.",
       "features": [
-        { "name": "using 声明 (using Declarations)", "description": "支持 Explicit Resource Management 提案，基于 Symbol.dispose 的释放模式让文件、锁等资源在作用域结束时自动清理。" },
-        { "name": "装饰器元数据 (Decorator Metadata)", "description": "装饰器可以携带元数据，为依赖注入等框架场景铺路。" }
+        { "name": "using Declarations", "description": "Support for the Explicit Resource Management proposal — the Symbol.dispose release pattern automatically cleans up files, locks, and other resources at scope end." },
+        { "name": "Decorator Metadata", "description": "Decorators can carry metadata, paving the way for dependency injection and other framework scenarios." }
       ]
     },
     {
       "version": "5.5",
       "date": "2024-06",
-      "tag": "类型谓词",
-      "summary": "推断类型谓词改善日常编码体验。",
+      "tag": "Type predicates",
+      "summary": "Inferred type predicates improve the everyday coding experience.",
       "features": [
-        { "name": "推断类型谓词 (Inferred Type Predicates)", "description": "filter 等回调中的收窄逻辑自动推断为 is 谓词，arr.filter(x => x != null) 之后终于不再丢失类型。" },
-        { "name": "正则表达式语法检查 (Regular Expression Syntax Checking)", "description": "正则字面量在编译期即被校验语法合法性，拼写错误无处遁形。" },
-        { "name": "isolatedDeclarations (isolatedDeclarations)", "description": "显式标注类型即可直接发布 .d.ts 的编译模式，加速大型 monorepo 的声明文件生成。" }
+        { "name": "Inferred Type Predicates", "description": "Narrowing logic in callbacks like filter is automatically inferred as is predicates — arr.filter(x => x != null) finally stops losing types." },
+        { "name": "Regular Expression Syntax Checking", "description": "Regex literals are syntax-checked at compile time — typos have nowhere to hide." },
+        { "name": "isolatedDeclarations", "description": "A compilation mode where explicitly annotated types allow .d.ts files to be emitted directly, speeding up declaration generation in large monorepos." }
       ]
     },
     {
       "version": "5.7",
       "date": "2024-11",
-      "tag": "路径重写",
-      "summary": "路径重写让相对导入随文件移动而保持正确。",
+      "tag": "Path rewriting",
+      "summary": "Path rewriting keeps relative imports correct as files move.",
       "features": [
-        { "name": "路径重写 (Path Rewriting)", "description": "编译期把相对导入改写为带扩展名的运行时路径，Node 的 ESM 下无需 --experimental-import-meta-resolve 也能跑编译产物。" },
-        { "name": "--target es2024", "description": "目标基线更新到 ES2024，v flag 正则等特性直接输出。" }
+        { "name": "Path Rewriting", "description": "Relative imports are rewritten at compile time into runtime paths with extensions — under Node ESM, compiled output runs without --experimental-import-meta-resolve." },
+        { "name": "--target es2024", "description": "The target baseline moves to ES2024, emitting v-flag regex and other features directly." }
       ]
     },
     {
       "version": "5.8",
       "date": "2025-02",
-      "tag": "Node20 模块",
-      "summary": "模块解析对齐 Node 20 的真实行为。",
+      "tag": "Node20 modules",
+      "summary": "Module resolution aligns with Node 20's real behavior.",
       "features": [
-        { "name": "--module node20", "description": "新增 node20 模块目标，require/import 混用与 ESM 解析规则与 Node 实际行为一致，迁移不再靠猜。" },
-        { "name": "粒度一致性检查 (Granular Consistency Checks)", "description": "声明文件生成的内部检查更精细，为原生编译器铺路。" }
+        { "name": "--module node20", "description": "The new node20 module target makes require/import mixing and ESM resolution rules match Node's actual behavior — migration no longer a guessing game." },
+        { "name": "Granular Consistency Checks", "description": "Finer-grained internal checks for declaration emission, paving the way for the native compiler." }
       ]
     },
     {
       "version": "5.9",
       "date": "2025-08-08",
       "tag": "import defer",
-      "summary": "import defer 与精简的 tsc --init。",
+      "summary": "import defer and a leaner tsc --init.",
       "features": [
-        { "name": "import defer (Deferred Imports)", "description": "实现 ECMAScript 延迟模块求值提案：import defer * as ns 只在首次访问属性时才执行模块副作用，启动开销可按需摊销。" },
-        { "name": "精简 tsc --init (Leaner --init)", "description": "生成的 tsconfig 默认严格化（nodenext、strict、exactOptionalPropertyTypes 等），新项目开箱即最佳实践。" },
-        { "name": "可展开悬停 (Expandable Hovers, Preview)", "description": "编辑器悬停提示可展开/折叠类型细节，配合可配置的最大悬停长度。" }
+        { "name": "Deferred Imports", "description": "Implements the ECMAScript deferred module evaluation proposal: import defer * as ns runs a module's side effects only on first property access — startup overhead can be amortized on demand." },
+        { "name": "Leaner --init", "description": "Generated tsconfig defaults to strict settings (nodenext, strict, exactOptionalPropertyTypes, etc.) — new projects start with best practices out of the box." },
+        { "name": "Expandable Hovers, Preview", "description": "Editor hovers can expand/collapse type details, with a configurable maximum hover length." }
       ]
     },
     {
       "version": "6.0",
       "date": "2026-03-23",
-      "tag": "桥接版",
-      "summary": "面向 7.0 原生编译器的过渡桥接版：新默认值与弃用清理。",
+      "tag": "Bridge release",
+      "summary": "A transitional bridge toward the 7.0 native compiler: new defaults and deprecation cleanup.",
       "features": [
-        { "name": "桥接定位 (Bridge to 7.0)", "description": "「TypeScript 6.0 是 5.9 与 7.0 之间的桥」：与 5.9 API 兼容，但把面向未来的破坏性变更与弃用提前落地，弃用项在 7.0 转为硬错误。" },
-        { "name": "新默认值 (New Defaults)", "description": "strict: true、module: esnext、types: []（构建提速 20~50%）、rootDir: . ——六年来的默认值大刷新。" },
-        { "name": "清理退役 (Retirements)", "description": "target: es5、--moduleResolution node10、--baseUrl、AMD/UMD 输出等一批历史选项正式退役，向现代工具链收敛。" }
+        { "name": "Bridge to 7.0", "description": "\"TypeScript 6.0 is the bridge between 5.9 and 7.0\": API-compatible with 5.9, but with future breaking changes and deprecations landed early — deprecated items become hard errors in 7.0." },
+        { "name": "New Defaults", "description": "strict: true, module: esnext, types: [] (20–50% faster builds), rootDir: . — the biggest defaults refresh in six years." },
+        { "name": "Retirements", "description": "target: es5, --moduleResolution node10, --baseUrl, AMD/UMD output, and other legacy options formally retired, converging on the modern toolchain." }
       ]
     },
     {
       "version": "7.0",
       "date": "2026-07-08",
-      "tag": "Go 原生",
-      "summary": "正式发布：Go 重写的原生编译器，全量构建提速 8~12 倍。",
+      "tag": "Native Go",
+      "summary": "Official release: the Go-rewritten native compiler, 8–12x faster full builds.",
       "features": [
-        { "name": "原生编译器 (Native Compiler)", "description": "编译器由 JavaScript 重写为 Go：共享内存多线程 + 原生代码，VS Code 全量检查从 125.7 秒降至 10.6 秒（11.9x），内存占用同步下降。" },
-        { "name": "并行构建 (Parallel Builders)", "description": "--builders 并行项目引用构建、--checkers 控制类型检查 worker 数（默认 4），--watch 由 Parcel 文件监视器 Go 移植版重建。" },
-        { "name": "与 6.0 并行共存 (Side-by-Side)", "description": "npm 别名与 @typescript/typescript6（tsc6）支持新旧两版并存；弃用项转为硬错误，程序化 API 待 7.1 补齐。" }
+        { "name": "Native Compiler", "description": "The compiler rewritten from JavaScript into Go: shared-memory multithreading + native code — VS Code full-project checking drops from 125.7s to 10.6s (11.9x), with memory usage falling in step." },
+        { "name": "Parallel Builders", "description": "--builders builds project references in parallel, --checkers controls the number of type-checking workers (default 4), and --watch is rebuilt on a Go port of the Parcel file watcher." },
+        { "name": "Side-by-Side", "description": "npm aliases and @typescript/typescript6 (tsc6) let old and new versions coexist; deprecated items became hard errors, with the programmatic API arriving in 7.1." }
       ]
     }
   ]

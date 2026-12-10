@@ -2,109 +2,109 @@
   "id": "haskell",
   "name": "Haskell",
   "color": "#5e5086",
-  "categories": ["静态类型","编译型","函数式"],
-  "creator": "Haskell 委员会",
+  "categories": ["Statically typed","Compiled","Functional"],
+  "creator": "Haskell Committee",
   "born": 1990,
   "ext": ["hs"],
   "website": "https://www.haskell.org",
-  "governance": "治理：Haskell 委员会制定官方标准（Haskell 98/2010），但事实标准早已是 GHC 编译器及其扩展体系；GHC 指导委员会管理演进。发布机制：GHC 约每年一大版，语言扩展按提案逐个引入（-X 开关）。",
-  "description": "以纯函数式、惰性求值与强静态类型为信条的学院派旗舰语言。类型类、单子等核心抽象深刻影响了 Rust、Swift、Scala 3 等现代语言的设计；从编译器与形式验证到金融工业，均有严肃的生产应用。",
+  "governance": "Governance: the Haskell Committee produced the official standards (Haskell 98/2010), but the de facto standard has long been the GHC compiler and its extension ecosystem; a GHC steering committee manages its evolution. Releases: GHC ships roughly one major version per year, with language extensions introduced one by one through proposals (-X switches).",
+  "description": "The academic flagship of pure functional programming, lazy evaluation, and strong static typing. Core abstractions like type classes and monads profoundly shaped the design of modern languages such as Rust, Swift, and Scala 3; it sees serious production use everywhere from compilers and formal verification to finance.",
   "origins": [
-    {"date":"1987-09","text":"波特兰函数式编程研讨会（FPCA 87）上，与会者决定成立委员会，把当时纷乱的惰性函数式语言统一为一门开放标准。"}
+    {"date":"1987-09","text":"At the Portland conference on Functional Programming Languages and Computer Architecture (FPCA '87), attendees decided to form a committee that would unify the era's fragmented lazy functional languages into a single open standard."}
   ],
   "releases": [
     {
       "version": "Haskell 1.0",
       "date": "1990-04",
-      "tag": "类型类",
-      "summary": "委员会定稿的首个开放标准，惰性函数式语言的乱世归一。",
+      "tag": "Type classes",
+      "summary": "The committee's first open standard, ending the chaos of lazy functional languages.",
       "features": [
-        { "name": "开放标准 (Open Standard)", "description": "以 Martin Odersky 之外的委员会整合 Miranda、LML、Orwell 等惰性函数式语言的探索，免费开放以回应 Miranda 的商业授权，一门「属于社区」的语言就此诞生。" },
-        { "name": "惰性求值标准 (Non-Strict Semantics)", "description": "非严格语义与惰性求值成为标准而非实现细节，无限数据结构与按需计算的程序风格从语言层面得到保证。" },
-        { "name": "类型类 (Type Classes)", "description": "Wadler 与 Blott 发明的类型类让 ad-hoc 多态有了原则化的表达，运算符重载无需牺牲类型安全，是 Haskell 对程序语言设计最重要的贡献。" }
+        { "name": "Open Standard", "description": "Rather than a single designer in the mold of Martin Odersky, a committee consolidated the explorations of lazy functional languages such as Miranda, LML, and Orwell, made freely available in response to Miranda's commercial licensing — a language that 'belonged to the community' was born." },
+        { "name": "Non-Strict Semantics", "description": "Non-strict semantics and lazy evaluation became part of the standard rather than implementation details, guaranteeing infinite data structures and a compute-on-demand programming style at the language level." },
+        { "name": "Type Classes", "description": "Invented by Wadler and Blott, type classes gave ad-hoc polymorphism a principled formulation, allowing operator overloading without sacrificing type safety — Haskell's most important contribution to programming language design." }
       ]
     },
     {
       "version": "Haskell 1.3",
       "date": "1996-05",
-      "tag": "单子 I/O",
-      "summary": "I/O 模型的革命：单子登场。",
+      "tag": "Monadic I/O",
+      "summary": "A revolution in the I/O model: monads arrive.",
       "features": [
-        { "name": "单子式 I/O (Monadic I/O)", "description": "以 IO 单子取代此前的对话流模型，副作用的顺序与类型在纯函数世界中得到精确刻画，这一决定影响远超 Haskell 本身。" },
-        { "name": "do 记法 (do-Notation)", "description": "为单子式计算配套的语法糖，命令式外观包装函数式内核，单子代码的可读性质变。" },
-        { "name": "构造器类 (Constructor Classes)", "description": "类构造器可以抽象于类型构造器之上，Functor、Monad 等抽象的统一框架自此成型。" }
+        { "name": "Monadic I/O", "description": "The IO monad replaced the earlier dialogue-stream model, giving the sequencing and typing of side effects a precise characterization within the pure functional world — a decision whose influence reached far beyond Haskell itself." },
+        { "name": "do-Notation", "description": "Syntactic sugar for monadic computations: an imperative look wrapping a functional core, a qualitative leap in the readability of monadic code." },
+        { "name": "Constructor Classes", "description": "Classes could now abstract over type constructors, giving Functor, Monad, and other abstractions a unified framework." }
       ]
     },
     {
       "version": "Haskell 98",
       "date": "1999-02",
-      "tag": "稳定标准",
-      "summary": "极简主义定版：此后近十五年的稳定基准。",
+      "tag": "Stable standard",
+      "summary": "Minimalism finalized: the stable baseline for nearly fifteen years.",
       "features": [
-        { "name": "精简定版 (A Minimal, Stable Standard)", "description": "委员会刻意做减法，剔除 1.3/1.4 中的实验性设计，语言与标准库报告分离，2002 年发布修订版，成为所有实现、教材与长期维护项目的共同基准。" },
-        { "name": "实现统一 (Implementation Convergence)", "description": "GHC 全面拥抱 Haskell 98 并逐渐成为事实标准实现，Hugs 等其它实现向标准对齐，社区从分裂实验走向统一生态。" }
+        { "name": "A Minimal, Stable Standard", "description": "The committee deliberately subtracted, stripping out the experimental designs of 1.3/1.4 and splitting the language and library reports; a revised edition followed in 2002, becoming the common baseline for all implementations, textbooks, and long-lived projects." },
+        { "name": "Implementation Convergence", "description": "GHC fully embraced Haskell 98 and gradually became the de facto standard implementation; other implementations like Hugs aligned with the standard, and the community moved from fragmented experiments to a unified ecosystem." }
       ]
     },
     {
       "version": "Haskell 2010",
       "date": "2010-07",
       "tag": "FFI",
-      "summary": "标准最后一次修订：拥抱现实。",
+      "summary": "The standard's final revision: embracing reality.",
       "features": [
-        { "name": "FFI 入标 (FFI in the Standard)", "description": "外部函数接口正式纳入语言标准，与 C 的互操作终于有章可循，Haskell 程序得以嵌入更大的软件生态。" },
-        { "name": "语言清理 (Language Cleanups)", "description": "移除 n+k 模式等历史包袱，标准向 GHC 已有的实践靠拢，此后标准演化停滞，GHC 事实上接管了语言的演进。" }
+        { "name": "FFI in the Standard", "description": "The foreign function interface officially entered the language standard, giving C interoperability rules to follow and letting Haskell programs plug into a larger software ecosystem." },
+        { "name": "Language Cleanups", "description": "Historical baggage like n+k patterns was removed as the standard converged on GHC's existing practice; standardization then stalled, and GHC effectively took over the language's evolution." }
       ]
     },
     {
       "version": "GHC 7.8",
       "date": "2014-04",
-      "tag": "闭合类型族",
-      "summary": "类型级编程与安全派生的关键版本。",
+      "tag": "Closed type families",
+      "summary": "A key release for type-level programming and safe deriving.",
       "features": [
-        { "name": "闭合类型族 (Closed Type Families)", "description": "类型族可以声明封闭的规则集合，类型级计算有了可判定的匹配语义，类型级编程从黑魔法走向工程工具。" },
-        { "name": "角色注解 (Role Annotations)", "description": "以角色系统重新定义 newtype 派生的安全性，GeneralizedNewtypeDeriving 在保持零开销的同时不再破坏不变量，类型安全的零成本抽象成为默认。" }
+        { "name": "Closed Type Families", "description": "Type families could declare a closed set of rules, giving type-level computation decidable matching semantics — type-level programming turned from black magic into an engineering tool." },
+        { "name": "Role Annotations", "description": "A role system redefined the safety of newtype deriving: GeneralizedNewtypeDeriving no longer broke invariants while staying zero-cost, making type-safe zero-cost abstraction the default." }
       ]
     },
     {
       "version": "GHC 8.0",
       "date": "2016-05",
-      "tag": "类型应用",
-      "summary": "类型系统与严格语义双线突破。",
+      "tag": "Type applications",
+      "summary": "Dual breakthroughs in the type system and strict semantics.",
       "features": [
-        { "name": "可见类型应用 (Type Applications)", "description": "read @Int 这样的 @ 语法允许显式实例化隐式类型参数，泛型代码的调试与教学第一次直观可见。" },
-        { "name": "严格扩展 (Strict and StrictData)", "description": "模块级 Strict/StrictData 扩展让开发者按需切换严格语义，惰性从强制风格变为可选项，性能敏感场景不再需要逐字段插入 bang。" },
-        { "name": "自定义类型错误 (Custom Type Errors)", "description": "TypeError 让库作者能为类型级 API 撰写人类可读的错误信息，类型错误的用户体验进入设计视野。" }
+        { "name": "Type Applications", "description": "The @ syntax, as in read @Int, allows explicitly instantiating implicit type parameters — generic code became visible for debugging and teaching for the first time." },
+        { "name": "Strict and StrictData", "description": "Module-level Strict/StrictData extensions let developers switch to strict semantics on demand; laziness went from an enforced style to an option, and performance-sensitive code no longer needed field-by-field bangs." },
+        { "name": "Custom Type Errors", "description": "TypeError lets library authors write human-readable error messages for type-level APIs, bringing UX for type errors into the design conversation." }
       ]
     },
     {
       "version": "GHC 9.0",
       "date": "2021-02",
-      "tag": "线性类型",
-      "summary": "线性类型进入主流实现。",
+      "tag": "Linear types",
+      "summary": "Linear types land in a mainstream implementation.",
       "features": [
-        { "name": "线性类型 (Linear Types)", "description": "a %1 -> b 要求参数恰好被使用一次，以线性逻辑为资源安全（文件句柄、原地更新、协议状态机）提供编译期保障，多年研究首次落地旗舰编译器。" },
-        { "name": "简化子类型消解 (Simplified Subsumption)", "description": "移除 deep subsumption，类型检查的可预测性增强，代价是更多场合需要显式 eta 展开，引发社区关于易用性的持续讨论。" },
-        { "name": "Template Haskell 的 Code 类型 (Code Type in TH)", "description": "typed Template Haskell 引入 Code Q a 与 [|| ... ||] 引号，类型化元编程的卫生性与组合性显著提升。" }
+        { "name": "Linear Types", "description": "a %1 -> b requires the argument to be used exactly once, using linear logic to give compile-time guarantees for resource safety (file handles, in-place updates, protocol state machines) — years of research landing in a flagship compiler for the first time." },
+        { "name": "Simplified Subsumption", "description": "Deep subsumption was removed, making type checking more predictable at the cost of explicit eta expansion in more places, sparking ongoing community debate about ease of use." },
+        { "name": "Code Type in TH", "description": "Typed Template Haskell introduced the Code Q a type and [|| ... ||] quotes, significantly improving the hygiene and composability of typed metaprogramming." }
       ]
     },
     {
       "version": "GHC 9.2",
       "date": "2021-10",
-      "tag": "记录点语法",
-      "summary": "记录系统的现代语法终于到来。",
+      "tag": "Record dot syntax",
+      "summary": "Modern syntax for the records system finally arrives.",
       "features": [
-        { "name": "记录点语法 (Record Dot Syntax)", "description": "OverloadedRecordDot 让 record.field 这一迟到二十年的写法落地，配合 OverloadedRecordField 提案，Haskell 记录系统最著名的历史欠账开始清偿。" },
-        { "name": "QualifiedDo", "description": "do 记法可以限定到其它单子实现（如 effect system 的包装单子），自定义 effect 生态与原生语法无缝衔接。" }
+        { "name": "Record Dot Syntax", "description": "OverloadedRecordDot finally delivered the record.field spelling twenty years overdue; together with the OverloadedRecordField proposal, Haskell's most famous records debt started to be repaid." },
+        { "name": "QualifiedDo", "description": "do notation can now be qualified to alternative monad implementations (such as wrappers from effect systems), letting custom effect ecosystems plug into native syntax seamlessly." }
       ]
     },
     {
       "version": "GHC 9.6",
       "date": "2023-03",
       "tag": "Windows I/O",
-      "summary": "平台工程与生态稳定的基石版本。",
+      "summary": "A cornerstone release for platform engineering and ecosystem stability.",
       "features": [
-        { "name": "Windows 新 I/O 管理器 (New I/O Manager on Windows)", "description": "基于 IOCP 的 I/O 管理器在 Windows 上转正，长期制约 Windows 并发性能的套接字与文件 I/O 可伸缩性问题被根治，Windows 从二等平台回归一等公民。" },
-        { "name": "生态稳定锚点 (Stable Toolchain Anchor)", "description": "9.6 系列长期作为 GHCup 推荐工具链与 Stackage 等生态的基准版本，是社区依赖树广泛收敛的稳定锚点。" }
+        { "name": "New I/O Manager on Windows", "description": "The IOCP-based I/O manager became the default on Windows, fixing for good the socket and file I/O scalability issues that had long constrained concurrent performance — Windows returned from a second-class platform to a first-class citizen." },
+        { "name": "Stable Toolchain Anchor", "description": "The 9.6 series has long served as GHCup's recommended toolchain and the baseline for ecosystems like Stackage — the stable anchor around which the community's dependency tree broadly converged." }
       ]
     }
   ]

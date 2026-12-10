@@ -119,7 +119,7 @@ func (s *store) tree() map[string]any {
 			}
 			cur = next
 		}
-		root[parts[len(parts)-1]] = v
+		cur[parts[len(parts)-1]] = v
 	}
 	return root
 }
@@ -494,6 +494,7 @@ func assembleContext(cfg *Config, r rule, p page, st *store, rules []rule, pages
 	pageCtx := map[string]any{
 		"path":   p.pagePath,
 		"locale": r.locale,
+		"ui":     st.ui(),
 		"seo": map[string]any{
 			"title":       site["title"],
 			"description": site["description"],

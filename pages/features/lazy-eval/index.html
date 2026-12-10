@@ -1,6 +1,6 @@
 {% extends "layouts/base.html" %}
 
-{% block title %}{{ page.topic.name }}（{{ page.topic.nameEn }}）跨语言对比 · PL-TL{% endblock %}
+{% block title %}{{ page.topic.name }}{% if page.topic.nameEn %}（{{ page.topic.nameEn }}）{% endif %}{{ "topicCompareSuffix" | t }} · PL-TL{% endblock %}
 
 {% block head %}
 <script>window.PL_TOPIC = {{ page.topic.id | tojson }}; window.PL_UI = {{ page.ui | tojson }}; window.PL_LOCALE = {{ page.locale | tojson }}; window.PL_LANG_LIST = {{ page.langList | tojson }};</script>
@@ -19,8 +19,8 @@
 <main class="page">
   <section id="index-view" hidden>
     <div class="features-head">
-      <h1>特性对比</h1>
-      <p class="muted">按语言特性横向对比：同一特性在不同语言中的引入时间与写法。</p>
+      <h1>{{ "featuresTitle" | t }}</h1>
+      <p class="muted">{{ "featuresIntro" | t }}</p>
     </div>
     <div class="topic-cards" id="topic-cards"></div>
   </section>

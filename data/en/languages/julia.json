@@ -2,135 +2,135 @@
   "id": "julia",
   "name": "Julia",
   "color": "#9558b2",
-  "categories": ["动态类型","编译型"],
+  "categories": ["Dynamically typed","Compiled"],
   "creator": "Jeff Bezanson, Stefan Karpinski, Viral Shah, Alan Edelman",
   "born": 2012,
   "ext": ["jl"],
   "website": "https://julialang.org",
-  "governance": "治理：MIT 起源的社区 + JuliaLabs 主导，RFC 在 GitHub 公开讨论。发布机制：0.x 长线摸索后 1.0 冻结语言 API，此后语义化版本（1.x 兼容承诺），1.6/1.10 为长期支持版。",
-  "description": "为科学计算而生的动态语言：以多重派发为中心抽象，配合 LLVM 即时编译逼近 C 的性能，目标是终结「原型用 Python、生产用 C++ 重写」的双语言问题。微分方程、优化、机器学习等领域的包生态活跃，广泛用于数据分析、数值模拟与高性能计算。",
+  "governance": "Governance: an MIT-originated community led by JuliaLabs, with RFCs discussed openly on GitHub. Release process: after the long 0.x exploration, 1.0 froze the language API; since then semantic versioning (the 1.x compatibility promise), with 1.6 and 1.10 as long-term support releases.",
+  "description": "A dynamic language born for scientific computing: multiple dispatch as its central abstraction, combined with LLVM just-in-time compilation approaching C's performance, aiming to end the two-language problem of \"prototype in Python, rewrite in C++ for production\". Its package ecosystem is active in differential equations, optimization, machine learning, and more, and it is widely used for data analysis, numerical simulation, and high-performance computing.",
   "releases": [
     {
       "version": "0.1",
       "date": "2012-02",
-      "tag": "多重派发",
-      "summary": "与「Why We Created Julia」宣言一同公开的首个版本，向双语言问题宣战。",
+      "tag": "Multiple Dispatch",
+      "summary": "The first version, published alongside the \"Why We Created Julia\" manifesto, declaring war on the two-language problem.",
       "features": [
-        { "name": "多重派发 (Multiple Dispatch)", "description": "方法选择由全部参数的运行时类型共同决定，而非依附于单一对象的类层级，这一机制成为 Julia 一切抽象的中心。" },
-        { "name": "基于 LLVM 的 JIT 编译 (LLVM-based JIT)", "description": "动态语言的交互体验与本地机器码性能并存，MATLAB/Python 用户终于不必为了性能换语言重写。" },
-        { "name": "用户类型与内建类型等价 (User Types on Equal Footing)", "description": "没有「内建类型更快」的差别待遇，自定义类型与 Int 一样快，语言层面杜绝了二等公民。" }
+        { "name": "Multiple Dispatch", "description": "Method selection is determined jointly by the runtime types of all arguments rather than hanging off a single object's class hierarchy — the mechanism at the center of all Julia abstractions." },
+        { "name": "LLVM-based JIT", "description": "The interactive feel of a dynamic language coexists with native machine-code performance; MATLAB/Python users finally need not rewrite in another language for speed." },
+        { "name": "User Types on Equal Footing", "description": "No special treatment where \"built-in types are faster\" — user-defined types run as fast as Int, eliminating second-class citizens at the language level." }
       ]
     },
     {
       "version": "0.4",
       "date": "2015-10",
-      "tag": "文档系统",
-      "summary": "语言成形期的重要节点：官方文档系统与调用重载落地。",
+      "tag": "Documentation",
+      "summary": "A key milestone in the language's formative period: the official documentation system and call overloading.",
       "features": [
-        { "name": "文档系统 (Documentation System)", "description": "三引号文档字符串内建于语言，配合 Documenter.jl 生成文档站，文档成为语言公民而非事后补品。" },
-        { "name": "调用重载 (Call Overloading)", "description": "任意类型可重载 () 运算符成为可调用对象（仿函数），自定义类型得以像函数一样使用。" }
+        { "name": "Documentation System", "description": "Triple-quoted docstrings are built into the language; paired with Documenter.jl for generating doc sites, documentation became a citizen of the language rather than an afterthought." },
+        { "name": "Call Overloading", "description": "Any type can overload the () operator to become a callable object (functor), letting user-defined types be used like functions." }
       ]
     },
     {
       "version": "0.6",
       "date": "2017-06",
-      "tag": "语法定型",
-      "summary": "1.0 前最后的「长寿版」：语法体系定型，包生态在 0.6 上长期驻留。",
+      "tag": "Syntax Settled",
+      "summary": "The last \"long-lived\" release before 1.0: the syntax settled and the package ecosystem stayed on 0.6 for a long time.",
       "features": [
-        { "name": "where 语法 (where Syntax)", "description": "Vector{T} where T 统一了类型参数的书写，取代旧的 f{T}(x::T) 方法签名写法。" },
-        { "name": "struct / mutable struct 关键字 (struct Keywords)", "description": "类型定义关键字更名：immutable 改为 struct、type 改为 mutable struct，不可变性成为默认心智模型。" },
-        { "name": "编译器成熟与生态驻留 (Compiler Maturity)", "description": "0.6 的稳定让大量包长期停留在这一版本，直到 1.0 冻结 API 后才完成大迁徙。" }
+        { "name": "where Syntax", "description": "Vector{T} where T unified the spelling of type parameters, replacing the old f{T}(x::T) method signature style." },
+        { "name": "struct Keywords", "description": "Type-definition keywords were renamed: immutable became struct and type became mutable struct, making immutability the default mental model." },
+        { "name": "Compiler Maturity", "description": "0.6's stability kept a large number of packages on this version; the great migration only completed after 1.0 froze the API." }
       ]
     },
     {
       "version": "1.0",
       "date": "2018-08-08",
-      "tag": "API 冻结",
-      "summary": "语言与标准库 API 冻结，Julia 进入 1.x 兼容时代；提供弃用警告的过渡版 0.7 同日发布。",
+      "tag": "API Freeze",
+      "summary": "The language and standard library APIs were frozen and Julia entered the 1.x compatibility era; 0.7, a transitional release with deprecation warnings, shipped the same day.",
       "features": [
-        { "name": "API 稳定性承诺 (1.0 Stability)", "description": "官方承诺 1.x 内语言与 Base 不做破坏性变更，科学计算代码可长期复用，这是 Julia 走向生产环境的关键门槛。" },
-        { "name": "全新包管理器 (Pkg3)", "description": "Project.toml/Manifest.toml 声明环境与精确依赖，包的安装与版本管理首次有了官方标准答案。" },
-        { "name": "missing (Missing Values)", "description": "三值逻辑的 missing 取代 DataFrames 时代的 NA，与 nothing 明确分工，统计缺失值正式进入语言。" },
-        { "name": "命名元组 (NamedTuples)", "description": "(a=1, b=2) 轻量记录结构成为语言类型，取代大量用 Dict 模拟标签结构的场景。" }
+        { "name": "1.0 Stability", "description": "The official promise of no breaking changes to the language or Base within 1.x means scientific computing code can be reused long-term — the key threshold for Julia reaching production." },
+        { "name": "Pkg3", "description": "Project.toml/Manifest.toml declare environments and exact dependencies; package installation and version management got their first official standard answer." },
+        { "name": "Missing Values", "description": "The three-valued-logic missing replaced the DataFrames-era NA, with a clear division of labor from nothing — statistical missing values formally entered the language." },
+        { "name": "NamedTuples", "description": "The lightweight record structure (a=1, b=2) became a language type, replacing many scenarios where Dicts simulated labeled structures." }
       ]
     },
     {
       "version": "1.3",
       "date": "2019-11",
-      "tag": "多线程",
-      "summary": "可组合多任务运行时落地，Julia 的并行故事焕然一新。",
+      "tag": "Multithreading",
+      "summary": "A composable multitasking runtime lands, giving Julia's parallelism story a fresh start.",
       "features": [
-        { "name": "可组合多线程任务 (Composable Multithreading)", "description": "Threads.@spawn 与无栈 Task 让并发单元像普通值一样组合、传递与等待，任务编排不再依赖回调。" },
-        { "name": "Channel 通信 (Channels)", "description": "带缓冲的 Channel 提供生产者-消费者原语，多任务间的数据流管道成为惯用法。" }
+        { "name": "Composable Multithreading", "description": "Threads.@spawn and stackless Tasks let units of concurrency be composed, passed, and awaited like ordinary values; task orchestration no longer depends on callbacks." },
+        { "name": "Channels", "description": "Buffered Channels provide producer-consumer primitives, making data-flow pipelines between tasks idiomatic." }
       ]
     },
     {
       "version": "1.5",
       "date": "2020-08",
-      "summary": "语法打磨与健壮性提升的过渡版本。",
+      "summary": "A transitional release of syntax polish and robustness improvements.",
       "features": [
-        { "name": "@ccall 宏 (@ccall Macro)", "description": "C 函数调用有了指针风格更清晰的宏语法，与 ccall 函数相比参数与类型一目了然。" },
-        { "name": "深度递归不再崩溃 (StackOverflowError)", "description": "栈溢出从段错误变成可捕获的 StackOverflowError，一次失控递归不再让整个进程崩溃。" }
+        { "name": "@ccall Macro", "description": "C function calls got a macro syntax with clearer pointer style; compared with the ccall function, arguments and types are plain to see." },
+        { "name": "StackOverflowError", "description": "Stack overflows turned from segfaults into a catchable StackOverflowError — a runaway recursion no longer crashes the whole process." }
       ]
     },
     {
       "version": "1.6 (LTS)",
       "date": "2021-03",
       "tag": "LTS",
-      "summary": "首个长期支持版本：此后三年与最新版并行维护，成为包生态的兼容基线。",
+      "summary": "The first long-term support release: maintained alongside the latest version for the next three years, it became the compatibility baseline of the package ecosystem.",
       "features": [
-        { "name": "长期支持 (Long-Term Support)", "description": "官方首次设立 LTS 制度，1.6 与最新版并行维护直到 1.10 接棒，CI 与生产环境有了明确锚点。" },
-        { "name": "加载延迟改善 (Latency Improvements)", "description": "1.6 系列显著降低包加载与首次调用延迟，配合预编译缓存机制，「Julia 启动慢」的抱怨开始缓解。" }
+        { "name": "Long-Term Support", "description": "The official LTS regime was established for the first time; 1.6 was maintained alongside the latest release until 1.10 took over, giving CI and production environments a clear anchor." },
+        { "name": "Latency Improvements", "description": "The 1.6 series markedly reduced package loading and first-call latency; together with precompilation caching, complaints that \"Julia is slow to start\" began to ease." }
       ]
     },
     {
       "version": "1.9",
       "date": "2023-05",
-      "tag": "编译缓存",
-      "summary": "编译延迟的决战版本：包加载时间骤降一个数量级。",
+      "tag": "Code Caching",
+      "summary": "The decisive battle against compile latency: package load times dropped by an order of magnitude.",
       "features": [
-        { "name": "原生代码缓存 (Native Code Caching)", "description": "预编译产物保存完整的本地机器码并按依赖图复用，加载重包不再现场重编译，首次调用时间大幅下降。" },
-        { "name": "并行预编译 (Parallel Precompilation)", "description": "依赖树并行预编译，安装与更新上百个包的等待时间从小时级降到分钟级。" },
-        { "name": "包扩展 (Package Extensions)", "description": "弱依赖机制让包按需挂载条件代码：装了某个下游包就自动扩展支持，无需引入重型硬依赖。" }
+        { "name": "Native Code Caching", "description": "Precompilation artifacts store complete native machine code and are reused across the dependency graph; loading heavy packages no longer recompiles on the spot, and first-call times dropped sharply." },
+        { "name": "Parallel Precompilation", "description": "The dependency tree precompiles in parallel, cutting the wait for installing or updating hundreds of packages from hours to minutes." },
+        { "name": "Package Extensions", "description": "A weak-dependency mechanism lets packages attach conditional code on demand: install a downstream package and support extends automatically, without pulling in a heavy hard dependency." }
       ]
     },
     {
       "version": "1.10",
       "date": "2023-12",
-      "tag": "新 LTS",
-      "summary": "接任 1.6 的新长期支持版本，启动与运行时性能持续精进。",
+      "tag": "New LTS",
+      "summary": "The new long-term support release succeeding 1.6, with continued gains in startup and runtime performance.",
       "features": [
-        { "name": "接任 LTS (New LTS)", "description": "1.10 成为新的长期支持版本，1.6 完成使命退役，包生态的兼容基线整体升级。" },
-        { "name": "启动时间优化 (Startup Time)", "description": "运行时加载与初始化显著提速，REPL 冷启动与脚本场景的体验明显改善。" }
+        { "name": "New LTS", "description": "1.10 became the new long-term support release as 1.6 retired from duty, upgrading the package ecosystem's compatibility baseline across the board." },
+        { "name": "Startup Time", "description": "Runtime loading and initialization got significantly faster, noticeably improving REPL cold starts and script scenarios." }
       ]
     },
     {
       "version": "1.11",
       "date": "2024-10",
-      "tag": "运行时重构",
-      "summary": "运行时重构版本：内存管理与分析工具链升级。",
+      "tag": "Runtime Refactor",
+      "summary": "A runtime-refactoring release: upgrades to memory management and the profiling toolchain.",
       "features": [
-        { "name": "堆快照与内存分析 (Heap Snapshots)", "description": "官方支持生成与分析堆快照，配合 IDE 可视化，定位内存泄漏终于有标准工具链。" },
-        { "name": "分配器与运行时重构 (Runtime Refactor)", "description": "数组底层转向新的 Memory 类型，运行时代码现代化，为后续的并行 GC 与新并行运行时铺路。" }
+        { "name": "Heap Snapshots", "description": "Official support for generating and analyzing heap snapshots, paired with IDE visualization — tracking down memory leaks finally has a standard toolchain." },
+        { "name": "Runtime Refactor", "description": "Arrays moved to a new Memory type underneath and the runtime code was modernized, paving the way for a parallel GC and the new parallel runtime." }
       ]
     },
     {
       "version": "1.12",
       "date": "2025",
-      "tag": "并行运行时",
-      "summary": "新并行运行时全面落地，多线程与调度器进入新阶段。",
+      "tag": "Parallel Runtime",
+      "summary": "The new parallel runtime lands in full, taking multithreading and the scheduler into a new stage.",
       "features": [
-        { "name": "新并行运行时 (New Parallel Runtime)", "description": "延续 1.11 的重构，任务调度、线程池与世界时代 (world age) 机制为多线程下安全的方法重定义铺平道路。" },
-        { "name": "静态编译推进 (Static Compilation)", "description": "juliac 等面向独立可执行文件的静态编译方案持续推进，Julia 程序的分发不再强依赖完整运行时。" }
+        { "name": "New Parallel Runtime", "description": "Continuing 1.11's refactor, task scheduling, thread pools, and the world age mechanism pave the way for safe method redefinition under multithreading." },
+        { "name": "Static Compilation", "description": "Static compilation efforts like juliac, targeting standalone executables, keep advancing; distributing Julia programs no longer strictly depends on shipping the full runtime." }
       ]
     },
     {
       "version": "1.13",
       "date": "2026-11-13",
-      "tag": "年度版",
-      "summary": "1.12 并行运行时之后的年度版本。",
+      "tag": "Annual Release",
+      "summary": "The annual release following the 1.12 parallel runtime.",
       "features": [
-        { "name": "年度演进 (Annual Evolution)", "description": "延续 1.11/1.12 的多线程与运行时现代化路线的稳定版本。" }
+        { "name": "Annual Evolution", "description": "A stable release continuing the multithreading and runtime modernization route of 1.11/1.12." }
       ]
     }
   ]

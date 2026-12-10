@@ -1,6 +1,6 @@
 {% extends "layouts/base.html" %}
 
-{% block title %}{{ page.language.name }} 版本发布时间线 · PL-TL{% endblock %}
+{% block title %}{{ page.language.name }} {{ "releaseTimeline" | t }} · PL-TL{% endblock %}
 
 {% block head %}
 <script>window.PL_LANG = {{ page.language.id | tojson }}; window.PL_UI = {{ page.ui | tojson }}; window.PL_LOCALE = {{ page.locale | tojson }};
