@@ -20,7 +20,7 @@ binary:
 site: binary
 	$(BINARY) build --root .
 
-serve: binary
+serve: binary site
 	$(BINARY) serve --root . --addr $(ADDR)
 
 test:
