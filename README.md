@@ -7,13 +7,21 @@
 ## 快速开始
 
 ```sh
-# 从项目根目录构建（需要 Go 1.27+）
-cd cmd/pl-tl
-go run . build --root ../..
+# 构建 binary 并生成 dist/（需要 Go 1.27+）
+make
 
-# 本地预览（默认 127.0.0.1:8080）
-go run . serve --root ../..
+# 只编译 bin/pl-tl
+make binary
+
+# 只构建静态页面（先重编 binary，确保用的是最新源码）
+make site
+
+# 本地预览（默认 127.0.0.1:8080，可用 ADDR 覆盖）
+make serve
+make serve ADDR=127.0.0.1:8911
 ```
+
+等价的原始命令：`cd cmd/pl-tl && go run . build --root ../..`。
 
 构建产物输出到项目根目录 `dist/`（已入库作为部署源；改动数据/模板后需重新构建提交）。资源 URL 带内容哈希版本号（`?v=…`），文件不变 URL 不变、文件变 URL 必变，部署后浏览器不会使用缓存的旧 JS/CSS。
 
