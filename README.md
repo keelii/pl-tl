@@ -15,7 +15,7 @@ go run . build --root ../..
 go run . serve --root ../..
 ```
 
-构建产物输出到项目根目录 `dist/`。
+构建产物输出到项目根目录 `dist/`（已入库作为部署源；改动数据/模板后需重新构建提交）。资源 URL 带内容哈希版本号（`?v=…`），文件不变 URL 不变、文件变 URL 必变，部署后浏览器不会使用缓存的旧 JS/CSS。
 
 ## 目录结构
 
@@ -39,7 +39,7 @@ go run . serve --root ../..
 ├── templates/          # layouts/base.html + partials
 ├── static/             # css / js / images（原样复制到 dist）
 ├── site.json           # baseURL / defaultLocale / locales
-└── dist/               # 构建产物（gitignore）
+└── dist/               # 构建产物（入库，作为部署源）
 ```
 
 ## 架构要点
