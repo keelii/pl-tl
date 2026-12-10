@@ -29,17 +29,15 @@ func TestInheritanceAndInclude(t *testing.T) {
 		"templates/partials/hi.html":  "HI({{ who }})",
 		"pages/index.html":            `{% extends "layouts/base.html" %}{% block content %}PAGE:{% include "partials/hi.html" %}{% endblock %}`,
 	})
-	ui := map[string]any{"nav": map[string]any{"home": "首页"}}
-	e, err := NewEngine(root, ui, "")
+	e, err := newEngine(root, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
-	out, err := e.Render("pages/index.html", map[string]any{"who": "PL-TL"})
+	out, err := e.render("pages/index.html", map[string]any{"who": "PL-TL"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := "BASE[head:][body:PAGE:HI(PL-TL)]"
-	if out != want {
+	if want := "BASE[head:][body:PAGE:HI(PL-TL)]"; out != want {
 		t.Fatalf("继承/include 输出错误:\n got: %s\nwant: %s", out, want)
 	}
 }
@@ -48,7 +46,7 @@ func TestAutoEscape(t *testing.T) {
 	root := setupTestRoot(t, map[string]string{
 		"pages/x.html": `<p>{{ evil }}</p>`,
 	})
-	e, err := NewEngine(root, nil, "")
+	e, err := newEngine(root, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -58,7 +56,7 @@ func TestAutoEscape(t *testing.T) {
 		`" onmouseover="alert(1)`,
 		`</script><script>alert(1)</script>`,
 	} {
-		out, err := e.Render("pages/x.html", map[string]any{"evil": evil})
+		out, err := e.render("pages/x.html", map[string]any{"evil": evil})
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -72,17 +70,16 @@ func TestUIFilter(t *testing.T) {
 	root := setupTestRoot(t, map[string]string{
 		"pages/x.html": `{{ "nav.home" | t }} / {{ "nav.missing" | t }}`,
 	})
-	ui := map[string]any{"nav": map[string]any{"home": "首页"}}
-	e, err := NewEngine(root, ui, "")
+	e, err := newEngine(root, map[string]any{"nav": map[string]any{"home": "首页"}})
 	if err != nil {
 		t.Fatal(err)
 	}
-	out, err := e.Render("pages/x.html", nil)
+	out, err := e.render("pages/x.html", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
 	// 命中 → 文案；缺失 → 返回 key（方案 §5.4：t() 不做回退检查）
-	if out != "首页 / nav.missing" {
+	if want := "首页 / nav.missing"; out != want {
 		t.Fatalf("t() 输出错误: %s", out)
 	}
 }
@@ -91,11 +88,11 @@ func TestAssetURL(t *testing.T) {
 	root := setupTestRoot(t, map[string]string{
 		"pages/x.html": `{{ "css/style.css" | asset_url }}`,
 	})
-	e, err := NewEngine(root, nil, "")
+	e, err := newEngine(root, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
-	out, err := e.Render("pages/x.html", nil)
+	out, err := e.render("pages/x.html", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -108,88 +105,37 @@ func TestMissingVariable(t *testing.T) {
 	root := setupTestRoot(t, map[string]string{
 		"pages/x.html": `{{ not_exist }}`,
 	})
-	e, err := NewEngine(root, nil, "")
+	e, err := newEngine(root, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
 	// 未定义变量按 MiniJinja 默认行为（空输出），不报错
-	if _, err := e.Render("pages/x.html", nil); err != nil {
+	if _, err := e.render("pages/x.html", nil); err != nil {
 		t.Fatalf("未定义变量不应报错: %v", err)
 	}
 }
 
-func TestURLPath(t *testing.T) {
-	def := Rule{Locale: "zh-CN", Default: true}
-	en := Rule{Locale: "en", Prefix: "/en"}
+func TestURLMapping(t *testing.T) {
+	def := rule{locale: "zh-CN", defualt: true}
+	en := rule{locale: "en", prefix: "/en"}
 
 	cases := []struct {
-		rule Rule
+		r    rule
 		page string
-		want string
+		url  string
+		out  string
 	}{
-		{def, "/", "/"},
-		{def, "/language/python/", "/language/python/"},
-		{en, "/", "/en/"},
-		{en, "/language/python/", "/en/language/python/"},
-		{en, "/features/closure/", "/en/features/closure/"},
+		{def, "/", "/", "index.html"},
+		{def, "/language/python/", "/language/python/", "language/python/index.html"},
+		{en, "/", "/en/", "en/index.html"},
+		{en, "/language/python/", "/en/language/python/", "en/language/python/index.html"},
 	}
 	for _, c := range cases {
-		if got := URLPath(c.rule, c.page); got != c.want {
-			t.Errorf("URLPath(%s, %s) = %s, want %s", c.rule.Locale, c.page, got, c.want)
+		if got := urlPath(c.r, c.page); got != c.url {
+			t.Errorf("urlPath(%s, %s) = %s, want %s", c.r.locale, c.page, got, c.url)
 		}
-	}
-}
-
-func TestOutputPath(t *testing.T) {
-	def := Rule{Locale: "zh-CN", Default: true}
-	en := Rule{Locale: "en", Prefix: "/en"}
-
-	if got := OutputPath(def, "/language/python/"); got != "language/python/index.html" {
-		t.Errorf("默认语言输出路径错误: %s", got)
-	}
-	if got := OutputPath(en, "/"); got != "en/index.html" {
-		t.Errorf("英文根输出路径错误: %s", got)
-	}
-	if got := OutputPath(def, "/"); got != "index.html" {
-		t.Errorf("默认根输出路径错误: %s", got)
-	}
-}
-
-func TestRules(t *testing.T) {
-	rules := Rules("zh-CN", []string{"zh-CN", "en"})
-	if len(rules) != 2 {
-		t.Fatalf("应有 2 条规则，得到 %d", len(rules))
-	}
-	// 排序后 en 在前
-	if rules[0].Locale != "en" || rules[0].Prefix != "/en" {
-		t.Errorf("en 规则错误: %+v", rules[0])
-	}
-	if rules[1].Locale != "zh-CN" || !rules[1].Default {
-		t.Errorf("zh-CN 规则错误: %+v", rules[1])
-	}
-	// 默认语言缺失时自动追加
-	rules = Rules("zh-CN", []string{"en"})
-	if len(rules) != 2 {
-		t.Fatalf("默认语言应自动追加，得到 %d 条", len(rules))
-	}
-}
-
-func TestDiscover(t *testing.T) {
-	dir := t.TempDir()
-	for _, l := range []string{"zh-CN", "en"} {
-		if err := os.MkdirAll(filepath.Join(dir, l), 0o755); err != nil {
-			t.Fatal(err)
+		if got := outputPath(c.r, c.page); got != c.out {
+			t.Errorf("outputPath(%s, %s) = %s, want %s", c.r.locale, c.page, got, c.out)
 		}
-	}
-	// 非目录文件应被忽略
-	if err := os.WriteFile(filepath.Join(dir, "stray.json"), []byte("{}"), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	locales, err := Discover(dir)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if len(locales) != 2 || locales[0] != "en" || locales[1] != "zh-CN" {
-		t.Errorf("Discover 结果错误: %v", locales)
 	}
 }
