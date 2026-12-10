@@ -3,15 +3,16 @@
 {% block title %}{{ page.language.name }} {{ "releaseTimeline" | t }} · PL-TL{% endblock %}
 
 {% block head %}
-<script>window.PL_LANG = {{ page.language.id | tojson }}; window.PL_UI = {{ page.ui | tojson }}; window.PL_LOCALE = {{ page.locale | tojson }};
-window.PL_LANG_LIST = {{ page.langList | tojson }};</script>
-<script id="pl-topics-data" type="application/json">{{ data.features.topics | tojson }}</script>
-<script id="pl-language-data" type="application/json">{{ page.language | tojson }}</script>
+<script>window.PL_UI = {{ page.ui | tojson }};</script>
 {% endblock %}
 
 {% block header_actions %}
 <div class="topbar-actions">
-  <select id="lang-switcher" class="select" aria-label="{{ "switchLang" | t }}"></select>
+  <select id="lang-switcher" class="select" aria-label="{{ "switchLang" | t }}">
+    {% for l in page.langList %}
+    <option value="{{ l.id }}"{% if l.id == page.language.id %} selected{% endif %}>{{ l.name }}</option>
+    {% endfor %}
+  </select>
   <button id="theme-toggle" class="icon-btn" type="button" aria-label="{{ "themeToggle" | t }}">🌙</button>
 </div>
 {% endblock %}
@@ -41,7 +42,14 @@ window.PL_LANG_LIST = {{ page.langList | tojson }};</script>
   </div>
   {% endif %}
 
-  <div class="topic-nav" id="topic-nav"></div>
+  {% if page.topicChips %}
+  <div class="topic-nav" id="topic-nav" style="--lang-color: {{ page.language.color }}">
+    <h2 class="topic-nav-title">{{ "features" | t }}</h2>
+    {% for c in page.topicChips %}
+    <a class="topic-chip" href="../../features/{{ c.id }}/?lang={{ page.language.id }}" title="{{ c.summary }}">{{ c.name }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
 
   <section class="releases">
     {% for rel in page.language.releases | sort(attribute="date", reverse=true) %}
@@ -57,7 +65,7 @@ window.PL_LANG_LIST = {{ page.langList | tojson }};</script>
         {% if rel.features %}
         <ul class="feature-list">
           {% for f in rel.features %}
-          <li><strong>{{ f.name }}</strong><p>{{ f.description }}</p></li>
+          <li><strong>{{ f.name }}</strong>{% if page.featureLinks[f.name] %}<a class="topic-link" href="../../features/{{ page.featureLinks[f.name] }}/?lang={{ page.language.id }}">↗ {{ "viewDetails" | t }}</a>{% endif %}<p>{{ f.description }}</p></li>
           {% endfor %}
         </ul>
         {% endif %}
@@ -70,6 +78,5 @@ window.PL_LANG_LIST = {{ page.langList | tojson }};</script>
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ "js/topics.js" | asset_url }}" defer></script>
 <script src="{{ "js/detail.js" | asset_url }}" defer></script>
 {% endblock %}

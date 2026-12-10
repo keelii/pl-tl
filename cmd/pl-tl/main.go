@@ -15,9 +15,12 @@ import (
 	"encoding/xml"
 	"flag"
 	"fmt"
+	"html"
 	"io/fs"
+	"math"
 	"net"
 	"net/http"
+	"net/url"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -531,6 +534,10 @@ func assembleContext(cfg *Config, r rule, p page, st *store, rules []rule, pages
 	switch {
 	case p.pagePath == "/":
 		pageCtx["timeline"] = map[string]any{"languages": langs}
+		// 首页 SVG 首屏 SSR（SEO/无 JS 可见；交互仍由 timeline.js 以 #pl-data 重渲染）
+		pageCtx["scene"] = timelineScene(langs)
+		pageCtx["timelineChips"] = timelineChips(langs, st.ui())
+		pageCtx["timelineStats"] = map[string]any{"langs": len(langs), "releases": countReleases(langs)}
 	case p.pagePath == "/language/":
 		pageCtx["languages"] = langs
 	case strings.HasPrefix(p.pagePath, "/language/"):
@@ -538,6 +545,11 @@ func assembleContext(cfg *Config, r rule, p page, st *store, rules []rule, pages
 		for _, l := range langs {
 			if m, _ := l.(map[string]any); m != nil && m["id"] == id {
 				pageCtx["language"] = m
+				// 特性模块：主题 chips 与「查看对比」链接（SSR，替代 detail.js 匹配）
+				topics, _ := st.get("features/topics").(map[string]any)
+				items, _ := topics["topics"].([]any)
+				pageCtx["topicChips"] = langTopicChips(items, m)
+				pageCtx["featureLinks"] = langFeatureLinks(items, m)
 			}
 		}
 		pageCtx["langList"] = idNameList(langs)
@@ -595,6 +607,334 @@ func idNameList(langs []any) []map[string]any {
 }
 
 // ======================= 特性主题匹配（SSR） ========================
+
+// langTopicChips 语言详情页的主题 chips：主题在该语言有代码片段，或任一版本的
+// 特性名命中主题别名（与 detail.js renderTopicNavChips 逻辑一致）。
+func langTopicChips(topics []any, lang map[string]any) []map[string]any {
+	var out []map[string]any
+	for _, t := range topics {
+		topic, _ := t.(map[string]any)
+		if topic == nil {
+			continue
+		}
+		if !langHasTopic(topic, lang) {
+			continue
+		}
+		out = append(out, map[string]any{
+			"id": topic["id"], "name": topic["name"], "summary": topic["summary"],
+		})
+	}
+	return out
+}
+
+func langHasTopic(topic map[string]any, lang map[string]any) bool {
+	code, _ := topic["code"].(map[string]any)
+	langID, _ := lang["id"].(string)
+	if _, ok := code[langID]; ok {
+		return true
+	}
+	releases, _ := lang["releases"].([]any)
+	for _, r := range releases {
+		for _, f := range relFeatureNames(mustMap(r)) {
+			if matchAlias(topic["aliases"], f["name"]) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// langFeatureLinks 特性名 → 主题 id（「查看对比」链接；每名取首个命中主题，
+// 与 detail.js linkFeatureItems 一致）。模板按 f.name 查表。
+func langFeatureLinks(topics []any, lang map[string]any) map[string]any {
+	links := map[string]any{}
+	releases, _ := lang["releases"].([]any)
+	for _, r := range releases {
+		for _, f := range relFeatureNames(mustMap(r)) {
+			name, _ := f["name"].(string)
+			if name == "" {
+				continue
+			}
+			if _, done := links[name]; done {
+				continue
+			}
+			for _, t := range topics {
+				topic, _ := t.(map[string]any)
+				if topic == nil {
+					continue
+				}
+				if matchAlias(topic["aliases"], name) {
+					links[name] = topic["id"]
+					break
+				}
+			}
+		}
+	}
+	return links
+}
+
+func mustMap(v any) map[string]any {
+	m, _ := v.(map[string]any)
+	if m == nil {
+		return map[string]any{}
+	}
+	return m
+}
+
+// ======================= 首页时间轴首屏（SSR） ========================
+
+// timeline.js render() 的 Go 移植：默认视图（fitAll 聚焦版本区间）、全语言泳道、
+// 标称宽度 1280。JS 加载后按实际像素宽重渲染替换，此标记服务 SEO 与无 JS 场景。
+const (
+	tlLabelW   = 132
+	tlLaneH    = 46
+	tlDotR     = 5.5
+	tlPeopleDY = 11.5
+	tlPadTop   = 34
+	tlPadRight = 36
+	tlPadBottom = 22
+	tlPadLeft  = 18
+	tlW        = 1280 // 标称宽度：SVG 经 viewBox 缩放到容器
+)
+
+func timelineScene(langs []any) map[string]any {
+	// 范围：版本发布（默认视图聚焦）与全量（生卒/起源，仅用于 clamp）
+	relMin, relMax := math.Inf(1), math.Inf(-1)
+	allMin, allMax := math.Inf(1), math.Inf(-1)
+	for _, l := range langs {
+		lang := mustMap(l)
+		for _, r := range mustSlice(lang["releases"]) {
+			y := yearFrac(mustMap(r)["date"])
+			if y < relMin {
+				relMin = y
+			}
+			if y > relMax {
+				relMax = y
+			}
+		}
+		for _, p := range mustSlice(lang["people"]) {
+			for _, k := range []string{"born", "died"} {
+				if y := yearFrac(mustMap(p)[k]); y < 10000 {
+					if y < allMin {
+						allMin = y
+					}
+					if y > allMax {
+						allMax = y
+					}
+				}
+			}
+		}
+		for _, o := range mustSlice(lang["origins"]) {
+			if y := yearFrac(mustMap(o)["date"]); y < 10000 {
+				if y < allMin {
+					allMin = y
+				}
+				if y > allMax {
+					allMax = y
+				}
+			}
+		}
+	}
+	_ = allMin
+	_ = allMax
+
+	// fitAll：默认聚焦版本发布时间线
+	pad := math.Max((relMax-relMin)*0.02, 0.5)
+	start, end := relMin-pad, relMax+pad
+
+	H := tlPadTop + len(langs)*tlLaneH + tlPadBottom
+	plotLeft := float64(tlLabelW + tlPadLeft)
+	plotRight := float64(tlW - tlPadRight)
+	span := end - start
+	yearToX := func(y float64) float64 { return plotLeft + (y-start)/span*(plotRight-plotLeft) }
+
+	var b strings.Builder
+	b.Grow(64 * 1024)
+
+	// 刻度与网格（含标签避让，与 computeTicks 一致）
+	step := 1 / 12.0
+	switch {
+	case span > 1.4:
+		step = 1
+	case span > 0.7:
+		step = 0.25
+	}
+	lastLabelX := math.Inf(-1)
+	for i := int(math.Ceil(start/step - 1e-9)); i <= int(math.Floor(end/step+1e-9)); i++ {
+		t := float64(i) * step
+		x := yearToX(t)
+		if x < plotLeft-0.5 || x > plotRight+0.5 {
+			continue
+		}
+		fmt.Fprintf(&b, `<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" class="grid"/>`,
+			x, tlPadTop-10, x, H-tlPadBottom)
+		isDecade := math.Mod(t, 10) == 0
+		gap := 32.0
+		if isDecade {
+			gap = 26
+		}
+		if x-lastLabelX < gap {
+			continue
+		}
+		lastLabelX = x
+		y := int(math.Floor(t + 1e-9))
+		label := strconv.Itoa(y)
+		if step < 1 {
+			m := int(math.Round((t-float64(y))*12)) + 1
+			label = fmt.Sprintf("%d-%02d", y, m)
+		}
+		fmt.Fprintf(&b, `<text x="%.1f" y="19" class="axis-label" text-anchor="middle">%s</text>`, x, html.EscapeString(label))
+	}
+
+	for i, l := range langs {
+		lang := mustMap(l)
+		cy := float64(tlPadTop + i*tlLaneH + tlLaneH/2)
+		if i > 0 {
+			fmt.Fprintf(&b, `<line x1="%d" y1="%.1f" x2="%.1f" y2="%.1f" class="lane-sep"/>`,
+				tlLabelW, cy-tlLaneH/2, plotRight, cy-tlLaneH/2)
+		}
+		fmt.Fprintf(&b, `<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" class="lane-base"/>`,
+			plotLeft, cy, plotRight, cy)
+
+		// 左侧语言名（真实 <a>，利于 SEO 与无障碍）
+		id, _ := lang["id"].(string)
+		name, _ := lang["name"].(string)
+		color, _ := lang["color"].(string)
+		fmt.Fprintf(&b, `<a href="language/%s/"><g class="lane-label"><circle cx="16" cy="%.1f" r="5" fill="%s"/><text x="30" y="%.1f">%s</text></g></a>`,
+			url.PathEscape(id), cy, color, cy+4, html.EscapeString(name))
+
+		// 版本圆点 + 版本号标签（相邻重叠时省略）
+		lastLabelRight := plotLeft - 4
+		for _, r := range mustSlice(lang["releases"]) {
+			rel := mustMap(r)
+			x := yearFrac(rel["date"])
+			if x >= 10000 {
+				continue
+			}
+			px := yearToX(x)
+			if px < plotLeft-tlDotR || px > plotRight+tlDotR {
+				continue
+			}
+			version, _ := rel["version"].(string)
+			tag, _ := rel["tag"].(string)
+			half := (float64(len(version))*5.6 + boolLen(tag)*6+6) / 2
+			fmt.Fprintf(&b, `<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s" class="dot"/>`, px, cy, tlDotR, color)
+			if x := px - half; x > lastLabelRight+4 && px+half < plotRight-4 {
+				lastLabelRight = px + half
+				fmt.Fprintf(&b, `<text x="%.1f" y="%.1f" class="version-label" text-anchor="middle">%s`,
+					px, cy-tlDotR-3.5, html.EscapeString(version))
+				if tag != "" {
+					fmt.Fprintf(&b, `<tspan class="version-tag" dx="4">%s`, html.EscapeString(tag))
+				}
+				b.WriteString(`</text>`)
+			}
+		}
+
+		// 创始人纪念点 ◇/◆（泳道线下方）
+		for _, p := range mustSlice(lang["people"]) {
+			person := mustMap(p)
+			for _, kind := range []string{"born", "died"} {
+				date, _ := person[kind].(string)
+				if date == "" {
+					continue
+				}
+				px := yearToX(yearFrac(date))
+				if px < float64(tlLabelW+tlPadLeft-8) || px > plotRight+8 {
+					continue
+				}
+				s := 4.6
+				fill, class := "var(--card)", "person-mark"
+				if kind == "died" {
+					fill, class = color, "person-mark person-died"
+				}
+				pname, _ := person["name"].(string)
+				fmt.Fprintf(&b, `<path d="M %.1f %.1f L %.1f %.1f L %.1f %.1f L %.1f %.1f Z" class="%s" fill="%s" stroke="%s" stroke-width="1.8"><title>%s</title></path>`,
+					px, cy+tlPeopleDY-s, px+s, cy+tlPeopleDY, px, cy+tlPeopleDY+s, px-s, cy+tlPeopleDY,
+					class, fill, color, html.EscapeString(pname))
+			}
+		}
+
+		// 起源事件 ✦（泳道线上方）
+		for _, o := range mustSlice(lang["origins"]) {
+			origin := mustMap(o)
+			date, _ := origin["date"].(string)
+			if date == "" {
+				continue
+			}
+			px := yearToX(yearFrac(date))
+			if px < float64(tlLabelW+tlPadLeft-8) || px > plotRight+8 {
+				continue
+			}
+			r1, r2 := 5.2, 2.2
+			var pts []string
+			for k := 0; k < 10; k++ {
+				r := r1
+				if k%2 == 1 {
+					r = r2
+				}
+				a := -math.Pi/2 + float64(k)*math.Pi/5
+				pts = append(pts, fmt.Sprintf("%.2f,%.2f", px+r*math.Cos(a), (cy-tlPeopleDY)+r*math.Sin(a)))
+			}
+			text, _ := origin["text"].(string)
+			fmt.Fprintf(&b, `<path d="M %s Z" class="person-mark origin-mark" fill="%s" stroke="var(--card)" stroke-width="1"><title>%s ✦ %s</title></path>`,
+				strings.Join(pts, " L "), color, html.EscapeString(name), html.EscapeString(text))
+		}
+	}
+
+	return map[string]any{"width": tlW, "height": H, "inner": b.String()}
+}
+
+// timelineChips 首页筛选 chips：类别按 UI 字典 chipOrder 排序，未列出的按出现顺序殿后。
+func timelineChips(langs []any, ui map[string]any) []map[string]any {
+	seen := []string{}
+	has := map[string]bool{}
+	for _, l := range langs {
+		for _, c := range mustSlice(mustMap(l)["categories"]) {
+			s, _ := c.(string)
+			if s != "" && !has[s] {
+				has[s] = true
+				seen = append(seen, s)
+			}
+		}
+	}
+	order, _ := ui["chipOrder"].([]any)
+	idx := func(c string) int {
+		for i, o := range order {
+			if s, _ := o.(string); s == c {
+				return i
+			}
+		}
+		return len(order)
+	}
+	sort.SliceStable(seen, func(i, j int) bool { return idx(seen[i]) < idx(seen[j]) })
+
+	first, _ := order[0].(string)
+	out := []map[string]any{{"name": first, "active": true}}
+	for _, c := range seen {
+		out = append(out, map[string]any{"name": c, "active": false})
+	}
+	return out
+}
+
+func countReleases(langs []any) int {
+	n := 0
+	for _, l := range langs {
+		n += len(mustSlice(mustMap(l)["releases"]))
+	}
+	return n
+}
+
+func mustSlice(v any) []any {
+	s, _ := v.([]any)
+	return s
+}
+
+func boolLen(s string) float64 {
+	if s == "" {
+		return 0
+	}
+	return float64(len(s))
+}
 
 // topicCard 索引页卡片字段（模板直接拼 HTML）。
 func topicCard(topic map[string]any, count int) map[string]any {

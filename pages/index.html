@@ -16,9 +16,13 @@
 
 {% block content %}
 <div class="toolbar">
-  <div class="chips" id="chips"></div>
+  <div class="chips" id="chips">
+    {% for c in page.timelineChips %}
+    <button type="button" class="chip{% if c.active %} active{% endif %}">{{ c.name }}</button>
+    {% endfor %}
+  </div>
   <div class="toolbar-right">
-    <span class="stats" id="stats"></span>
+    <span class="stats" id="stats">{{ page.timelineStats.langs }} {{ "statsSuffix" | t }} · {{ page.timelineStats.releases }} {{ "versionsSuffix" | t }}</span>
     <div class="zoom-controls">
       <button id="zoom-out" type="button" aria-label="{{ "zoomOut" | t }}">−</button>
       <button id="zoom-in" type="button" aria-label="{{ "zoomIn" | t }}">+</button>
@@ -29,7 +33,7 @@
 </div>
 
 <main class="timeline-wrap" id="timeline-wrap">
-  <svg id="timeline" role="img" aria-label="{{ "timelineAria" | t }}"></svg>
+  <svg id="timeline" role="img" aria-label="{{ "timelineAria" | t }}" viewBox="0 0 {{ page.scene.width }} {{ page.scene.height }}" preserveAspectRatio="xMidYMin meet" style="width:100%; height:auto; display:block">{{ page.scene.inner | safe }}</svg>
   <div class="tooltip" id="tooltip"></div>
 </main>
 
