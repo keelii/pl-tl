@@ -967,6 +967,7 @@ func timelineScene(langs []any) map[string]any {
 }
 
 // timelineChips 首页筛选 chips：类别按 UI 字典 chipOrder 排序，未列出的按出现顺序殿后。
+// 首个 chip 固定为「全部」（chipOrder[0]，缺失时退化为数据首类别，不 panic）。
 func timelineChips(langs []any, ui map[string]any) []map[string]any {
 	seen := []string{}
 	has := map[string]bool{}
@@ -990,7 +991,12 @@ func timelineChips(langs []any, ui map[string]any) []map[string]any {
 	}
 	sort.SliceStable(seen, func(i, j int) bool { return idx(seen[i]) < idx(seen[j]) })
 
-	first, _ := order[0].(string)
+	first := "All"
+	if o, _ := order[0].(string); o != "" {
+		first = o
+	} else if len(seen) > 0 {
+		first = seen[0]
+	}
 	out := []map[string]any{{"name": first, "active": true}}
 	for _, c := range seen {
 		out = append(out, map[string]any{"name": c, "active": false})

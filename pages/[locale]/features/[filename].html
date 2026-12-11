@@ -27,7 +27,7 @@
         </div>
         {% if e.description %}<p class="feature-desc">{{ e.description }}</p>{% endif %}
         {% if e.code %}<pre class="code"><code>{{ e.code }}</code></pre>{% endif %}
-        {% if e.verified %}<span class="code-verified">{{ "verifiedOn" | t }} {{ e.verified }}{{ "parenL" | t }}{{ "firstSupport" | t }}{{ "colon" | t }}{{ e.version or e.since or "—" }}{{ "parenR" | t }}</span>{% endif %}
+        {% if e.verified %}<span class="code-verified">{{ "verifiedOn" | t }} {{ e.verified }}{{ "parenL" | t }}{{ "firstSupport" | t }}{{ "colon" | t }}{{ e.version or "—" }}{{ "parenR" | t }}</span>{% endif %}
       </li>
       {% endfor %}
     </ol>

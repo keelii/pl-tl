@@ -6,12 +6,10 @@
   },
   "ui": {
     "navHome": "总览",
-    "navFeatures": "特性",
     "searchPlaceholder": "搜索语言 / 扩展名…",
     "themeToggle": "切换深色模式",
     "statsSuffix": "种语言",
     "versionsSuffix": "个版本",
-    "filterAll": "全部",
     "zoomIn": "放大",
     "zoomOut": "缩小",
     "zoomReset": "重置视图",
@@ -19,7 +17,6 @@
     "noMatch": "没有匹配的语言",
     "noMatchFeature": "没有匹配的特性。",
     "viewDetails": "查看特性详情 →",
-    "loadFailed": "数据加载失败",
     "creator": "创造者",
     "born": "诞生",
     "ext": "扩展名",
@@ -34,20 +31,16 @@
     "currentLang": "当前语言",
     "allFeatures": "全部特性",
     "backToOverview": "← 返回总览",
-    "notFound": "未找到",
     "verifiedOn": "示例写法验证于",
     "firstSupport": "特性首次支持",
     "footerNote": "数据手工整理，如需纠错或补充语言欢迎修改数据文件。",
     "featuresTitle": "特性对比",
     "featuresIntro": "按语言特性横向对比：同一特性在不同语言中的引入时间与写法。",
     "topicCompareSuffix": "跨语言对比",
-    "emptyTopics": "特性数据为空。",
     "releaseTimeline": "版本发布时间线",
     "timelineAria": "编程语言时间线",
-    "chipOrder": ["全部", "静态类型", "动态类型", "编译型", "解释型", "脚本语言", "系统语言", "函数式", "面向对象"],
     "localServerHint": "请通过本地静态服务器访问（如 <code style=\"font-family:var(--mono)\">python3 -m http.server</code>），直接双击 HTML 文件无法加载数据。",
     "noTimelineData": "页面缺少时间线数据。",
-    "timelineParseError": "时间线数据解析失败",
     "parenL": "（",
     "parenR": "）",
     "colon": "：",
@@ -57,6 +50,20 @@
     "langList": "全部编程语言",
     "switchLang": "切换编程语言",
     "siteLanguage": "界面语言",
-    "locale": { "zh-CN": "中文", "en-US": "English" }
+    "locale": {
+      "zh-CN": "中文",
+      "en-US": "English"
+    },
+    "chipOrder": [
+      "全部",
+      "静态类型",
+      "动态类型",
+      "编译型",
+      "解释型",
+      "脚本语言",
+      "系统语言",
+      "函数式",
+      "面向对象"
+    ]
   }
 }
