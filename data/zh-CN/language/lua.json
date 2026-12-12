@@ -2,15 +2,24 @@
   "id": "lua",
   "name": "Lua",
   "color": "#2c2d72",
-  "categories": ["动态类型","解释型","脚本语言"],
+  "categories": [
+    "动态类型",
+    "解释型",
+    "脚本语言"
+  ],
   "creator": "Roberto Ierusalimschy 等 (PUC-Rio)",
   "born": 1993,
-  "ext": ["lua"],
+  "ext": [
+    "lua"
+  ],
   "website": "https://www.lua.org",
   "governance": "治理：PUC-Rio（里约热内卢天主教大学）的 Ierusalimschy 等三人小团队主导，无正式委员会，变更极其保守。发布机制：不定期（4.0→5.0 间隔两年半，5.3→5.4 间隔五年），每次大版本维持高度向后兼容。",
   "description": "诞生于巴西 PUC-Rio 的轻量级嵌入式脚本语言，以「简单、小巧、可嵌入」为信条。完整解释器仅数百 KB，以 table 为核心数据结构、以极简 C API 服务宿主程序，是游戏、Redis、nginx/OpenResty 等系统事实上的扩展语言。",
   "origins": [
-    {"date":"1993","text":"PUC-Rio 的 Tecgraf 团队在为 Petrobras 做项目时，把此前的 SOL 与 DEL 两种语言合并，创造出 Lua——名字意为葡语「月亮」。"}
+    {
+      "date": "1993",
+      "text": "PUC-Rio 的 Tecgraf 团队在为 Petrobras 做项目时，把此前的 SOL 与 DEL 两种语言合并，创造出 Lua——名字意为葡语「月亮」。"
+    }
   ],
   "releases": [
     {
@@ -19,8 +28,14 @@
       "tag": "嵌入式",
       "summary": "首个版本：为 Petrobras 定制的工程数据描述与脚本语言。",
       "features": [
-        { "name": "语言诞生 (Birth of Lua)", "description": "为满足巴西石油公司 Petrobras 的定制需求而生，从 SOL 与 del 的经验中演化而来，从第一天起就定位为宿主程序的嵌入式扩展语言而非独立运行时。" },
-        { "name": "数据描述基因 (Data Description)", "description": "同时承担工程配置文件的数据描述职责，声明式数据与过程式脚本共存一门语言，这一基因深刻塑造了 Lua 后续的演进路线。" }
+        {
+          "name": "语言诞生 (Birth of Lua)",
+          "description": "为满足巴西石油公司 Petrobras 的定制需求而生，从 SOL 与 del 的经验中演化而来，从第一天起就定位为宿主程序的嵌入式扩展语言而非独立运行时。"
+        },
+        {
+          "name": "数据描述基因 (Data Description)",
+          "description": "同时承担工程配置文件的数据描述职责，声明式数据与过程式脚本共存一门语言，这一基因深刻塑造了 Lua 后续的演进路线。"
+        }
       ]
     },
     {
@@ -29,8 +44,14 @@
       "tag": "标签方法",
       "summary": "标签方法落地，语义可定制时代开启。",
       "features": [
-        { "name": "标签方法 (Tag Methods)", "description": "取代此前过于宽泛的 fallback 机制，按值的标签拦截算术、比较与索引行为，让宿主程序可以把 Lua 定制成领域专属语言，是 5.0 元方法体系的直系前身。" },
-        { "name": "可定制语义 (Customizable Semantics)", "description": "借助标签方法，OO、继承等范式不再需要语言内置，以库的形式实现即可，奠定了 Lua「机制而非策略」的极简哲学。" }
+        {
+          "name": "标签方法 (Tag Methods)",
+          "description": "取代此前过于宽泛的 fallback 机制，按值的标签拦截算术、比较与索引行为，让宿主程序可以把 Lua 定制成领域专属语言，是 5.0 元方法体系的直系前身。"
+        },
+        {
+          "name": "可定制语义 (Customizable Semantics)",
+          "description": "借助标签方法，OO、继承等范式不再需要语言内置，以库的形式实现即可，奠定了 Lua「机制而非策略」的极简哲学。"
+        }
       ]
     },
     {
@@ -39,8 +60,14 @@
       "tag": "for 循环",
       "summary": "控制流与现实编程的补全。",
       "features": [
-        { "name": "for 循环 (for Statement)", "description": "数值型 for 循环进入语言，配合已有的 while/repeat，基本控制流结构终于齐备，Lua 开始摆脱纯配置语言的定位。" },
-        { "name": "多返回值 (Multiple Returns)", "description": "函数可返回多个值，与后来的可变参数机制共同构成 Lua 标志性的轻量接口风格。" }
+        {
+          "name": "for 循环 (for Statement)",
+          "description": "数值型 for 循环进入语言，配合已有的 while/repeat，基本控制流结构终于齐备，Lua 开始摆脱纯配置语言的定位。"
+        },
+        {
+          "name": "多返回值 (Multiple Returns)",
+          "description": "函数可返回多个值，与后来的可变参数机制共同构成 Lua 标志性的轻量接口风格。"
+        }
       ]
     },
     {
@@ -49,10 +76,22 @@
       "tag": "元表",
       "summary": "现代 Lua 的奠基之作。",
       "features": [
-        { "name": "元表与元方法 (Metatables and Metamethods)", "description": "取代标签方法的统一元机制，__index、__add 等元方法让运算符重载、OO 与代理结构各归其位，是此后二十年 Lua 扩展性的基石。" },
-        { "name": "协程 (Coroutines)", "description": "以对称协程机制内建协作式多任务，配合 5.0 的模块加载体系，生成器与状态机等结构有了语言级表达。" },
-        { "name": "增量垃圾回收 (Incremental GC)", "description": "垃圾回收从全量标记清扫改为增量推进，嵌入实时系统时的停顿问题首次得到系统性回应。" },
-        { "name": "完整词法作用域 (Full Lexical Scoping)", "description": "upvalue 机制让内层函数正确捕获外层局部变量，闭包语义与现代语言全面对齐。" }
+        {
+          "name": "元表与元方法：运算符重载 (Metatables: Operator Overloading)",
+          "description": "取代标签方法的统一元机制，__index、__add 等元方法让运算符重载、OO 与代理结构各归其位，是此后二十年 Lua 扩展性的基石。"
+        },
+        {
+          "name": "协程 (Coroutines)",
+          "description": "以对称协程机制内建协作式多任务，配合 5.0 的模块加载体系，生成器与状态机等结构有了语言级表达。"
+        },
+        {
+          "name": "增量垃圾回收 (Incremental GC)",
+          "description": "垃圾回收从全量标记清扫改为增量推进，嵌入实时系统时的停顿问题首次得到系统性回应。"
+        },
+        {
+          "name": "完整词法作用域 (Full Lexical Scoping)",
+          "description": "upvalue 机制让内层函数正确捕获外层局部变量，闭包语义与现代语言全面对齐。"
+        }
       ]
     },
     {
@@ -61,9 +100,18 @@
       "tag": "require",
       "summary": "模块体系成型，生态爆发前夜。",
       "features": [
-        { "name": "require 与模块系统 (require and Modules)", "description": "标准化的 require 加载机制与 package 表确立模块规范，LuaRocks 生态与无数嵌入式系统的扩展体系都以此为基础。" },
-        { "name": "可变参数与长度操作符 (Varargs and the # Operator)", "description": "... 表达式取代旧的 arg 表，# 操作符统一长度查询，接口设计的表达力进一步提升。" },
-        { "name": "LuaJIT 时代开启 (The LuaJIT Era)", "description": "Mike Pall 的 LuaJIT 在 5.1 语法上实现数十倍性能，使得 5.1 成为事实上最长寿、使用最广的 Lua 方言标准。" }
+        {
+          "name": "require 与模块系统 (require and Modules)",
+          "description": "标准化的 require 加载机制与 package 表确立模块规范，LuaRocks 生态与无数嵌入式系统的扩展体系都以此为基础。"
+        },
+        {
+          "name": "可变参数与长度操作符 (Varargs and the # Operator)",
+          "description": "... 表达式取代旧的 arg 表，# 操作符统一长度查询，接口设计的表达力进一步提升。"
+        },
+        {
+          "name": "LuaJIT 时代开启 (The LuaJIT Era)",
+          "description": "Mike Pall 的 LuaJIT 在 5.1 语法上实现数十倍性能，使得 5.1 成为事实上最长寿、使用最广的 Lua 方言标准。"
+        }
       ]
     },
     {
@@ -72,9 +120,18 @@
       "tag": "_ENV",
       "summary": "词法环境的重构与goto的归来。",
       "features": [
-        { "name": "_ENV 环境模型 (_ENV)", "description": "全局环境本身成为名为 _ENV 的局部 upvalue，setfenv 被更干净的词法环境机制取代，沙箱与隔离的实现从黑客技巧变为标准做法。" },
-        { "name": "goto 语句 (goto Statement)", "description": "受限于局部作用域的 goto 加入语言，为状态机等底层场景提供精确控制流，曾引发脚本语言社区的广泛讨论。" },
-        { "name": "bit32 库 (bit32)", "description": "标准库首次提供位运算函数集，回应嵌入式与协议解析场景的长期需求。" }
+        {
+          "name": "_ENV 环境模型 (_ENV)",
+          "description": "全局环境本身成为名为 _ENV 的局部 upvalue，setfenv 被更干净的词法环境机制取代，沙箱与隔离的实现从黑客技巧变为标准做法。"
+        },
+        {
+          "name": "goto 语句 (goto Statement)",
+          "description": "受限于局部作用域的 goto 加入语言，为状态机等底层场景提供精确控制流，曾引发脚本语言社区的广泛讨论。"
+        },
+        {
+          "name": "bit32 库 (bit32)",
+          "description": "标准库首次提供位运算函数集，回应嵌入式与协议解析场景的长期需求。"
+        }
       ]
     },
     {
@@ -83,9 +140,18 @@
       "tag": "整数类型",
       "summary": "整数类型落地，数字模型现代化。",
       "features": [
-        { "name": "整数子类型 (Integer Subtype)", "description": "64 位整数与浮点数正式分离为两种数字类型，自动转换规则明确，位运算与索引语义的精度问题从根源解决。" },
-        { "name": "位运算符 (Bitwise Operators)", "description": "&、|、~、<<、>> 等原生位运算符进入语言，协议解析与底层编码不再依赖库函数调用。" },
-        { "name": "string.pack 与 unpack (string.pack/unpack)", "description": "结构化二进制数据的打包与解包进入标准库，与 C 结构体交互终于有了标准写法。" }
+        {
+          "name": "整数子类型 (Integer Subtype)",
+          "description": "64 位整数与浮点数正式分离为两种数字类型，自动转换规则明确，位运算与索引语义的精度问题从根源解决。"
+        },
+        {
+          "name": "位运算符 (Bitwise Operators)",
+          "description": "&、|、~、<<、>> 等原生位运算符进入语言，协议解析与底层编码不再依赖库函数调用。"
+        },
+        {
+          "name": "string.pack 与 unpack (string.pack/unpack)",
+          "description": "结构化二进制数据的打包与解包进入标准库，与 C 结构体交互终于有了标准写法。"
+        }
       ]
     },
     {
@@ -94,9 +160,18 @@
       "tag": "分代 GC",
       "summary": "垃圾回收与变量语义的再次进化。",
       "features": [
-        { "name": "分代垃圾回收 (Generational GC)", "description": "继增量 GC 之后提供分代模式，针对「多数对象朝生夕死」的典型负载进一步降低回收开销。" },
-        { "name": "const 与 to-be-closed 变量 (const and to-be-closed Variables)", "description": "local x <const> 声明编译期常量，local res <close> 在作用域结束时自动调用 __close，资源管理有了不依赖 GC 的确定性方案。" },
-        { "name": "警告系统 (warn Function)", "description": "标准化的运行时警告通道，库与宿主程序可以向用户发出非致命问题的提示。" }
+        {
+          "name": "分代垃圾回收 (Generational GC)",
+          "description": "继增量 GC 之后提供分代模式，针对「多数对象朝生夕死」的典型负载进一步降低回收开销。"
+        },
+        {
+          "name": "const 与 to-be-closed 变量 (const and to-be-closed Variables)",
+          "description": "local x <const> 声明编译期常量，local res <close> 在作用域结束时自动调用 __close，资源管理有了不依赖 GC 的确定性方案。"
+        },
+        {
+          "name": "警告系统 (warn Function)",
+          "description": "标准化的运行时警告通道，库与宿主程序可以向用户发出非致命问题的提示。"
+        }
       ]
     }
   ]

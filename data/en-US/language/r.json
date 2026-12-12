@@ -2,15 +2,24 @@
   "id": "r",
   "name": "R",
   "color": "#276dc3",
-  "categories": ["Dynamically typed","Interpreted","Scripting"],
+  "categories": [
+    "Dynamically typed",
+    "Interpreted",
+    "Scripting"
+  ],
   "creator": "Ross Ihaka, Robert Gentleman",
   "born": 1993,
-  "ext": ["r"],
+  "ext": [
+    "r"
+  ],
   "website": "https://www.r-project.org",
   "governance": "Governance: maintained by the R Core Team (a committee of about 20), with changes going through the R-devel mailing list and Bugzilla. Release process: an x.0 release around April each year; odd-numbered minor versions are the development line, even-numbered ones the stable line.",
   "description": "A free, open-source language for statistical computing and graphics, and a GNU implementation of the S language. Vector-first semantics, a formula-based modeling interface, and more than twenty thousand statistical packages on CRAN give it dominance in academic statistics and data science; ggplot2 and the tidyverse went further and defined the grammar of modern data visualization.",
   "origins": [
-    {"date":"1993","text":"Ross Ihaka and Robert Gentleman began implementing this GNU dialect of the S language at the University of Auckland; the name R comes from the pair's first initials."}
+    {
+      "date": "1993",
+      "text": "Ross Ihaka and Robert Gentleman began implementing this GNU dialect of the S language at the University of Auckland; the name R comes from the pair's first initials."
+    }
   ],
   "releases": [
     {
@@ -19,9 +28,18 @@
       "tag": "First Stable",
       "summary": "The first official stable release, published on a leap day.",
       "features": [
-        { "name": "Official 1.0 Release", "description": "The experimental project Ihaka and Gentleman started in 1993 was officially declared stable after seven years of evolution; the release date happened to fall on the once-every-four-years leap day, becoming a fun footnote in language history." },
-        { "name": "S Language Semantics", "description": "The S language's statistical computing model — vectors, factors, formulas — was inherited in full; vectorized thinking has been R's core mental model from day one." },
-        { "name": "Statistics and Graphics", "description": "The base graphics system and statistical modeling functions are built into the language; out-of-the-box capability established R's long-term position in statistics." }
+        {
+          "name": "Official 1.0 Release",
+          "description": "The experimental project Ihaka and Gentleman started in 1993 was officially declared stable after seven years of evolution; the release date happened to fall on the once-every-four-years leap day, becoming a fun footnote in language history."
+        },
+        {
+          "name": "S Semantics with S4 Multiple Dispatch",
+          "description": "The S language's statistical computing model — vectors, factors, formulas — was inherited in full; vectorized thinking has been R's core mental model from day one."
+        },
+        {
+          "name": "Statistics and Graphics",
+          "description": "The base graphics system and statistical modeling functions are built into the language; out-of-the-box capability established R's long-term position in statistics."
+        }
       ]
     },
     {
@@ -30,8 +48,14 @@
       "tag": "Lazy Loading",
       "summary": "Performance foundations and a step change in the scale of the package ecosystem.",
       "features": [
-        { "name": "Lazy Loading", "description": "Packages and datasets became lazily loaded, so attached packages are no longer fully loaded at startup; memory usage dropped sharply, giving CRAN's exponential package growth a supportable technical foundation." },
-        { "name": "Performance Foundations", "description": "Continuous improvements to memory management and internal data structures provided the runtime guarantee for the 2.x era's ecosystem expansion." }
+        {
+          "name": "Lazy Loading",
+          "description": "Packages and datasets became lazily loaded, so attached packages are no longer fully loaded at startup; memory usage dropped sharply, giving CRAN's exponential package growth a supportable technical foundation."
+        },
+        {
+          "name": "Performance Foundations",
+          "description": "Continuous improvements to memory management and internal data structures provided the runtime guarantee for the 2.x era's ecosystem expansion."
+        }
       ]
     },
     {
@@ -40,8 +64,14 @@
       "tag": "Long Vectors",
       "summary": "A version leap toward the era of big data.",
       "features": [
-        { "name": "Long Vectors", "description": "The vector element limit rose from 2^31 to 2^52; with enough memory, datasets with billions of observations are no longer blocked by the index type — R's first formal response to the big data era." },
-        { "name": "Ecosystem at Scale", "description": "The major-version leap was completed while staying 2.x compatible; with thousands of packages on CRAN by then, flagship libraries like data.table and ggplot2 brought R into the mainstream of statistical computing." }
+        {
+          "name": "Long Vectors",
+          "description": "The vector element limit rose from 2^31 to 2^52; with enough memory, datasets with billions of observations are no longer blocked by the index type — R's first formal response to the big data era."
+        },
+        {
+          "name": "Ecosystem at Scale",
+          "description": "The major-version leap was completed while staying 2.x compatible; with thousands of packages on CRAN by then, flagship libraries like data.table and ggplot2 brought R into the mainstream of statistical computing."
+        }
       ]
     },
     {
@@ -50,8 +80,14 @@
       "tag": "ALTREP",
       "summary": "ALTREP: an abstraction revolution for vector representation.",
       "features": [
-        { "name": "Alternative Representations", "description": "Vectors may exist in alternative forms: sequence vectors need no materialization, strings convert lazily, sparse structures expand on demand — memory and time costs of many common operations dropped by orders of magnitude." },
-        { "name": "Serialization v3", "description": "The default serialization format was upgraded to the more compact version 3, optimizing the size and compatibility of saveRDS output." }
+        {
+          "name": "Alternative Representations",
+          "description": "Vectors may exist in alternative forms: sequence vectors need no materialization, strings convert lazily, sparse structures expand on demand — memory and time costs of many common operations dropped by orders of magnitude."
+        },
+        {
+          "name": "Serialization v3",
+          "description": "The default serialization format was upgraded to the more compact version 3, optimizing the size and compatibility of saveRDS output."
+        }
       ]
     },
     {
@@ -60,8 +96,14 @@
       "tag": "stringsAsFactors",
       "summary": "A reversal of the language's most iconic default.",
       "features": [
-        { "name": "stringsAsFactors = FALSE", "description": "The 20-plus-year default of automatically converting strings to factors was overturned, markedly improving the intuitiveness of data imports — the most famous change of a default value in R's history." },
-        { "name": "Cleanup and Modernization", "description": "A batch of historically lenient behaviors were tightened or removed; 4.x opened R's deliberate modernization phase." }
+        {
+          "name": "stringsAsFactors = FALSE",
+          "description": "The 20-plus-year default of automatically converting strings to factors was overturned, markedly improving the intuitiveness of data imports — the most famous change of a default value in R's history."
+        },
+        {
+          "name": "Cleanup and Modernization",
+          "description": "A batch of historically lenient behaviors were tightened or removed; 4.x opened R's deliberate modernization phase."
+        }
       ]
     },
     {
@@ -70,8 +112,14 @@
       "tag": "Native Pipe",
       "summary": "Base R gains a pipe and anonymous-function shorthand.",
       "features": [
-        { "name": "Native Pipe Operator |>", "description": "Base R introduced the |> pipe operator; nested calls can be flattened into linear data flows, delivering tidyverse-style expressiveness without depending on magrittr." },
-        { "name": "Lambda Shorthand \\(x)", "description": "\\(x) x + 1 replaces function(x) x + 1, greatly reducing the noise of writing anonymous functions." }
+        {
+          "name": "Native Pipe Operator |>",
+          "description": "Base R introduced the |> pipe operator; nested calls can be flattened into linear data flows, delivering tidyverse-style expressiveness without depending on magrittr."
+        },
+        {
+          "name": "Lambda Shorthand \\(x)",
+          "description": "\\(x) x + 1 replaces function(x) x + 1, greatly reducing the noise of writing anonymous functions."
+        }
       ]
     },
     {
@@ -80,9 +128,18 @@
       "tag": "Platform Modernization",
       "summary": "A crucial leap in platform modernization.",
       "features": [
-        { "name": "UCRT and UTF-8 on Windows", "description": "Windows builds moved to the UCRT runtime with UTF-8 as the native encoding, curing the chronic garbled-text problem for non-ASCII languages like Chinese on Windows at the root." },
-        { "name": "Apple Silicon Builds", "description": "Official native arm64 macOS builds gave Apple M-series users first-class treatment." },
-        { "name": "Stricter if Conditions", "description": "Conditions of length greater than 1 in if and while were upgraded from warning to error, rooting out the hidden danger of implicit first-element use." }
+        {
+          "name": "UCRT and UTF-8 on Windows",
+          "description": "Windows builds moved to the UCRT runtime with UTF-8 as the native encoding, curing the chronic garbled-text problem for non-ASCII languages like Chinese on Windows at the root."
+        },
+        {
+          "name": "Apple Silicon Builds",
+          "description": "Official native arm64 macOS builds gave Apple M-series users first-class treatment."
+        },
+        {
+          "name": "Stricter if Conditions",
+          "description": "Conditions of length greater than 1 in if and while were upgraded from warning to error, rooting out the hidden danger of implicit first-element use."
+        }
       ]
     },
     {
@@ -91,8 +148,14 @@
       "tag": "Unicode",
       "summary": "Continued tightening of text and language semantics.",
       "features": [
-        { "name": "Unicode Text Semantics", "description": "Basic text operations like string comparison and case conversion follow the Unicode standard on more platforms, making non-ASCII data behave consistently across platforms." },
-        { "name": "Stricter Semantics", "description": "Historically lenient behaviors such as partial name matching began to be reined in, steadily raising the bar for code quality." }
+        {
+          "name": "Unicode Text Semantics",
+          "description": "Basic text operations like string comparison and case conversion follow the Unicode standard on more platforms, making non-ASCII data behave consistently across platforms."
+        },
+        {
+          "name": "Stricter Semantics",
+          "description": "Historically lenient behaviors such as partial name matching began to be reined in, steadily raising the bar for code quality."
+        }
       ]
     },
     {
@@ -100,8 +163,14 @@
       "date": "2024-04",
       "summary": "A solid release of consistency and cleanup.",
       "features": [
-        { "name": "Consistency and Cleanups", "description": "Edge cases kept being fixed and historically lenient behaviors tightened, steadily improving language predictability." },
-        { "name": "Graphics and Statistics Updates", "description": "Base graphics and statistical functions gained enhancements and fixes — a regular major release in the annual cadence." }
+        {
+          "name": "Consistency and Cleanups",
+          "description": "Edge cases kept being fixed and historically lenient behaviors tightened, steadily improving language predictability."
+        },
+        {
+          "name": "Graphics and Statistics Updates",
+          "description": "Base graphics and statistical functions gained enhancements and fixes — a regular major release in the annual cadence."
+        }
       ]
     },
     {
@@ -109,8 +178,14 @@
       "date": "2025-04",
       "summary": "Continuing the route of encoding and platform unification.",
       "features": [
-        { "name": "Encoding and Platform Work", "description": "Continuing the encoding and platform unification effort begun in 4.2, keeping text-processing behavior consistent across more platforms." },
-        { "name": "Annual Cadence", "description": "Maintaining the steady rhythm of \"one major release every April\", evolving in step with the CRAN ecosystem." }
+        {
+          "name": "Encoding and Platform Work",
+          "description": "Continuing the encoding and platform unification effort begun in 4.2, keeping text-processing behavior consistent across more platforms."
+        },
+        {
+          "name": "Annual Cadence",
+          "description": "Maintaining the steady rhythm of \"one major release every April\", evolving in step with the CRAN ecosystem."
+        }
       ]
     },
     {
@@ -119,7 +194,10 @@
       "tag": "Annual Release",
       "summary": "R 4.6 Diversified Portfolio: the regular annual release.",
       "features": [
-        { "name": "Annual Evolution", "description": "A regular release continuing the 4.x annual cadence (4.6.2 is the latest patch)." }
+        {
+          "name": "Annual Evolution",
+          "description": "A regular release continuing the 4.x annual cadence (4.6.2 is the latest patch)."
+        }
       ]
     }
   ]

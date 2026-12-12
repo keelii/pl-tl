@@ -62,7 +62,7 @@
     <a class="back" href=".&#x2f;">全部特性</a>
     <h1 class="topic-title" id="topic-title">运算符重载<span class="en">Operator Overloading</span></h1>
     <p class="topic-summary" id="topic-summary">运算符重载让自定义类型复用中缀运算符的语法：+ - * &#x2f; 对向量、矩阵、分数等类型获得自然的数学记法。各语言在「自由度 vs 可读性」上的取舍各不相同，Java&#x2f;Dart 的克制与 Scala&#x2f;Julia 的开放是两个极端。</p>
-    <p class="topic-count-line" id="topic-count">9 种语言 · 按引入时间排序</p>
+    <p class="topic-count-line" id="topic-count">10 种语言 · 按引入时间排序</p>
     <ol class="topic-list" id="topic-entries" data-current-lang="当前语言"
      data-paren-l="（" data-paren-r="）" data-pinned="置顶">
       
@@ -113,6 +113,17 @@
         <pre class="code"><code>def +(other)
   Vec.new(x + other.x, y + other.y)
 end</code></pre>
+        
+      </li>
+      
+      <li class="topic-entry" data-lang-id="lua" style="--lang-color: #2c2d72">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../language/lua#v5.0">Lua</a>
+          <span class="topic-version">5.0 · 2003-04</span>
+        </div>
+        <p class="feature-desc">取代标签方法的统一元机制，__index、__add 等元方法让运算符重载、OO 与代理结构各归其位，是此后二十年 Lua 扩展性的基石。</p>
+        
         
       </li>
       

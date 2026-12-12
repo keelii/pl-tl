@@ -2,19 +2,31 @@
   "id": "perl",
   "name": "Perl",
   "color": "#39457e",
-  "categories": ["Dynamically typed","Interpreted","Scripting"],
+  "categories": [
+    "Dynamically typed",
+    "Interpreted",
+    "Scripting"
+  ],
   "creator": "Larry Wall",
   "people": [
-    {"name":"Larry Wall","born":"1954-09-27"}
+    {
+      "name": "Larry Wall",
+      "born": "1954-09-27"
+    }
   ],
-
   "born": 1987,
-  "ext": ["pl","pm"],
+  "ext": [
+    "pl",
+    "pm"
+  ],
   "website": "https://www.perl.org",
   "governance": "Governance: community governance via the Perl 5 Porters (p5p) mailing list, led over the years by successive pumpkings such as Ricardo Signes. Release process: one maintenance release per year (the 5.x series), with new features enabled progressively behind feature flags.",
   "description": "A general-purpose scripting language created by Larry Wall for text processing and system administration, known for its built-in regular expressions and the \"there's more than one way to do it\" (TMTOWTDI) philosophy, and nicknamed the \"Swiss Army knife\". Once the absolute mainstay of CGI-era Web development and Unix system administration, its massive CPAN module ecosystem has had lasting influence; in recent years it has moved toward modern Perl with features like subroutine signatures and built-in class syntax.",
   "origins": [
-    {"date":"1987","text":"While writing reporting tools for a bug-report system, Larry Wall found none of the existing tools agreeable and simply wrote a \"glue\" language instead — Perl 1.0 was released on December 18 of that year."}
+    {
+      "date": "1987",
+      "text": "While writing reporting tools for a bug-report system, Larry Wall found none of the existing tools agreeable and simply wrote a \"glue\" language instead — Perl 1.0 was released on December 18 of that year."
+    }
   ],
   "releases": [
     {
@@ -23,9 +35,18 @@
       "tag": "Built-in Regex",
       "summary": "Larry Wall released Perl 1.0, the \"Practical Extraction and Report Language\" born for writing reports.",
       "features": [
-        { "name": "Glue Language", "description": "Blended C's expressiveness with the convenience of sed/awk/sh, born to free text-reporting tasks from assembling external tools." },
-        { "name": "Built-in Regular Expressions", "description": "m//, s///, and tr/// went directly into the language core — pattern matching without invoking external programs." },
-        { "name": "Free Distribution", "description": "Released under a free license via comp.sources.misc, it quickly became a standard part of the Unix sysadmin's toolbox." }
+        {
+          "name": "Glue Language",
+          "description": "Blended C's expressiveness with the convenience of sed/awk/sh, born to free text-reporting tasks from assembling external tools."
+        },
+        {
+          "name": "Built-in Pattern Matching",
+          "description": "m//, s///, and tr/// went directly into the language core — pattern matching without invoking external programs."
+        },
+        {
+          "name": "Free Distribution",
+          "description": "Released under a free license via comp.sources.misc, it quickly became a standard part of the Unix sysadmin's toolbox."
+        }
       ]
     },
     {
@@ -34,8 +55,14 @@
       "tag": "Regex Rewrite",
       "summary": "The regex engine was rewritten while the language core and user community expanded in step.",
       "features": [
-        { "name": "Rewritten Regex Engine", "description": "The pattern-matching engine was completely rewritten, laying the code foundation for more than thirty years of regex evolution to come." },
-        { "name": "Growing Community", "description": "Users and contributors began gathering on USENET; Perl gradually grew beyond a one-man project toward community-driven development." }
+        {
+          "name": "Rewritten Regex: Pattern Matching",
+          "description": "The pattern-matching engine was completely rewritten, laying the code foundation for more than thirty years of regex evolution to come."
+        },
+        {
+          "name": "Growing Community",
+          "description": "Users and contributors began gathering on USENET; Perl gradually grew beyond a one-man project toward community-driven development."
+        }
       ]
     },
     {
@@ -44,8 +71,14 @@
       "tag": "The Camel Book",
       "summary": "The 4.x era, accompanied by the Programming Perl \"camel book\".",
       "features": [
-        { "name": "Programming Perl", "description": "Published in 1991, Programming Perl became the language's authoritative documentation, and the camel has been Perl's totem ever since." },
-        { "name": "The 4.036 Era", "description": "4.036 became the final 4.x release and was maintained for a long time; many systems stayed on this version for years." }
+        {
+          "name": "Programming Perl",
+          "description": "Published in 1991, Programming Perl became the language's authoritative documentation, and the camel has been Perl's totem ever since."
+        },
+        {
+          "name": "The 4.036 Era",
+          "description": "4.036 became the final 4.x release and was maintained for a long time; many systems stayed on this version for years."
+        }
       ]
     },
     {
@@ -54,10 +87,22 @@
       "tag": "OOP",
       "summary": "A near-total rewrite: lexical scoping, references, modules, and an object model arrive.",
       "features": [
-        { "name": "References", "description": "The reference mechanism made arrays of arrays and hashes of hashes possible; 4.x's flat namespaces became history." },
-        { "name": "Lexical Scope", "description": "my declarations introduced block-level lexical scoping and closures; global variables were no longer the only option." },
-        { "name": "Modules & OOP", "description": "The package mechanism was upgraded to a module system; loading with use combined with bless enabled object-oriented Perl to take off." },
-        { "name": "The CPAN Era", "description": "The module mechanism led to CPAN's launch the following year; it would become Perl's greatest moat and the reference point for other languages' package managers." }
+        {
+          "name": "References",
+          "description": "The reference mechanism made arrays of arrays and hashes of hashes possible; 4.x's flat namespaces became history."
+        },
+        {
+          "name": "Lexical Scope",
+          "description": "my declarations introduced block-level lexical scoping and closures; global variables were no longer the only option."
+        },
+        {
+          "name": "Modules & OOP",
+          "description": "The package mechanism was upgraded to a module system; loading with use combined with bless enabled object-oriented Perl to take off."
+        },
+        {
+          "name": "The CPAN Era",
+          "description": "The module mechanism led to CPAN's launch the following year; it would become Perl's greatest moat and the reference point for other languages' package managers."
+        }
       ]
     },
     {
@@ -66,9 +111,18 @@
       "tag": "Unicode",
       "summary": "Unicode introduced for the first time; that same year the community announced the Perl 6 plan, opening a long dual-track era.",
       "features": [
-        { "name": "Unicode Support", "description": "The string model gained UTF-8 handling for the first time — a first step in multilingual text processing." },
-        { "name": "Lexical Warnings & our", "description": "use warnings replaced the command-line -w as the mainstream practice, and our declarations made package variable usage explicit." },
-        { "name": "Experimental Threads", "description": "A first-generation threading model was introduced as an experimental feature, gathering lessons for the later ithreads." }
+        {
+          "name": "Unicode Support",
+          "description": "The string model gained UTF-8 handling for the first time — a first step in multilingual text processing."
+        },
+        {
+          "name": "Lexical Warnings & our",
+          "description": "use warnings replaced the command-line -w as the mainstream practice, and our declarations made package variable usage explicit."
+        },
+        {
+          "name": "Experimental Threads",
+          "description": "A first-generation threading model was introduced as an experimental feature, gathering lessons for the later ithreads."
+        }
       ]
     },
     {
@@ -77,9 +131,18 @@
       "tag": "ithreads",
       "summary": "A byword for stability and multilingual support — the 5.8 series was maintained for nearly seven years.",
       "features": [
-        { "name": "Interpreter Threads", "description": "A new threading model based on interpreter cloning and explicit sharing replaced the old scheme, remaining the only official parallelism approach for years to come." },
-        { "name": "Mature Unicode", "description": "The Encode module and complete encoding conversions made Perl a reliable platform for internationalized text processing." },
-        { "name": "The Long-lived 5.8.x", "description": "The 5.8 series was maintained until 2008 (5.8.9) and long served as the default choice for enterprise production environments." }
+        {
+          "name": "Interpreter Threads",
+          "description": "A new threading model based on interpreter cloning and explicit sharing replaced the old scheme, remaining the only official parallelism approach for years to come."
+        },
+        {
+          "name": "Mature Unicode",
+          "description": "The Encode module and complete encoding conversions made Perl a reliable platform for internationalized text processing."
+        },
+        {
+          "name": "The Long-lived 5.8.x",
+          "description": "The 5.8 series was maintained until 2008 (5.8.9) and long served as the default choice for enterprise production environments."
+        }
       ]
     },
     {
@@ -88,10 +151,22 @@
       "tag": "Smart Match",
       "summary": "A batch of modern syntax released exactly on Perl's twentieth anniversary, backported from the Perl 6 design.",
       "features": [
-        { "name": "given/when & Smart Match ~~", "description": "Switch-style given/when debuted alongside the ~~ smart match operator; this feature set was later removed in the 5.4x era amid semantic controversy." },
-        { "name": "say Function", "description": "say, with its built-in newline, became the favorite for printing in scripts ever since." },
-        { "name": "Logical Defined-or", "description": "$x // $default provides a fallback only for undef, no longer confused with ||'s falsy-value fallback." },
-        { "name": "state Variables", "description": "Locals with persistence entered the language; closure counters no longer need external variables." }
+        {
+          "name": "given/when & Smart Match ~~",
+          "description": "Switch-style given/when debuted alongside the ~~ smart match operator; this feature set was later removed in the 5.4x era amid semantic controversy."
+        },
+        {
+          "name": "say Function",
+          "description": "say, with its built-in newline, became the favorite for printing in scripts ever since."
+        },
+        {
+          "name": "Logical Defined-or",
+          "description": "$x // $default provides a fallback only for undef, no longer confused with ||'s falsy-value fallback."
+        },
+        {
+          "name": "state Variables",
+          "description": "Locals with persistence entered the language; closure counters no longer need external variables."
+        }
       ]
     },
     {
@@ -100,8 +175,14 @@
       "tag": "Signatures",
       "summary": "Experimental subroutine signatures arrive — a turning point after twenty years of argument-passing boilerplate.",
       "features": [
-        { "name": "Subroutine Signatures (experimental)", "description": "sub foo ($x, $y) { } ended the tradition of manually pulling arguments from @_; after its experimental phase it finally became official in 5.36." },
-        { "name": "Postfix Dereference", "description": "The $ref->@* and $ref->%* spellings were introduced as an experimental feature, making dereference chains more intuitive." }
+        {
+          "name": "Subroutine Signatures (experimental)",
+          "description": "sub foo ($x, $y) { } ended the tradition of manually pulling arguments from @_; after its experimental phase it finally became official in 5.36."
+        },
+        {
+          "name": "Postfix Dereference",
+          "description": "The $ref->@* and $ref->%* spellings were introduced as an experimental feature, making dereference chains more intuitive."
+        }
       ]
     },
     {
@@ -110,8 +191,14 @@
       "tag": "Safe Defaults",
       "summary": "Safe defaults and indented heredocs: an update for modern code hygiene.",
       "features": [
-        { "name": "Removing '.' from @INC", "description": "Modules are no longer loaded from the current directory by default, closing a long-standing attack surface — and forcing the community to clean up a pile of deployment scripts." },
-        { "name": "Indented Here-docs", "description": "<<~EOT allows the terminator and body to align by indentation; heredocs can finally be indented properly in code." }
+        {
+          "name": "Removing '.' from @INC",
+          "description": "Modules are no longer loaded from the current directory by default, closing a long-standing attack surface — and forcing the community to clean up a pile of deployment scripts."
+        },
+        {
+          "name": "Indented Here-docs",
+          "description": "<<~EOT allows the terminator and body to align by indentation; heredocs can finally be indented properly in code."
+        }
       ]
     },
     {
@@ -120,8 +207,14 @@
       "tag": "isa",
       "summary": "The isa operator and chained comparisons land.",
       "features": [
-        { "name": "isa Operator", "description": "$obj isa Some::Class tests an object's class directly, replacing the one-two punch of ref plus Scalar::Util::blessed." },
-        { "name": "Chained Comparisons", "description": "if ($x < $y <= $z) can be written following mathematical intuition, no longer needing to be split into separate checks." }
+        {
+          "name": "isa Operator",
+          "description": "$obj isa Some::Class tests an object's class directly, replacing the one-two punch of ref plus Scalar::Util::blessed."
+        },
+        {
+          "name": "Chained Comparisons",
+          "description": "if ($x < $y <= $z) can be written following mathematical intuition, no longer needing to be split into separate checks."
+        }
       ]
     },
     {
@@ -130,9 +223,18 @@
       "tag": "Signatures Stable",
       "summary": "Signatures became official and the use v5.36 feature bundle was established — the \"modern Perl\" baseline took shape.",
       "features": [
-        { "name": "Non-experimental Signatures", "description": "Introduced in 5.20 and experimental for eight years, subroutine signatures became officially usable; the old-school @_ argument style entered its replaceable era." },
-        { "name": "use v5.36 (Feature Bundle)", "description": "strict, warnings, say, and signatures are enabled by default, while indirect method calls are disabled by default — boilerplate shrinks dramatically." },
-        { "name": "builtin Namespace", "description": "A batch of built-in functions such as true and created_as_ref entered the new builtin:: namespace, moving core function supply toward versioning." }
+        {
+          "name": "Non-experimental Signatures",
+          "description": "Introduced in 5.20 and experimental for eight years, subroutine signatures became officially usable; the old-school @_ argument style entered its replaceable era."
+        },
+        {
+          "name": "use v5.36 (Feature Bundle)",
+          "description": "strict, warnings, say, and signatures are enabled by default, while indirect method calls are disabled by default — boilerplate shrinks dramatically."
+        },
+        {
+          "name": "builtin Namespace",
+          "description": "A batch of built-in functions such as true and created_as_ref entered the new builtin:: namespace, moving core function supply toward versioning."
+        }
       ]
     },
     {
@@ -141,8 +243,14 @@
       "tag": "Built-in class",
       "summary": "Object-oriented syntax enters the core: class/field/method become built-in capabilities.",
       "features": [
-        { "name": "Core OOP: class/field/method", "description": "A modern object model originating from the Corinna proposal entered the core; fields and methods became language constructs, no longer relying on hand-written bless (experimental stage)." },
-        { "name": "Object Infrastructure", "description": "Field initialization and ADJUST blocks form a complete field-based object model, giving the boilerplate of the Moose/Moo era an official replacement path." }
+        {
+          "name": "Core OOP: class/field/method",
+          "description": "A modern object model originating from the Corinna proposal entered the core; fields and methods became language constructs, no longer relying on hand-written bless (experimental stage)."
+        },
+        {
+          "name": "Object Infrastructure",
+          "description": "Field initialization and ADJUST blocks form a complete field-based object model, giving the boilerplate of the Moose/Moo era an official replacement path."
+        }
       ]
     },
     {
@@ -150,8 +258,14 @@
       "date": "2024-06",
       "summary": "The built-in object system and the builtin function set keep maturing.",
       "features": [
-        { "name": "Class Enhancements", "description": "Fields gained automatic accessor capabilities like :reader, and the __CLASS__ token completed what metaprogramming needed." },
-        { "name": "builtin Expansion", "description": "New built-in functions such as export_lexically and inf/nan joined builtin::, steadily expanding the core toolbox." }
+        {
+          "name": "Class Enhancements",
+          "description": "Fields gained automatic accessor capabilities like :reader, and the __CLASS__ token completed what metaprogramming needed."
+        },
+        {
+          "name": "builtin Expansion",
+          "description": "New built-in functions such as export_lexically and inf/nan joined builtin::, steadily expanding the core toolbox."
+        }
       ]
     },
     {
@@ -159,8 +273,14 @@
       "date": "2025-07",
       "summary": "The annual cadence continues; built-in object syntax and the core feature set keep evolving.",
       "features": [
-        { "name": "Annual Cadence", "description": "Continuing the one-major-version-per-year rhythm since 5.36, steady evolution and on-time delivery became the new normal." },
-        { "name": "class Feature Evolution", "description": "The class syntax keeps being polished on top of 5.38/5.40; core object capabilities and the builtin function set are gradually becoming non-experimental." }
+        {
+          "name": "Annual Cadence",
+          "description": "Continuing the one-major-version-per-year rhythm since 5.36, steady evolution and on-time delivery became the new normal."
+        },
+        {
+          "name": "class Feature Evolution",
+          "description": "The class syntax keeps being polished on top of 5.38/5.40; core object capabilities and the builtin function set are gradually becoming non-experimental."
+        }
       ]
     },
     {
@@ -169,9 +289,18 @@
       "tag": "Named Parameters",
       "summary": "Signatures gain named arguments (experimental) and enhanced /xx regexes.",
       "features": [
-        { "name": "Named Parameters in Signatures", "description": "sub f ($x, $y, :$alpha, :$beta) — colon-prefixed parameters passed by name (experimental), a calling experience Perl had waited years for." },
-        { "name": "Enhanced /xx", "description": "Bracketed character classes can span lines and include comments, completing the readability of complex regexes." },
-        { "name": "Unicode 17 and a New PRNG", "description": "Unicode was upgraded to 17.0; random-number seeding switched to getentropy(), making the entropy source more reliable." }
+        {
+          "name": "Named Parameters in Signatures",
+          "description": "sub f ($x, $y, :$alpha, :$beta) — colon-prefixed parameters passed by name (experimental), a calling experience Perl had waited years for."
+        },
+        {
+          "name": "Enhanced /xx",
+          "description": "Bracketed character classes can span lines and include comments, completing the readability of complex regexes."
+        },
+        {
+          "name": "Unicode 17 and a New PRNG",
+          "description": "Unicode was upgraded to 17.0; random-number seeding switched to getentropy(), making the entropy source more reliable."
+        }
       ]
     }
   ]

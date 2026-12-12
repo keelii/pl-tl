@@ -2,15 +2,26 @@
   "id": "clojure",
   "name": "Clojure",
   "color": "#5881d8",
-  "categories": ["Dynamically typed","Compiled","Functional"],
+  "categories": [
+    "Dynamically typed",
+    "Compiled",
+    "Functional"
+  ],
   "creator": "Rich Hickey",
   "born": 2007,
-  "ext": ["clj","cljc","edn"],
+  "ext": [
+    "clj",
+    "cljc",
+    "edn"
+  ],
   "website": "https://clojure.org",
   "governance": "Governance: personally led by Rich Hickey (Cognitect); language changes are discussed on Clojure's JIRA/GitHub, with Rich holding final say over design philosophy. Releases: no fixed cadence, few but polished features, breaking changes are rare.",
   "description": "A modern Lisp dialect running on the JVM, known for functional programming, immutable data, and the philosophy that simple beats complex. Structural-sharing persistent data structures, the homoiconicity of Lisp macros, and seamless Java interoperability earned it wide adoption in data processing and large systems (Nubank, Netflix, and others).",
   "origins": [
-    {"date":"2005","text":"Rich Hickey spent about two years designing this Lisp dialect on his own before releasing it publicly in 2007 — the audio/video processing code he wrote along the way nurtured it."}
+    {
+      "date": "2005",
+      "text": "Rich Hickey spent about two years designing this Lisp dialect on his own before releasing it publicly in 2007 — the audio/video processing code he wrote along the way nurtured it."
+    }
   ],
   "releases": [
     {
@@ -19,10 +30,22 @@
       "tag": "Persistent data structures",
       "summary": "The first official stable release, with the language's core model complete.",
       "features": [
-        { "name": "Persistent Data Structures", "description": "Core structures like vector, map, and set are immutable values with structural sharing; updates produce deltas instead of copies, making 'immutable by default' a viable engineering choice." },
-        { "name": "Refs, Atoms, Agents and STM", "description": "Software transactional memory coordinates synchronized changes across multiple Refs, Atoms manage independent state, and Agents handle async updates — each playing its part by concurrency scenario." },
-        { "name": "Macros and the REPL", "description": "Code-as-data homoiconicity lets developers write macros that change the language itself; combined with an interactive REPL it forms a distinct exploratory workflow." },
-        { "name": "Java Interoperability", "description": "Direct calls to JVM libraries and JVM bytecode generation meant Clojure programs could reuse the entire Java ecosystem from day one." }
+        {
+          "name": "Persistent Data Structures",
+          "description": "Core structures like vector, map, and set are immutable values with structural sharing; updates produce deltas instead of copies, making 'immutable by default' a viable engineering choice."
+        },
+        {
+          "name": "Refs, Atoms, Agents and STM",
+          "description": "Software transactional memory coordinates synchronized changes across multiple Refs, Atoms manage independent state, and Agents handle async updates — each playing its part by concurrency scenario."
+        },
+        {
+          "name": "Macros and the REPL",
+          "description": "Code-as-data homoiconicity lets developers write macros that change the language itself; combined with an interactive REPL it forms a distinct exploratory workflow."
+        },
+        {
+          "name": "Java Interoperability",
+          "description": "Direct calls to JVM libraries and JVM bytecode generation meant Clojure programs could reuse the entire Java ecosystem from day one."
+        }
       ]
     },
     {
@@ -31,9 +54,18 @@
       "tag": "Protocols",
       "summary": "Protocols and types: a high-performance polymorphism mechanism arrives.",
       "features": [
-        { "name": "Protocols", "description": "Polymorphic interfaces defined with defprotocol don't rely on class inheritance, extending existing types with new behavior (solving the expression problem) while keeping dispatch fast." },
-        { "name": "deftype and defrecord", "description": "deftype/defrecord provide custom types that are lighter than maps or better suited to domain modeling; combined with protocols they complete the abstraction toolbox." },
-        { "name": "reify", "description": "Anonymously implement a protocol or interface inside an expression, inlining behavior at its point of use and escaping throwaway-class noise." }
+        {
+          "name": "Protocols: Polymorphism",
+          "description": "Polymorphic interfaces defined with defprotocol don't rely on class inheritance, extending existing types with new behavior (solving the expression problem) while keeping dispatch fast."
+        },
+        {
+          "name": "deftype and defrecord",
+          "description": "deftype/defrecord provide custom types that are lighter than maps or better suited to domain modeling; combined with protocols they complete the abstraction toolbox."
+        },
+        {
+          "name": "reify",
+          "description": "Anonymously implement a protocol or interface inside an expression, inlining behavior at its point of use and escaping throwaway-class noise."
+        }
       ]
     },
     {
@@ -42,8 +74,14 @@
       "tag": "ex-info",
       "summary": "Exceptions and arithmetic semantics brought to order.",
       "features": [
-        { "name": "ex-info and ex-data", "description": "Standardized exception types carrying structured data moved error reporting from strings into the world of data, making exception handling and log analysis far more reliable." },
-        { "name": "Arithmetic Improvements", "description": "Integer overflow throws by default, with explicitly auto-promoting variants like +' and -* available — performance and safety each in their place." }
+        {
+          "name": "ex-info and ex-data",
+          "description": "Standardized exception types carrying structured data moved error reporting from strings into the world of data, making exception handling and log analysis far more reliable."
+        },
+        {
+          "name": "Arithmetic Improvements",
+          "description": "Integer overflow throws by default, with explicitly auto-promoting variants like +' and -* available — performance and safety each in their place."
+        }
       ]
     },
     {
@@ -52,9 +90,18 @@
       "tag": "Reducers",
       "summary": "Reducers and threading macros: functional data processing takes shape.",
       "features": [
-        { "name": "Reducers", "description": "fold describes transformations as composable reducing functions, decoupled from input representations, opening a path to parallel data processing beyond lazy sequences (the precursor of transducers)." },
-        { "name": "New Threading Macros", "description": "New threading macros like cond->, some->, and as-> cover conditional chaining, nil protection, and custom placeholders, greatly expanding the expressiveness of thread-first style." },
-        { "name": "clojure.edn", "description": "The edn data notation entered the standard library, making Clojure data literals a cross-process exchange format." }
+        {
+          "name": "Reducers",
+          "description": "fold describes transformations as composable reducing functions, decoupled from input representations, opening a path to parallel data processing beyond lazy sequences (the precursor of transducers)."
+        },
+        {
+          "name": "New Threading Macros",
+          "description": "New threading macros like cond->, some->, and as-> cover conditional chaining, nil protection, and custom placeholders, greatly expanding the expressiveness of thread-first style."
+        },
+        {
+          "name": "clojure.edn",
+          "description": "The edn data notation entered the standard library, making Clojure data literals a cross-process exchange format."
+        }
       ]
     },
     {
@@ -63,9 +110,18 @@
       "tag": "transducers",
       "summary": "Transducers arrive, decoupling transformation from context.",
       "features": [
-        { "name": "Transducers", "description": "Transformation algorithms independent of data source are distilled from reducing functions — the same map/filter logic is reused across lazy sequences, channels, mutable arrays, even stream processing; the crown jewel of Clojure's abstraction." },
-        { "name": "Reader Conditionals", "description": "The #? :clj / #? :cljs conditional reader syntax and .cljc files let one source file be shared between Clojure and ClojureScript, making full-stack code sharing the norm." },
-        { "name": "New Core APIs", "description": "update, volatile!, and more entered core, further rounding out everyday data processing and performance tools." }
+        {
+          "name": "Transducers",
+          "description": "Transformation algorithms independent of data source are distilled from reducing functions — the same map/filter logic is reused across lazy sequences, channels, mutable arrays, even stream processing; the crown jewel of Clojure's abstraction."
+        },
+        {
+          "name": "Reader Conditionals",
+          "description": "The #? :clj / #? :cljs conditional reader syntax and .cljc files let one source file be shared between Clojure and ClojureScript, making full-stack code sharing the norm."
+        },
+        {
+          "name": "New Core APIs",
+          "description": "update, volatile!, and more entered core, further rounding out everyday data processing and performance tools."
+        }
       ]
     },
     {
@@ -74,9 +130,18 @@
       "tag": "Direct linking",
       "summary": "A release for performance and operations.",
       "features": [
-        { "name": "Direct Linking", "description": "A compiler option links var indirection straight to method calls, eliminating var lookup overhead and noticeably improving hot paths and startup." },
-        { "name": "Socket Server REPL", "description": "A built-in socket server makes remotely connecting to a REPL a standard capability, easing debugging in production and embedded settings." },
-        { "name": "clojure.string Additions", "description": "Common string functions like starts-with?, ends-with?, and index-of were filled in." }
+        {
+          "name": "Direct Linking",
+          "description": "A compiler option links var indirection straight to method calls, eliminating var lookup overhead and noticeably improving hot paths and startup."
+        },
+        {
+          "name": "Socket Server REPL",
+          "description": "A built-in socket server makes remotely connecting to a REPL a standard capability, easing debugging in production and embedded settings."
+        },
+        {
+          "name": "clojure.string Additions",
+          "description": "Common string functions like starts-with?, ends-with?, and index-of were filled in."
+        }
       ]
     },
     {
@@ -85,9 +150,18 @@
       "tag": "spec",
       "summary": "clojure.spec: data specifications as first-class citizens.",
       "features": [
-        { "name": "clojure.spec", "description": "A specification library for describing, validating, destructuring, and generating data — function signatures and data structures can carry machine-readable contracts, and with generative testing it improves correctness at the root; the most important innovation in the Clojure ecosystem in a decade." },
-        { "name": "Namespaced Maps", "description": "The #:person{:name ...} syntax namespace-qualifies a whole map by default, making domain data more self-describing." },
-        { "name": "Predicate and Spec Utilities", "description": "A batch of predicates like inst? and uuid? entered core along with the spec system." }
+        {
+          "name": "clojure.spec",
+          "description": "A specification library for describing, validating, destructuring, and generating data — function signatures and data structures can carry machine-readable contracts, and with generative testing it improves correctness at the root; the most important innovation in the Clojure ecosystem in a decade."
+        },
+        {
+          "name": "Namespaced Maps",
+          "description": "The #:person{:name ...} syntax namespace-qualifies a whole map by default, making domain data more self-describing."
+        },
+        {
+          "name": "Predicate and Spec Utilities",
+          "description": "A batch of predicates like inst? and uuid? entered core along with the spec system."
+        }
       ]
     },
     {
@@ -96,8 +170,14 @@
       "tag": "Error messages",
       "summary": "A complete overhaul of the error experience.",
       "features": [
-        { "name": "Improved Error Messages", "description": "A redesigned error reporting pipeline explains errors by phase (reading, macroexpansion, compilation), systematically easing Clojure beginners' biggest pain point." },
-        { "name": "Java 8 Baseline", "description": "Java 8 or later became a formal requirement, letting libraries and toolchains confidently use modern JVM features." }
+        {
+          "name": "Improved Error Messages",
+          "description": "A redesigned error reporting pipeline explains errors by phase (reading, macroexpansion, compilation), systematically easing Clojure beginners' biggest pain point."
+        },
+        {
+          "name": "Java 8 Baseline",
+          "description": "Java 8 or later became a formal requirement, letting libraries and toolchains confidently use modern JVM features."
+        }
       ]
     },
     {
@@ -106,9 +186,18 @@
       "tag": "clojure.math",
       "summary": "A pragmatic expansion of the standard library.",
       "features": [
-        { "name": "clojure.math", "description": "Math functions like floor, round, sin, and log entered the standard library, aligning behavior across the JVM and ClojureScript." },
-        { "name": "update-keys and update-vals", "description": "Two functions for batch-transforming a map's keys and values filled in a frequently needed gap." },
-        { "name": "iteration", "description": "A function-driven lazy iteration construct gives scenarios like paginated fetching a standard idiom." }
+        {
+          "name": "clojure.math",
+          "description": "Math functions like floor, round, sin, and log entered the standard library, aligning behavior across the JVM and ClojureScript."
+        },
+        {
+          "name": "update-keys and update-vals",
+          "description": "Two functions for batch-transforming a map's keys and values filled in a frequently needed gap."
+        },
+        {
+          "name": "iteration",
+          "description": "A function-driven lazy iteration construct gives scenarios like paginated fetching a standard idiom."
+        }
       ]
     },
     {
@@ -117,8 +206,14 @@
       "tag": "Java interop",
       "summary": "Java interoperability evolves again.",
       "features": [
-        { "name": "Qualified Method Values", "description": "Qualified method names like String/.length can be passed directly as function values to map/filter — the boundary between Java methods and Clojure higher-order functions has essentially vanished." },
-        { "name": "add-lib and sync-deps", "description": "Add dependency libraries into a running REPL straight from the toolchain, smoothing away the last bit of friction in exploratory development." }
+        {
+          "name": "Qualified Method Values",
+          "description": "Qualified method names like String/.length can be passed directly as function values to map/filter — the boundary between Java methods and Clojure higher-order functions has essentially vanished."
+        },
+        {
+          "name": "add-lib and sync-deps",
+          "description": "Add dependency libraries into a running REPL straight from the toolchain, smoothing away the last bit of friction in exploratory development."
+        }
       ]
     }
   ]

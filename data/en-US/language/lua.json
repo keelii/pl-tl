@@ -2,15 +2,24 @@
   "id": "lua",
   "name": "Lua",
   "color": "#2c2d72",
-  "categories": ["Dynamically typed","Interpreted","Scripting"],
+  "categories": [
+    "Dynamically typed",
+    "Interpreted",
+    "Scripting"
+  ],
   "creator": "Roberto Ierusalimschy et al. (PUC-Rio)",
   "born": 1993,
-  "ext": ["lua"],
+  "ext": [
+    "lua"
+  ],
   "website": "https://www.lua.org",
   "governance": "Governance: led by a small three-person team at PUC-Rio (Pontifical Catholic University of Rio de Janeiro) including Ierusalimschy, with no formal committee and extremely conservative changes. Release process: irregular (two and a half years from 4.0 to 5.0, five years from 5.3 to 5.4), with each major release keeping a high degree of backward compatibility.",
   "description": "A lightweight embeddable scripting language born at PUC-Rio in Brazil, guided by the creed of \"simple, small, embeddable\". The complete interpreter is only a few hundred KB; with tables as the core data structure and a minimalist C API serving host programs, it is the de facto extension language of games, Redis, nginx/OpenResty, and other systems.",
   "origins": [
-    {"date":"1993","text":"While working on a project for Petrobras, the Tecgraf team at PUC-Rio merged their two earlier languages, SOL and DEL, to create Lua — the name means \"moon\" in Portuguese."}
+    {
+      "date": "1993",
+      "text": "While working on a project for Petrobras, the Tecgraf team at PUC-Rio merged their two earlier languages, SOL and DEL, to create Lua — the name means \"moon\" in Portuguese."
+    }
   ],
   "releases": [
     {
@@ -19,8 +28,14 @@
       "tag": "Embeddable",
       "summary": "First release: an engineering data-description and scripting language customized for Petrobras.",
       "features": [
-        { "name": "Birth of Lua", "description": "Born to meet the custom needs of the Brazilian oil company Petrobras and evolved from experience with SOL and del, it was positioned from day one as an embedded extension language for host programs rather than a standalone runtime." },
-        { "name": "Data Description", "description": "It also served the data-description duty of engineering configuration files, with declarative data and procedural scripting coexisting in one language — a gene that deeply shaped Lua's subsequent evolution." }
+        {
+          "name": "Birth of Lua",
+          "description": "Born to meet the custom needs of the Brazilian oil company Petrobras and evolved from experience with SOL and del, it was positioned from day one as an embedded extension language for host programs rather than a standalone runtime."
+        },
+        {
+          "name": "Data Description",
+          "description": "It also served the data-description duty of engineering configuration files, with declarative data and procedural scripting coexisting in one language — a gene that deeply shaped Lua's subsequent evolution."
+        }
       ]
     },
     {
@@ -29,8 +44,14 @@
       "tag": "Tag Methods",
       "summary": "Tag methods arrive, opening the era of customizable semantics.",
       "features": [
-        { "name": "Tag Methods", "description": "Replaced the previously overly broad fallback mechanism, intercepting arithmetic, comparison, and indexing behavior by each value's tag so host programs could customize Lua into a domain-specific language — the direct forerunner of the 5.0 metatable system." },
-        { "name": "Customizable Semantics", "description": "With tag methods, paradigms like OO and inheritance no longer needed to be built into the language — implementing them as libraries sufficed — establishing Lua's minimalist \"mechanisms, not policies\" philosophy." }
+        {
+          "name": "Tag Methods",
+          "description": "Replaced the previously overly broad fallback mechanism, intercepting arithmetic, comparison, and indexing behavior by each value's tag so host programs could customize Lua into a domain-specific language — the direct forerunner of the 5.0 metatable system."
+        },
+        {
+          "name": "Customizable Semantics",
+          "description": "With tag methods, paradigms like OO and inheritance no longer needed to be built into the language — implementing them as libraries sufficed — establishing Lua's minimalist \"mechanisms, not policies\" philosophy."
+        }
       ]
     },
     {
@@ -39,8 +60,14 @@
       "tag": "for Loop",
       "summary": "Control flow completed for real-world programming.",
       "features": [
-        { "name": "for Statement", "description": "The numeric for loop entered the language; combined with the existing while/repeat, basic control-flow structures were finally complete, and Lua began moving beyond its origins as a pure configuration language." },
-        { "name": "Multiple Returns", "description": "Functions can return multiple values, which together with the later varargs mechanism forms Lua's signature lightweight interface style." }
+        {
+          "name": "for Statement",
+          "description": "The numeric for loop entered the language; combined with the existing while/repeat, basic control-flow structures were finally complete, and Lua began moving beyond its origins as a pure configuration language."
+        },
+        {
+          "name": "Multiple Returns",
+          "description": "Functions can return multiple values, which together with the later varargs mechanism forms Lua's signature lightweight interface style."
+        }
       ]
     },
     {
@@ -49,10 +76,22 @@
       "tag": "Metatables",
       "summary": "The release that laid the foundation of modern Lua.",
       "features": [
-        { "name": "Metatables and Metamethods", "description": "A unified meta-mechanism replacing tag methods; metamethods like __index and __add put operator overloading, OO, and proxy structures in their places — the cornerstone of Lua extensibility for the next twenty years." },
-        { "name": "Coroutines", "description": "Built-in cooperative multitasking via symmetric coroutines; combined with 5.0's module loading, structures like generators and state machines gained language-level expression." },
-        { "name": "Incremental GC", "description": "Garbage collection moved from full mark-and-sweep to incremental steps — the first systematic answer to pause problems when embedding in real-time systems." },
-        { "name": "Full Lexical Scoping", "description": "The upvalue mechanism lets inner functions correctly capture outer local variables, fully aligning closure semantics with modern languages." }
+        {
+          "name": "Metatables: Operator Overloading",
+          "description": "A unified meta-mechanism replacing tag methods; metamethods like __index and __add put operator overloading, OO, and proxy structures in their places — the cornerstone of Lua extensibility for the next twenty years."
+        },
+        {
+          "name": "Coroutines",
+          "description": "Built-in cooperative multitasking via symmetric coroutines; combined with 5.0's module loading, structures like generators and state machines gained language-level expression."
+        },
+        {
+          "name": "Incremental GC",
+          "description": "Garbage collection moved from full mark-and-sweep to incremental steps — the first systematic answer to pause problems when embedding in real-time systems."
+        },
+        {
+          "name": "Full Lexical Scoping",
+          "description": "The upvalue mechanism lets inner functions correctly capture outer local variables, fully aligning closure semantics with modern languages."
+        }
       ]
     },
     {
@@ -61,9 +100,18 @@
       "tag": "require",
       "summary": "The module system takes shape, on the eve of an ecosystem boom.",
       "features": [
-        { "name": "require and Modules", "description": "The standardized require loading mechanism and the package table established the module convention; the LuaRocks ecosystem and the extension systems of countless embedded platforms are built on it." },
-        { "name": "Varargs and the # Operator", "description": "The ... expression replaced the old arg table, and the # operator unified length queries — a further boost to interface design expressiveness." },
-        { "name": "The LuaJIT Era", "description": "Mike Pall's LuaJIT delivered tens-of-times performance on 5.1 syntax, making 5.1 the de facto longest-lived and most widely used Lua dialect standard." }
+        {
+          "name": "require and Modules",
+          "description": "The standardized require loading mechanism and the package table established the module convention; the LuaRocks ecosystem and the extension systems of countless embedded platforms are built on it."
+        },
+        {
+          "name": "Varargs and the # Operator",
+          "description": "The ... expression replaced the old arg table, and the # operator unified length queries — a further boost to interface design expressiveness."
+        },
+        {
+          "name": "The LuaJIT Era",
+          "description": "Mike Pall's LuaJIT delivered tens-of-times performance on 5.1 syntax, making 5.1 the de facto longest-lived and most widely used Lua dialect standard."
+        }
       ]
     },
     {
@@ -72,9 +120,18 @@
       "tag": "_ENV",
       "summary": "A rework of lexical environments and the return of goto.",
       "features": [
-        { "name": "_ENV", "description": "The global environment itself becomes a local upvalue named _ENV; setfenv was replaced by a cleaner lexical-environment mechanism, turning sandboxing and isolation from hackery into standard practice." },
-        { "name": "goto Statement", "description": "A goto restricted to local scopes joined the language, providing precise control flow for low-level scenarios like state machines — once the subject of wide debate in the scripting-language community." },
-        { "name": "bit32", "description": "The standard library provided a set of bitwise functions for the first time, answering a long-standing need in embedded and protocol-parsing scenarios." }
+        {
+          "name": "_ENV",
+          "description": "The global environment itself becomes a local upvalue named _ENV; setfenv was replaced by a cleaner lexical-environment mechanism, turning sandboxing and isolation from hackery into standard practice."
+        },
+        {
+          "name": "goto Statement",
+          "description": "A goto restricted to local scopes joined the language, providing precise control flow for low-level scenarios like state machines — once the subject of wide debate in the scripting-language community."
+        },
+        {
+          "name": "bit32",
+          "description": "The standard library provided a set of bitwise functions for the first time, answering a long-standing need in embedded and protocol-parsing scenarios."
+        }
       ]
     },
     {
@@ -83,9 +140,18 @@
       "tag": "Integers",
       "summary": "An integer type lands, modernizing the number model.",
       "features": [
-        { "name": "Integer Subtype", "description": "64-bit integers and floats were formally separated into two number types with explicit conversion rules, solving precision issues in bitwise operations and indexing semantics at the root." },
-        { "name": "Bitwise Operators", "description": "Native bitwise operators like &, |, ~, <<, and >> entered the language; protocol parsing and low-level encoding no longer depend on library function calls." },
-        { "name": "string.pack/unpack", "description": "Packing and unpacking structured binary data entered the standard library — interacting with C structs finally has a standard spelling." }
+        {
+          "name": "Integer Subtype",
+          "description": "64-bit integers and floats were formally separated into two number types with explicit conversion rules, solving precision issues in bitwise operations and indexing semantics at the root."
+        },
+        {
+          "name": "Bitwise Operators",
+          "description": "Native bitwise operators like &, |, ~, <<, and >> entered the language; protocol parsing and low-level encoding no longer depend on library function calls."
+        },
+        {
+          "name": "string.pack/unpack",
+          "description": "Packing and unpacking structured binary data entered the standard library — interacting with C structs finally has a standard spelling."
+        }
       ]
     },
     {
@@ -94,9 +160,18 @@
       "tag": "Generational GC",
       "summary": "Another step in the evolution of garbage collection and variable semantics.",
       "features": [
-        { "name": "Generational GC", "description": "Following incremental GC, a generational mode was provided, further reducing collection overhead for the typical workload where most objects die young." },
-        { "name": "const and to-be-closed Variables", "description": "local x <const> declares a compile-time constant, and local res <close> automatically calls __close at scope exit, giving resource management a deterministic scheme that does not depend on the GC." },
-        { "name": "warn Function", "description": "A standardized runtime warning channel through which libraries and host programs can alert users to non-fatal issues." }
+        {
+          "name": "Generational GC",
+          "description": "Following incremental GC, a generational mode was provided, further reducing collection overhead for the typical workload where most objects die young."
+        },
+        {
+          "name": "const and to-be-closed Variables",
+          "description": "local x <const> declares a compile-time constant, and local res <close> automatically calls __close at scope exit, giving resource management a deterministic scheme that does not depend on the GC."
+        },
+        {
+          "name": "warn Function",
+          "description": "A standardized runtime warning channel through which libraries and host programs can alert users to non-fatal issues."
+        }
       ]
     }
   ]
