@@ -1,13 +1,20 @@
-/* 主题切换：跟随系统 + 手动切换（localStorage 记忆） */
+/* 主题切换：跟随系统 + 手动切换（localStorage 记忆）；
+   站点语言切换（cookie 记忆，重访不再重选） */
 (function () {
   'use strict';
 
   var KEY = 'pl-tl-theme';
+  var LOCALE_KEY = 'pl-tl-locale';
 
   var saved = null;
   try { saved = localStorage.getItem(KEY); } catch (_) {}
   if (saved === 'dark' || saved === 'light') {
     document.documentElement.dataset.theme = saved;
+  }
+
+  function getCookie(name) {
+    var m = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]*)'));
+    return m ? decodeURIComponent(m[1]) : null;
   }
 
   window.addEventListener('DOMContentLoaded', function () {
@@ -33,12 +40,27 @@
 
     icon();
 
-    // 站点语言切换：跳转到当前页面的对应 locale 版本
+    // 站点语言切换：cookie 记忆一年；重访时按偏好 locale 跳到当前页的对应版本
     var localeSel = document.getElementById('locale-switcher');
     if (localeSel) {
       localeSel.addEventListener('change', function () {
-        if (localeSel.value) location.href = localeSel.value;
+        if (!localeSel.value) return;
+        var opt = localeSel.selectedOptions[0];
+        if (opt) {
+          document.cookie = LOCALE_KEY + '=' + encodeURIComponent(opt.dataset.locale) +
+            ';path=/;max-age=31536000;samesite=lax';
+        }
+        location.href = localeSel.value;
       });
+
+      // 首次进入默认语言（无前缀）而 cookie 偏好其它语言 → 跳转对应页面
+      var pref = getCookie(LOCALE_KEY);
+      if (pref && pref !== localeSel.selectedOptions[0].dataset.locale) {
+        var target = Array.prototype.find.call(localeSel.options, function (o) {
+          return o.dataset.locale === pref;
+        });
+        if (target && target.value && target.value !== '/') location.replace(target.value);
+      }
     }
   });
 })();

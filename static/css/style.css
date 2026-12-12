@@ -146,6 +146,9 @@ button:hover { border-color: var(--accent); color: var(--accent); }
 
 .topbar-actions { display: flex; align-items: center; gap: 10px; }
 
+/* 站点语言切换：默认放宽（容纳 "English ▾" + 自绘箭头）；编程语言切换器按内容自适应 */
+#locale-switcher { min-width: 9.5rem; }
+
 .search, .select {
   font-family: inherit;
   font-size: var(--fs-md);
@@ -507,6 +510,7 @@ pre.code code {
   .logo-text em { display: none; }
   .topbar { padding: 10px 14px; gap: 12px; }
   .topbar .select { max-width: 120px; }
+  #locale-switcher { min-width: 0; }
   .search { width: 116px; }
   .toolbar { padding: 10px 14px 4px; }
   .chips { overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
