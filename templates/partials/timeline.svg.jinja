@@ -1,0 +1,31 @@
+{# 首页时间轴首屏 SVG：Go（timelineScene）只准备场景数据与坐标，本模板负责标记输出（读 page.scene）；
+   JS 加载后按实际像素宽重渲染替换，本标记服务 SEO 与无 JS 场景 #}
+{#- 刻度与网格（含标签避让，Go 已计算 hasLabel） -#}
+{% for t in page.scene.ticks %}
+<line x1="{{ t.x }}" y1="{{ t.y1 }}" x2="{{ t.x }}" y2="{{ page.scene.gridBottom }}" class="grid"/>
+{% if t.hasLabel %}<text x="{{ t.x }}" y="19" class="axis-label" text-anchor="middle">{{ t.label }}</text>
+{% endif %}{% endfor %}
+{#- 泳道 -#}
+{% for lane in page.scene.lanes %}{% set lang = lane.lang %}
+<g class="lane" data-id="{{ lang.id }}" data-name="{{ lang.name }}" data-color="{{ lang.color }}" data-categories="{{ lane.categories }}" data-ext="{{ lane.ext }}">
+{% if not loop.first %}
+<line x1="132" y1="{{ lane.sepY }}" x2="{{ lane.plotRight }}" y2="{{ lane.sepY }}" class="lane-sep"/>
+{% endif %}
+<line x1="{{ lane.plotLeft }}" y1="{{ lane.cy }}" x2="{{ lane.plotRight }}" y2="{{ lane.cy }}" class="lane-base"/>
+{#- 左侧语言名（真实 <a>，利于 SEO 与无障碍） -#}
+<a href="language/{{ lang.id }}"><g class="lane-label"><circle cx="16" cy="{{ lane.labelCY }}" r="5" fill="{{ lang.color }}"/><text x="30" y="{{ lane.labelY }}">{{ lang.name }}</text></g></a>
+{#- 版本圆点 + 版本号标签（相邻重叠时省略）；data-* 供 JS tooltip/跳转 -#}
+{% for d in lane.dots %}
+<circle cx="{{ d.x }}" cy="{{ lane.cy }}" r="5.5" fill="{{ lang.color }}" class="dot" data-version="{{ d.version }}" data-date="{{ d.date }}" data-tag="{{ d.tag }}"/>
+{% if d.showLabel %}<text x="{{ d.x }}" y="{{ d.labelY }}" class="version-label" text-anchor="middle">{{ d.version }}{% if d.tag %}<tspan class="version-tag" dx="4">{{ d.tag }}</tspan>{% endif %}</text>
+{% endif %}{% endfor %}
+{#- 创始人纪念点 ◇/◆（泳道线下方）；data-* 供 JS tooltip -#}
+{% for p in lane.people %}
+<path d="{{ p.d }}" class="{% if p.kind == 'died' %}person-mark person-died{% else %}person-mark{% endif %}" fill="{% if p.kind == 'died' %}{{ lang.color }}{% else %}var(--card){% endif %}" stroke="{{ lang.color }}" stroke-width="1.8" data-kind="{{ p.kind }}" data-pname="{{ p.name }}" data-pborn="{{ p.born }}" data-pdied="{{ p.died }}"><title>{{ p.name }}</title></path>
+{% endfor %}
+{#- 起源事件 ✦（泳道线上方）；data-* 供 JS tooltip -#}
+{% for o in lane.origins %}
+<path d="{{ o.path }}" class="person-mark origin-mark" fill="{{ lang.color }}" stroke="var(--card)" stroke-width="1" data-odate="{{ o.date }}" data-otext="{{ o.text }}"><title>{{ lang.name }} ✦ {{ o.text }}</title></path>
+{% endfor %}
+</g>
+{% endfor %}

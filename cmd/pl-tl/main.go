@@ -16,12 +16,10 @@ import (
 	"encoding/xml"
 	"flag"
 	"fmt"
-	"html"
 	"io/fs"
 	"math"
 	"net"
 	"net/http"
-	"net/url"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -304,7 +302,8 @@ func newEngine(root string, ui map[string]any) (*engine, error) {
 		return string(raw), nil
 	})
 	env.SetAutoEscapeFunc(func(name string) minijinja.AutoEscape {
-		if strings.HasSuffix(name, ".html") {
+		// .html 与含 .jinja 后缀的模板（如 timeline.svg.jinja）均按 HTML 转义
+		if strings.HasSuffix(name, ".html") || strings.HasSuffix(name, ".jinja") {
 			return minijinja.AutoEscapeHTML
 		}
 		return minijinja.AutoEscapeNone
@@ -766,8 +765,9 @@ func mustMap(v any) map[string]any {
 
 // ======================= 首页时间轴首屏（SSR） ========================
 
-// timeline.js render() 的 Go 移植：默认视图（fitAll 聚焦版本区间）、全语言泳道、
-// 标称宽度 1280。JS 加载后按实际像素宽重渲染替换，此标记服务 SEO 与无 JS 场景。
+// timeline.js render() 的数据准备：默认视图（fitAll 聚焦版本区间）、全语言泳道、
+// 标称宽度 1280。仅计算几何（坐标/裁剪/标签避让），SVG 标记由模板 timeline.svg.jinja 输出；
+// JS 加载后按实际像素宽重渲染替换，此标记服务 SEO 与无 JS 场景。
 const (
 	tlLabelW    = 132
 	tlLaneH     = 46
@@ -780,61 +780,28 @@ const (
 	tlW         = 1280 // 标称宽度：SVG 经 viewBox 缩放到容器
 )
 
+// timelineScene 计算首页时间轴的场景数据（模板渲染用纯数据，无标记字符串）。
 func timelineScene(langs []any) map[string]any {
-	// 范围：版本发布（默认视图聚焦）与全量（生卒/起源，仅用于 clamp）
 	relMin, relMax := math.Inf(1), math.Inf(-1)
-	allMin, allMax := math.Inf(1), math.Inf(-1)
 	for _, l := range langs {
 		lang := mustMap(l)
 		for _, r := range mustSlice(lang["releases"]) {
-			y := yearFrac(mustMap(r)["date"])
-			if y < relMin {
+			if y := yearFrac(mustMap(r)["date"]); y < relMin {
 				relMin = y
-			}
-			if y > relMax {
+			} else if y > relMax {
 				relMax = y
 			}
 		}
-		for _, p := range mustSlice(lang["people"]) {
-			for _, k := range []string{"born", "died"} {
-				if y := yearFrac(mustMap(p)[k]); y < 10000 {
-					if y < allMin {
-						allMin = y
-					}
-					if y > allMax {
-						allMax = y
-					}
-				}
-			}
-		}
-		for _, o := range mustSlice(lang["origins"]) {
-			if y := yearFrac(mustMap(o)["date"]); y < 10000 {
-				if y < allMin {
-					allMin = y
-				}
-				if y > allMax {
-					allMax = y
-				}
-			}
-		}
 	}
-	_ = allMin
-	_ = allMax
-
 	// fitAll：默认聚焦版本发布时间线
 	pad := math.Max((relMax-relMin)*0.02, 0.5)
 	start, end := relMin-pad, relMax+pad
-
-	H := tlPadTop + len(langs)*tlLaneH + tlPadBottom
+	span := end - start
 	plotLeft := float64(tlLabelW + tlPadLeft)
 	plotRight := float64(tlW - tlPadRight)
-	span := end - start
 	yearToX := func(y float64) float64 { return plotLeft + (y-start)/span*(plotRight-plotLeft) }
 
-	var b strings.Builder
-	b.Grow(64 * 1024)
-
-	// 刻度与网格（含标签避让，与 computeTicks 一致）
+	// 刻度（含标签避让，与 computeTicks 一致）
 	step := 1 / 12.0
 	switch {
 	case span > 1.4:
@@ -842,6 +809,7 @@ func timelineScene(langs []any) map[string]any {
 	case span > 0.7:
 		step = 0.25
 	}
+	var ticks []map[string]any
 	lastLabelX := math.Inf(-1)
 	for i := int(math.Ceil(start/step - 1e-9)); i <= int(math.Floor(end/step+1e-9)); i++ {
 		t := float64(i) * step
@@ -849,82 +817,74 @@ func timelineScene(langs []any) map[string]any {
 		if x < plotLeft-0.5 || x > plotRight+0.5 {
 			continue
 		}
-		fmt.Fprintf(&b, `<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" class="grid"/>`,
-			x, tlPadTop-10, x, H-tlPadBottom)
+		tick := map[string]any{"x": fmt.Sprintf("%.1f", x), "y1": fmt.Sprintf("%d", tlPadTop-10), "hasLabel": false}
 		isDecade := math.Mod(t, 10) == 0
 		gap := 32.0
 		if isDecade {
 			gap = 26
 		}
-		if x-lastLabelX < gap {
-			continue
+		if x-lastLabelX >= gap {
+			lastLabelX = x
+			y := int(math.Floor(t + 1e-9))
+			label := strconv.Itoa(y)
+			if step < 1 {
+				m := int(math.Round((t-float64(y))*12)) + 1
+				label = fmt.Sprintf("%d-%02d", y, m)
+			}
+			tick["hasLabel"] = true
+			tick["label"] = label
 		}
-		lastLabelX = x
-		y := int(math.Floor(t + 1e-9))
-		label := strconv.Itoa(y)
-		if step < 1 {
-			m := int(math.Round((t-float64(y))*12)) + 1
-			label = fmt.Sprintf("%d-%02d", y, m)
-		}
-		fmt.Fprintf(&b, `<text x="%.1f" y="19" class="axis-label" text-anchor="middle">%s</text>`, x, html.EscapeString(label))
+		ticks = append(ticks, tick)
 	}
 
+	// 泳道：语言数据 + 每个可视元素的坐标（模板只做循环与属性输出）
+	var lanes []map[string]any
 	for i, l := range langs {
 		lang := mustMap(l)
 		cy := float64(tlPadTop + i*tlLaneH + tlLaneH/2)
-		id, _ := lang["id"].(string)
-		name, _ := lang["name"].(string)
-		color, _ := lang["color"].(string)
-		// 泳道组携带语言数据（JS 交互从 DOM 提取，替代 #pl-data 数据岛）
-		fmt.Fprintf(&b, `<g class="lane" data-id="%s" data-name="%s" data-color="%s" data-categories="%s" data-ext="%s">`,
-			html.EscapeString(id), html.EscapeString(name), html.EscapeString(color),
-			html.EscapeString(strings.Join(strSlice(mustSlice(lang["categories"])), ",")),
-			html.EscapeString(strings.Join(strSlice(mustSlice(lang["ext"])), ",")))
-		if i > 0 {
-			fmt.Fprintf(&b, `<line x1="%d" y1="%.1f" x2="%.1f" y2="%.1f" class="lane-sep"/>`,
-				tlLabelW, cy-tlLaneH/2, plotRight, cy-tlLaneH/2)
+		f := fmt.Sprintf("%.1f", cy)
+		lane := map[string]any{
+			"lang": lang,
+			"cy":   f, "sepY": fmt.Sprintf("%.1f", cy-tlLaneH/2),
+			"labelY": fmt.Sprintf("%.1f", cy+4), "labelCY": f,
+			"plotLeft": fmt.Sprintf("%.1f", plotLeft), "plotRight": fmt.Sprintf("%.1f", plotRight),
+			"categories": strings.Join(strSlice(mustSlice(lang["categories"])), ","),
+			"ext":        strings.Join(strSlice(mustSlice(lang["ext"])), ","),
 		}
-		fmt.Fprintf(&b, `<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" class="lane-base"/>`,
-			plotLeft, cy, plotRight, cy)
-
-		// 左侧语言名（真实 <a>，利于 SEO 与无障碍）
-		fmt.Fprintf(&b, `<a href="language/%s"><g class="lane-label"><circle cx="16" cy="%.1f" r="5" fill="%s"/><text x="30" y="%.1f">%s</text></g></a>`,
-			url.PathEscape(id), cy, color, cy+4, html.EscapeString(name))
 
 		// 版本圆点 + 版本号标签（相邻重叠时省略）；data-* 供 JS tooltip/跳转
+		var dots []map[string]any
 		lastLabelRight := plotLeft - 4
 		for _, r := range mustSlice(lang["releases"]) {
 			rel := mustMap(r)
-			x := yearFrac(rel["date"])
-			if x >= 10000 {
+			y := yearFrac(rel["date"])
+			if y >= 10000 {
 				continue
 			}
-			px := yearToX(x)
+			px := yearToX(y)
 			if px < plotLeft-tlDotR || px > plotRight+tlDotR {
 				continue
 			}
 			version, _ := rel["version"].(string)
 			tag, _ := rel["tag"].(string)
-			half := (float64(len(version))*5.6 + boolLen(tag)*6 + 6) / 2
-			fmt.Fprintf(&b, `<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s" class="dot" data-version="%s" data-date="%s" data-tag="%s"/>`,
-				px, cy, tlDotR, color, html.EscapeString(version), html.EscapeString(str(rel["date"])), html.EscapeString(tag))
-			if x := px - half; x > lastLabelRight+4 && px+half < plotRight-4 {
-				lastLabelRight = px + half
-				fmt.Fprintf(&b, `<text x="%.1f" y="%.1f" class="version-label" text-anchor="middle">%s`,
-					px, cy-tlDotR-3.5, html.EscapeString(version))
-				if tag != "" {
-					fmt.Fprintf(&b, `<tspan class="version-tag" dx="4">%s`, html.EscapeString(tag))
-				}
-				b.WriteString(`</text>`)
+			dot := map[string]any{
+				"x": fmt.Sprintf("%.1f", px), "labelY": fmt.Sprintf("%.1f", cy-tlDotR-3.5),
+				"version": version, "tag": tag,
+				"date": str(rel["date"]), "showLabel": false,
 			}
+			half := (float64(len(version))*5.6 + boolLen(tag)*6 + 6) / 2
+			if px-half > lastLabelRight+4 && px+half < plotRight-4 {
+				lastLabelRight = px + half
+				dot["showLabel"] = true
+			}
+			dots = append(dots, dot)
 		}
+		lane["dots"] = dots
 
-		// 创始人纪念点 ◇/◆（泳道线下方）；data-* 供 JS tooltip
+		// 创始人纪念点 ◇/◆（泳道线下方）
+		var people []map[string]any
 		for _, p := range mustSlice(lang["people"]) {
 			person := mustMap(p)
-			pname, _ := person["name"].(string)
-			pborn, _ := person["born"].(string)
-			pdied, _ := person["died"].(string)
 			for _, kind := range []string{"born", "died"} {
 				date, _ := person[kind].(string)
 				if date == "" {
@@ -934,18 +894,19 @@ func timelineScene(langs []any) map[string]any {
 				if px < float64(tlLabelW+tlPadLeft-8) || px > plotRight+8 {
 					continue
 				}
-				s := 4.6
-				fill, class := "var(--card)", "person-mark"
-				if kind == "died" {
-					fill, class = color, "person-mark person-died"
-				}
-				fmt.Fprintf(&b, `<path d="M %.1f %.1f L %.1f %.1f L %.1f %.1f L %.1f %.1f Z" class="%s" fill="%s" stroke="%s" stroke-width="1.8" data-kind="%s" data-pname="%s" data-pborn="%s" data-pdied="%s"><title>%s</title></path>`,
-					px, cy+tlPeopleDY-s, px+s, cy+tlPeopleDY, px, cy+tlPeopleDY+s, px-s, cy+tlPeopleDY,
-					class, fill, color, kind, html.EscapeString(pname), html.EscapeString(pborn), html.EscapeString(pdied), html.EscapeString(pname))
+				sv := 4.6
+				people = append(people, map[string]any{
+					"d": fmt.Sprintf("M %.1f %.1f L %.1f %.1f L %.1f %.1f L %.1f %.1f Z",
+						px, cy+tlPeopleDY-sv, px+sv, cy+tlPeopleDY, px, cy+tlPeopleDY+sv, px-sv, cy+tlPeopleDY),
+					"kind": kind,
+					"name": str(person["name"]), "born": str(person["born"]), "died": str(person["died"]),
+				})
 			}
 		}
+		lane["people"] = people
 
-		// 起源事件 ✦（泳道线上方）；data-* 供 JS tooltip
+		// 起源事件 ✦（泳道线上方）：预生成五角星路径点
+		var origins []map[string]any
 		for _, o := range mustSlice(lang["origins"]) {
 			origin := mustMap(o)
 			date, _ := origin["date"].(string)
@@ -956,25 +917,30 @@ func timelineScene(langs []any) map[string]any {
 			if px < float64(tlLabelW+tlPadLeft-8) || px > plotRight+8 {
 				continue
 			}
-			r1, r2 := 5.2, 2.2
 			var pts []string
 			for k := 0; k < 10; k++ {
-				r := r1
+				r := 5.2
 				if k%2 == 1 {
-					r = r2
+					r = 2.2
 				}
 				a := -math.Pi/2 + float64(k)*math.Pi/5
 				pts = append(pts, fmt.Sprintf("%.2f,%.2f", px+r*math.Cos(a), (cy-tlPeopleDY)+r*math.Sin(a)))
 			}
-			text, _ := origin["text"].(string)
-			fmt.Fprintf(&b, `<path d="M %s Z" class="person-mark origin-mark" fill="%s" stroke="var(--card)" stroke-width="1" data-odate="%s" data-otext="%s"><title>%s ✦ %s</title></path>`,
-				strings.Join(pts, " L "), color, html.EscapeString(date), html.EscapeString(text),
-				html.EscapeString(name), html.EscapeString(text))
+			origins = append(origins, map[string]any{
+				"path": "M " + strings.Join(pts, " L ") + " Z",
+				"date": date, "text": str(origin["text"]),
+			})
 		}
-		b.WriteString(`</g>`)
+		lane["origins"] = origins
+		lanes = append(lanes, lane)
 	}
 
-	return map[string]any{"width": tlW, "height": H, "inner": b.String()}
+	H := tlPadTop + len(langs)*tlLaneH + tlPadBottom
+	return map[string]any{
+		"width": tlW, "height": H,
+		"ticks": ticks, "lanes": lanes,
+		"gridBottom": H - tlPadBottom,
+	}
 }
 
 // timelineChips 首页筛选 chips：类别按 UI 字典 chipOrder 排序，未列出的按出现顺序殿后。
