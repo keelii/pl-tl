@@ -11,10 +11,15 @@
   "born": 1985,
   "ext": ["cpp","cc","hpp"],
   "website": "https://isocpp.org",
-  "governance": "Governance: the ISO/IEC JTC1/SC22/WG21 committee maintains the C++ standard (ISO/IEC 14882); proposals enter the standard through papers, working-group review, and plenary votes. Release process: since C++11 a 3-year train model (14/17/20/23/26).",
+  "governance": "the ISO/IEC JTC1/SC22/WG21 committee maintains the C++ standard (ISO/IEC 14882); proposals enter the standard through papers, working-group review, and plenary votes. Release process: since C++11 a 3-year train model (14/17/20/23/26).",
   "description": "A multi-paradigm systems language built on the creed of \"zero-overhead abstraction,\" evolved by Bjarne Stroustrup from 1979's \"C with Classes.\" It offers the expressive power of object orientation, generics, and template metaprogramming without giving up C-level performance control, and is widely used in performance-sensitive fields such as game engines, browsers, databases, and high-frequency trading.",
   "origins": [
     {"date":"1979","text":"Bjarne Stroustrup began \"C with Classes\" at Bell Labs — his Cambridge PhD research carried forward into the starting point of C++."}
+  ],
+  "events": [
+    {"date":"1995","type":"software","title":"MySQL Released","text":"Michael Widenius released the open-source database MySQL, which together with Linux and Apache formed the storage backbone of the LAMP era — a database written in C/C++ powering much of the early web."},
+    {"date":"2003-10","type":"software","title":"LLVM Open-Sourced","text":"Chris Lattner open-sourced the compiler infrastructure from his PhD thesis as LLVM, which later became the shared compiler backend of Swift, Rust, Julia and more — the new plumbing of the compiler world, written in C++."},
+    {"date":"2008-09-02","type":"software","title":"Chrome Released","text":"Google released Chrome, whose rendering and scripting engines (V8) are written largely in C++ — the modern browser is the biggest live showcase of C++ engineering."}
   ],
   "releases": [
     {

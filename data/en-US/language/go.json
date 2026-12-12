@@ -11,10 +11,14 @@
   "born": 2009,
   "ext": ["go"],
   "website": "https://go.dev",
-  "governance": "Governance: led by Google; proposals go through GitHub issues (design docs) and team review, with an internal Google team plus community contributions. Release cadence: minor releases every 6 weeks since 1.0; since 2022, two feature releases per year, in February and August (the twice-yearly cadence began with generics in 1.18).",
+  "governance": "led by Google; proposals go through GitHub issues (design docs) and team review, with an internal Google team plus community contributions. Release cadence: minor releases every 6 weeks since 1.0; since 2022, two feature releases per year, in February and August (the twice-yearly cadence began with generics in 1.18).",
   "description": "A concurrency-first systems language from Google, built around \"less is more\". Language-level goroutines and channels make writing concurrent services remarkably natural, with fast compilation, simple deployment, and an integrated toolchain. Through projects like Docker and Kubernetes, it became the de facto standard for cloud computing and infrastructure.",
   "origins": [
     {"date":"2007-09","text":"While waiting out a long C++ build at Google, Griesemer, Pike, and Thompson sketched the idea for a new language on a whiteboard; it was then started as a project under Google's 20% time."}
+  ],
+  "events": [
+    {"date":"2013-03-20","type":"software","title":"Docker Open-Sourced","text":"dotCloud open-sourced its container tooling as Docker — written in Go, it ignited the container revolution and made Go synonymous with cloud computing."},
+    {"date":"2014-06-25","type":"software","title":"Kubernetes Announced","text":"Google announced Kubernetes at I/O — a container orchestration platform born from its internal Borg system, written in Go. It became the operating system of cloud-native computing and crowned Go as the language of infrastructure."}
   ],
   "releases": [
     {

@@ -7,11 +7,15 @@
   "born": 2010,
   "ext": ["rs"],
   "website": "https://www.rust-lang.org",
-  "governance": "Governance: an RFC process (public review on GitHub) plus layered core/lang/libs team governance, with the nonprofit Rust Foundation holding the trademarks and funding. Release cadence: a release every 6 weeks, and an Edition (2015/2018/2021/2024) every 3 years as a compatibility transition.",
+  "governance": "an RFC process (public review on GitHub) plus layered core/lang/libs team governance, with the nonprofit Rust Foundation holding the trademarks and funding. Release cadence: a release every 6 weeks, and an Edition (2015/2018/2021/2024) every 3 years as a compatibility transition.",
   "description": "A systems programming language founded on the creed of memory safety, zero-cost abstractions, and fearless concurrency. Ownership and the borrow checker eliminate data races and dangling pointers at compile time while keeping performance on par with C/C++, and it has been Stack Overflow's most loved language in surveys for years running.",
   "origins": [
     {"date":"2006","text":"Graydon Hoare began designing Rust as a personal project, motivated by the frustration of watching software rot from memory errors."},
     {"date":"2009","text":"Mozilla began sponsoring Rust's development, taking the project from a personal hobby to organizational backing."}
+  ],
+  "events": [
+    {"date":"2021-02-08","title":"Rust Foundation Established","text":"After Mozilla's 2020 layoffs swept through nearly the entire Rust team, AWS, Google, Microsoft, Mozilla and Huawei jointly founded the Rust Foundation — moving governance and trademarks beyond any single company and securing the language's survival."},
+    {"date":"2022-12-11","title":"Rust Merged into the Linux Kernel","text":"Linux 6.1 landed initial Rust support — the first new language in the kernel's C-only domain in four decades, a decisive beachhead in Rust's campaign as a safe systems language."}
   ],
   "releases": [
     {

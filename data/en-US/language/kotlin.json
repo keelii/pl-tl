@@ -7,10 +7,13 @@
   "born": 2011,
   "ext": ["kt","kts"],
   "website": "https://kotlinlang.org",
-  "governance": "Governance: led by JetBrains, with proposals managed through the Kotlin Evolution and Enhancement Process (KEEP) and deep involvement from Google's Android team. Release cadence: two feature releases per year (public language/compiler roadmaps), with an exceptionally strong backward-compatibility promise throughout 1.x.",
+  "governance": "led by JetBrains, with proposals managed through the Kotlin Evolution and Enhancement Process (KEEP) and deep involvement from Google's Android team. Release cadence: two feature releases per year (public language/compiler roadmaps), with an exceptionally strong backward-compatibility promise throughout 1.x.",
   "description": "A statically typed JVM language built by JetBrains, designed to be more concise and safer while interoperating 100% with Java. Null safety, coroutines, and cross-platform capability are its core selling points; it became an official Android development language in 2017 and Android's preferred language in 2019, and through Kotlin Multiplatform it has extended to iOS, desktop, web, and native platforms.",
   "origins": [
     {"date":"2010","text":"JetBrains started the Kotlin project to address its product line's long-standing frustrations with Java; it was only announced publicly in July 2011."}
+  ],
+  "events": [
+    {"date":"2017-05-17","title":"Official Language for Android","text":"At Google I/O 2017, Google announced Kotlin as an official language for Android. Usage exploded almost overnight, and two years later Android went Kotlin-first — a rare case of a platform decision rewriting a language's destiny."}
   ],
   "releases": [
     {

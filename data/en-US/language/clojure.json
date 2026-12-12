@@ -15,7 +15,7 @@
     "edn"
   ],
   "website": "https://clojure.org",
-  "governance": "Governance: personally led by Rich Hickey (Cognitect); language changes are discussed on Clojure's JIRA/GitHub, with Rich holding final say over design philosophy. Releases: no fixed cadence, few but polished features, breaking changes are rare.",
+  "governance": "personally led by Rich Hickey (Cognitect); language changes are discussed on Clojure's JIRA/GitHub, with Rich holding final say over design philosophy. Releases: no fixed cadence, few but polished features, breaking changes are rare.",
   "description": "A modern Lisp dialect running on the JVM, known for functional programming, immutable data, and the philosophy that simple beats complex. Structural-sharing persistent data structures, the homoiconicity of Lisp macros, and seamless Java interoperability earned it wide adoption in data processing and large systems (Nubank, Netflix, and others).",
   "origins": [
     {

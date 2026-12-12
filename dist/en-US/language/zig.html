@@ -19,7 +19,7 @@
   <meta property="og:url" content="https://pl-tl.com/en-US/language/zig">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=58f87aec">
-  <link rel="stylesheet" href="/css/style.css?v=72ffcf6e">
+  <link rel="stylesheet" href="/css/style.css?v=7f602227">
   
 </head>
 <body>
@@ -114,26 +114,51 @@
     <h1 class="name"><span class="lang-dot"></span>Zig</h1>
     <div class="lang-meta">
       <span>Creator：Andrew Kelley</span>
-      <span>Born：2016.0</span>
       <span>Extensions：.zig </span>
       <a href="https:&#x2f;&#x2f;ziglang.org" target="_blank" rel="noopener">Website ↗</a>
     </div>
     <p class="lang-desc">A systems language positioned as &#x27;a better C&#x27;: manual memory management with explicit allocators, no hidden control flow, and comptime compile-time evaluation instead of a macro system, with cross-compilation out of the box. It trades aggressive breaking changes during 0.x for long-term correctness; the self-hosted compiler, package manager, and a brand-new I&#x2f;O interface have landed in turn. Suited to systems programming, CLI tools, and replacing C&#x2f;C++ — and still without a 1.0.</p>
-    <p class="lang-governance">Governance: founded by Andrew Kelley and owned by the Zig Software Foundation (ZSF); proposals go through GitHub issues and core-team review, and anything can break during 0.x. Releases: time-driven since 2024 (0.12 → 0.13 was just two months apart, targeting roughly every 4 months).</p>
   </div>
 
   
-
-  
-  <div class="topic-nav" id="topic-nav" style="--lang-color: #f7a41d">
+  <nav class="topic-nav" id="topic-nav" style="--lang-color: #f7a41d">
     <h2 class="topic-nav-title">Features</h2>
     
     <a class="topic-chip" href="../features/async?lang=zig" title="async&#x2f;await expresses asynchronous computation in synchronous style: the compiler turns functions into state machines, and each await is a suspension point. Pioneered by C# 5.0, it went on to sweep JavaScript, Python, Rust, Swift, Kotlin, and C++ over the following decade.">Async &#x2f; Await</a>
     
-  </div>
+  </nav>
+  
+
+  
+  <section class="governance-card" style="--lang-color: #f7a41d">
+    <h2 class="topic-nav-title">Governance</h2>
+    <p class="governance-item">founded by Andrew Kelley and owned by the Zig Software Foundation (ZSF); proposals go through GitHub issues and core-team review, and anything can break during 0.x. Releases: time-driven since 2024 (0.12 → 0.13 was just two months apart, targeting roughly every 4 months).</p>
+  </section>
+  
+
+  
+  
+  <section class="event-card" style="--lang-color: #f7a41d">
+    <h2 class="topic-nav-title">Historic Events</h2>
+    <ul class="event-list">
+    
+    <li class="event-item" id="e2023-09-03">
+      <span class="event-date">2023-09</span>
+      <div>
+        
+        <strong class="event-title">Bun 1.0 Released</strong>
+        
+        <span class="event-text">Jarred Sumner released Bun 1.0 — a JavaScript runtime and bundler written in Zig, touting several times Node&#x27;s performance and putting Zig on the map.</span></li>
+      </div>
+    
+    </ul>
+  </section>
+  
+
   
 
   <section class="releases">
+    <h2 class="topic-nav-title">Releases</h2>
     
     <article class="release" id="v0.17" style="--lang-color: #f7a41d">
       <span class="release-dot"></span>
@@ -141,7 +166,7 @@
         <header>
           <h2>0.17</h2>
           <span class="release-tag">Stabilization</span>
-          <time>2026-11-02</time>
+          <time datetime="2026-11-02">2026-11</time>
         </header>
         <p class="summary">A stabilization release after the big 0.16 rework.</p>
         
@@ -160,7 +185,7 @@
         <header>
           <h2>0.16</h2>
           <span class="release-tag">Io interface</span>
-          <time>2026-02</time>
+          <time datetime="2026-02">2026-02</time>
         </header>
         <p class="summary">I&#x2f;O becomes an interface: blocking and non-determinism are fully explicit.</p>
         
@@ -183,7 +208,7 @@
         <header>
           <h2>0.15</h2>
           <span class="release-tag">Writergate</span>
-          <time>2025-08</time>
+          <time datetime="2025-08">2025-08</time>
         </header>
         <p class="summary">&#x27;Writergate&#x27; fully landed: the new I&#x2f;O became the only way, and startup code was rewritten.</p>
         
@@ -204,7 +229,7 @@
         <header>
           <h2>0.14</h2>
           <span class="release-tag">I&#x2f;O migration</span>
-          <time>2025-03</time>
+          <time datetime="2025-03">2025-03</time>
         </header>
         <p class="summary">The new I&#x2f;O interface expanded to files and formatting while legacy APIs retired faster.</p>
         
@@ -225,7 +250,7 @@
         <header>
           <h2>0.13</h2>
           
-          <time>2024-06</time>
+          <time datetime="2024-06">2024-06</time>
         </header>
         <p class="summary">The second minor release on the time-driven cadence; the new std.Io interface was being developed on main during this period and was not yet available in a stable release.</p>
         
@@ -246,7 +271,7 @@
         <header>
           <h2>0.12</h2>
           <span class="release-tag">Build system overhaul</span>
-          <time>2024-04</time>
+          <time datetime="2024-04">2024-04</time>
         </header>
         <p class="summary">A transitional release with a major build system API overhaul and standard library cleanup.</p>
         
@@ -267,7 +292,7 @@
         <header>
           <h2>0.11</h2>
           <span class="release-tag">Package manager</span>
-          <time>2023-08</time>
+          <time datetime="2023-08">2023-08</time>
         </header>
         <p class="summary">The package manager shipped, C++ source was eliminated, and async&#x2f;await was removed — a major release for the fully self-hosted era.</p>
         
@@ -290,7 +315,7 @@
         <header>
           <h2>0.10</h2>
           <span class="release-tag">Self-hosted compiler</span>
-          <time>2022-10</time>
+          <time datetime="2022-10">2022-10</time>
         </header>
         <p class="summary">The self-hosted compiler became the default, and the C++ implementation began its retirement.</p>
         
@@ -311,7 +336,7 @@
         <header>
           <h2>0.9</h2>
           <span class="release-tag">Bootstrapped builds</span>
-          <time>2021-12</time>
+          <time datetime="2021-12">2021-12</time>
         </header>
         <p class="summary">The compiler itself switched to building with zig build, and the self-hosted compiler entered its final sprint.</p>
         
@@ -332,7 +357,7 @@
         <header>
           <h2>0.8</h2>
           <span class="release-tag">build.zig</span>
-          <time>2021-06</time>
+          <time datetime="2021-06">2021-06</time>
         </header>
         <p class="summary">Build scripts moved fully to the Zig language, establishing the cadence of breaking-change evolution.</p>
         
@@ -353,7 +378,7 @@
         <header>
           <h2>0.6</h2>
           <span class="release-tag">zig cc</span>
-          <time>2020-04</time>
+          <time datetime="2020-04">2020-04</time>
         </header>
         <p class="summary">The cross-compilation story took shape: zig cc and bundled libc make any target work out of the box.</p>
         
@@ -374,7 +399,7 @@
         <header>
           <h2>0.1</h2>
           <span class="release-tag">Explicit allocators</span>
-          <time>2016-02</time>
+          <time datetime="2016-02">2016-02</time>
         </header>
         <p class="summary">Andrew Kelley released the first version, a blueprint for a systems language where explicit beats implicit.</p>
         
@@ -397,12 +422,13 @@
 
 
   <footer class="footer">
-  <p>Data is hand-curated. Contributions welcome. · <a href="https://pl-tl.com">pl-tl.com</a></p>
+  <p>Contributions · <a href="https://github.com/keelii/pl-tl/issues">Github</a></p>
 </footer>
 
-  <script src="/js/theme.js?v=f45802d9" defer></script>
+  <script src="/js/theme.js?v=ba68b373" defer></script>
   
 <script src="/js/detail.js?v=6854bf03" defer></script>
+
 
 </body>
 </html>

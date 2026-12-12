@@ -13,7 +13,7 @@
     "hs"
   ],
   "website": "https://www.haskell.org",
-  "governance": "治理：Haskell 委员会制定官方标准（Haskell 98/2010），但事实标准早已是 GHC 编译器及其扩展体系；GHC 指导委员会管理演进。发布机制：GHC 约每年一大版，语言扩展按提案逐个引入（-X 开关）。",
+  "governance": "Haskell 委员会制定官方标准（Haskell 98/2010），但事实标准早已是 GHC 编译器及其扩展体系；GHC 指导委员会管理演进。发布机制：GHC 约每年一大版，语言扩展按提案逐个引入（-X 开关）。",
   "description": "以纯函数式、惰性求值与强静态类型为信条的学院派旗舰语言。类型类、单子等核心抽象深刻影响了 Rust、Swift、Scala 3 等现代语言的设计；从编译器与形式验证到金融工业，均有严肃的生产应用。",
   "origins": [
     {

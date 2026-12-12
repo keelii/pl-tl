@@ -11,10 +11,14 @@
   "born": 2009,
   "ext": ["go"],
   "website": "https://go.dev",
-  "governance": "治理：Google 主导，提案经 GitHub issue（设计文档）与团队评审，Google 内部团队 + 社区贡献。发布机制：1.0 起每 6 周小版本、自 2022 年起每年 2 月/8 月两个特性版（1.18 泛型起启用年双轨）。",
+  "governance": "Google 主导，提案经 GitHub issue（设计文档）与团队评审，Google 内部团队 + 社区贡献。发布机制：1.0 起每 6 周小版本、自 2022 年起每年 2 月/8 月两个特性版（1.18 泛型起启用年双轨）。",
   "description": "Google 出品的并发优先系统语言，主打「少即是多」。语言级 goroutine 与 channel 让并发服务的编写极为自然，编译快、部署简单、工具链一体化。凭借 Docker 与 Kubernetes 等项目成为云计算与基础设施领域的事实标准。",
   "origins": [
     {"date":"2007-09","text":"Griesemer、Pike、Thompson 在 Google 等待一次漫长的 C++ 编译时，在白板上勾勒出一门新语言的构想，随后以 20% 时间立项。"}
+  ],
+  "events": [
+    {"date":"2013-03-20","type":"software","title":"Docker 开源","text":"dotCloud 把容器工具以 Docker 之名开源——用 Go 写就的它引爆了容器革命，也让「Go 与云计算」画上等号。"},
+    {"date":"2014-06-25","type":"software","title":"Kubernetes 宣布开源","text":"谷歌在 I/O 大会公开 Kubernetes——源自内部 Borg 系统的容器编排平台，以 Go 写就。它后来成为云原生的操作系统，也把 Go 推上基础设施语言王座。"}
   ],
   "releases": [
     {

@@ -91,6 +91,11 @@
     <xhtml:link hreflang="zh-CN" href="https://pl-tl.com/features/pattern-matching"></xhtml:link>
   </url>
   <url>
+    <loc>https://pl-tl.com/en-US/features/reflection</loc>
+    <xhtml:link hreflang="en-US" href="https://pl-tl.com/en-US/features/reflection"></xhtml:link>
+    <xhtml:link hreflang="zh-CN" href="https://pl-tl.com/features/reflection"></xhtml:link>
+  </url>
+  <url>
     <loc>https://pl-tl.com/en-US/features/single-thread</loc>
     <xhtml:link hreflang="en-US" href="https://pl-tl.com/en-US/features/single-thread"></xhtml:link>
     <xhtml:link hreflang="zh-CN" href="https://pl-tl.com/features/single-thread"></xhtml:link>
@@ -309,6 +314,11 @@
     <loc>https://pl-tl.com/features/pattern-matching</loc>
     <xhtml:link hreflang="en-US" href="https://pl-tl.com/en-US/features/pattern-matching"></xhtml:link>
     <xhtml:link hreflang="zh-CN" href="https://pl-tl.com/features/pattern-matching"></xhtml:link>
+  </url>
+  <url>
+    <loc>https://pl-tl.com/features/reflection</loc>
+    <xhtml:link hreflang="en-US" href="https://pl-tl.com/en-US/features/reflection"></xhtml:link>
+    <xhtml:link hreflang="zh-CN" href="https://pl-tl.com/features/reflection"></xhtml:link>
   </url>
   <url>
     <loc>https://pl-tl.com/features/single-thread</loc>

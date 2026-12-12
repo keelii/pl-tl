@@ -19,7 +19,7 @@
   <meta property="og:url" content="https://pl-tl.com/en-US/language/elixir">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=58f87aec">
-  <link rel="stylesheet" href="/css/style.css?v=72ffcf6e">
+  <link rel="stylesheet" href="/css/style.css?v=7f602227">
   
 </head>
 <body>
@@ -114,25 +114,14 @@
     <h1 class="name"><span class="lang-dot"></span>Elixir</h1>
     <div class="lang-meta">
       <span>Creator：José Valim</span>
-      <span>Born：2011.0</span>
       <span>Extensions：.ex .exs </span>
       <a href="https:&#x2f;&#x2f;elixir-lang.org" target="_blank" rel="noopener">Website ↗</a>
     </div>
     <p class="lang-desc">A dynamic functional language built on the Erlang virtual machine (BEAM), wrapping Erlang&#x27;s concurrency and fault tolerance in Ruby-friendly syntax. Immutable data, the Actor model, and supervision trees make it a formidable tool for highly concurrent web and real-time systems, while Phoenix, LiveView, and the Nx&#x2f;machine-learning ecosystem keep it thriving.</p>
-    <p class="lang-governance">Governance: led by José Valim and the core team, with proposals discussed via GitHub PRs and the mailing list. Releases: roughly one minor version per quarter, breaking changes are rare, and the Erlang&#x2f;OTP compatibility matrix is clear.</p>
   </div>
 
   
-  <div class="origin-card" style="--lang-color: #6e4a7e">
-    <h2 class="topic-nav-title">Origin ✦</h2>
-    
-    <p class="origin-item"><span class="origin-date">2011</span>While exploring Ruby&#x27;s concurrency limits, Rails core team member José Valim decided to build a more modern language for the Erlang VM.</p>
-    
-  </div>
-  
-
-  
-  <div class="topic-nav" id="topic-nav" style="--lang-color: #6e4a7e">
+  <nav class="topic-nav" id="topic-nav" style="--lang-color: #6e4a7e">
     <h2 class="topic-nav-title">Features</h2>
     
     <a class="topic-chip" href="../features/actor?lang=elixir" title="The basic unit of concurrency is the Actor: a lightweight process with private state, communicating with others only through asynchronous messages and sharing no memory. This is the foundation of fault-tolerant concurrency in the BEAM&#x2f;Erlang lineage, and Ruby 3 introduced a similar model with Ractor.">Actor Model</a>
@@ -141,16 +130,47 @@
     
     <a class="topic-chip" href="../features/lazy-eval?lang=elixir" title="Values are computed only when actually used: definition doesn&#x27;t evaluate, taking a value does. Haskell makes laziness the default semantics, while Clojure&#x2f;Elixir&#x2f;Scala offer on-demand computation as lazy sequences and Streams.">Lazy Evaluation</a>
     
-    <a class="topic-chip" href="../features/macros?lang=elixir" title="Macros generate and transform code at compile time: ordinary functions transform values, macros transform the program itself. From text substitution in the C preprocessor, to quote&#x2f;unquote in the Lisp family, to Rust&#x27;s pattern macros and Swift&#x27;s attached macros — expressiveness and hygiene advance step by step.">Macros &amp; Metaprogramming</a>
+    <a class="topic-chip" href="../features/macros?lang=elixir" title="Macros generate and transform code at compile time: ordinary functions transform values, macros transform the program itself. From text substitution in the C preprocessor, to quote&#x2f;unquote in the Lisp family, to Rust&#x27;s pattern macros and Swift&#x27;s attached macros — expressiveness and hygiene advance step by step.">Macros</a>
     
     <a class="topic-chip" href="../features/pattern-matching?lang=elixir" title="Pattern matching branches on and destructures data by structure rather than through chains of if-else, checking the shape while extracting its parts. A core mechanism of functional languages, it has been steadily entering mainstream languages over the past decade.">Pattern Matching</a>
     
+    <a class="topic-chip" href="../features/reflection?lang=elixir" title="Treating the program itself as data at runtime: inspecting types and methods, intercepting unknown messages, assembling behavior on the fly. Ordinary APIs operate on values; reflection operates on the shape of the program. From Java&#x27;s industrialized reflection and the dynamic languages&#x27; method_missing&#x2f;__call&#x2f;Proxy, to Go leaning on it for all of encoding&#x2f;json — while Rust and Zig deliberately ship no runtime reflection, trading that flexibility for compile-time safety.">Reflection &amp; Runtime Metaprogramming</a>
+    
     <a class="topic-chip" href="../features/traits?lang=elixir" title="Polymorphism through type contracts without inheritance: callers depend only on what a type can do, not what it is. The shapes vary — Go&#x2f;Java interfaces, Rust&#x2f;Swift traits and protocols, Haskell type classes, PHP traits (a code-reuse variant) — with Haskell&#x27;s type classes the common conceptual ancestor.">Type Abstraction &amp; Polymorphism</a>
     
-  </div>
+  </nav>
+  
+
+  
+  <section class="governance-card" style="--lang-color: #6e4a7e">
+    <h2 class="topic-nav-title">Governance</h2>
+    <p class="governance-item">led by José Valim and the core team, with proposals discussed via GitHub PRs and the mailing list. Releases: roughly one minor version per quarter, breaking changes are rare, and the Erlang&#x2f;OTP compatibility matrix is clear.</p>
+  </section>
+  
+
+  
+  
+  <section class="event-card" style="--lang-color: #6e4a7e">
+    <h2 class="topic-nav-title">Historic Events</h2>
+    <ul class="event-list">
+    
+    <li class="event-item">
+      <span class="event-date">2011-01</span>
+      <div>
+        
+        <span class="event-origin" aria-hidden="true">✦</span>
+        
+        <span class="event-text">While exploring Ruby&#x27;s concurrency limits, Rails core team member José Valim decided to build a more modern language for the Erlang VM.</span></li>
+      </div>
+    
+    </ul>
+  </section>
+  
+
   
 
   <section class="releases">
+    <h2 class="topic-nav-title">Releases</h2>
     
     <article class="release" id="v1.20" style="--lang-color: #6e4a7e">
       <span class="release-dot"></span>
@@ -158,7 +178,7 @@
         <header>
           <h2>1.20</h2>
           <span class="release-tag">Gradual typing</span>
-          <time>2026-06-03</time>
+          <time datetime="2026-06-03">2026-06</time>
         </header>
         <p class="summary">The gradual type system fully applied: every program is type-checked by default.</p>
         
@@ -177,7 +197,7 @@
         <header>
           <h2>1.18</h2>
           <span class="release-tag">User-defined types</span>
-          <time>2025-01</time>
+          <time datetime="2025-01">2025-01</time>
         </header>
         <p class="summary">Type system phase two: user-defined types.</p>
         
@@ -198,7 +218,7 @@
         <header>
           <h2>1.17</h2>
           <span class="release-tag">Set-theoretic types</span>
-          <time>2024-06</time>
+          <time datetime="2024-06">2024-06</time>
         </header>
         <p class="summary">The first phase of the type system officially debuts.</p>
         
@@ -219,7 +239,7 @@
         <header>
           <h2>1.16</h2>
           
-          <time>2023-12</time>
+          <time datetime="2023-12">2023-12</time>
         </header>
         <p class="summary">A steady release paving the way for the type system.</p>
         
@@ -240,7 +260,7 @@
         <header>
           <h2>1.15</h2>
           
-          <time>2023-06</time>
+          <time datetime="2023-06">2023-06</time>
         </header>
         <p class="summary">Tracking OTP 26 with compilation improvements.</p>
         
@@ -261,7 +281,7 @@
         <header>
           <h2>1.14</h2>
           
-          <time>2022-09</time>
+          <time datetime="2022-09">2022-09</time>
         </header>
         <p class="summary">Compiler diagnostics and the testing experience advance together.</p>
         
@@ -282,7 +302,7 @@
         <header>
           <h2>1.13</h2>
           <span class="release-tag">dbg</span>
-          <time>2021-12</time>
+          <time datetime="2021-12">2021-12</time>
         </header>
         <p class="summary">An iconic improvement to the debugging experience.</p>
         
@@ -303,7 +323,7 @@
         <header>
           <h2>1.12</h2>
           
-          <time>2021-05</time>
+          <time datetime="2021-05">2021-05</time>
         </header>
         <p class="summary">Polished language details and more expressive data structures.</p>
         
@@ -324,7 +344,7 @@
         <header>
           <h2>1.9</h2>
           <span class="release-tag">mix release</span>
-          <time>2019-06</time>
+          <time datetime="2019-06">2019-06</time>
         </header>
         <p class="summary">Releases join the language core.</p>
         
@@ -345,7 +365,7 @@
         <header>
           <h2>1.5</h2>
           <span class="release-tag">IEx enhancements</span>
-          <time>2017-07</time>
+          <time datetime="2017-07">2017-07</time>
         </header>
         <p class="summary">A big release for developer experience.</p>
         
@@ -366,7 +386,7 @@
         <header>
           <h2>1.3</h2>
           <span class="release-tag">Date &amp; time types</span>
-          <time>2016-06</time>
+          <time datetime="2016-06">2016-06</time>
         </header>
         <p class="summary">Date and time types enter the standard library.</p>
         
@@ -389,7 +409,7 @@
         <header>
           <h2>1.2</h2>
           <span class="release-tag">with</span>
-          <time>2016-01</time>
+          <time datetime="2016-01">2016-01</time>
         </header>
         <p class="summary">The first round of ergonomic polishing.</p>
         
@@ -410,7 +430,7 @@
         <header>
           <h2>1.0</h2>
           <span class="release-tag">Pipe operator</span>
-          <time>2014-09</time>
+          <time datetime="2014-09">2014-09</time>
         </header>
         <p class="summary">The first stable release: language and ecosystem took shape together.</p>
         
@@ -437,12 +457,13 @@
 
 
   <footer class="footer">
-  <p>Data is hand-curated. Contributions welcome. · <a href="https://pl-tl.com">pl-tl.com</a></p>
+  <p>Contributions · <a href="https://github.com/keelii/pl-tl/issues">Github</a></p>
 </footer>
 
-  <script src="/js/theme.js?v=f45802d9" defer></script>
+  <script src="/js/theme.js?v=ba68b373" defer></script>
   
 <script src="/js/detail.js?v=6854bf03" defer></script>
+
 
 </body>
 </html>

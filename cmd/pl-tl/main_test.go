@@ -342,3 +342,51 @@ func TestDiscoverLocaleDir(t *testing.T) {
 		}
 	}
 }
+
+// TIOBE 排名图场景：几何正确性与缺数据回退。
+func TestTiobeScene(t *testing.T) {
+	shared := map[string]any{
+		"tiobe": map[string]any{
+			"range": []any{"2001-06", "2001-12"},
+			"languages": map[string]any{
+				"python": []any{
+					[]any{"2001-06", 11.0, 1.25},
+					[]any{"2001-09", 8.0, 2.0},
+					[]any{"2001-12", 3.0, 5.5},
+				},
+			},
+		},
+	}
+	lang := map[string]any{"id": "python", "color": "#3572A5"}
+	sc := tiobeScene(lang, shared)
+	if sc == nil {
+		t.Fatal("有数据语言不应返回 nil")
+	}
+	if !strings.Contains(sc["line"].(string), "M") || !strings.Contains(sc["line"].(string), "L") {
+		t.Fatalf("折线路径异常: %v", sc["line"])
+	}
+	if !strings.HasPrefix(sc["area"].(string), "M") || !strings.HasSuffix(sc["area"].(string), "Z") {
+		t.Fatalf("面积路径异常: %v", sc["area"])
+	}
+	if sc["endLabel"] != "#3 · 5.50%" {
+		t.Fatalf("末端标注 = %v", sc["endLabel"])
+	}
+	// y 轴：排名 1 映射到 plotTop（rkPadTop）
+	if yticks := sc["yticks"].([]map[string]any); yticks[0]["label"] != "1" {
+		t.Fatalf("首个 y 刻度应为 1: %v", yticks[0])
+	}
+	if !strings.Contains(sc["geo"].(string), `"a":15`) {
+		t.Fatalf("axisMax 应上取整到 15（maxRank 11）: %v", sc["geo"])
+	}
+	if !strings.Contains(sc["series"].(string), `"2001-09"`) {
+		t.Fatalf("data-series 应含原始月份串: %v", sc["series"])
+	}
+
+	// 无数据语言 / 无 shared：均应回退 nil（模板整段省略）
+	if tiobeScene(map[string]any{"id": "zig"}, shared) != nil {
+		t.Fatal("无数据语言应返回 nil")
+	}
+	if tiobeScene(lang, nil) != nil {
+		t.Fatal("shared 为 nil 应返回 nil")
+	}
+}

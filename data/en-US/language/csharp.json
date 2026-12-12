@@ -11,10 +11,14 @@
   "born": 2000,
   "ext": ["cs"],
   "website": "https://dotnet.microsoft.com/languages/csharp",
-  "governance": "Governance: Microsoft leads design and implementation (the Roslyn compiler is open source); there is no independent standards body (the early ECMA-334 standard is no longer evolving). Release process: since 2020 an annual November release alongside .NET (from .NET 5 → C# 9), with language proposals open in the dotnet/csharplang repo.",
+  "governance": "Microsoft leads design and implementation (the Roslyn compiler is open source); there is no independent standards body (the early ECMA-334 standard is no longer evolving). Release process: since 2020 an annual November release alongside .NET (from .NET 5 → C# 9), with language proposals open in the dotnet/csharplang repo.",
   "description": "A strongly typed managed language running on .NET, designed under the leadership of Anders Hejlsberg — the father of Turbo Pascal and Delphi. Blending object-oriented and functional styles, it has kept leading language-design trends from LINQ to async/await, and is a mainstay of enterprise backends, desktop apps, and game development (Unity).",
   "origins": [
     {"date":"1999","text":"Microsoft's internal project codenamed \"Cool\" took shape — Anders Hejlsberg's team built this new language for the .NET platform, renamed C# in 2000."}
+  ],
+  "events": [
+    {"date":"2008-09-15","type":"software","title":"Stack Overflow Launches","text":"Jeff Atwood and Joel Spolsky launched Stack Overflow — a Q&A community for programmers written in C# and ASP.NET, which became the default help desk for developers worldwide."},
+    {"date":"2014-11-12","title":".NET Open-Sourced and Cross-Platform","text":"Microsoft announced .NET Core as open source under MIT, running on Linux and macOS. C# shed its Windows binding and became a genuinely open, cross-platform language — a defining step in Microsoft's turn to open source."}
   ],
   "releases": [
     {

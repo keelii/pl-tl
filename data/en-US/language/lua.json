@@ -13,7 +13,7 @@
     "lua"
   ],
   "website": "https://www.lua.org",
-  "governance": "Governance: led by a small three-person team at PUC-Rio (Pontifical Catholic University of Rio de Janeiro) including Ierusalimschy, with no formal committee and extremely conservative changes. Release process: irregular (two and a half years from 4.0 to 5.0, five years from 5.3 to 5.4), with each major release keeping a high degree of backward compatibility.",
+  "governance": "led by a small three-person team at PUC-Rio (Pontifical Catholic University of Rio de Janeiro) including Ierusalimschy, with no formal committee and extremely conservative changes. Release process: irregular (two and a half years from 4.0 to 5.0, five years from 5.3 to 5.4), with each major release keeping a high degree of backward compatibility.",
   "description": "A lightweight embeddable scripting language born at PUC-Rio in Brazil, guided by the creed of \"simple, small, embeddable\". The complete interpreter is only a few hundred KB; with tables as the core data structure and a minimalist C API serving host programs, it is the de facto extension language of games, Redis, nginx/OpenResty, and other systems.",
   "origins": [
     {

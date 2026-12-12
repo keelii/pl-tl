@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PL-TL · 编程语言时间线</title>
-  <meta name="description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <meta name="description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、19 个特性主题。">
   <link rel="canonical" href="https://pl-tl.com/">
   
   <link rel="alternate" hreflang="en-US" href="https://pl-tl.com/en-US/">
@@ -15,11 +15,11 @@
   <meta property="og:site_name" content="PL-TL">
   <meta property="og:type" content="website">
   <meta property="og:title" content="PL-TL · 编程语言时间线">
-  <meta property="og:description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <meta property="og:description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、19 个特性主题。">
   <meta property="og:url" content="https://pl-tl.com/">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=58f87aec">
-  <link rel="stylesheet" href="/css/style.css?v=72ffcf6e">
+  <link rel="stylesheet" href="/css/style.css?v=7f602227">
   
 </head>
 <body>
@@ -40,7 +40,7 @@
       </span>
     </a>
     <div class="topbar-actions">
-      <select id="locale-switcher" class="select" aria-label="界面语言">
+      <select id="locale-switcher" class="select" aria-label="界面语言" data-default="1">
         
         <option value="&#x2f;en-US&#x2f;" data-locale="en-US">English</option>
         
@@ -80,13 +80,7 @@
     
   </div>
   <div class="toolbar-right">
-    <span class="stats" id="stats"><span id="stat-langs">24</span> 种语言 · <span id="stat-releases">294</span> 个版本</span>
-    <div class="zoom-controls">
-      <button id="zoom-out" type="button" aria-label="缩小">−</button>
-      <button id="zoom-in" type="button" aria-label="放大">+</button>
-      <button id="zoom-reset" type="button">重置视图</button>
-    </div>
-    <span class="hint">⌘ + 滚轮缩放 · 拖拽平移</span>
+    <span class="stats" id="stats"><span id="stat-langs">24</span> 种语言 · <span id="stat-releases">294</span> 个版本 · <span id="stat-events">44</span> 个事件</span>
   </div>
 </div>
 
@@ -98,1039 +92,1200 @@
   data-ui-died="逝世"
   data-ui-age="享年"
   data-ui-origin="起源"
-  data-ui-nodata="页面缺少时间线数据。"
-  data-ui-server-hint="请通过本地静态服务器访问（如 &lt;code style=&quot;font-family:var(--mono)&quot;&gt;python3 -m http.server&lt;&#x2f;code&gt;），直接双击 HTML 文件无法加载数据。">
-  <svg id="timeline" role="img" aria-label="编程语言时间线" viewBox="0 0 1280 1160" preserveAspectRatio="xMidYMin meet" style="width:100%; height:auto; display:block">
-<line x1="169.2" y1="24" x2="169.2" y2="1138" class="grid"/>
+  data-ui-nodata="页面缺少时间线数据。">
+  <svg id="timeline" role="img" aria-label="编程语言时间线" viewBox="0 0 1280 1448" preserveAspectRatio="xMidYMin meet" style="width:100%; height:auto; display:block">
+  
+<line x1="169.2" y1="24" x2="169.2" y2="1426" class="grid"/>
 <text x="169.2" y="19" class="axis-label" text-anchor="middle">1978</text>
 
-<line x1="190.8" y1="24" x2="190.8" y2="1138" class="grid"/>
+<line x1="190.8" y1="24" x2="190.8" y2="1426" class="grid"/>
 
-<line x1="212.3" y1="24" x2="212.3" y2="1138" class="grid"/>
+<line x1="212.3" y1="24" x2="212.3" y2="1426" class="grid"/>
 <text x="212.3" y="19" class="axis-label" text-anchor="middle">1980</text>
 
-<line x1="233.9" y1="24" x2="233.9" y2="1138" class="grid"/>
+<line x1="233.9" y1="24" x2="233.9" y2="1426" class="grid"/>
 
-<line x1="255.4" y1="24" x2="255.4" y2="1138" class="grid"/>
+<line x1="255.4" y1="24" x2="255.4" y2="1426" class="grid"/>
 <text x="255.4" y="19" class="axis-label" text-anchor="middle">1982</text>
 
-<line x1="276.9" y1="24" x2="276.9" y2="1138" class="grid"/>
+<line x1="276.9" y1="24" x2="276.9" y2="1426" class="grid"/>
 
-<line x1="298.5" y1="24" x2="298.5" y2="1138" class="grid"/>
+<line x1="298.5" y1="24" x2="298.5" y2="1426" class="grid"/>
 <text x="298.5" y="19" class="axis-label" text-anchor="middle">1984</text>
 
-<line x1="320.0" y1="24" x2="320.0" y2="1138" class="grid"/>
+<line x1="320.0" y1="24" x2="320.0" y2="1426" class="grid"/>
 
-<line x1="341.6" y1="24" x2="341.6" y2="1138" class="grid"/>
+<line x1="341.6" y1="24" x2="341.6" y2="1426" class="grid"/>
 <text x="341.6" y="19" class="axis-label" text-anchor="middle">1986</text>
 
-<line x1="363.1" y1="24" x2="363.1" y2="1138" class="grid"/>
+<line x1="363.1" y1="24" x2="363.1" y2="1426" class="grid"/>
 
-<line x1="384.6" y1="24" x2="384.6" y2="1138" class="grid"/>
+<line x1="384.6" y1="24" x2="384.6" y2="1426" class="grid"/>
 <text x="384.6" y="19" class="axis-label" text-anchor="middle">1988</text>
 
-<line x1="406.2" y1="24" x2="406.2" y2="1138" class="grid"/>
+<line x1="406.2" y1="24" x2="406.2" y2="1426" class="grid"/>
 
-<line x1="427.7" y1="24" x2="427.7" y2="1138" class="grid"/>
+<line x1="427.7" y1="24" x2="427.7" y2="1426" class="grid"/>
 <text x="427.7" y="19" class="axis-label" text-anchor="middle">1990</text>
 
-<line x1="449.3" y1="24" x2="449.3" y2="1138" class="grid"/>
+<line x1="449.3" y1="24" x2="449.3" y2="1426" class="grid"/>
 
-<line x1="470.8" y1="24" x2="470.8" y2="1138" class="grid"/>
+<line x1="470.8" y1="24" x2="470.8" y2="1426" class="grid"/>
 <text x="470.8" y="19" class="axis-label" text-anchor="middle">1992</text>
 
-<line x1="492.3" y1="24" x2="492.3" y2="1138" class="grid"/>
+<line x1="492.3" y1="24" x2="492.3" y2="1426" class="grid"/>
 
-<line x1="513.9" y1="24" x2="513.9" y2="1138" class="grid"/>
+<line x1="513.9" y1="24" x2="513.9" y2="1426" class="grid"/>
 <text x="513.9" y="19" class="axis-label" text-anchor="middle">1994</text>
 
-<line x1="535.4" y1="24" x2="535.4" y2="1138" class="grid"/>
+<line x1="535.4" y1="24" x2="535.4" y2="1426" class="grid"/>
 
-<line x1="557.0" y1="24" x2="557.0" y2="1138" class="grid"/>
+<line x1="557.0" y1="24" x2="557.0" y2="1426" class="grid"/>
 <text x="557.0" y="19" class="axis-label" text-anchor="middle">1996</text>
 
-<line x1="578.5" y1="24" x2="578.5" y2="1138" class="grid"/>
+<line x1="578.5" y1="24" x2="578.5" y2="1426" class="grid"/>
 
-<line x1="600.0" y1="24" x2="600.0" y2="1138" class="grid"/>
+<line x1="600.0" y1="24" x2="600.0" y2="1426" class="grid"/>
 <text x="600.0" y="19" class="axis-label" text-anchor="middle">1998</text>
 
-<line x1="621.6" y1="24" x2="621.6" y2="1138" class="grid"/>
+<line x1="621.6" y1="24" x2="621.6" y2="1426" class="grid"/>
 
-<line x1="643.1" y1="24" x2="643.1" y2="1138" class="grid"/>
+<line x1="643.1" y1="24" x2="643.1" y2="1426" class="grid"/>
 <text x="643.1" y="19" class="axis-label" text-anchor="middle">2000</text>
 
-<line x1="664.7" y1="24" x2="664.7" y2="1138" class="grid"/>
+<line x1="664.7" y1="24" x2="664.7" y2="1426" class="grid"/>
 
-<line x1="686.2" y1="24" x2="686.2" y2="1138" class="grid"/>
+<line x1="686.2" y1="24" x2="686.2" y2="1426" class="grid"/>
 <text x="686.2" y="19" class="axis-label" text-anchor="middle">2002</text>
 
-<line x1="707.7" y1="24" x2="707.7" y2="1138" class="grid"/>
+<line x1="707.7" y1="24" x2="707.7" y2="1426" class="grid"/>
 
-<line x1="729.3" y1="24" x2="729.3" y2="1138" class="grid"/>
+<line x1="729.3" y1="24" x2="729.3" y2="1426" class="grid"/>
 <text x="729.3" y="19" class="axis-label" text-anchor="middle">2004</text>
 
-<line x1="750.8" y1="24" x2="750.8" y2="1138" class="grid"/>
+<line x1="750.8" y1="24" x2="750.8" y2="1426" class="grid"/>
 
-<line x1="772.4" y1="24" x2="772.4" y2="1138" class="grid"/>
+<line x1="772.4" y1="24" x2="772.4" y2="1426" class="grid"/>
 <text x="772.4" y="19" class="axis-label" text-anchor="middle">2006</text>
 
-<line x1="793.9" y1="24" x2="793.9" y2="1138" class="grid"/>
+<line x1="793.9" y1="24" x2="793.9" y2="1426" class="grid"/>
 
-<line x1="815.4" y1="24" x2="815.4" y2="1138" class="grid"/>
+<line x1="815.4" y1="24" x2="815.4" y2="1426" class="grid"/>
 <text x="815.4" y="19" class="axis-label" text-anchor="middle">2008</text>
 
-<line x1="837.0" y1="24" x2="837.0" y2="1138" class="grid"/>
+<line x1="837.0" y1="24" x2="837.0" y2="1426" class="grid"/>
 
-<line x1="858.5" y1="24" x2="858.5" y2="1138" class="grid"/>
+<line x1="858.5" y1="24" x2="858.5" y2="1426" class="grid"/>
 <text x="858.5" y="19" class="axis-label" text-anchor="middle">2010</text>
 
-<line x1="880.1" y1="24" x2="880.1" y2="1138" class="grid"/>
+<line x1="880.1" y1="24" x2="880.1" y2="1426" class="grid"/>
 
-<line x1="901.6" y1="24" x2="901.6" y2="1138" class="grid"/>
+<line x1="901.6" y1="24" x2="901.6" y2="1426" class="grid"/>
 <text x="901.6" y="19" class="axis-label" text-anchor="middle">2012</text>
 
-<line x1="923.1" y1="24" x2="923.1" y2="1138" class="grid"/>
+<line x1="923.1" y1="24" x2="923.1" y2="1426" class="grid"/>
 
-<line x1="944.7" y1="24" x2="944.7" y2="1138" class="grid"/>
+<line x1="944.7" y1="24" x2="944.7" y2="1426" class="grid"/>
 <text x="944.7" y="19" class="axis-label" text-anchor="middle">2014</text>
 
-<line x1="966.2" y1="24" x2="966.2" y2="1138" class="grid"/>
+<line x1="966.2" y1="24" x2="966.2" y2="1426" class="grid"/>
 
-<line x1="987.8" y1="24" x2="987.8" y2="1138" class="grid"/>
+<line x1="987.8" y1="24" x2="987.8" y2="1426" class="grid"/>
 <text x="987.8" y="19" class="axis-label" text-anchor="middle">2016</text>
 
-<line x1="1009.3" y1="24" x2="1009.3" y2="1138" class="grid"/>
+<line x1="1009.3" y1="24" x2="1009.3" y2="1426" class="grid"/>
 
-<line x1="1030.8" y1="24" x2="1030.8" y2="1138" class="grid"/>
+<line x1="1030.8" y1="24" x2="1030.8" y2="1426" class="grid"/>
 <text x="1030.8" y="19" class="axis-label" text-anchor="middle">2018</text>
 
-<line x1="1052.4" y1="24" x2="1052.4" y2="1138" class="grid"/>
+<line x1="1052.4" y1="24" x2="1052.4" y2="1426" class="grid"/>
 
-<line x1="1073.9" y1="24" x2="1073.9" y2="1138" class="grid"/>
+<line x1="1073.9" y1="24" x2="1073.9" y2="1426" class="grid"/>
 <text x="1073.9" y="19" class="axis-label" text-anchor="middle">2020</text>
 
-<line x1="1095.5" y1="24" x2="1095.5" y2="1138" class="grid"/>
+<line x1="1095.5" y1="24" x2="1095.5" y2="1426" class="grid"/>
 
-<line x1="1117.0" y1="24" x2="1117.0" y2="1138" class="grid"/>
+<line x1="1117.0" y1="24" x2="1117.0" y2="1426" class="grid"/>
 <text x="1117.0" y="19" class="axis-label" text-anchor="middle">2022</text>
 
-<line x1="1138.5" y1="24" x2="1138.5" y2="1138" class="grid"/>
+<line x1="1138.5" y1="24" x2="1138.5" y2="1426" class="grid"/>
 
-<line x1="1160.1" y1="24" x2="1160.1" y2="1138" class="grid"/>
+<line x1="1160.1" y1="24" x2="1160.1" y2="1426" class="grid"/>
 <text x="1160.1" y="19" class="axis-label" text-anchor="middle">2024</text>
 
-<line x1="1181.6" y1="24" x2="1181.6" y2="1138" class="grid"/>
+<line x1="1181.6" y1="24" x2="1181.6" y2="1426" class="grid"/>
 
-<line x1="1203.2" y1="24" x2="1203.2" y2="1138" class="grid"/>
+<line x1="1203.2" y1="24" x2="1203.2" y2="1426" class="grid"/>
 <text x="1203.2" y="19" class="axis-label" text-anchor="middle">2026</text>
 
-<line x1="1224.7" y1="24" x2="1224.7" y2="1138" class="grid"/>
+<line x1="1224.7" y1="24" x2="1224.7" y2="1426" class="grid"/>
 
 <g class="lane" data-id="c" data-name="C" data-color="#a8b9cc" data-categories="静态类型,编译型,系统语言" data-ext="c,h">
 
-<line x1="150.0" y1="57.0" x2="1244.0" y2="57.0" class="lane-base"/><a href="language/c"><g class="lane-label"><circle cx="16" cy="57.0" r="5" fill="#a8b9cc"/><text x="30" y="61.0">C</text></g></a>
-<circle cx="171.0" cy="57.0" r="5.5" fill="#a8b9cc" class="dot" data-version="K&amp;R C" data-date="1978-02" data-tag="事实标准"/>
+<line x1="150.0" y1="63.0" x2="1244.0" y2="63.0" class="lane-base"/><a href="language/c"><g class="lane-label"><circle cx="16" cy="63.0" r="5" fill="#a8b9cc"/><text x="30" y="67.0">C</text></g></a>
+<circle cx="171.0" cy="63.0" r="5.5" fill="#a8b9cc" class="dot" data-version="K&amp;R C" data-date="1978-02" data-tag="事实标准"/>
 
-<circle cx="425.9" cy="57.0" r="5.5" fill="#a8b9cc" class="dot" data-version="C89" data-date="1989-12" data-tag="标准化"/>
-<text x="425.9" y="48.0" class="version-label" text-anchor="middle">C89<tspan class="version-tag" dx="4">标准化</tspan></text>
+<circle cx="425.9" cy="63.0" r="5.5" fill="#a8b9cc" class="dot" data-version="C89" data-date="1989-12" data-tag="标准化"/>
+<text x="425.9" y="54.0" class="version-label" text-anchor="middle">C89<tspan class="version-tag" dx="4">标准化</tspan></text>
 
-<circle cx="641.3" cy="57.0" r="5.5" fill="#a8b9cc" class="dot" data-version="C99" data-date="1999-12" data-tag="变长数组"/>
-<text x="641.3" y="48.0" class="version-label" text-anchor="middle">C99<tspan class="version-tag" dx="4">变长数组</tspan></text>
+<circle cx="641.3" cy="63.0" r="5.5" fill="#a8b9cc" class="dot" data-version="C99" data-date="1999-12" data-tag="变长数组"/>
+<text x="641.3" y="54.0" class="version-label" text-anchor="middle">C99<tspan class="version-tag" dx="4">变长数组</tspan></text>
 
-<circle cx="899.8" cy="57.0" r="5.5" fill="#a8b9cc" class="dot" data-version="C11" data-date="2011-12" data-tag="多线程"/>
-<text x="899.8" y="48.0" class="version-label" text-anchor="middle">C11<tspan class="version-tag" dx="4">多线程</tspan></text>
+<circle cx="899.8" cy="63.0" r="5.5" fill="#a8b9cc" class="dot" data-version="C11" data-date="2011-12" data-tag="多线程"/>
+<text x="899.8" y="54.0" class="version-label" text-anchor="middle">C11<tspan class="version-tag" dx="4">多线程</tspan></text>
 
-<circle cx="1039.8" cy="57.0" r="5.5" fill="#a8b9cc" class="dot" data-version="C17" data-date="2018-06" data-tag=""/>
-<text x="1039.8" y="48.0" class="version-label" text-anchor="middle">C17</text>
+<circle cx="1039.8" cy="63.0" r="5.5" fill="#a8b9cc" class="dot" data-version="C17" data-date="2018-06" data-tag=""/>
+<text x="1039.8" y="54.0" class="version-label" text-anchor="middle">C17</text>
 
-<circle cx="1176.2" cy="57.0" r="5.5" fill="#a8b9cc" class="dot" data-version="C23" data-date="2024-10" data-tag="#embed"/>
-<text x="1176.2" y="48.0" class="version-label" text-anchor="middle">C23<tspan class="version-tag" dx="4">#embed</tspan></text>
+<circle cx="1176.2" cy="63.0" r="5.5" fill="#a8b9cc" class="dot" data-version="C23" data-date="2024-10" data-tag="#embed"/>
+<text x="1176.2" y="54.0" class="version-label" text-anchor="middle">C23<tspan class="version-tag" dx="4">#embed</tspan></text>
 
-<path d="M 896.9 63.9 L 901.5 68.5 L 896.9 73.1 L 892.3 68.5 Z" class="person-mark person-died" fill="#a8b9cc" stroke="#a8b9cc" stroke-width="1.8" data-kind="died" data-pname="Dennis Ritchie" data-pborn="1941-09-09" data-pdied="2011-10-12"><title>Dennis Ritchie</title></path>
+<path d="M -612.9 69.9 L -608.3 74.5 L -612.9 79.1 L -617.5 74.5 Z" class="person-mark" fill="var(--card)" stroke="#a8b9cc" stroke-width="1.8" data-kind="born" data-pname="Dennis Ritchie" data-pborn="1941-09-09" data-pdied="2011-10-12"><title>Dennis Ritchie</title></path>
+
+<path d="M 896.9 69.9 L 901.5 74.5 L 896.9 79.1 L 892.3 74.5 Z" class="person-mark person-died" fill="#a8b9cc" stroke="#a8b9cc" stroke-width="1.8" data-kind="died" data-pname="Dennis Ritchie" data-pborn="1941-09-09" data-pdied="2011-10-12"><title>Dennis Ritchie</title></path>
+
+<path d="M 18.46,46.30 L 19.76,49.72 L 23.41,49.89 L 20.56,52.18 L 21.52,55.71 L 18.46,53.70 L 15.41,55.71 L 16.37,52.18 L 13.52,49.89 L 17.17,49.72 Z" class="person-mark origin-mark" fill="#a8b9cc" stroke="var(--card)" stroke-width="1" data-odate="1971" data-otext="Ken Thompson 的 B 语言在 PDP-11 移植中力不从心，Dennis Ritchie 为重写 UNIX 而将其演进为「新 B」（NB），即 C 的前身。"><title>C ✦ Ken Thompson 的 B 语言在 PDP-11 移植中力不从心，Dennis Ritchie 为重写 UNIX 而将其演进为「新 B」（NB），即 C 的前身。</title></path>
+
+<a href="language/c#e1973"><path d="M 61.5 69.0 L 67.0 78.9 L 56.0 78.9 Z" class="person-mark event-mark" fill="var(--card)" stroke="#a8b9cc" stroke-width="1.8" data-edate="1973" data-etitle="Unix 内核以 C 重写" data-etext="Thompson 与 Ritchie 用 C 重写了整个 Unix 内核，首次证明操作系统可以用高级语言写出且跨机器可移植——这一事件把 C 推上了系统编程语言的王座起点。" data-etype=""><title>C ▲ Unix 内核以 C 重写</title></path></a>
+
+
+<a href="language/c#e1991-09-17"><path d="M 459.7 69.6 L 469.5 69.6 L 469.5 79.4 L 459.7 79.4 Z" class="person-mark event-mark software-mark" fill="var(--card)" stroke="#a8b9cc" stroke-width="1.8" data-edate="1991-09-17" data-etitle="Linux 0.01 发布" data-etext="Linus Torvalds 发布 Linux 内核首个版本——一个用 C 写就的类 Unix 内核。此后它从个人项目长成一切基础设施的底座，是「C 仍然统治系统编程」的终极证明。" data-etype="software"><title>C ■ Linux 0.01 发布</title></path></a>
+<text x="464.6" y="86.9" class="event-label" text-anchor="middle">Linux 0.01 发布</text>
+
+<a href="language/c#e2005-04-07"><path d="M 751.7 69.6 L 761.5 69.6 L 761.5 79.4 L 751.7 79.4 Z" class="person-mark event-mark software-mark" fill="var(--card)" stroke="#a8b9cc" stroke-width="1.8" data-edate="2005-04-07" data-etitle="git 诞生" data-etext="BitKeeper 收回授权后，Linus 仅用十天便写出 git 并立刻接管 Linux 内核开发。今天，全球几乎所有代码协作都运行在这门 C 写就的工具之上。" data-etype="software"><title>C ■ git 诞生</title></path></a>
+<text x="756.6" y="86.9" class="event-label" text-anchor="middle">git 诞生</text>
 
 </g>
 
 <g class="lane" data-id="objectivec" data-name="Objective-C" data-color="#438eff" data-categories="静态类型,编译型,面向对象" data-ext="m,mm">
 
-<line x1="132" y1="80.0" x2="1244.0" y2="80.0" class="lane-sep"/>
+<line x1="132" y1="92.0" x2="1244.0" y2="92.0" class="lane-sep"/>
 
-<line x1="150.0" y1="103.0" x2="1244.0" y2="103.0" class="lane-base"/><a href="language/objectivec"><g class="lane-label"><circle cx="16" cy="103.0" r="5" fill="#438eff"/><text x="30" y="107.0">Objective-C</text></g></a>
-<circle cx="298.5" cy="103.0" r="5.5" fill="#438eff" class="dot" data-version="1.0" data-date="1984" data-tag="消息传递"/>
-<text x="298.5" y="94.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">消息传递</tspan></text>
+<line x1="150.0" y1="121.0" x2="1244.0" y2="121.0" class="lane-base"/><a href="language/objectivec"><g class="lane-label"><circle cx="16" cy="121.0" r="5" fill="#438eff"/><text x="30" y="125.0">Objective-C</text></g></a>
+<circle cx="298.5" cy="121.0" r="5.5" fill="#438eff" class="dot" data-version="1.0" data-date="1984" data-tag="消息传递"/>
+<text x="298.5" y="112.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">消息传递</tspan></text>
 
-<circle cx="384.6" cy="103.0" r="5.5" fill="#438eff" class="dot" data-version="NeXTSTEP" data-date="1988" data-tag="Interface Builder"/>
+<circle cx="384.6" cy="121.0" r="5.5" fill="#438eff" class="dot" data-version="NeXTSTEP" data-date="1988" data-tag="Interface Builder"/>
 
-<circle cx="513.9" cy="103.0" r="5.5" fill="#438eff" class="dot" data-version="OpenStep" data-date="1994" data-tag="开放规范"/>
-<text x="513.9" y="94.0" class="version-label" text-anchor="middle">OpenStep<tspan class="version-tag" dx="4">开放规范</tspan></text>
+<circle cx="513.9" cy="121.0" r="5.5" fill="#438eff" class="dot" data-version="OpenStep" data-date="1994" data-tag="开放规范"/>
+<text x="513.9" y="112.0" class="version-label" text-anchor="middle">OpenStep<tspan class="version-tag" dx="4">开放规范</tspan></text>
 
-<circle cx="669.6" cy="103.0" r="5.5" fill="#438eff" class="dot" data-version="Cocoa (Mac OS X)" data-date="2001-03-24" data-tag="Objective-C++"/>
-<text x="669.6" y="94.0" class="version-label" text-anchor="middle">Cocoa (Mac OS X)<tspan class="version-tag" dx="4">Objective-C++</tspan></text>
+<circle cx="669.6" cy="121.0" r="5.5" fill="#438eff" class="dot" data-version="Cocoa (Mac OS X)" data-date="2001-03-24" data-tag="Objective-C++"/>
+<text x="669.6" y="112.0" class="version-label" text-anchor="middle">Cocoa (Mac OS X)<tspan class="version-tag" dx="4">Objective-C++</tspan></text>
 
-<circle cx="811.5" cy="103.0" r="5.5" fill="#438eff" class="dot" data-version="Objective-C 2.0" data-date="2007-10-26" data-tag="@property"/>
+<circle cx="811.5" cy="121.0" r="5.5" fill="#438eff" class="dot" data-version="Objective-C 2.0" data-date="2007-10-26" data-tag="@property"/>
 
-<circle cx="851.1" cy="103.0" r="5.5" fill="#438eff" class="dot" data-version="Blocks 与 GCD" data-date="2009-08-28" data-tag="GCD"/>
-<text x="851.1" y="94.0" class="version-label" text-anchor="middle">Blocks 与 GCD<tspan class="version-tag" dx="4">GCD</tspan></text>
+<circle cx="851.1" cy="121.0" r="5.5" fill="#438eff" class="dot" data-version="Blocks 与 GCD" data-date="2009-08-28" data-tag="GCD"/>
+<text x="851.1" y="112.0" class="version-label" text-anchor="middle">Blocks 与 GCD<tspan class="version-tag" dx="4">GCD</tspan></text>
 
-<circle cx="896.2" cy="103.0" r="5.5" fill="#438eff" class="dot" data-version="ARC" data-date="2011-10" data-tag="ARC"/>
+<circle cx="896.2" cy="121.0" r="5.5" fill="#438eff" class="dot" data-version="ARC" data-date="2011-10" data-tag="ARC"/>
 
-<circle cx="912.4" cy="103.0" r="5.5" fill="#438eff" class="dot" data-version="Modern Objective-C" data-date="2012-07" data-tag="字面量"/>
+<circle cx="912.4" cy="121.0" r="5.5" fill="#438eff" class="dot" data-version="Modern Objective-C" data-date="2012-07" data-tag="字面量"/>
 
-<circle cx="937.5" cy="103.0" r="5.5" fill="#438eff" class="dot" data-version="Modules" data-date="2013-09" data-tag="@import"/>
+<circle cx="937.5" cy="121.0" r="5.5" fill="#438eff" class="dot" data-version="Modules" data-date="2013-09" data-tag="@import"/>
 
-<circle cx="980.6" cy="103.0" r="5.5" fill="#438eff" class="dot" data-version="轻量泛型 (Lightweight Generics)" data-date="2015-09" data-tag="Nullability"/>
+<circle cx="980.6" cy="121.0" r="5.5" fill="#438eff" class="dot" data-version="轻量泛型 (Lightweight Generics)" data-date="2015-09" data-tag="Nullability"/>
 
-<path d="M 1095.5 109.9 L 1100.1 114.5 L 1095.5 119.1 L 1090.9 114.5 Z" class="person-mark person-died" fill="#438eff" stroke="#438eff" stroke-width="1.8" data-kind="died" data-pname="Brad Cox" data-pborn="1944" data-pdied="2021"><title>Brad Cox</title></path>
+<path d="M -563.1 127.9 L -558.5 132.5 L -563.1 137.1 L -567.7 132.5 Z" class="person-mark" fill="var(--card)" stroke="#438eff" stroke-width="1.8" data-kind="born" data-pname="Brad Cox" data-pborn="1944" data-pdied="2021"><title>Brad Cox</title></path>
 
-<path d="M 233.86,86.30 L 235.16,89.72 L 238.81,89.89 L 235.96,92.18 L 236.92,95.71 L 233.86,93.70 L 230.81,95.71 L 231.77,92.18 L 228.92,89.89 L 232.57,89.72 Z" class="person-mark origin-mark" fill="#438eff" stroke="var(--card)" stroke-width="1" data-odate="1981" data-otext="Brad Cox 在 ITT 开始研究：能否把 Smalltalk 的对象与消息机制嫁接到 C 上——这项研究成了 Objective-C。"><title>Objective-C ✦ Brad Cox 在 ITT 开始研究：能否把 Smalltalk 的对象与消息机制嫁接到 C 上——这项研究成了 Objective-C。</title></path>
+<path d="M 1095.5 127.9 L 1100.1 132.5 L 1095.5 137.1 L 1090.9 132.5 Z" class="person-mark person-died" fill="#438eff" stroke="#438eff" stroke-width="1.8" data-kind="died" data-pname="Brad Cox" data-pborn="1944" data-pdied="2021"><title>Brad Cox</title></path>
+
+<path d="M 233.86,104.30 L 235.16,107.72 L 238.81,107.89 L 235.96,110.18 L 236.92,113.71 L 233.86,111.70 L 230.81,113.71 L 231.77,110.18 L 228.92,107.89 L 232.57,107.72 Z" class="person-mark origin-mark" fill="#438eff" stroke="var(--card)" stroke-width="1" data-odate="1981" data-otext="Brad Cox 在 ITT 开始研究：能否把 Smalltalk 的对象与消息机制嫁接到 C 上——这项研究成了 Objective-C。"><title>Objective-C ✦ Brad Cox 在 ITT 开始研究：能否把 Smalltalk 的对象与消息机制嫁接到 C 上——这项研究成了 Objective-C。</title></path>
+
+<a href="language/objectivec#e1996-12-20"><path d="M 577.8 127.0 L 583.3 136.9 L 572.3 136.9 Z" class="person-mark event-mark" fill="var(--card)" stroke="#438eff" stroke-width="1.8" data-edate="1996-12-20" data-etitle="苹果收购 NeXT" data-etext="苹果以约 4.29 亿美元收购 NeXT，其 Objective-C 代码库成为日后 Mac OS X 与 iOS 的地基——这门濒临无人问津的语言就此登上了主流舞台的中央。" data-etype=""><title>Objective-C ▲ 苹果收购 NeXT</title></path></a>
+<text x="577.8" y="144.4" class="event-label" text-anchor="middle">苹果收购 NeXT</text>
+
+<a href="language/objectivec#e2007-01-09"><path d="M 789.5 127.6 L 799.3 127.6 L 799.3 137.4 L 789.5 137.4 Z" class="person-mark event-mark software-mark" fill="var(--card)" stroke="#438eff" stroke-width="1.8" data-edate="2007-01-09" data-etitle="iPhone 发布" data-etext="iPhone 亮相，首批 App 与系统框架全面以 Objective-C 构建，这门语言随 iOS 站上移动时代的中央舞台。" data-etype="software"><title>Objective-C ■ iPhone 发布</title></path></a>
+<text x="794.4" y="144.9" class="event-label" text-anchor="middle">iPhone 发布</text>
 
 </g>
 
 <g class="lane" data-id="cpp" data-name="C++" data-color="#00599c" data-categories="静态类型,编译型,系统语言,面向对象" data-ext="cpp,cc,hpp">
 
-<line x1="132" y1="126.0" x2="1244.0" y2="126.0" class="lane-sep"/>
+<line x1="132" y1="150.0" x2="1244.0" y2="150.0" class="lane-sep"/>
 
-<line x1="150.0" y1="149.0" x2="1244.0" y2="149.0" class="lane-base"/><a href="language/cpp"><g class="lane-label"><circle cx="16" cy="149.0" r="5" fill="#00599c"/><text x="30" y="153.0">C++</text></g></a>
-<circle cx="336.2" cy="149.0" r="5.5" fill="#00599c" class="dot" data-version="Cfront 时代" data-date="1985-10" data-tag="面向对象"/>
-<text x="336.2" y="140.0" class="version-label" text-anchor="middle">Cfront 时代<tspan class="version-tag" dx="4">面向对象</tspan></text>
+<line x1="150.0" y1="179.0" x2="1244.0" y2="179.0" class="lane-base"/><a href="language/cpp"><g class="lane-label"><circle cx="16" cy="179.0" r="5" fill="#00599c"/><text x="30" y="183.0">C++</text></g></a>
+<circle cx="336.2" cy="179.0" r="5.5" fill="#00599c" class="dot" data-version="Cfront 时代" data-date="1985-10" data-tag="面向对象"/>
+<text x="336.2" y="170.0" class="version-label" text-anchor="middle">Cfront 时代<tspan class="version-tag" dx="4">面向对象</tspan></text>
 
-<circle cx="614.4" cy="149.0" r="5.5" fill="#00599c" class="dot" data-version="C++98" data-date="1998-09" data-tag="STL"/>
-<text x="614.4" y="140.0" class="version-label" text-anchor="middle">C++98<tspan class="version-tag" dx="4">STL</tspan></text>
+<circle cx="614.4" cy="179.0" r="5.5" fill="#00599c" class="dot" data-version="C++98" data-date="1998-09" data-tag="STL"/>
+<text x="614.4" y="170.0" class="version-label" text-anchor="middle">C++98<tspan class="version-tag" dx="4">STL</tspan></text>
 
-<circle cx="723.9" cy="149.0" r="5.5" fill="#00599c" class="dot" data-version="C++03" data-date="2003-10" data-tag=""/>
-<text x="723.9" y="140.0" class="version-label" text-anchor="middle">C++03</text>
+<circle cx="723.9" cy="179.0" r="5.5" fill="#00599c" class="dot" data-version="C++03" data-date="2003-10" data-tag=""/>
+<text x="723.9" y="170.0" class="version-label" text-anchor="middle">C++03</text>
 
-<circle cx="894.4" cy="149.0" r="5.5" fill="#00599c" class="dot" data-version="C++11" data-date="2011-09" data-tag="现代 C++"/>
-<text x="894.4" y="140.0" class="version-label" text-anchor="middle">C++11<tspan class="version-tag" dx="4">现代 C++</tspan></text>
+<circle cx="894.4" cy="179.0" r="5.5" fill="#00599c" class="dot" data-version="C++11" data-date="2011-09" data-tag="现代 C++"/>
+<text x="894.4" y="170.0" class="version-label" text-anchor="middle">C++11<tspan class="version-tag" dx="4">现代 C++</tspan></text>
 
-<circle cx="964.4" cy="149.0" r="5.5" fill="#00599c" class="dot" data-version="C++14" data-date="2014-12" data-tag="泛型 lambda"/>
+<circle cx="964.4" cy="179.0" r="5.5" fill="#00599c" class="dot" data-version="C++14" data-date="2014-12" data-tag="泛型 lambda"/>
 
-<circle cx="1029.0" cy="149.0" r="5.5" fill="#00599c" class="dot" data-version="C++17" data-date="2017-12" data-tag="结构化绑定"/>
-<text x="1029.0" y="140.0" class="version-label" text-anchor="middle">C++17<tspan class="version-tag" dx="4">结构化绑定</tspan></text>
+<circle cx="1029.0" cy="179.0" r="5.5" fill="#00599c" class="dot" data-version="C++17" data-date="2017-12" data-tag="结构化绑定"/>
+<text x="1029.0" y="170.0" class="version-label" text-anchor="middle">C++17<tspan class="version-tag" dx="4">结构化绑定</tspan></text>
 
-<circle cx="1093.7" cy="149.0" r="5.5" fill="#00599c" class="dot" data-version="C++20" data-date="2020-12" data-tag="Concepts"/>
+<circle cx="1093.7" cy="179.0" r="5.5" fill="#00599c" class="dot" data-version="C++20" data-date="2020-12" data-tag="Concepts"/>
 
-<circle cx="1176.2" cy="149.0" r="5.5" fill="#00599c" class="dot" data-version="C++23" data-date="2024-10" data-tag="std::expected"/>
-<text x="1176.2" y="140.0" class="version-label" text-anchor="middle">C++23<tspan class="version-tag" dx="4">std::expected</tspan></text>
+<circle cx="1176.2" cy="179.0" r="5.5" fill="#00599c" class="dot" data-version="C++23" data-date="2024-10" data-tag="std::expected"/>
+<text x="1176.2" y="170.0" class="version-label" text-anchor="middle">C++23<tspan class="version-tag" dx="4">std::expected</tspan></text>
 
-<path d="M 190.78,132.30 L 192.08,135.72 L 195.73,135.89 L 192.88,138.18 L 193.84,141.71 L 190.78,139.70 L 187.73,141.71 L 188.69,138.18 L 185.84,135.89 L 189.49,135.72 Z" class="person-mark origin-mark" fill="#00599c" stroke="var(--card)" stroke-width="1" data-odate="1979" data-otext="Bjarne Stroustrup 在贝尔实验室开始「带类的 C」（C with Classes）——他在剑桥的博士研究延续成了 C++ 的起点。"><title>C++ ✦ Bjarne Stroustrup 在贝尔实验室开始「带类的 C」（C with Classes）——他在剑桥的博士研究延续成了 C++ 的起点。</title></path>
+<path d="M -412.4 185.9 L -407.8 190.5 L -412.4 195.1 L -417.0 190.5 Z" class="person-mark" fill="var(--card)" stroke="#00599c" stroke-width="1.8" data-kind="born" data-pname="Bjarne Stroustrup" data-pborn="1950-12-30" data-pdied=""><title>Bjarne Stroustrup</title></path>
+
+<path d="M 190.78,162.30 L 192.08,165.72 L 195.73,165.89 L 192.88,168.18 L 193.84,171.71 L 190.78,169.70 L 187.73,171.71 L 188.69,168.18 L 185.84,165.89 L 189.49,165.72 Z" class="person-mark origin-mark" fill="#00599c" stroke="var(--card)" stroke-width="1" data-odate="1979" data-otext="Bjarne Stroustrup 在贝尔实验室开始「带类的 C」（C with Classes）——他在剑桥的博士研究延续成了 C++ 的起点。"><title>C++ ✦ Bjarne Stroustrup 在贝尔实验室开始「带类的 C」（C with Classes）——他在剑桥的博士研究延续成了 C++ 的起点。</title></path>
+
+<a href="language/cpp#e1995"><path d="M 530.5 185.6 L 540.3 185.6 L 540.3 195.4 L 530.5 195.4 Z" class="person-mark event-mark software-mark" fill="var(--card)" stroke="#00599c" stroke-width="1.8" data-edate="1995" data-etitle="MySQL 发布" data-etext="Michael Widenius 发布开源数据库 MySQL，与 Linux、Apache 一同构成 LAMP 时代的存储底座——用 C&#x2f;C++ 写就的数据库驱动了 Web 1.0 的大量网站。" data-etype="software"><title>C++ ■ MySQL 发布</title></path></a>
+<text x="535.4" y="202.9" class="event-label" text-anchor="middle">MySQL 发布</text>
+
+<a href="language/cpp#e2003-10"><path d="M 719.0 185.6 L 728.8 185.6 L 728.8 195.4 L 719.0 195.4 Z" class="person-mark event-mark software-mark" fill="var(--card)" stroke="#00599c" stroke-width="1.8" data-edate="2003-10" data-etitle="LLVM 开源" data-etext="Chris Lattner 把博士论文中的编译基础设施以 LLVM 之名开源，日后成为 Swift、Rust、Julia 等语言共用的编译后端——编译器世界的新基座由 C++ 写就。" data-etype="software"><title>C++ ■ LLVM 开源</title></path></a>
+<text x="723.9" y="202.9" class="event-label" text-anchor="middle">LLVM 开源</text>
+
+<a href="language/cpp#e2008-09-02"><path d="M 825.0 185.6 L 834.8 185.6 L 834.8 195.4 L 825.0 195.4 Z" class="person-mark event-mark software-mark" fill="var(--card)" stroke="#00599c" stroke-width="1.8" data-edate="2008-09-02" data-etitle="Chrome 发布" data-etext="谷歌发布 Chrome 浏览器，其渲染与脚本引擎（V8）的主体由 C++ 写就——现代浏览器是 C++ 工程能力的最大活体展示。" data-etype="software"><title>C++ ■ Chrome 发布</title></path></a>
+<text x="829.9" y="202.9" class="event-label" text-anchor="middle">Chrome 发布</text>
 
 </g>
 
 <g class="lane" data-id="perl" data-name="Perl" data-color="#39457e" data-categories="动态类型,解释型,脚本语言" data-ext="pl,pm">
 
-<line x1="132" y1="172.0" x2="1244.0" y2="172.0" class="lane-sep"/>
+<line x1="132" y1="208.0" x2="1244.0" y2="208.0" class="lane-sep"/>
 
-<line x1="150.0" y1="195.0" x2="1244.0" y2="195.0" class="lane-base"/><a href="language/perl"><g class="lane-label"><circle cx="16" cy="195.0" r="5" fill="#39457e"/><text x="30" y="199.0">Perl</text></g></a>
-<circle cx="383.8" cy="195.0" r="5.5" fill="#39457e" class="dot" data-version="1.0" data-date="1987-12-18" data-tag="内建正则"/>
-<text x="383.8" y="186.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">内建正则</tspan></text>
+<line x1="150.0" y1="237.0" x2="1244.0" y2="237.0" class="lane-base"/><a href="language/perl"><g class="lane-label"><circle cx="16" cy="237.0" r="5" fill="#39457e"/><text x="30" y="241.0">Perl</text></g></a>
+<circle cx="383.8" cy="237.0" r="5.5" fill="#39457e" class="dot" data-version="1.0" data-date="1987-12-18" data-tag="内建正则"/>
+<text x="383.8" y="228.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">内建正则</tspan></text>
 
-<circle cx="393.6" cy="195.0" r="5.5" fill="#39457e" class="dot" data-version="2.0" data-date="1988-06" data-tag="正则重写"/>
+<circle cx="393.6" cy="237.0" r="5.5" fill="#39457e" class="dot" data-version="2.0" data-date="1988-06" data-tag="正则重写"/>
 
-<circle cx="452.9" cy="195.0" r="5.5" fill="#39457e" class="dot" data-version="4.0" data-date="1991-03" data-tag="骆驼书"/>
+<circle cx="452.9" cy="237.0" r="5.5" fill="#39457e" class="dot" data-version="4.0" data-date="1991-03" data-tag="骆驼书"/>
 
-<circle cx="530.0" cy="195.0" r="5.5" fill="#39457e" class="dot" data-version="5.0" data-date="1994-10" data-tag="面向对象"/>
-<text x="530.0" y="186.0" class="version-label" text-anchor="middle">5.0<tspan class="version-tag" dx="4">面向对象</tspan></text>
+<circle cx="530.0" cy="237.0" r="5.5" fill="#39457e" class="dot" data-version="5.0" data-date="1994-10" data-tag="面向对象"/>
+<text x="530.0" y="228.0" class="version-label" text-anchor="middle">5.0<tspan class="version-tag" dx="4">面向对象</tspan></text>
 
-<circle cx="646.7" cy="195.0" r="5.5" fill="#39457e" class="dot" data-version="5.6" data-date="2000-03" data-tag="Unicode"/>
-<text x="646.7" y="186.0" class="version-label" text-anchor="middle">5.6<tspan class="version-tag" dx="4">Unicode</tspan></text>
+<circle cx="646.7" cy="237.0" r="5.5" fill="#39457e" class="dot" data-version="5.6" data-date="2000-03" data-tag="Unicode"/>
+<text x="646.7" y="228.0" class="version-label" text-anchor="middle">5.6<tspan class="version-tag" dx="4">Unicode</tspan></text>
 
-<circle cx="697.0" cy="195.0" r="5.5" fill="#39457e" class="dot" data-version="5.8" data-date="2002-07" data-tag="ithreads"/>
+<circle cx="697.0" cy="237.0" r="5.5" fill="#39457e" class="dot" data-version="5.8" data-date="2002-07" data-tag="ithreads"/>
 
-<circle cx="814.6" cy="195.0" r="5.5" fill="#39457e" class="dot" data-version="5.10" data-date="2007-12-18" data-tag="智能匹配"/>
-<text x="814.6" y="186.0" class="version-label" text-anchor="middle">5.10<tspan class="version-tag" dx="4">智能匹配</tspan></text>
+<circle cx="814.6" cy="237.0" r="5.5" fill="#39457e" class="dot" data-version="5.10" data-date="2007-12-18" data-tag="智能匹配"/>
+<text x="814.6" y="228.0" class="version-label" text-anchor="middle">5.10<tspan class="version-tag" dx="4">智能匹配</tspan></text>
 
-<circle cx="951.9" cy="195.0" r="5.5" fill="#39457e" class="dot" data-version="5.20" data-date="2014-05" data-tag="子程序签名"/>
-<text x="951.9" y="186.0" class="version-label" text-anchor="middle">5.20<tspan class="version-tag" dx="4">子程序签名</tspan></text>
+<circle cx="951.9" cy="237.0" r="5.5" fill="#39457e" class="dot" data-version="5.20" data-date="2014-05" data-tag="子程序签名"/>
+<text x="951.9" y="228.0" class="version-label" text-anchor="middle">5.20<tspan class="version-tag" dx="4">子程序签名</tspan></text>
 
-<circle cx="1016.5" cy="195.0" r="5.5" fill="#39457e" class="dot" data-version="5.26" data-date="2017-05" data-tag="安全默认"/>
+<circle cx="1016.5" cy="237.0" r="5.5" fill="#39457e" class="dot" data-version="5.26" data-date="2017-05" data-tag="安全默认"/>
 
-<circle cx="1082.9" cy="195.0" r="5.5" fill="#39457e" class="dot" data-version="5.32" data-date="2020-06" data-tag="isa"/>
-<text x="1082.9" y="186.0" class="version-label" text-anchor="middle">5.32<tspan class="version-tag" dx="4">isa</tspan></text>
+<circle cx="1082.9" cy="237.0" r="5.5" fill="#39457e" class="dot" data-version="5.32" data-date="2020-06" data-tag="isa"/>
+<text x="1082.9" y="228.0" class="version-label" text-anchor="middle">5.32<tspan class="version-tag" dx="4">isa</tspan></text>
 
-<circle cx="1124.2" cy="195.0" r="5.5" fill="#39457e" class="dot" data-version="5.36" data-date="2022-05" data-tag="签名转正"/>
+<circle cx="1124.2" cy="237.0" r="5.5" fill="#39457e" class="dot" data-version="5.36" data-date="2022-05" data-tag="签名转正"/>
 
-<circle cx="1149.4" cy="195.0" r="5.5" fill="#39457e" class="dot" data-version="5.38" data-date="2023-07-02" data-tag="内建 class"/>
+<circle cx="1149.4" cy="237.0" r="5.5" fill="#39457e" class="dot" data-version="5.38" data-date="2023-07-02" data-tag="内建 class"/>
 
-<circle cx="1169.1" cy="195.0" r="5.5" fill="#39457e" class="dot" data-version="5.40" data-date="2024-06" data-tag=""/>
-<text x="1169.1" y="186.0" class="version-label" text-anchor="middle">5.40</text>
+<circle cx="1169.1" cy="237.0" r="5.5" fill="#39457e" class="dot" data-version="5.40" data-date="2024-06" data-tag=""/>
+<text x="1169.1" y="228.0" class="version-label" text-anchor="middle">5.40</text>
 
-<circle cx="1192.4" cy="195.0" r="5.5" fill="#39457e" class="dot" data-version="5.42" data-date="2025-07" data-tag=""/>
+<circle cx="1192.4" cy="237.0" r="5.5" fill="#39457e" class="dot" data-version="5.42" data-date="2025-07" data-tag=""/>
 
-<circle cx="1213.9" cy="195.0" r="5.5" fill="#39457e" class="dot" data-version="5.44" data-date="2026-07" data-tag="具名参数"/>
+<circle cx="1213.9" cy="237.0" r="5.5" fill="#39457e" class="dot" data-version="5.44" data-date="2026-07" data-tag="具名参数"/>
 
-<path d="M 363.10,178.30 L 364.40,181.72 L 368.05,181.89 L 365.19,184.18 L 366.16,187.71 L 363.10,185.70 L 360.05,187.71 L 361.01,184.18 L 358.16,181.89 L 361.81,181.72 Z" class="person-mark origin-mark" fill="#39457e" stroke="var(--card)" stroke-width="1" data-odate="1987" data-otext="Larry Wall 在为一个缺陷报告系统写报告工具时，觉得现有工具都不顺手，索性写一门「胶水」语言——同年 12 月 18 日发布 Perl 1.0。"><title>Perl ✦ Larry Wall 在为一个缺陷报告系统写报告工具时，觉得现有工具都不顺手，索性写一门「胶水」语言——同年 12 月 18 日发布 Perl 1.0。</title></path>
+<path d="M -331.8 243.9 L -327.2 248.5 L -331.8 253.1 L -336.4 248.5 Z" class="person-mark" fill="var(--card)" stroke="#39457e" stroke-width="1.8" data-kind="born" data-pname="Larry Wall" data-pborn="1954-09-27" data-pdied=""><title>Larry Wall</title></path>
+
+<path d="M 363.10,220.30 L 364.40,223.72 L 368.05,223.89 L 365.19,226.18 L 366.16,229.71 L 363.10,227.70 L 360.05,229.71 L 361.01,226.18 L 358.16,223.89 L 361.81,223.72 Z" class="person-mark origin-mark" fill="#39457e" stroke="var(--card)" stroke-width="1" data-odate="1987" data-otext="Larry Wall 在为一个缺陷报告系统写报告工具时，觉得现有工具都不顺手，索性写一门「胶水」语言——同年 12 月 18 日发布 Perl 1.0。"><title>Perl ✦ Larry Wall 在为一个缺陷报告系统写报告工具时，觉得现有工具都不顺手，索性写一门「胶水」语言——同年 12 月 18 日发布 Perl 1.0。</title></path>
+
+<a href="language/perl#e2000-07-19"><path d="M 655.0 243.0 L 660.5 252.9 L 649.5 252.9 Z" class="person-mark event-mark" fill="var(--card)" stroke="#39457e" stroke-width="1.8" data-edate="2000-07-19" data-etitle="Perl 6 立项" data-etext="Perl 大会后 O&#x27;Reilly 办公室里一场著名的「摔马克杯」事件点燃了 Perl 6 项目——彻底重造的野心耗散了社区十年元气，Perl 5 的迭代与人才随之流失，今天普遍被视为 Perl 由盛转衰的转折点。" data-etype=""><title>Perl ▲ Perl 6 立项</title></path></a>
+<text x="655.0" y="260.4" class="event-label" text-anchor="middle">Perl 6 立项</text>
+
+<a href="language/perl#e2019-10"><path d="M 1068.5 243.0 L 1074.0 252.9 L 1063.0 252.9 Z" class="person-mark event-mark" fill="var(--card)" stroke="#39457e" stroke-width="1.8" data-edate="2019-10" data-etitle="Perl 6 更名 Raku" data-etext="挣扎十五年后，Perl 6 正式更名 Raku、与 Perl 分家。这场漫长的离婚终于落幕，但语言版图早已被 Python 与 Ruby 蚕食殆尽。" data-etype=""><title>Perl ▲ Perl 6 更名 Raku</title></path></a>
+<text x="1068.5" y="260.4" class="event-label" text-anchor="middle">Perl 6 更名 Raku</text>
 
 </g>
 
 <g class="lane" data-id="haskell" data-name="Haskell" data-color="#5e5086" data-categories="静态类型,编译型,函数式" data-ext="hs">
 
-<line x1="132" y1="218.0" x2="1244.0" y2="218.0" class="lane-sep"/>
+<line x1="132" y1="266.0" x2="1244.0" y2="266.0" class="lane-sep"/>
 
-<line x1="150.0" y1="241.0" x2="1244.0" y2="241.0" class="lane-base"/><a href="language/haskell"><g class="lane-label"><circle cx="16" cy="241.0" r="5" fill="#5e5086"/><text x="30" y="245.0">Haskell</text></g></a>
-<circle cx="433.1" cy="241.0" r="5.5" fill="#5e5086" class="dot" data-version="Haskell 1.0" data-date="1990-04" data-tag="类型类"/>
-<text x="433.1" y="232.0" class="version-label" text-anchor="middle">Haskell 1.0<tspan class="version-tag" dx="4">类型类</tspan></text>
+<line x1="150.0" y1="295.0" x2="1244.0" y2="295.0" class="lane-base"/><a href="language/haskell"><g class="lane-label"><circle cx="16" cy="295.0" r="5" fill="#5e5086"/><text x="30" y="299.0">Haskell</text></g></a>
+<circle cx="433.1" cy="295.0" r="5.5" fill="#5e5086" class="dot" data-version="Haskell 1.0" data-date="1990-04" data-tag="类型类"/>
+<text x="433.1" y="286.0" class="version-label" text-anchor="middle">Haskell 1.0<tspan class="version-tag" dx="4">类型类</tspan></text>
 
-<circle cx="564.1" cy="241.0" r="5.5" fill="#5e5086" class="dot" data-version="Haskell 1.3" data-date="1996-05" data-tag="单子 I&#x2f;O"/>
-<text x="564.1" y="232.0" class="version-label" text-anchor="middle">Haskell 1.3<tspan class="version-tag" dx="4">单子 I&#x2f;O</tspan></text>
+<circle cx="564.1" cy="295.0" r="5.5" fill="#5e5086" class="dot" data-version="Haskell 1.3" data-date="1996-05" data-tag="单子 I&#x2f;O"/>
+<text x="564.1" y="286.0" class="version-label" text-anchor="middle">Haskell 1.3<tspan class="version-tag" dx="4">单子 I&#x2f;O</tspan></text>
 
-<circle cx="623.4" cy="241.0" r="5.5" fill="#5e5086" class="dot" data-version="Haskell 98" data-date="1999-02" data-tag="稳定标准"/>
+<circle cx="623.4" cy="295.0" r="5.5" fill="#5e5086" class="dot" data-version="Haskell 98" data-date="1999-02" data-tag="稳定标准"/>
 
-<circle cx="869.3" cy="241.0" r="5.5" fill="#5e5086" class="dot" data-version="Haskell 2010" data-date="2010-07" data-tag="FFI"/>
-<text x="869.3" y="232.0" class="version-label" text-anchor="middle">Haskell 2010<tspan class="version-tag" dx="4">FFI</tspan></text>
+<circle cx="869.3" cy="295.0" r="5.5" fill="#5e5086" class="dot" data-version="Haskell 2010" data-date="2010-07" data-tag="FFI"/>
+<text x="869.3" y="286.0" class="version-label" text-anchor="middle">Haskell 2010<tspan class="version-tag" dx="4">FFI</tspan></text>
 
-<circle cx="950.1" cy="241.0" r="5.5" fill="#5e5086" class="dot" data-version="GHC 7.8" data-date="2014-04" data-tag="闭合类型族"/>
+<circle cx="950.1" cy="295.0" r="5.5" fill="#5e5086" class="dot" data-version="GHC 7.8" data-date="2014-04" data-tag="闭合类型族"/>
 
-<circle cx="994.9" cy="241.0" r="5.5" fill="#5e5086" class="dot" data-version="GHC 8.0" data-date="2016-05" data-tag="类型应用"/>
-<text x="994.9" y="232.0" class="version-label" text-anchor="middle">GHC 8.0<tspan class="version-tag" dx="4">类型应用</tspan></text>
+<circle cx="994.9" cy="295.0" r="5.5" fill="#5e5086" class="dot" data-version="GHC 8.0" data-date="2016-05" data-tag="类型应用"/>
+<text x="994.9" y="286.0" class="version-label" text-anchor="middle">GHC 8.0<tspan class="version-tag" dx="4">类型应用</tspan></text>
 
-<circle cx="1097.3" cy="241.0" r="5.5" fill="#5e5086" class="dot" data-version="GHC 9.0" data-date="2021-02" data-tag="线性类型"/>
+<circle cx="1097.3" cy="295.0" r="5.5" fill="#5e5086" class="dot" data-version="GHC 9.0" data-date="2021-02" data-tag="线性类型"/>
 
-<circle cx="1111.6" cy="241.0" r="5.5" fill="#5e5086" class="dot" data-version="GHC 9.2" data-date="2021-10" data-tag="记录点语法"/>
+<circle cx="1111.6" cy="295.0" r="5.5" fill="#5e5086" class="dot" data-version="GHC 9.2" data-date="2021-10" data-tag="记录点语法"/>
 
-<circle cx="1142.1" cy="241.0" r="5.5" fill="#5e5086" class="dot" data-version="GHC 9.6" data-date="2023-03" data-tag="Windows I&#x2f;O"/>
-<text x="1142.1" y="232.0" class="version-label" text-anchor="middle">GHC 9.6<tspan class="version-tag" dx="4">Windows I&#x2f;O</tspan></text>
+<circle cx="1142.1" cy="295.0" r="5.5" fill="#5e5086" class="dot" data-version="GHC 9.6" data-date="2023-03" data-tag="Windows I&#x2f;O"/>
+<text x="1142.1" y="286.0" class="version-label" text-anchor="middle">GHC 9.6<tspan class="version-tag" dx="4">Windows I&#x2f;O</tspan></text>
 
-<path d="M 377.46,224.30 L 378.76,227.72 L 382.41,227.89 L 379.55,230.18 L 380.52,233.71 L 377.46,231.70 L 374.41,233.71 L 375.37,230.18 L 372.52,227.89 L 376.17,227.72 Z" class="person-mark origin-mark" fill="#5e5086" stroke="var(--card)" stroke-width="1" data-odate="1987-09" data-otext="波特兰函数式编程研讨会（FPCA 87）上，与会者决定成立委员会，把当时纷乱的惰性函数式语言统一为一门开放标准。"><title>Haskell ✦ 波特兰函数式编程研讨会（FPCA 87）上，与会者决定成立委员会，把当时纷乱的惰性函数式语言统一为一门开放标准。</title></path>
+<path d="M 377.46,278.30 L 378.76,281.72 L 382.41,281.89 L 379.55,284.18 L 380.52,287.71 L 377.46,285.70 L 374.41,287.71 L 375.37,284.18 L 372.52,281.89 L 376.17,281.72 Z" class="person-mark origin-mark" fill="#5e5086" stroke="var(--card)" stroke-width="1" data-odate="1987-09" data-otext="波特兰函数式编程研讨会（FPCA 87）上，与会者决定成立委员会，把当时纷乱的惰性函数式语言统一为一门开放标准。"><title>Haskell ✦ 波特兰函数式编程研讨会（FPCA 87）上，与会者决定成立委员会，把当时纷乱的惰性函数式语言统一为一门开放标准。</title></path>
 
 </g>
 
 <g class="lane" data-id="python" data-name="Python" data-color="#3776ab" data-categories="动态类型,解释型,脚本语言" data-ext="py">
 
-<line x1="132" y1="264.0" x2="1244.0" y2="264.0" class="lane-sep"/>
+<line x1="132" y1="324.0" x2="1244.0" y2="324.0" class="lane-sep"/>
 
-<line x1="150.0" y1="287.0" x2="1244.0" y2="287.0" class="lane-base"/><a href="language/python"><g class="lane-label"><circle cx="16" cy="287.0" r="5" fill="#3776ab"/><text x="30" y="291.0">Python</text></g></a>
-<circle cx="451.1" cy="287.0" r="5.5" fill="#3776ab" class="dot" data-version="1.0" data-date="1991-02" data-tag="可读性"/>
-<text x="451.1" y="278.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">可读性</tspan></text>
+<line x1="150.0" y1="353.0" x2="1244.0" y2="353.0" class="lane-base"/><a href="language/python"><g class="lane-label"><circle cx="16" cy="353.0" r="5" fill="#3776ab"/><text x="30" y="357.0">Python</text></g></a>
+<circle cx="451.1" cy="353.0" r="5.5" fill="#3776ab" class="dot" data-version="1.0" data-date="1991-02" data-tag="可读性"/>
+<text x="451.1" y="344.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">可读性</tspan></text>
 
-<circle cx="660.2" cy="287.0" r="5.5" fill="#3776ab" class="dot" data-version="2.0" data-date="2000-10-16" data-tag="列表推导式"/>
-<text x="660.2" y="278.0" class="version-label" text-anchor="middle">2.0<tspan class="version-tag" dx="4">列表推导式</tspan></text>
+<circle cx="660.2" cy="353.0" r="5.5" fill="#3776ab" class="dot" data-version="2.0" data-date="2000-10-16" data-tag="列表推导式"/>
+<text x="660.2" y="344.0" class="version-label" text-anchor="middle">2.0<tspan class="version-tag" dx="4">列表推导式</tspan></text>
 
-<circle cx="685.6" cy="287.0" r="5.5" fill="#3776ab" class="dot" data-version="2.2" data-date="2001-12-21" data-tag="生成器"/>
+<circle cx="685.6" cy="353.0" r="5.5" fill="#3776ab" class="dot" data-version="2.2" data-date="2001-12-21" data-tag="生成器"/>
 
-<circle cx="748.9" cy="287.0" r="5.5" fill="#3776ab" class="dot" data-version="2.4" data-date="2004-11-30" data-tag="装饰器"/>
+<circle cx="748.9" cy="353.0" r="5.5" fill="#3776ab" class="dot" data-version="2.4" data-date="2004-11-30" data-tag="装饰器"/>
 
-<circle cx="787.8" cy="287.0" r="5.5" fill="#3776ab" class="dot" data-version="2.5" data-date="2006-09-19" data-tag="with 语句"/>
-<text x="787.8" y="278.0" class="version-label" text-anchor="middle">2.5<tspan class="version-tag" dx="4">with 语句</tspan></text>
+<circle cx="787.8" cy="353.0" r="5.5" fill="#3776ab" class="dot" data-version="2.5" data-date="2006-09-19" data-tag="with 语句"/>
+<text x="787.8" y="344.0" class="version-label" text-anchor="middle">2.5<tspan class="version-tag" dx="4">with 语句</tspan></text>
 
-<circle cx="835.3" cy="287.0" r="5.5" fill="#3776ab" class="dot" data-version="3.0" data-date="2008-12-03" data-tag="print 函数"/>
+<circle cx="835.3" cy="353.0" r="5.5" fill="#3776ab" class="dot" data-version="3.0" data-date="2008-12-03" data-tag="print 函数"/>
 
-<circle cx="869.4" cy="287.0" r="5.5" fill="#3776ab" class="dot" data-version="2.7" data-date="2010-07-03" data-tag="终章"/>
-<text x="869.4" y="278.0" class="version-label" text-anchor="middle">2.7<tspan class="version-tag" dx="4">终章</tspan></text>
+<circle cx="869.4" cy="353.0" r="5.5" fill="#3776ab" class="dot" data-version="2.7" data-date="2010-07-03" data-tag="终章"/>
+<text x="869.4" y="344.0" class="version-label" text-anchor="middle">2.7<tspan class="version-tag" dx="4">终章</tspan></text>
 
-<circle cx="981.3" cy="287.0" r="5.5" fill="#3776ab" class="dot" data-version="3.5" data-date="2015-09-13" data-tag="async&#x2f;await"/>
-<text x="981.3" y="278.0" class="version-label" text-anchor="middle">3.5<tspan class="version-tag" dx="4">async&#x2f;await</tspan></text>
+<circle cx="981.3" cy="353.0" r="5.5" fill="#3776ab" class="dot" data-version="3.5" data-date="2015-09-13" data-tag="async&#x2f;await"/>
+<text x="981.3" y="344.0" class="version-label" text-anchor="middle">3.5<tspan class="version-tag" dx="4">async&#x2f;await</tspan></text>
 
-<circle cx="1008.8" cy="287.0" r="5.5" fill="#3776ab" class="dot" data-version="3.6" data-date="2016-12-23" data-tag="f-string"/>
+<circle cx="1008.8" cy="353.0" r="5.5" fill="#3776ab" class="dot" data-version="3.6" data-date="2016-12-23" data-tag="f-string"/>
 
-<circle cx="1069.3" cy="287.0" r="5.5" fill="#3776ab" class="dot" data-version="3.8" data-date="2019-10-14" data-tag="海象运算符"/>
+<circle cx="1069.3" cy="353.0" r="5.5" fill="#3776ab" class="dot" data-version="3.8" data-date="2019-10-14" data-tag="海象运算符"/>
 
-<circle cx="1090.3" cy="287.0" r="5.5" fill="#3776ab" class="dot" data-version="3.9" data-date="2020-10-05" data-tag="字典合并"/>
-<text x="1090.3" y="278.0" class="version-label" text-anchor="middle">3.9<tspan class="version-tag" dx="4">字典合并</tspan></text>
+<circle cx="1090.3" cy="353.0" r="5.5" fill="#3776ab" class="dot" data-version="3.9" data-date="2020-10-05" data-tag="字典合并"/>
+<text x="1090.3" y="344.0" class="version-label" text-anchor="middle">3.9<tspan class="version-tag" dx="4">字典合并</tspan></text>
 
-<circle cx="1111.8" cy="287.0" r="5.5" fill="#3776ab" class="dot" data-version="3.10" data-date="2021-10-04" data-tag="模式匹配"/>
+<circle cx="1111.8" cy="353.0" r="5.5" fill="#3776ab" class="dot" data-version="3.10" data-date="2021-10-04" data-tag="模式匹配"/>
 
-<circle cx="1134.5" cy="287.0" r="5.5" fill="#3776ab" class="dot" data-version="3.11" data-date="2022-10-24" data-tag="提速"/>
+<circle cx="1134.5" cy="353.0" r="5.5" fill="#3776ab" class="dot" data-version="3.11" data-date="2022-10-24" data-tag="提速"/>
 
-<circle cx="1154.8" cy="287.0" r="5.5" fill="#3776ab" class="dot" data-version="3.12" data-date="2023-10-02" data-tag="类型参数"/>
+<circle cx="1154.8" cy="353.0" r="5.5" fill="#3776ab" class="dot" data-version="3.12" data-date="2023-10-02" data-tag="类型参数"/>
 
-<circle cx="1176.6" cy="287.0" r="5.5" fill="#3776ab" class="dot" data-version="3.13" data-date="2024-10-07" data-tag="JIT"/>
-<text x="1176.6" y="278.0" class="version-label" text-anchor="middle">3.13<tspan class="version-tag" dx="4">JIT</tspan></text>
+<circle cx="1176.6" cy="353.0" r="5.5" fill="#3776ab" class="dot" data-version="3.13" data-date="2024-10-07" data-tag="JIT"/>
+<text x="1176.6" y="344.0" class="version-label" text-anchor="middle">3.13<tspan class="version-tag" dx="4">JIT</tspan></text>
 
-<circle cx="1198.1" cy="287.0" r="5.5" fill="#3776ab" class="dot" data-version="3.14" data-date="2025-10-07" data-tag="自由线程"/>
+<circle cx="1198.1" cy="353.0" r="5.5" fill="#3776ab" class="dot" data-version="3.14" data-date="2025-10-07" data-tag="自由线程"/>
 
-<circle cx="1219.8" cy="287.0" r="5.5" fill="#3776ab" class="dot" data-version="3.15" data-date="2026-10-09" data-tag="lazy import"/>
+<circle cx="1219.8" cy="353.0" r="5.5" fill="#3776ab" class="dot" data-version="3.15" data-date="2026-10-09" data-tag="lazy import"/>
 
-<path d="M 425.93,270.30 L 427.22,273.72 L 430.87,273.89 L 428.02,276.18 L 428.98,279.71 L 425.93,277.70 L 422.87,279.71 L 423.83,276.18 L 420.98,273.89 L 424.63,273.72 Z" class="person-mark origin-mark" fill="#3776ab" stroke="var(--card)" stroke-width="1" data-odate="1989-12" data-otext="Guido van Rossum 在 CWI 度圣诞假期时，作为兴趣项目开始编写 Python 解释器——他后来称之为「a hobby programming project」。"><title>Python ✦ Guido van Rossum 在 CWI 度圣诞假期时，作为兴趣项目开始编写 Python 解释器——他后来称之为「a hobby programming project」。</title></path>
+<path d="M -302.9 359.9 L -298.3 364.5 L -302.9 369.1 L -307.5 364.5 Z" class="person-mark" fill="var(--card)" stroke="#3776ab" stroke-width="1.8" data-kind="born" data-pname="Guido van Rossum" data-pborn="1956-01-31" data-pdied=""><title>Guido van Rossum</title></path>
+
+<path d="M 425.93,336.30 L 427.22,339.72 L 430.87,339.89 L 428.02,342.18 L 428.98,345.71 L 425.93,343.70 L 422.87,345.71 L 423.83,342.18 L 420.98,339.89 L 424.63,339.72 Z" class="person-mark origin-mark" fill="#3776ab" stroke="var(--card)" stroke-width="1" data-odate="1989-12" data-otext="Guido van Rossum 在 CWI 度圣诞假期时，作为兴趣项目开始编写 Python 解释器——他后来称之为「a hobby programming project」。"><title>Python ✦ Guido van Rossum 在 CWI 度圣诞假期时，作为兴趣项目开始编写 Python 解释器——他后来称之为「a hobby programming project」。</title></path>
+
+<a href="language/python#e2005-07"><path d="M 756.7 359.6 L 766.5 359.6 L 766.5 369.4 L 756.7 369.4 Z" class="person-mark event-mark software-mark" fill="var(--card)" stroke="#3776ab" stroke-width="1.8" data-edate="2005-07" data-etitle="Django 开源" data-etext="Lawrence Journal-World 的两个程序员把新闻室 CMS 框架以 Django 之名开源，「自带电池」的哲学让 Python 成为 Web 开发的主力语言之一。" data-etype="software"><title>Python ■ Django 开源</title></path></a>
+
+
+<a href="language/python#e2006-10-25"><path d="M 785.0 359.6 L 794.8 359.6 L 794.8 369.4 L 785.0 369.4 Z" class="person-mark event-mark software-mark" fill="var(--card)" stroke="#3776ab" stroke-width="1.8" data-edate="2006-10-25" data-etitle="NumPy 1.0 发布" data-etext="Travis Oliphant 发布 NumPy 1.0，统一了此前的 Numeric 与 numarray。此后「Python + NumPy」成为科学计算的事实标准，为 Python 的数据科学之路铺下第一块砖。" data-etype="software"><title>Python ■ NumPy 1.0 发布</title></path></a>
+
+
+<a href="language/python#e2008"><path d="M 810.5 359.6 L 820.3 359.6 L 820.3 369.4 L 810.5 369.4 Z" class="person-mark event-mark software-mark" fill="var(--card)" stroke="#3776ab" stroke-width="1.8" data-edate="2008" data-etitle="pandas 诞生" data-etext="Wes McKinney 在 AQR 开始编写 pandas，为 Python 补上数据帧这块拼图。此后 Python 在数据科学版图上一路收割，pandas 是其中最重要的一件兵器。" data-etype="software"><title>Python ■ pandas 诞生</title></path></a>
+<text x="815.4" y="376.9" class="event-label" text-anchor="middle">pandas 诞生</text>
+
+<a href="language/python#e2018-07-12"><path d="M 1042.3 359.0 L 1047.8 368.9 L 1036.8 368.9 Z" class="person-mark event-mark" fill="var(--card)" stroke="#3776ab" stroke-width="1.8" data-edate="2018-07-12" data-etitle="Guido 卸任 BDFL" data-etext="PEP 572（海象运算符）引发的激烈争论后，Guido van Rossum 宣布永久卸任「终身仁慈独裁者」，Python 转入指导委员会治理——语言治理模式的一次历史转折。" data-etype=""><title>Python ▲ Guido 卸任 BDFL</title></path></a>
+
+
+<a href="language/python#e2020-01-01"><path d="M 1073.9 359.0 L 1079.4 368.9 L 1068.4 368.9 Z" class="person-mark event-mark" fill="var(--card)" stroke="#3776ab" stroke-width="1.8" data-edate="2020-01-01" data-etitle="Python 2 终结" data-etext="Python 2.7 在多次延期后正式停止维护，二十年的 2&#x2f;3 双版本时代落幕——历史上罕见地，一门语言的主版本退役成了全球性的工程事件。" data-etype=""><title>Python ▲ Python 2 终结</title></path></a>
+<text x="1073.9" y="376.4" class="event-label" text-anchor="middle">Python 2 终结</text>
 
 </g>
 
 <g class="lane" data-id="lua" data-name="Lua" data-color="#2c2d72" data-categories="动态类型,解释型,脚本语言" data-ext="lua">
 
-<line x1="132" y1="310.0" x2="1244.0" y2="310.0" class="lane-sep"/>
+<line x1="132" y1="382.0" x2="1244.0" y2="382.0" class="lane-sep"/>
 
-<line x1="150.0" y1="333.0" x2="1244.0" y2="333.0" class="lane-base"/><a href="language/lua"><g class="lane-label"><circle cx="16" cy="333.0" r="5" fill="#2c2d72"/><text x="30" y="337.0">Lua</text></g></a>
-<circle cx="503.1" cy="333.0" r="5.5" fill="#2c2d72" class="dot" data-version="1.0" data-date="1993-07" data-tag="嵌入式"/>
-<text x="503.1" y="324.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">嵌入式</tspan></text>
+<line x1="150.0" y1="411.0" x2="1244.0" y2="411.0" class="lane-base"/><a href="language/lua"><g class="lane-label"><circle cx="16" cy="411.0" r="5" fill="#2c2d72"/><text x="30" y="415.0">Lua</text></g></a>
+<circle cx="503.1" cy="411.0" r="5.5" fill="#2c2d72" class="dot" data-version="1.0" data-date="1993-07" data-tag="嵌入式"/>
+<text x="503.1" y="402.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">嵌入式</tspan></text>
 
-<circle cx="589.3" cy="333.0" r="5.5" fill="#2c2d72" class="dot" data-version="3.0" data-date="1997-07" data-tag="标签方法"/>
+<circle cx="589.3" cy="411.0" r="5.5" fill="#2c2d72" class="dot" data-version="3.0" data-date="1997-07" data-tag="标签方法"/>
 
-<circle cx="661.1" cy="333.0" r="5.5" fill="#2c2d72" class="dot" data-version="4.0" data-date="2000-11" data-tag="for 循环"/>
-<text x="661.1" y="324.0" class="version-label" text-anchor="middle">4.0<tspan class="version-tag" dx="4">for 循环</tspan></text>
+<circle cx="661.1" cy="411.0" r="5.5" fill="#2c2d72" class="dot" data-version="4.0" data-date="2000-11" data-tag="for 循环"/>
+<text x="661.1" y="402.0" class="version-label" text-anchor="middle">4.0<tspan class="version-tag" dx="4">for 循环</tspan></text>
 
-<circle cx="713.1" cy="333.0" r="5.5" fill="#2c2d72" class="dot" data-version="5.0" data-date="2003-04" data-tag="元表"/>
+<circle cx="713.1" cy="411.0" r="5.5" fill="#2c2d72" class="dot" data-version="5.0" data-date="2003-04" data-tag="元表"/>
 
-<circle cx="774.2" cy="333.0" r="5.5" fill="#2c2d72" class="dot" data-version="5.1" data-date="2006-02" data-tag="require"/>
-<text x="774.2" y="324.0" class="version-label" text-anchor="middle">5.1<tspan class="version-tag" dx="4">require</tspan></text>
+<circle cx="774.2" cy="411.0" r="5.5" fill="#2c2d72" class="dot" data-version="5.1" data-date="2006-02" data-tag="require"/>
+<text x="774.2" y="402.0" class="version-label" text-anchor="middle">5.1<tspan class="version-tag" dx="4">require</tspan></text>
 
-<circle cx="899.8" cy="333.0" r="5.5" fill="#2c2d72" class="dot" data-version="5.2" data-date="2011-12" data-tag="_ENV"/>
-<text x="899.8" y="324.0" class="version-label" text-anchor="middle">5.2<tspan class="version-tag" dx="4">_ENV</tspan></text>
+<circle cx="899.8" cy="411.0" r="5.5" fill="#2c2d72" class="dot" data-version="5.2" data-date="2011-12" data-tag="_ENV"/>
+<text x="899.8" y="402.0" class="version-label" text-anchor="middle">5.2<tspan class="version-tag" dx="4">_ENV</tspan></text>
 
-<circle cx="966.2" cy="333.0" r="5.5" fill="#2c2d72" class="dot" data-version="5.3" data-date="2015-01" data-tag="整数类型"/>
+<circle cx="966.2" cy="411.0" r="5.5" fill="#2c2d72" class="dot" data-version="5.3" data-date="2015-01" data-tag="整数类型"/>
 
-<circle cx="1082.9" cy="333.0" r="5.5" fill="#2c2d72" class="dot" data-version="5.4" data-date="2020-06" data-tag="分代 GC"/>
-<text x="1082.9" y="324.0" class="version-label" text-anchor="middle">5.4<tspan class="version-tag" dx="4">分代 GC</tspan></text>
+<circle cx="1082.9" cy="411.0" r="5.5" fill="#2c2d72" class="dot" data-version="5.4" data-date="2020-06" data-tag="分代 GC"/>
+<text x="1082.9" y="402.0" class="version-label" text-anchor="middle">5.4<tspan class="version-tag" dx="4">分代 GC</tspan></text>
 
-<path d="M 492.34,316.30 L 493.63,319.72 L 497.29,319.89 L 494.43,322.18 L 495.40,325.71 L 492.34,323.70 L 489.29,325.71 L 490.25,322.18 L 487.40,319.89 L 491.05,319.72 Z" class="person-mark origin-mark" fill="#2c2d72" stroke="var(--card)" stroke-width="1" data-odate="1993" data-otext="PUC-Rio 的 Tecgraf 团队在为 Petrobras 做项目时，把此前的 SOL 与 DEL 两种语言合并，创造出 Lua——名字意为葡语「月亮」。"><title>Lua ✦ PUC-Rio 的 Tecgraf 团队在为 Petrobras 做项目时，把此前的 SOL 与 DEL 两种语言合并，创造出 Lua——名字意为葡语「月亮」。</title></path>
+<path d="M 492.34,394.30 L 493.63,397.72 L 497.29,397.89 L 494.43,400.18 L 495.40,403.71 L 492.34,401.70 L 489.29,403.71 L 490.25,400.18 L 487.40,397.89 L 491.05,397.72 Z" class="person-mark origin-mark" fill="#2c2d72" stroke="var(--card)" stroke-width="1" data-odate="1993" data-otext="PUC-Rio 的 Tecgraf 团队在为 Petrobras 做项目时，把此前的 SOL 与 DEL 两种语言合并，创造出 Lua——名字意为葡语「月亮」。"><title>Lua ✦ PUC-Rio 的 Tecgraf 团队在为 Petrobras 做项目时，把此前的 SOL 与 DEL 两种语言合并，创造出 Lua——名字意为葡语「月亮」。</title></path>
 
 </g>
 
 <g class="lane" data-id="r" data-name="R" data-color="#276dc3" data-categories="动态类型,解释型,脚本语言" data-ext="r">
 
-<line x1="132" y1="356.0" x2="1244.0" y2="356.0" class="lane-sep"/>
+<line x1="132" y1="440.0" x2="1244.0" y2="440.0" class="lane-sep"/>
 
-<line x1="150.0" y1="379.0" x2="1244.0" y2="379.0" class="lane-base"/><a href="language/r"><g class="lane-label"><circle cx="16" cy="379.0" r="5" fill="#276dc3"/><text x="30" y="383.0">R</text></g></a>
-<circle cx="646.6" cy="379.0" r="5.5" fill="#276dc3" class="dot" data-version="1.0" data-date="2000-02-29" data-tag="首个稳定版"/>
-<text x="646.6" y="370.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">首个稳定版</tspan></text>
+<line x1="150.0" y1="469.0" x2="1244.0" y2="469.0" class="lane-base"/><a href="language/r"><g class="lane-label"><circle cx="16" cy="469.0" r="5" fill="#276dc3"/><text x="30" y="473.0">R</text></g></a>
+<circle cx="646.6" cy="469.0" r="5.5" fill="#276dc3" class="dot" data-version="1.0" data-date="2000-02-29" data-tag="首个稳定版"/>
+<text x="646.6" y="460.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">首个稳定版</tspan></text>
 
-<circle cx="745.4" cy="379.0" r="5.5" fill="#276dc3" class="dot" data-version="2.0" data-date="2004-10" data-tag="惰性加载"/>
+<circle cx="745.4" cy="469.0" r="5.5" fill="#276dc3" class="dot" data-version="2.0" data-date="2004-10" data-tag="惰性加载"/>
 
-<circle cx="928.5" cy="379.0" r="5.5" fill="#276dc3" class="dot" data-version="3.0" data-date="2013-04" data-tag="长向量"/>
-<text x="928.5" y="370.0" class="version-label" text-anchor="middle">3.0<tspan class="version-tag" dx="4">长向量</tspan></text>
+<circle cx="928.5" cy="469.0" r="5.5" fill="#276dc3" class="dot" data-version="3.0" data-date="2013-04" data-tag="长向量"/>
+<text x="928.5" y="460.0" class="version-label" text-anchor="middle">3.0<tspan class="version-tag" dx="4">长向量</tspan></text>
 
-<circle cx="1036.2" cy="379.0" r="5.5" fill="#276dc3" class="dot" data-version="3.5" data-date="2018-04" data-tag="ALTREP"/>
-<text x="1036.2" y="370.0" class="version-label" text-anchor="middle">3.5<tspan class="version-tag" dx="4">ALTREP</tspan></text>
+<circle cx="1036.2" cy="469.0" r="5.5" fill="#276dc3" class="dot" data-version="3.5" data-date="2018-04" data-tag="ALTREP"/>
+<text x="1036.2" y="460.0" class="version-label" text-anchor="middle">3.5<tspan class="version-tag" dx="4">ALTREP</tspan></text>
 
-<circle cx="1079.3" cy="379.0" r="5.5" fill="#276dc3" class="dot" data-version="4.0" data-date="2020-04" data-tag="stringsAsFactors"/>
+<circle cx="1079.3" cy="469.0" r="5.5" fill="#276dc3" class="dot" data-version="4.0" data-date="2020-04" data-tag="stringsAsFactors"/>
 
-<circle cx="1102.6" cy="379.0" r="5.5" fill="#276dc3" class="dot" data-version="4.1" data-date="2021-05" data-tag="原生管道"/>
+<circle cx="1102.6" cy="469.0" r="5.5" fill="#276dc3" class="dot" data-version="4.1" data-date="2021-05" data-tag="原生管道"/>
 
-<circle cx="1122.4" cy="379.0" r="5.5" fill="#276dc3" class="dot" data-version="4.2" data-date="2022-04" data-tag="平台现代化"/>
+<circle cx="1122.4" cy="469.0" r="5.5" fill="#276dc3" class="dot" data-version="4.2" data-date="2022-04" data-tag="平台现代化"/>
 
-<circle cx="1143.9" cy="379.0" r="5.5" fill="#276dc3" class="dot" data-version="4.3" data-date="2023-04" data-tag="Unicode"/>
-<text x="1143.9" y="370.0" class="version-label" text-anchor="middle">4.3<tspan class="version-tag" dx="4">Unicode</tspan></text>
+<circle cx="1143.9" cy="469.0" r="5.5" fill="#276dc3" class="dot" data-version="4.3" data-date="2023-04" data-tag="Unicode"/>
+<text x="1143.9" y="460.0" class="version-label" text-anchor="middle">4.3<tspan class="version-tag" dx="4">Unicode</tspan></text>
 
-<circle cx="1165.5" cy="379.0" r="5.5" fill="#276dc3" class="dot" data-version="4.4" data-date="2024-04" data-tag=""/>
+<circle cx="1165.5" cy="469.0" r="5.5" fill="#276dc3" class="dot" data-version="4.4" data-date="2024-04" data-tag=""/>
 
-<circle cx="1187.0" cy="379.0" r="5.5" fill="#276dc3" class="dot" data-version="4.5" data-date="2025-04" data-tag=""/>
+<circle cx="1187.0" cy="469.0" r="5.5" fill="#276dc3" class="dot" data-version="4.5" data-date="2025-04" data-tag=""/>
 
-<circle cx="1221.0" cy="379.0" r="5.5" fill="#276dc3" class="dot" data-version="4.6" data-date="2026-10-29" data-tag="年度版"/>
+<circle cx="1221.0" cy="469.0" r="5.5" fill="#276dc3" class="dot" data-version="4.6" data-date="2026-10-29" data-tag="年度版"/>
 
-<path d="M 492.34,362.30 L 493.63,365.72 L 497.29,365.89 L 494.43,368.18 L 495.40,371.71 L 492.34,369.70 L 489.29,371.71 L 490.25,368.18 L 487.40,365.89 L 491.05,365.72 Z" class="person-mark origin-mark" fill="#276dc3" stroke="var(--card)" stroke-width="1" data-odate="1993" data-otext="Ross Ihaka 与 Robert Gentleman 在奥克兰大学开始实现这门 S 语言的 GNU 方言，R 之名来自两人名字的首字母。"><title>R ✦ Ross Ihaka 与 Robert Gentleman 在奥克兰大学开始实现这门 S 语言的 GNU 方言，R 之名来自两人名字的首字母。</title></path>
+<path d="M 492.34,452.30 L 493.63,455.72 L 497.29,455.89 L 494.43,458.18 L 495.40,461.71 L 492.34,459.70 L 489.29,461.71 L 490.25,458.18 L 487.40,455.89 L 491.05,455.72 Z" class="person-mark origin-mark" fill="#276dc3" stroke="var(--card)" stroke-width="1" data-odate="1993" data-otext="Ross Ihaka 与 Robert Gentleman 在奥克兰大学开始实现这门 S 语言的 GNU 方言，R 之名来自两人名字的首字母。"><title>R ✦ Ross Ihaka 与 Robert Gentleman 在奥克兰大学开始实现这门 S 语言的 GNU 方言，R 之名来自两人名字的首字母。</title></path>
 
 </g>
 
 <g class="lane" data-id="java" data-name="Java" data-color="#f89820" data-categories="静态类型,编译型,面向对象" data-ext="java">
 
-<line x1="132" y1="402.0" x2="1244.0" y2="402.0" class="lane-sep"/>
+<line x1="132" y1="498.0" x2="1244.0" y2="498.0" class="lane-sep"/>
 
-<line x1="150.0" y1="425.0" x2="1244.0" y2="425.0" class="lane-base"/><a href="language/java"><g class="lane-label"><circle cx="16" cy="425.0" r="5" fill="#f89820"/><text x="30" y="429.0">Java</text></g></a>
-<circle cx="558.3" cy="425.0" r="5.5" fill="#f89820" class="dot" data-version="1.0" data-date="1996-01-23" data-tag="跨平台"/>
-<text x="558.3" y="416.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">跨平台</tspan></text>
+<line x1="150.0" y1="527.0" x2="1244.0" y2="527.0" class="lane-base"/><a href="language/java"><g class="lane-label"><circle cx="16" cy="527.0" r="5" fill="#f89820"/><text x="30" y="531.0">Java</text></g></a>
+<circle cx="558.3" cy="527.0" r="5.5" fill="#f89820" class="dot" data-version="1.0" data-date="1996-01-23" data-tag="跨平台"/>
+<text x="558.3" y="518.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">跨平台</tspan></text>
 
-<circle cx="581.4" cy="425.0" r="5.5" fill="#f89820" class="dot" data-version="1.1" data-date="1997-02-19" data-tag="JDBC"/>
+<circle cx="581.4" cy="527.0" r="5.5" fill="#f89820" class="dot" data-version="1.1" data-date="1997-02-19" data-tag="JDBC"/>
 
-<circle cx="620.2" cy="425.0" r="5.5" fill="#f89820" class="dot" data-version="1.2" data-date="1998-12-08" data-tag="集合框架"/>
+<circle cx="620.2" cy="527.0" r="5.5" fill="#f89820" class="dot" data-version="1.2" data-date="1998-12-08" data-tag="集合框架"/>
 
-<circle cx="688.3" cy="425.0" r="5.5" fill="#f89820" class="dot" data-version="1.4" data-date="2002-02-06" data-tag="NIO"/>
-<text x="688.3" y="416.0" class="version-label" text-anchor="middle">1.4<tspan class="version-tag" dx="4">NIO</tspan></text>
+<circle cx="688.3" cy="527.0" r="5.5" fill="#f89820" class="dot" data-version="1.4" data-date="2002-02-06" data-tag="NIO"/>
+<text x="688.3" y="518.0" class="version-label" text-anchor="middle">1.4<tspan class="version-tag" dx="4">NIO</tspan></text>
 
-<circle cx="745.4" cy="425.0" r="5.5" fill="#f89820" class="dot" data-version="5" data-date="2004-09-30" data-tag="泛型"/>
-<text x="745.4" y="416.0" class="version-label" text-anchor="middle">5<tspan class="version-tag" dx="4">泛型</tspan></text>
+<circle cx="745.4" cy="527.0" r="5.5" fill="#f89820" class="dot" data-version="5" data-date="2004-09-30" data-tag="泛型"/>
+<text x="745.4" y="518.0" class="version-label" text-anchor="middle">5<tspan class="version-tag" dx="4">泛型</tspan></text>
 
-<circle cx="949.3" cy="425.0" r="5.5" fill="#f89820" class="dot" data-version="8" data-date="2014-03-18" data-tag="lambda"/>
-<text x="949.3" y="416.0" class="version-label" text-anchor="middle">8<tspan class="version-tag" dx="4">lambda</tspan></text>
+<circle cx="949.3" cy="527.0" r="5.5" fill="#f89820" class="dot" data-version="8" data-date="2014-03-18" data-tag="lambda"/>
+<text x="949.3" y="518.0" class="version-label" text-anchor="middle">8<tspan class="version-tag" dx="4">lambda</tspan></text>
 
-<circle cx="1024.8" cy="425.0" r="5.5" fill="#f89820" class="dot" data-version="9" data-date="2017-09-21" data-tag="模块化"/>
-<text x="1024.8" y="416.0" class="version-label" text-anchor="middle">9<tspan class="version-tag" dx="4">模块化</tspan></text>
+<circle cx="1024.8" cy="527.0" r="5.5" fill="#f89820" class="dot" data-version="9" data-date="2017-09-21" data-tag="模块化"/>
+<text x="1024.8" y="518.0" class="version-label" text-anchor="middle">9<tspan class="version-tag" dx="4">模块化</tspan></text>
 
-<circle cx="1035.5" cy="425.0" r="5.5" fill="#f89820" class="dot" data-version="10" data-date="2018-03-20" data-tag="var"/>
+<circle cx="1035.5" cy="527.0" r="5.5" fill="#f89820" class="dot" data-version="10" data-date="2018-03-20" data-tag="var"/>
 
-<circle cx="1046.6" cy="425.0" r="5.5" fill="#f89820" class="dot" data-version="11" data-date="2018-09-25" data-tag="HttpClient"/>
+<circle cx="1046.6" cy="527.0" r="5.5" fill="#f89820" class="dot" data-version="11" data-date="2018-09-25" data-tag="HttpClient"/>
 
-<circle cx="1099.9" cy="425.0" r="5.5" fill="#f89820" class="dot" data-version="16" data-date="2021-03-16" data-tag="record"/>
-<text x="1099.9" y="416.0" class="version-label" text-anchor="middle">16<tspan class="version-tag" dx="4">record</tspan></text>
+<circle cx="1099.9" cy="527.0" r="5.5" fill="#f89820" class="dot" data-version="16" data-date="2021-03-16" data-tag="record"/>
+<text x="1099.9" y="518.0" class="version-label" text-anchor="middle">16<tspan class="version-tag" dx="4">record</tspan></text>
 
-<circle cx="1110.6" cy="425.0" r="5.5" fill="#f89820" class="dot" data-version="17" data-date="2021-09-14" data-tag="密封类"/>
+<circle cx="1110.6" cy="527.0" r="5.5" fill="#f89820" class="dot" data-version="17" data-date="2021-09-14" data-tag="密封类"/>
 
-<circle cx="1154.0" cy="425.0" r="5.5" fill="#f89820" class="dot" data-version="21" data-date="2023-09-19" data-tag="虚拟线程"/>
+<circle cx="1154.0" cy="527.0" r="5.5" fill="#f89820" class="dot" data-version="21" data-date="2023-09-19" data-tag="虚拟线程"/>
 
-<circle cx="1196.9" cy="425.0" r="5.5" fill="#f89820" class="dot" data-version="25" data-date="2025-09-16" data-tag="紧凑源文件"/>
+<circle cx="1196.9" cy="527.0" r="5.5" fill="#f89820" class="dot" data-version="25" data-date="2025-09-16" data-tag="紧凑源文件"/>
 
-<path d="M 458.24,408.30 L 459.53,411.72 L 463.18,411.89 L 460.33,414.18 L 461.29,417.71 L 458.24,415.70 L 455.18,417.71 L 456.14,414.18 L 453.29,411.89 L 456.94,411.72 Z" class="person-mark origin-mark" fill="#f89820" stroke="var(--card)" stroke-width="1" data-odate="1991-06" data-otext="Sun 启动 Green Project：Gosling、Sheridan、Naughton 为机顶盒等嵌入式设备开发新语言，最初以窗外橡树命名为 Oak。"><title>Java ✦ Sun 启动 Green Project：Gosling、Sheridan、Naughton 为机顶盒等嵌入式设备开发新语言，最初以窗外橡树命名为 Oak。</title></path>
+<path d="M -317.9 533.9 L -313.3 538.5 L -317.9 543.1 L -322.5 538.5 Z" class="person-mark" fill="var(--card)" stroke="#f89820" stroke-width="1.8" data-kind="born" data-pname="James Gosling" data-pborn="1955-05-19" data-pdied=""><title>James Gosling</title></path>
+
+<path d="M 458.24,510.30 L 459.53,513.72 L 463.18,513.89 L 460.33,516.18 L 461.29,519.71 L 458.24,517.70 L 455.18,519.71 L 456.14,516.18 L 453.29,513.89 L 456.94,513.72 Z" class="person-mark origin-mark" fill="#f89820" stroke="var(--card)" stroke-width="1" data-odate="1991-06" data-otext="Sun 启动 Green Project：Gosling、Sheridan、Naughton 为机顶盒等嵌入式设备开发新语言，最初以窗外橡树命名为 Oak。"><title>Java ✦ Sun 启动 Green Project：Gosling、Sheridan、Naughton 为机顶盒等嵌入式设备开发新语言，最初以窗外橡树命名为 Oak。</title></path>
+
+<a href="language/java#e2001-01"><path d="M 659.8 533.6 L 669.6 533.6 L 669.6 543.4 L 659.8 543.4 Z" class="person-mark event-mark software-mark" fill="var(--card)" stroke="#f89820" stroke-width="1.8" data-edate="2001-01" data-etitle="IntelliJ IDEA 发布" data-etext="JetBrains 发布 IntelliJ IDEA——用 Java 写就的 Java IDE，其平台后来孵化了 Android Studio 与 PyCharm，证明了 Java 桌面应用生态的成熟。" data-etype="software"><title>Java ■ IntelliJ IDEA 发布</title></path></a>
+<text x="664.7" y="550.9" class="event-label" text-anchor="middle">IntelliJ IDEA 发布</text>
+
+<a href="language/java#e2006-11-13"><path d="M 791.0 533.0 L 796.5 542.9 L 785.5 542.9 Z" class="person-mark event-mark" fill="var(--card)" stroke="#f89820" stroke-width="1.8" data-edate="2006-11-13" data-etitle="Java 以 GPL 开源" data-etext="Sun 在 JavaOne 宣布 Java 以 GPL 开源，OpenJDK 由此诞生。此后所有主流发行版——包括 Oracle 自己的 JDK——都建立在 OpenJDK 之上，Java 从一家公司的资产变成全行业的公共底座。" data-etype=""><title>Java ▲ Java 以 GPL 开源</title></path></a>
+
+
+<a href="language/java#e2009-05-17"><path d="M 840.2 533.6 L 850.0 533.6 L 850.0 543.4 L 840.2 543.4 Z" class="person-mark event-mark software-mark" fill="var(--card)" stroke="#f89820" stroke-width="1.8" data-edate="2009-05-17" data-etitle="Minecraft 公测" data-etext="Markus Persson 发布 Minecraft 经典版——一款 Java 写就的沙盒游戏，后成为史上最畅销的游戏，让「Java 桌面程序」进入亿万人视野。" data-etype="software"><title>Java ■ Minecraft 公测</title></path></a>
+
+
+<a href="language/java#e2010-01-27"><path d="M 860.1 533.0 L 865.6 542.9 L 854.6 542.9 Z" class="person-mark event-mark" fill="var(--card)" stroke="#f89820" stroke-width="1.8" data-edate="2010-01-27" data-etitle="Oracle 收购 Sun" data-etext="Oracle 以 74 亿美元完成对 Sun 的收购，Java 的商标与版权随之易主。授权政策转向收紧、与 Google 对簿公堂接踵而至，Java 步入「后 Sun 时代」。" data-etype=""><title>Java ▲ Oracle 收购 Sun</title></path></a>
+
+
+<a href="language/java#e2010-02-08"><path d="M 855.8 545.6 L 865.6 545.6 L 865.6 555.4 L 855.8 555.4 Z" class="person-mark event-mark software-mark" fill="var(--card)" stroke="#f89820" stroke-width="1.8" data-edate="2010-02-08" data-etitle="Elasticsearch 开源" data-etext="Shay Banon 开源 Elasticsearch——基于 Lucene 的分布式搜索引擎，用 Java 写就，是 Java 生态在搜索与可观测性领域的代表作。" data-etype="software"><title>Java ■ Elasticsearch 开源</title></path></a>
+
+
+<a href="language/java#e2010-08"><path d="M 871.1 533.0 L 876.6 542.9 L 865.6 542.9 Z" class="person-mark event-mark" fill="var(--card)" stroke="#f89820" stroke-width="1.8" data-edate="2010-08" data-etitle="Oracle 起诉 Google" data-etext="Oracle 就 Android 使用 Java API 起诉 Google，缠斗十年零八个月后，美国最高法院于 2021 年 4 月终审裁定 Google 构成合理使用——为所有编程语言的 API 版权边界立下判例。" data-etype=""><title>Java ▲ Oracle 起诉 Google</title></path></a>
+
 
 </g>
 
 <g class="lane" data-id="javascript" data-name="JavaScript" data-color="#f7df1e" data-categories="动态类型,解释型,脚本语言" data-ext="js,mjs">
 
-<line x1="132" y1="448.0" x2="1244.0" y2="448.0" class="lane-sep"/>
+<line x1="132" y1="556.0" x2="1244.0" y2="556.0" class="lane-sep"/>
 
-<line x1="150.0" y1="471.0" x2="1244.0" y2="471.0" class="lane-base"/><a href="language/javascript"><g class="lane-label"><circle cx="16" cy="471.0" r="5" fill="#f7df1e"/><text x="30" y="475.0">JavaScript</text></g></a>
-<circle cx="587.5" cy="471.0" r="5.5" fill="#f7df1e" class="dot" data-version="ES1" data-date="1997-06" data-tag="标准化"/>
-<text x="587.5" y="462.0" class="version-label" text-anchor="middle">ES1<tspan class="version-tag" dx="4">标准化</tspan></text>
+<line x1="150.0" y1="585.0" x2="1244.0" y2="585.0" class="lane-base"/><a href="language/javascript"><g class="lane-label"><circle cx="16" cy="585.0" r="5" fill="#f7df1e"/><text x="30" y="589.0">JavaScript</text></g></a>
+<circle cx="587.5" cy="585.0" r="5.5" fill="#f7df1e" class="dot" data-version="ES1" data-date="1997-06" data-tag="标准化"/>
+<text x="587.5" y="576.0" class="version-label" text-anchor="middle">ES1<tspan class="version-tag" dx="4">标准化</tspan></text>
 
-<circle cx="641.3" cy="471.0" r="5.5" fill="#f7df1e" class="dot" data-version="ES3" data-date="1999-12" data-tag="正则表达式"/>
+<circle cx="641.3" cy="585.0" r="5.5" fill="#f7df1e" class="dot" data-version="ES3" data-date="1999-12" data-tag="正则表达式"/>
 
-<circle cx="856.7" cy="471.0" r="5.5" fill="#f7df1e" class="dot" data-version="ES5" data-date="2009-12" data-tag="严格模式"/>
-<text x="856.7" y="462.0" class="version-label" text-anchor="middle">ES5<tspan class="version-tag" dx="4">严格模式</tspan></text>
+<circle cx="856.7" cy="585.0" r="5.5" fill="#f7df1e" class="dot" data-version="ES5" data-date="2009-12" data-tag="严格模式"/>
+<text x="856.7" y="576.0" class="version-label" text-anchor="middle">ES5<tspan class="version-tag" dx="4">严格模式</tspan></text>
 
-<circle cx="975.2" cy="471.0" r="5.5" fill="#f7df1e" class="dot" data-version="ES2015" data-date="2015-06" data-tag="let&#x2f;const"/>
-<text x="975.2" y="462.0" class="version-label" text-anchor="middle">ES2015<tspan class="version-tag" dx="4">let&#x2f;const</tspan></text>
+<circle cx="975.2" cy="585.0" r="5.5" fill="#f7df1e" class="dot" data-version="ES2015" data-date="2015-06" data-tag="let&#x2f;const"/>
+<text x="975.2" y="576.0" class="version-label" text-anchor="middle">ES2015<tspan class="version-tag" dx="4">let&#x2f;const</tspan></text>
 
-<circle cx="996.7" cy="471.0" r="5.5" fill="#f7df1e" class="dot" data-version="ES2016" data-date="2016-06" data-tag="指数运算符"/>
+<circle cx="996.7" cy="585.0" r="5.5" fill="#f7df1e" class="dot" data-version="ES2016" data-date="2016-06" data-tag="指数运算符"/>
 
-<circle cx="1018.3" cy="471.0" r="5.5" fill="#f7df1e" class="dot" data-version="ES2017" data-date="2017-06" data-tag="async&#x2f;await"/>
+<circle cx="1018.3" cy="585.0" r="5.5" fill="#f7df1e" class="dot" data-version="ES2017" data-date="2017-06" data-tag="async&#x2f;await"/>
 
-<circle cx="1039.8" cy="471.0" r="5.5" fill="#f7df1e" class="dot" data-version="ES2018" data-date="2018-06" data-tag="异步迭代"/>
+<circle cx="1039.8" cy="585.0" r="5.5" fill="#f7df1e" class="dot" data-version="ES2018" data-date="2018-06" data-tag="异步迭代"/>
 
-<circle cx="1061.4" cy="471.0" r="5.5" fill="#f7df1e" class="dot" data-version="ES2019" data-date="2019-06" data-tag="flat&#x2f;flatMap"/>
+<circle cx="1061.4" cy="585.0" r="5.5" fill="#f7df1e" class="dot" data-version="ES2019" data-date="2019-06" data-tag="flat&#x2f;flatMap"/>
 
-<circle cx="1082.9" cy="471.0" r="5.5" fill="#f7df1e" class="dot" data-version="ES2020" data-date="2020-06" data-tag="可选链"/>
-<text x="1082.9" y="462.0" class="version-label" text-anchor="middle">ES2020<tspan class="version-tag" dx="4">可选链</tspan></text>
+<circle cx="1082.9" cy="585.0" r="5.5" fill="#f7df1e" class="dot" data-version="ES2020" data-date="2020-06" data-tag="可选链"/>
+<text x="1082.9" y="576.0" class="version-label" text-anchor="middle">ES2020<tspan class="version-tag" dx="4">可选链</tspan></text>
 
-<circle cx="1104.4" cy="471.0" r="5.5" fill="#f7df1e" class="dot" data-version="ES2021" data-date="2021-06" data-tag="逻辑赋值"/>
+<circle cx="1104.4" cy="585.0" r="5.5" fill="#f7df1e" class="dot" data-version="ES2021" data-date="2021-06" data-tag="逻辑赋值"/>
 
-<circle cx="1126.0" cy="471.0" r="5.5" fill="#f7df1e" class="dot" data-version="ES2022" data-date="2022-06" data-tag="私有字段"/>
+<circle cx="1126.0" cy="585.0" r="5.5" fill="#f7df1e" class="dot" data-version="ES2022" data-date="2022-06" data-tag="私有字段"/>
 
-<circle cx="1147.5" cy="471.0" r="5.5" fill="#f7df1e" class="dot" data-version="ES2023" data-date="2023-06" data-tag="不可变数组"/>
+<circle cx="1147.5" cy="585.0" r="5.5" fill="#f7df1e" class="dot" data-version="ES2023" data-date="2023-06" data-tag="不可变数组"/>
 
-<circle cx="1169.1" cy="471.0" r="5.5" fill="#f7df1e" class="dot" data-version="ES2024" data-date="2024-06" data-tag="groupBy"/>
+<circle cx="1169.1" cy="585.0" r="5.5" fill="#f7df1e" class="dot" data-version="ES2024" data-date="2024-06" data-tag="groupBy"/>
 
-<circle cx="1190.6" cy="471.0" r="5.5" fill="#f7df1e" class="dot" data-version="ES2025" data-date="2025-06" data-tag="迭代器方法"/>
+<circle cx="1190.6" cy="585.0" r="5.5" fill="#f7df1e" class="dot" data-version="ES2025" data-date="2025-06" data-tag="迭代器方法"/>
 
-<path d="M 542.60,454.30 L 543.89,457.72 L 547.55,457.89 L 544.69,460.18 L 545.66,463.71 L 542.60,461.70 L 539.54,463.71 L 540.51,460.18 L 537.66,457.89 L 541.31,457.72 Z" class="person-mark origin-mark" fill="#f7df1e" stroke="var(--card)" stroke-width="1" data-odate="1995-05" data-otext="Brendan Eich 加入 Netscape，在十天内写出 Mocha 原型——它后来更名为 LiveScript、最终定名 JavaScript。"><title>JavaScript ✦ Brendan Eich 加入 Netscape，在十天内写出 Mocha 原型——它后来更名为 LiveScript、最终定名 JavaScript。</title></path>
+<path d="M -186.0 591.9 L -181.4 596.5 L -186.0 601.1 L -190.6 596.5 Z" class="person-mark" fill="var(--card)" stroke="#f7df1e" stroke-width="1.8" data-kind="born" data-pname="Brendan Eich" data-pborn="1961-07-04" data-pdied=""><title>Brendan Eich</title></path>
+
+<path d="M 542.60,568.30 L 543.89,571.72 L 547.55,571.89 L 544.69,574.18 L 545.66,577.71 L 542.60,575.70 L 539.54,577.71 L 540.51,574.18 L 537.66,571.89 L 541.31,571.72 Z" class="person-mark origin-mark" fill="#f7df1e" stroke="var(--card)" stroke-width="1" data-odate="1995-05" data-otext="Brendan Eich 加入 Netscape，在十天内写出 Mocha 原型——它后来更名为 LiveScript、最终定名 JavaScript。"><title>JavaScript ✦ Brendan Eich 加入 Netscape，在十天内写出 Mocha 原型——它后来更名为 LiveScript、最终定名 JavaScript。</title></path>
+
+<a href="language/javascript#e2006-01-14"><path d="M 768.2 591.6 L 778.0 591.6 L 778.0 601.4 L 768.2 601.4 Z" class="person-mark event-mark software-mark" fill="var(--card)" stroke="#f7df1e" stroke-width="1.8" data-edate="2006-01-14" data-etitle="jQuery 发布" data-etext="John Resig 在 BarCamp NYC 上发布 jQuery，「写得少、做得多」的哲学让它一度覆盖大半个 Web，成为浏览器兼容黑暗时代的事实标准。" data-etype="software"><title>JavaScript ■ jQuery 发布</title></path></a>
+<text x="773.1" y="608.9" class="event-label" text-anchor="middle">jQuery 发布</text>
+
+<a href="language/javascript#e2008-09-02"><path d="M 829.9 591.0 L 835.4 600.9 L 824.4 600.9 Z" class="person-mark event-mark" fill="var(--card)" stroke="#f7df1e" stroke-width="1.8" data-edate="2008-09-02" data-etitle="V8 引擎随 Chrome 开源" data-etext="Chrome 发布当天 V8 引擎一并开源，JIT 编译把 JavaScript 性能抬升一个数量级——此后的 Node.js、前端工程化与 ES6 复兴，都建立在这次性能革命之上。" data-etype=""><title>JavaScript ▲ V8 引擎随 Chrome 开源</title></path></a>
+
+
+<a href="language/javascript#e2009-11"><path d="M 854.9 591.0 L 860.4 600.9 L 849.4 600.9 Z" class="person-mark event-mark" fill="var(--card)" stroke="#f7df1e" stroke-width="1.8" data-edate="2009-11" data-etitle="Node.js 问世" data-etext="Ryan Dahl 在 JSConf EU 演示 Node.js：把 V8 搬进服务端，用事件循环承载高并发。JavaScript 自此挣脱浏览器，成为一门全栈语言。" data-etype=""><title>JavaScript ▲ Node.js 问世</title></path></a>
+<text x="854.9" y="608.4" class="event-label" text-anchor="middle">Node.js 问世</text>
+
+<a href="language/javascript#e2013-05-29"><path d="M 927.1 591.6 L 936.9 591.6 L 936.9 601.4 L 927.1 601.4 Z" class="person-mark event-mark software-mark" fill="var(--card)" stroke="#f7df1e" stroke-width="1.8" data-edate="2013-05-29" data-etitle="React 开源" data-etext="Facebook 在 JSConf US 上开源 React，组件化与虚拟 DOM 重新定义了前端架构，React 此后常年占据前端框架统治地位。" data-etype="software"><title>JavaScript ■ React 开源</title></path></a>
+<text x="932.0" y="608.9" class="event-label" text-anchor="middle">React 开源</text>
 
 </g>
 
 <g class="lane" data-id="php" data-name="PHP" data-color="#777bb4" data-categories="动态类型,解释型,脚本语言" data-ext="php">
 
-<line x1="132" y1="494.0" x2="1244.0" y2="494.0" class="lane-sep"/>
+<line x1="132" y1="614.0" x2="1244.0" y2="614.0" class="lane-sep"/>
 
-<line x1="150.0" y1="517.0" x2="1244.0" y2="517.0" class="lane-base"/><a href="language/php"><g class="lane-label"><circle cx="16" cy="517.0" r="5" fill="#777bb4"/><text x="30" y="521.0">PHP</text></g></a>
-<circle cx="609.0" cy="517.0" r="5.5" fill="#777bb4" class="dot" data-version="3.0" data-date="1998-06" data-tag="全面重写"/>
-<text x="609.0" y="508.0" class="version-label" text-anchor="middle">3.0<tspan class="version-tag" dx="4">全面重写</tspan></text>
+<line x1="150.0" y1="643.0" x2="1244.0" y2="643.0" class="lane-base"/><a href="language/php"><g class="lane-label"><circle cx="16" cy="643.0" r="5" fill="#777bb4"/><text x="30" y="647.0">PHP</text></g></a>
+<circle cx="609.0" cy="643.0" r="5.5" fill="#777bb4" class="dot" data-version="3.0" data-date="1998-06" data-tag="全面重写"/>
+<text x="609.0" y="634.0" class="version-label" text-anchor="middle">3.0<tspan class="version-tag" dx="4">全面重写</tspan></text>
 
-<circle cx="650.3" cy="517.0" r="5.5" fill="#777bb4" class="dot" data-version="4.0" data-date="2000-05" data-tag="Zend 引擎"/>
+<circle cx="650.3" cy="643.0" r="5.5" fill="#777bb4" class="dot" data-version="4.0" data-date="2000-05" data-tag="Zend 引擎"/>
 
-<circle cx="740.8" cy="517.0" r="5.5" fill="#777bb4" class="dot" data-version="5.0" data-date="2004-07-13" data-tag="面向对象"/>
-<text x="740.8" y="508.0" class="version-label" text-anchor="middle">5.0<tspan class="version-tag" dx="4">面向对象</tspan></text>
+<circle cx="740.8" cy="643.0" r="5.5" fill="#777bb4" class="dot" data-version="5.0" data-date="2004-07-13" data-tag="面向对象"/>
+<text x="740.8" y="634.0" class="version-label" text-anchor="middle">5.0<tspan class="version-tag" dx="4">面向对象</tspan></text>
 
-<circle cx="847.7" cy="517.0" r="5.5" fill="#777bb4" class="dot" data-version="5.3" data-date="2009-06-30" data-tag="命名空间"/>
-<text x="847.7" y="508.0" class="version-label" text-anchor="middle">5.3<tspan class="version-tag" dx="4">命名空间</tspan></text>
+<circle cx="847.7" cy="643.0" r="5.5" fill="#777bb4" class="dot" data-version="5.3" data-date="2009-06-30" data-tag="命名空间"/>
+<text x="847.7" y="634.0" class="version-label" text-anchor="middle">5.3<tspan class="version-tag" dx="4">命名空间</tspan></text>
 
-<circle cx="905.2" cy="517.0" r="5.5" fill="#777bb4" class="dot" data-version="5.4" data-date="2012-03-01" data-tag="Traits"/>
+<circle cx="905.2" cy="643.0" r="5.5" fill="#777bb4" class="dot" data-version="5.4" data-date="2012-03-01" data-tag="Traits"/>
 
-<circle cx="933.2" cy="517.0" r="5.5" fill="#777bb4" class="dot" data-version="5.5" data-date="2013-06-20" data-tag="生成器"/>
+<circle cx="933.2" cy="643.0" r="5.5" fill="#777bb4" class="dot" data-version="5.5" data-date="2013-06-20" data-tag="生成器"/>
 
-<circle cx="957.2" cy="517.0" r="5.5" fill="#777bb4" class="dot" data-version="5.6" data-date="2014-08" data-tag="变长参数"/>
-<text x="957.2" y="508.0" class="version-label" text-anchor="middle">5.6<tspan class="version-tag" dx="4">变长参数</tspan></text>
+<circle cx="957.2" cy="643.0" r="5.5" fill="#777bb4" class="dot" data-version="5.6" data-date="2014-08" data-tag="变长参数"/>
+<text x="957.2" y="634.0" class="version-label" text-anchor="middle">5.6<tspan class="version-tag" dx="4">变长参数</tspan></text>
 
-<circle cx="986.1" cy="517.0" r="5.5" fill="#777bb4" class="dot" data-version="7.0" data-date="2015-12-03" data-tag="性能翻倍"/>
+<circle cx="986.1" cy="643.0" r="5.5" fill="#777bb4" class="dot" data-version="7.0" data-date="2015-12-03" data-tag="性能翻倍"/>
 
-<circle cx="1071.9" cy="517.0" r="5.5" fill="#777bb4" class="dot" data-version="7.4" data-date="2019-11-28" data-tag="类型化属性"/>
-<text x="1071.9" y="508.0" class="version-label" text-anchor="middle">7.4<tspan class="version-tag" dx="4">类型化属性</tspan></text>
+<circle cx="1071.9" cy="643.0" r="5.5" fill="#777bb4" class="dot" data-version="7.4" data-date="2019-11-28" data-tag="类型化属性"/>
+<text x="1071.9" y="634.0" class="version-label" text-anchor="middle">7.4<tspan class="version-tag" dx="4">类型化属性</tspan></text>
 
-<circle cx="1093.3" cy="517.0" r="5.5" fill="#777bb4" class="dot" data-version="8.0" data-date="2020-11-26" data-tag="JIT"/>
+<circle cx="1093.3" cy="643.0" r="5.5" fill="#777bb4" class="dot" data-version="8.0" data-date="2020-11-26" data-tag="JIT"/>
 
-<circle cx="1114.8" cy="517.0" r="5.5" fill="#777bb4" class="dot" data-version="8.1" data-date="2021-11-25" data-tag="枚举"/>
+<circle cx="1114.8" cy="643.0" r="5.5" fill="#777bb4" class="dot" data-version="8.1" data-date="2021-11-25" data-tag="枚举"/>
 
-<circle cx="1137.2" cy="517.0" r="5.5" fill="#777bb4" class="dot" data-version="8.2" data-date="2022-12-08" data-tag="只读类"/>
+<circle cx="1137.2" cy="643.0" r="5.5" fill="#777bb4" class="dot" data-version="8.2" data-date="2022-12-08" data-tag="只读类"/>
 
-<circle cx="1157.8" cy="517.0" r="5.5" fill="#777bb4" class="dot" data-version="8.3" data-date="2023-11-23" data-tag="类型化常量"/>
+<circle cx="1157.8" cy="643.0" r="5.5" fill="#777bb4" class="dot" data-version="8.3" data-date="2023-11-23" data-tag="类型化常量"/>
 
-<circle cx="1179.2" cy="517.0" r="5.5" fill="#777bb4" class="dot" data-version="8.4" data-date="2024-11-21" data-tag="属性钩子"/>
+<circle cx="1179.2" cy="643.0" r="5.5" fill="#777bb4" class="dot" data-version="8.4" data-date="2024-11-21" data-tag="属性钩子"/>
 
-<circle cx="1199.6" cy="517.0" r="5.5" fill="#777bb4" class="dot" data-version="8.5" data-date="2025-11" data-tag="管道运算符"/>
+<circle cx="1199.6" cy="643.0" r="5.5" fill="#777bb4" class="dot" data-version="8.5" data-date="2025-11" data-tag="管道运算符"/>
 
-<circle cx="1222.2" cy="517.0" r="5.5" fill="#777bb4" class="dot" data-version="8.6" data-date="2026-11-19" data-tag="偏函数应用"/>
+<circle cx="1222.2" cy="643.0" r="5.5" fill="#777bb4" class="dot" data-version="8.6" data-date="2026-11-19" data-tag="偏函数应用"/>
 
-<path d="M 513.88,500.30 L 515.17,503.72 L 518.83,503.89 L 515.97,506.18 L 516.94,509.71 L 513.88,507.70 L 510.83,509.71 L 511.79,506.18 L 508.94,503.89 L 512.59,503.72 Z" class="person-mark origin-mark" fill="#777bb4" stroke="var(--card)" stroke-width="1" data-odate="1994" data-otext="Rasmus Lerdorf 为自己的个人主页写了一套 CGI 工具集，即 PHP 的前身（Personal Home Page Tools）。"><title>PHP ✦ Rasmus Lerdorf 为自己的个人主页写了一套 CGI 工具集，即 PHP 的前身（Personal Home Page Tools）。</title></path>
+<path d="M -27.0 649.9 L -22.4 654.5 L -27.0 659.1 L -31.6 654.5 Z" class="person-mark" fill="var(--card)" stroke="#777bb4" stroke-width="1.8" data-kind="born" data-pname="Rasmus Lerdorf" data-pborn="1968-11-22" data-pdied=""><title>Rasmus Lerdorf</title></path>
+
+<path d="M 513.88,626.30 L 515.17,629.72 L 518.83,629.89 L 515.97,632.18 L 516.94,635.71 L 513.88,633.70 L 510.83,635.71 L 511.79,632.18 L 508.94,629.89 L 512.59,629.72 Z" class="person-mark origin-mark" fill="#777bb4" stroke="var(--card)" stroke-width="1" data-odate="1994" data-otext="Rasmus Lerdorf 为自己的个人主页写了一套 CGI 工具集，即 PHP 的前身（Personal Home Page Tools）。"><title>PHP ✦ Rasmus Lerdorf 为自己的个人主页写了一套 CGI 工具集，即 PHP 的前身（Personal Home Page Tools）。</title></path>
+
+<a href="language/php#e2002-01"><path d="M 681.3 649.6 L 691.1 649.6 L 691.1 659.4 L 681.3 659.4 Z" class="person-mark event-mark software-mark" fill="var(--card)" stroke="#777bb4" stroke-width="1.8" data-edate="2002-01" data-etitle="维基百科换用新软件" data-etext="维基百科切换到 Lee Daniel Crocker 用 PHP 重写的 wiki 软件（后定名 MediaWiki）——人类最大的自由知识库从此跑在 PHP 上。" data-etype="software"><title>PHP ■ 维基百科换用新软件</title></path></a>
+
+
+<a href="language/php#e2003-05-27"><path d="M 711.6 649.6 L 721.4 649.6 L 721.4 659.4 L 711.6 659.4 Z" class="person-mark event-mark software-mark" fill="var(--card)" stroke="#777bb4" stroke-width="1.8" data-edate="2003-05-27" data-etitle="WordPress 发布" data-etext="Matt Mullenweg 与 Mike Little 以 b2&#x2f;cafelog 分支为起点发布 WordPress。此后它长成覆盖互联网近半网站的建站系统，是 PHP 最成功的代言。" data-etype="software"><title>PHP ■ WordPress 发布</title></path></a>
+<text x="716.5" y="666.9" class="event-label" text-anchor="middle">WordPress 发布</text>
+
+<a href="language/php#e2014"><path d="M 944.7 649.0 L 950.2 658.9 L 939.2 658.9 Z" class="person-mark event-mark" fill="var(--card)" stroke="#777bb4" stroke-width="1.8" data-edate="2014" data-etitle="PHP 6 流产、定名 PHP 7" data-etext="PHP 6 因 Unicode 路线反复挣扎多年终被放弃，社区投票跳过「6」直接定名 PHP 7（2015 年发布）。这也是版本线上 5.6 之后直接出现 7.0 的原因。" data-etype=""><title>PHP ▲ PHP 6 流产、定名 PHP 7</title></path></a>
+<text x="944.7" y="666.4" class="event-label" text-anchor="middle">PHP 6 流产、定名 PHP 7</text>
 
 </g>
 
 <g class="lane" data-id="ruby" data-name="Ruby" data-color="#cc342d" data-categories="动态类型,解释型,脚本语言,面向对象" data-ext="rb">
 
-<line x1="132" y1="540.0" x2="1244.0" y2="540.0" class="lane-sep"/>
+<line x1="132" y1="672.0" x2="1244.0" y2="672.0" class="lane-sep"/>
 
-<line x1="150.0" y1="563.0" x2="1244.0" y2="563.0" class="lane-base"/><a href="language/ruby"><g class="lane-label"><circle cx="16" cy="563.0" r="5" fill="#cc342d"/><text x="30" y="567.0">Ruby</text></g></a>
-<circle cx="578.1" cy="563.0" r="5.5" fill="#cc342d" class="dot" data-version="1.0" data-date="1996-12-25" data-tag="纯面向对象"/>
-<text x="578.1" y="554.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">纯面向对象</tspan></text>
+<line x1="150.0" y1="701.0" x2="1244.0" y2="701.0" class="lane-base"/><a href="language/ruby"><g class="lane-label"><circle cx="16" cy="701.0" r="5" fill="#cc342d"/><text x="30" y="705.0">Ruby</text></g></a>
+<circle cx="578.1" cy="701.0" r="5.5" fill="#cc342d" class="dot" data-version="1.0" data-date="1996-12-25" data-tag="纯面向对象"/>
+<text x="578.1" y="692.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">纯面向对象</tspan></text>
 
-<circle cx="720.3" cy="563.0" r="5.5" fill="#cc342d" class="dot" data-version="1.8" data-date="2003-08" data-tag="Rails"/>
-<text x="720.3" y="554.0" class="version-label" text-anchor="middle">1.8<tspan class="version-tag" dx="4">Rails</tspan></text>
+<circle cx="720.3" cy="701.0" r="5.5" fill="#cc342d" class="dot" data-version="1.8" data-date="2003-08" data-tag="Rails"/>
+<text x="720.3" y="692.0" class="version-label" text-anchor="middle">1.8<tspan class="version-tag" dx="4">Rails</tspan></text>
 
-<circle cx="815.1" cy="563.0" r="5.5" fill="#cc342d" class="dot" data-version="1.9" data-date="2007-12-25" data-tag="YARV"/>
-<text x="815.1" y="554.0" class="version-label" text-anchor="middle">1.9<tspan class="version-tag" dx="4">YARV</tspan></text>
+<circle cx="815.1" cy="701.0" r="5.5" fill="#cc342d" class="dot" data-version="1.9" data-date="2007-12-25" data-tag="YARV"/>
+<text x="815.1" y="692.0" class="version-label" text-anchor="middle">1.9<tspan class="version-tag" dx="4">YARV</tspan></text>
 
-<circle cx="926.3" cy="563.0" r="5.5" fill="#cc342d" class="dot" data-version="2.0" data-date="2013-02-24" data-tag="关键字参数"/>
-<text x="926.3" y="554.0" class="version-label" text-anchor="middle">2.0<tspan class="version-tag" dx="4">关键字参数</tspan></text>
+<circle cx="926.3" cy="701.0" r="5.5" fill="#cc342d" class="dot" data-version="2.0" data-date="2013-02-24" data-tag="关键字参数"/>
+<text x="926.3" y="692.0" class="version-label" text-anchor="middle">2.0<tspan class="version-tag" dx="4">关键字参数</tspan></text>
 
-<circle cx="944.3" cy="563.0" r="5.5" fill="#cc342d" class="dot" data-version="2.1" data-date="2013-12-25" data-tag="分代 GC"/>
+<circle cx="944.3" cy="701.0" r="5.5" fill="#cc342d" class="dot" data-version="2.1" data-date="2013-12-25" data-tag="分代 GC"/>
 
-<circle cx="987.4" cy="563.0" r="5.5" fill="#cc342d" class="dot" data-version="2.3" data-date="2015-12-25" data-tag="安全导航"/>
+<circle cx="987.4" cy="701.0" r="5.5" fill="#cc342d" class="dot" data-version="2.3" data-date="2015-12-25" data-tag="安全导航"/>
 
-<circle cx="1052.0" cy="563.0" r="5.5" fill="#cc342d" class="dot" data-version="2.6" data-date="2018-12-25" data-tag="MJIT"/>
-<text x="1052.0" y="554.0" class="version-label" text-anchor="middle">2.6<tspan class="version-tag" dx="4">MJIT</tspan></text>
+<circle cx="1052.0" cy="701.0" r="5.5" fill="#cc342d" class="dot" data-version="2.6" data-date="2018-12-25" data-tag="MJIT"/>
+<text x="1052.0" y="692.0" class="version-label" text-anchor="middle">2.6<tspan class="version-tag" dx="4">MJIT</tspan></text>
 
-<circle cx="1073.5" cy="563.0" r="5.5" fill="#cc342d" class="dot" data-version="2.7" data-date="2019-12-25" data-tag="模式匹配"/>
+<circle cx="1073.5" cy="701.0" r="5.5" fill="#cc342d" class="dot" data-version="2.7" data-date="2019-12-25" data-tag="模式匹配"/>
 
-<circle cx="1095.1" cy="563.0" r="5.5" fill="#cc342d" class="dot" data-version="3.0" data-date="2020-12-25" data-tag="Ractor"/>
+<circle cx="1095.1" cy="701.0" r="5.5" fill="#cc342d" class="dot" data-version="3.0" data-date="2020-12-25" data-tag="Ractor"/>
 
-<circle cx="1138.2" cy="563.0" r="5.5" fill="#cc342d" class="dot" data-version="3.2" data-date="2022-12-25" data-tag="YJIT"/>
-<text x="1138.2" y="554.0" class="version-label" text-anchor="middle">3.2<tspan class="version-tag" dx="4">YJIT</tspan></text>
+<circle cx="1138.2" cy="701.0" r="5.5" fill="#cc342d" class="dot" data-version="3.2" data-date="2022-12-25" data-tag="YJIT"/>
+<text x="1138.2" y="692.0" class="version-label" text-anchor="middle">3.2<tspan class="version-tag" dx="4">YJIT</tspan></text>
 
-<circle cx="1159.7" cy="563.0" r="5.5" fill="#cc342d" class="dot" data-version="3.3" data-date="2023-12-25" data-tag="Prism"/>
+<circle cx="1159.7" cy="701.0" r="5.5" fill="#cc342d" class="dot" data-version="3.3" data-date="2023-12-25" data-tag="Prism"/>
 
-<circle cx="1181.2" cy="563.0" r="5.5" fill="#cc342d" class="dot" data-version="3.4" data-date="2024-12-25" data-tag="it"/>
+<circle cx="1181.2" cy="701.0" r="5.5" fill="#cc342d" class="dot" data-version="3.4" data-date="2024-12-25" data-tag="it"/>
 
-<circle cx="1202.8" cy="563.0" r="5.5" fill="#cc342d" class="dot" data-version="4.0" data-date="2025-12-25" data-tag="Ruby Box"/>
-<text x="1202.8" y="554.0" class="version-label" text-anchor="middle">4.0<tspan class="version-tag" dx="4">Ruby Box</tspan></text>
+<circle cx="1202.8" cy="701.0" r="5.5" fill="#cc342d" class="dot" data-version="4.0" data-date="2025-12-25" data-tag="Ruby Box"/>
+<text x="1202.8" y="692.0" class="version-label" text-anchor="middle">4.0<tspan class="version-tag" dx="4">Ruby Box</tspan></text>
 
-<path d="M 495.49,546.30 L 496.79,549.72 L 500.44,549.89 L 497.59,552.18 L 498.55,555.71 L 495.49,553.70 L 492.44,555.71 L 493.40,552.18 L 490.55,549.89 L 494.20,549.72 Z" class="person-mark origin-mark" fill="#cc342d" stroke="var(--card)" stroke-width="1" data-odate="1993-02-24" data-otext="松本行弘开始开发 Ruby：想要一门「比 Perl 更强大、比 Python 更面向对象」的脚本语言。这一天被 Matz 视为 Ruby 的诞生日。"><title>Ruby ✦ 松本行弘开始开发 Ruby：想要一门「比 Perl 更强大、比 Python 更面向对象」的脚本语言。这一天被 Matz 视为 Ruby 的诞生日。</title></path>
+<path d="M -104.6 707.9 L -100.0 712.5 L -104.6 717.1 L -109.2 712.5 Z" class="person-mark" fill="var(--card)" stroke="#cc342d" stroke-width="1.8" data-kind="born" data-pname="Yukihiro Matsumoto" data-pborn="1965-04-14" data-pdied=""><title>Yukihiro Matsumoto</title></path>
+
+<path d="M 495.49,684.30 L 496.79,687.72 L 500.44,687.89 L 497.59,690.18 L 498.55,693.71 L 495.49,691.70 L 492.44,693.71 L 493.40,690.18 L 490.55,687.89 L 494.20,687.72 Z" class="person-mark origin-mark" fill="#cc342d" stroke="var(--card)" stroke-width="1" data-odate="1993-02-24" data-otext="松本行弘开始开发 Ruby：想要一门「比 Perl 更强大、比 Python 更面向对象」的脚本语言。这一天被 Matz 视为 Ruby 的诞生日。"><title>Ruby ✦ 松本行弘开始开发 Ruby：想要一门「比 Perl 更强大、比 Python 更面向对象」的脚本语言。这一天被 Matz 视为 Ruby 的诞生日。</title></path>
+
+<a href="language/ruby#e2004-07"><path d="M 740.1 707.0 L 745.6 716.9 L 734.6 716.9 Z" class="person-mark event-mark" fill="var(--card)" stroke="#cc342d" stroke-width="1.8" data-edate="2004-07" data-etitle="Ruby on Rails 开源发布" data-etext="DHH 把从 Basecamp 抽出的 Rails 框架开源，「约定优于配置」重塑了 Web 开发范式——Ruby 也随之从日本小众语言一跃成为全球主流。" data-etype=""><title>Ruby ▲ Ruby on Rails 开源发布</title></path></a>
+<text x="740.1" y="724.4" class="event-label" text-anchor="middle">Ruby on Rails 开源发布</text>
+
+<a href="language/ruby#e2008-04-10"><path d="M 816.5 707.6 L 826.3 707.6 L 826.3 717.4 L 816.5 717.4 Z" class="person-mark event-mark software-mark" fill="var(--card)" stroke="#cc342d" stroke-width="1.8" data-edate="2008-04-10" data-etitle="GitHub 上线" data-etext="git 诞生三年后，GitHub 以 Rails 写就上线，让开源协作走进千家万户。Ruby on Rails 也借此成为 2008 年前后最炙手可热的 Web 技术栈。" data-etype="software"><title>Ruby ■ GitHub 上线</title></path></a>
+
 
 </g>
 
 <g class="lane" data-id="csharp" data-name="C#" data-color="#512bd4" data-categories="静态类型,编译型,面向对象" data-ext="cs">
 
-<line x1="132" y1="586.0" x2="1244.0" y2="586.0" class="lane-sep"/>
+<line x1="132" y1="730.0" x2="1244.0" y2="730.0" class="lane-sep"/>
 
-<line x1="150.0" y1="609.0" x2="1244.0" y2="609.0" class="lane-base"/><a href="language/csharp"><g class="lane-label"><circle cx="16" cy="609.0" r="5" fill="#512bd4"/><text x="30" y="613.0">C#</text></g></a>
-<circle cx="688.7" cy="609.0" r="5.5" fill="#512bd4" class="dot" data-version="1.0" data-date="2002-02-13" data-tag="属性与事件"/>
-<text x="688.7" y="600.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">属性与事件</tspan></text>
+<line x1="150.0" y1="759.0" x2="1244.0" y2="759.0" class="lane-base"/><a href="language/csharp"><g class="lane-label"><circle cx="16" cy="759.0" r="5" fill="#512bd4"/><text x="30" y="763.0">C#</text></g></a>
+<circle cx="688.7" cy="759.0" r="5.5" fill="#512bd4" class="dot" data-version="1.0" data-date="2002-02-13" data-tag="属性与事件"/>
+<text x="688.7" y="750.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">属性与事件</tspan></text>
 
-<circle cx="769.1" cy="609.0" r="5.5" fill="#512bd4" class="dot" data-version="2.0" data-date="2005-11-07" data-tag="泛型"/>
+<circle cx="769.1" cy="759.0" r="5.5" fill="#512bd4" class="dot" data-version="2.0" data-date="2005-11-07" data-tag="泛型"/>
 
-<circle cx="812.9" cy="609.0" r="5.5" fill="#512bd4" class="dot" data-version="3.0" data-date="2007-11-19" data-tag="LINQ"/>
-<text x="812.9" y="600.0" class="version-label" text-anchor="middle">3.0<tspan class="version-tag" dx="4">LINQ</tspan></text>
+<circle cx="812.9" cy="759.0" r="5.5" fill="#512bd4" class="dot" data-version="3.0" data-date="2007-11-19" data-tag="LINQ"/>
+<text x="812.9" y="750.0" class="version-label" text-anchor="middle">3.0<tspan class="version-tag" dx="4">LINQ</tspan></text>
 
-<circle cx="864.6" cy="609.0" r="5.5" fill="#512bd4" class="dot" data-version="4.0" data-date="2010-04-12" data-tag="dynamic"/>
+<circle cx="864.6" cy="759.0" r="5.5" fill="#512bd4" class="dot" data-version="4.0" data-date="2010-04-12" data-tag="dynamic"/>
 
-<circle cx="915.0" cy="609.0" r="5.5" fill="#512bd4" class="dot" data-version="5.0" data-date="2012-08-15" data-tag="async&#x2f;await"/>
-<text x="915.0" y="600.0" class="version-label" text-anchor="middle">5.0<tspan class="version-tag" dx="4">async&#x2f;await</tspan></text>
+<circle cx="915.0" cy="759.0" r="5.5" fill="#512bd4" class="dot" data-version="5.0" data-date="2012-08-15" data-tag="async&#x2f;await"/>
+<text x="915.0" y="750.0" class="version-label" text-anchor="middle">5.0<tspan class="version-tag" dx="4">async&#x2f;await</tspan></text>
 
-<circle cx="978.1" cy="609.0" r="5.5" fill="#512bd4" class="dot" data-version="6.0" data-date="2015-07-20" data-tag="字符串插值"/>
+<circle cx="978.1" cy="759.0" r="5.5" fill="#512bd4" class="dot" data-version="6.0" data-date="2015-07-20" data-tag="字符串插值"/>
 
-<circle cx="1013.2" cy="609.0" r="5.5" fill="#512bd4" class="dot" data-version="7.0" data-date="2017-03-07" data-tag="模式匹配"/>
-<text x="1013.2" y="600.0" class="version-label" text-anchor="middle">7.0<tspan class="version-tag" dx="4">模式匹配</tspan></text>
+<circle cx="1013.2" cy="759.0" r="5.5" fill="#512bd4" class="dot" data-version="7.0" data-date="2017-03-07" data-tag="模式匹配"/>
+<text x="1013.2" y="750.0" class="version-label" text-anchor="middle">7.0<tspan class="version-tag" dx="4">模式匹配</tspan></text>
 
-<circle cx="1068.0" cy="609.0" r="5.5" fill="#512bd4" class="dot" data-version="8.0" data-date="2019-09-23" data-tag="可空引用类型"/>
+<circle cx="1068.0" cy="759.0" r="5.5" fill="#512bd4" class="dot" data-version="8.0" data-date="2019-09-23" data-tag="可空引用类型"/>
 
-<circle cx="1092.4" cy="609.0" r="5.5" fill="#512bd4" class="dot" data-version="9.0" data-date="2020-11-10" data-tag="record"/>
+<circle cx="1092.4" cy="759.0" r="5.5" fill="#512bd4" class="dot" data-version="9.0" data-date="2020-11-10" data-tag="record"/>
 
-<circle cx="1113.8" cy="609.0" r="5.5" fill="#512bd4" class="dot" data-version="10" data-date="2021-11-08" data-tag="全局 using"/>
-<text x="1113.8" y="600.0" class="version-label" text-anchor="middle">10<tspan class="version-tag" dx="4">全局 using</tspan></text>
+<circle cx="1113.8" cy="759.0" r="5.5" fill="#512bd4" class="dot" data-version="10" data-date="2021-11-08" data-tag="全局 using"/>
+<text x="1113.8" y="750.0" class="version-label" text-anchor="middle">10<tspan class="version-tag" dx="4">全局 using</tspan></text>
 
-<circle cx="1135.4" cy="609.0" r="5.5" fill="#512bd4" class="dot" data-version="11" data-date="2022-11-08" data-tag="泛型数学"/>
+<circle cx="1135.4" cy="759.0" r="5.5" fill="#512bd4" class="dot" data-version="11" data-date="2022-11-08" data-tag="泛型数学"/>
 
-<circle cx="1157.3" cy="609.0" r="5.5" fill="#512bd4" class="dot" data-version="12" data-date="2023-11-14" data-tag="主构造函数"/>
+<circle cx="1157.3" cy="759.0" r="5.5" fill="#512bd4" class="dot" data-version="12" data-date="2023-11-14" data-tag="主构造函数"/>
 
-<circle cx="1178.7" cy="609.0" r="5.5" fill="#512bd4" class="dot" data-version="13" data-date="2024-11-12" data-tag="params 集合"/>
+<circle cx="1178.7" cy="759.0" r="5.5" fill="#512bd4" class="dot" data-version="13" data-date="2024-11-12" data-tag="params 集合"/>
 
-<circle cx="1199.6" cy="609.0" r="5.5" fill="#512bd4" class="dot" data-version="14" data-date="2025-11" data-tag="field 关键字"/>
+<circle cx="1199.6" cy="759.0" r="5.5" fill="#512bd4" class="dot" data-version="14" data-date="2025-11" data-tag="field 关键字"/>
 
-<path d="M 621.58,592.30 L 622.87,595.72 L 626.53,595.89 L 623.67,598.18 L 624.64,601.71 L 621.58,599.70 L 618.52,601.71 L 619.49,598.18 L 616.64,595.89 L 620.29,595.72 Z" class="person-mark origin-mark" fill="#512bd4" stroke="var(--card)" stroke-width="1" data-odate="1999" data-otext="微软内部代号 Cool 的项目开始成形——Anders Hejlsberg 的团队为 .NET 平台打造这门新语言，2000 年更名为 C#。"><title>C# ✦ 微软内部代号 Cool 的项目开始成形——Anders Hejlsberg 的团队为 .NET 平台打造这门新语言，2000 年更名为 C#。</title></path>
+<path d="M -218.5 765.9 L -213.9 770.5 L -218.5 775.1 L -223.1 770.5 Z" class="person-mark" fill="var(--card)" stroke="#512bd4" stroke-width="1.8" data-kind="born" data-pname="Anders Hejlsberg" data-pborn="1960" data-pdied=""><title>Anders Hejlsberg</title></path>
+
+<path d="M 621.58,742.30 L 622.87,745.72 L 626.53,745.89 L 623.67,748.18 L 624.64,751.71 L 621.58,749.70 L 618.52,751.71 L 619.49,748.18 L 616.64,745.89 L 620.29,745.72 Z" class="person-mark origin-mark" fill="#512bd4" stroke="var(--card)" stroke-width="1" data-odate="1999" data-otext="微软内部代号 Cool 的项目开始成形——Anders Hejlsberg 的团队为 .NET 平台打造这门新语言，2000 年更名为 C#。"><title>C# ✦ 微软内部代号 Cool 的项目开始成形——Anders Hejlsberg 的团队为 .NET 平台打造这门新语言，2000 年更名为 C#。</title></path>
+
+<a href="language/csharp#e2008-09-15"><path d="M 825.7 765.6 L 835.5 765.6 L 835.5 775.4 L 825.7 775.4 Z" class="person-mark event-mark software-mark" fill="var(--card)" stroke="#512bd4" stroke-width="1.8" data-edate="2008-09-15" data-etitle="Stack Overflow 上线" data-etext="Jeff Atwood 与 Joel Spolsky 上线 Stack Overflow——以 C#&#x2f;ASP.NET 写就的程序员问答社区，后成为全球开发者的默认求助站。" data-etype="software"><title>C# ■ Stack Overflow 上线</title></path></a>
+<text x="830.6" y="782.9" class="event-label" text-anchor="middle">Stack Overflow 上线</text>
+
+<a href="language/csharp#e2014-11-12"><path d="M 963.3 765.0 L 968.8 774.9 L 957.8 774.9 Z" class="person-mark event-mark" fill="var(--card)" stroke="#512bd4" stroke-width="1.8" data-edate="2014-11-12" data-etitle=".NET 开源并跨平台" data-etext="微软宣布 .NET Core 以 MIT 开源并登陆 Linux 与 macOS，C# 挣脱 Windows 绑定，从「微软系语言」变为真正开放的跨平台生态——这也是微软拥抱开源的标志性一步。" data-etype=""><title>C# ▲ .NET 开源并跨平台</title></path></a>
+<text x="963.3" y="782.4" class="event-label" text-anchor="middle">.NET 开源并跨平台</text>
 
 </g>
 
 <g class="lane" data-id="scala" data-name="Scala" data-color="#dc322f" data-categories="静态类型,编译型,函数式,面向对象" data-ext="scala,sc">
 
-<line x1="132" y1="632.0" x2="1244.0" y2="632.0" class="lane-sep"/>
+<line x1="132" y1="788.0" x2="1244.0" y2="788.0" class="lane-sep"/>
 
-<line x1="150.0" y1="655.0" x2="1244.0" y2="655.0" class="lane-base"/><a href="language/scala"><g class="lane-label"><circle cx="16" cy="655.0" r="5" fill="#dc322f"/><text x="30" y="659.0">Scala</text></g></a>
-<circle cx="776.0" cy="655.0" r="5.5" fill="#dc322f" class="dot" data-version="2.0" data-date="2006-03" data-tag="范式统一"/>
-<text x="776.0" y="646.0" class="version-label" text-anchor="middle">2.0<tspan class="version-tag" dx="4">范式统一</tspan></text>
+<line x1="150.0" y1="817.0" x2="1244.0" y2="817.0" class="lane-base"/><a href="language/scala"><g class="lane-label"><circle cx="16" cy="817.0" r="5" fill="#dc322f"/><text x="30" y="821.0">Scala</text></g></a>
+<circle cx="776.0" cy="817.0" r="5.5" fill="#dc322f" class="dot" data-version="2.0" data-date="2006-03" data-tag="范式统一"/>
+<text x="776.0" y="808.0" class="version-label" text-anchor="middle">2.0<tspan class="version-tag" dx="4">范式统一</tspan></text>
 
-<circle cx="869.3" cy="655.0" r="5.5" fill="#dc322f" class="dot" data-version="2.8" data-date="2010-07" data-tag="新集合库"/>
+<circle cx="869.3" cy="817.0" r="5.5" fill="#dc322f" class="dot" data-version="2.8" data-date="2010-07" data-tag="新集合库"/>
 
-<circle cx="887.2" cy="655.0" r="5.5" fill="#dc322f" class="dot" data-version="2.9" data-date="2011-05" data-tag="并行集合"/>
-<text x="887.2" y="646.0" class="version-label" text-anchor="middle">2.9<tspan class="version-tag" dx="4">并行集合</tspan></text>
+<circle cx="887.2" cy="817.0" r="5.5" fill="#dc322f" class="dot" data-version="2.9" data-date="2011-05" data-tag="并行集合"/>
+<text x="887.2" y="808.0" class="version-label" text-anchor="middle">2.9<tspan class="version-tag" dx="4">并行集合</tspan></text>
 
-<circle cx="923.1" cy="655.0" r="5.5" fill="#dc322f" class="dot" data-version="2.10" data-date="2013-01" data-tag="Futures"/>
+<circle cx="923.1" cy="817.0" r="5.5" fill="#dc322f" class="dot" data-version="2.10" data-date="2013-01" data-tag="Futures"/>
 
-<circle cx="1005.7" cy="655.0" r="5.5" fill="#dc322f" class="dot" data-version="2.12" data-date="2016-11" data-tag="Java 8 互操作"/>
-<text x="1005.7" y="646.0" class="version-label" text-anchor="middle">2.12<tspan class="version-tag" dx="4">Java 8 互操作</tspan></text>
+<circle cx="1005.7" cy="817.0" r="5.5" fill="#dc322f" class="dot" data-version="2.12" data-date="2016-11" data-tag="Java 8 互操作"/>
+<text x="1005.7" y="808.0" class="version-label" text-anchor="middle">2.12<tspan class="version-tag" dx="4">Java 8 互操作</tspan></text>
 
-<circle cx="1061.4" cy="655.0" r="5.5" fill="#dc322f" class="dot" data-version="2.13" data-date="2019-06" data-tag="集合库重构"/>
+<circle cx="1061.4" cy="817.0" r="5.5" fill="#dc322f" class="dot" data-version="2.13" data-date="2019-06" data-tag="集合库重构"/>
 
-<circle cx="1102.6" cy="655.0" r="5.5" fill="#dc322f" class="dot" data-version="3.0" data-date="2021-05" data-tag="given&#x2f;using"/>
+<circle cx="1102.6" cy="817.0" r="5.5" fill="#dc322f" class="dot" data-version="3.0" data-date="2021-05" data-tag="given&#x2f;using"/>
 
-<circle cx="1145.7" cy="655.0" r="5.5" fill="#dc322f" class="dot" data-version="3.3" data-date="2023-05" data-tag="LTS"/>
-<text x="1145.7" y="646.0" class="version-label" text-anchor="middle">3.3<tspan class="version-tag" dx="4">LTS</tspan></text>
+<circle cx="1145.7" cy="817.0" r="5.5" fill="#dc322f" class="dot" data-version="3.3" data-date="2023-05" data-tag="LTS"/>
+<text x="1145.7" y="808.0" class="version-label" text-anchor="middle">3.3<tspan class="version-tag" dx="4">LTS</tspan></text>
 
-<circle cx="1190.6" cy="655.0" r="5.5" fill="#dc322f" class="dot" data-version="3.7" data-date="2025-06" data-tag="命名元组"/>
+<circle cx="1190.6" cy="817.0" r="5.5" fill="#dc322f" class="dot" data-version="3.7" data-date="2025-06" data-tag="命名元组"/>
 
-<circle cx="1217.6" cy="655.0" r="5.5" fill="#dc322f" class="dot" data-version="3.9" data-date="2026-09-03" data-tag="LTS"/>
-<text x="1217.6" y="646.0" class="version-label" text-anchor="middle">3.9<tspan class="version-tag" dx="4">LTS</tspan></text>
+<circle cx="1217.6" cy="817.0" r="5.5" fill="#dc322f" class="dot" data-version="3.9" data-date="2026-09-03" data-tag="LTS"/>
+<text x="1217.6" y="808.0" class="version-label" text-anchor="middle">3.9<tspan class="version-tag" dx="4">LTS</tspan></text>
 
-<path d="M 664.66,638.30 L 665.95,641.72 L 669.61,641.89 L 666.75,644.18 L 667.72,647.71 L 664.66,645.70 L 661.60,647.71 L 662.57,644.18 L 659.72,641.89 L 663.37,641.72 Z" class="person-mark origin-mark" fill="#dc322f" stroke="var(--card)" stroke-width="1" data-odate="2001" data-otext="Martin Odersky 在洛桑联邦理工学院（EPFL）开始设计 Scala——「scalable language」之意，试图统一面向对象与函数式。"><title>Scala ✦ Martin Odersky 在洛桑联邦理工学院（EPFL）开始设计 Scala——「scalable language」之意，试图统一面向对象与函数式。</title></path>
+<path d="M -261.6 823.9 L -257.0 828.5 L -261.6 833.1 L -266.2 828.5 Z" class="person-mark" fill="var(--card)" stroke="#dc322f" stroke-width="1.8" data-kind="born" data-pname="Martin Odersky" data-pborn="1958" data-pdied=""><title>Martin Odersky</title></path>
+
+<path d="M 664.66,800.30 L 665.95,803.72 L 669.61,803.89 L 666.75,806.18 L 667.72,809.71 L 664.66,807.70 L 661.60,809.71 L 662.57,806.18 L 659.72,803.89 L 663.37,803.72 Z" class="person-mark origin-mark" fill="#dc322f" stroke="var(--card)" stroke-width="1" data-odate="2001" data-otext="Martin Odersky 在洛桑联邦理工学院（EPFL）开始设计 Scala——「scalable language」之意，试图统一面向对象与函数式。"><title>Scala ✦ Martin Odersky 在洛桑联邦理工学院（EPFL）开始设计 Scala——「scalable language」之意，试图统一面向对象与函数式。</title></path>
+
+<a href="language/scala#e2010"><path d="M 853.6 823.6 L 863.4 823.6 L 863.4 833.4 L 853.6 833.4 Z" class="person-mark event-mark software-mark" fill="var(--card)" stroke="#dc322f" stroke-width="1.8" data-edate="2010" data-etitle="Apache Spark 开源" data-etext="UC Berkeley AMPLab 将 Spark 开源——用 Scala 写就的大数据引擎，函数式 API 与 RDD 抽象证明了 Scala 在数据领域的表达力。" data-etype="software"><title>Scala ■ Apache Spark 开源</title></path></a>
+
+
+<a href="language/scala#e2011"><path d="M 875.2 823.6 L 885.0 823.6 L 885.0 833.4 L 875.2 833.4 Z" class="person-mark event-mark software-mark" fill="var(--card)" stroke="#dc322f" stroke-width="1.8" data-edate="2011" data-etitle="Apache Kafka 开源" data-etext="LinkedIn 开源以 Scala 编写的高吞吐消息系统 Kafka，它日后成为现代流式数据管线的中枢。" data-etype="software"><title>Scala ■ Apache Kafka 开源</title></path></a>
+<text x="880.1" y="840.9" class="event-label" text-anchor="middle">Apache Kafka 开源</text>
 
 </g>
 
 <g class="lane" data-id="clojure" data-name="Clojure" data-color="#5881d8" data-categories="动态类型,编译型,函数式" data-ext="clj,cljc,edn">
 
-<line x1="132" y1="678.0" x2="1244.0" y2="678.0" class="lane-sep"/>
+<line x1="132" y1="846.0" x2="1244.0" y2="846.0" class="lane-sep"/>
 
-<line x1="150.0" y1="701.0" x2="1244.0" y2="701.0" class="lane-base"/><a href="language/clojure"><g class="lane-label"><circle cx="16" cy="701.0" r="5" fill="#5881d8"/><text x="30" y="705.0">Clojure</text></g></a>
-<circle cx="844.2" cy="701.0" r="5.5" fill="#5881d8" class="dot" data-version="1.0" data-date="2009-05" data-tag="持久数据结构"/>
-<text x="844.2" y="692.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">持久数据结构</tspan></text>
+<line x1="150.0" y1="875.0" x2="1244.0" y2="875.0" class="lane-base"/><a href="language/clojure"><g class="lane-label"><circle cx="16" cy="875.0" r="5" fill="#5881d8"/><text x="30" y="879.0">Clojure</text></g></a>
+<circle cx="844.2" cy="875.0" r="5.5" fill="#5881d8" class="dot" data-version="1.0" data-date="2009-05" data-tag="持久数据结构"/>
+<text x="844.2" y="866.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">持久数据结构</tspan></text>
 
-<circle cx="871.1" cy="701.0" r="5.5" fill="#5881d8" class="dot" data-version="1.2" data-date="2010-08" data-tag="协议"/>
+<circle cx="871.1" cy="875.0" r="5.5" fill="#5881d8" class="dot" data-version="1.2" data-date="2010-08" data-tag="协议"/>
 
-<circle cx="894.4" cy="701.0" r="5.5" fill="#5881d8" class="dot" data-version="1.3" data-date="2011-09" data-tag="ex-info"/>
+<circle cx="894.4" cy="875.0" r="5.5" fill="#5881d8" class="dot" data-version="1.3" data-date="2011-09" data-tag="ex-info"/>
 
-<circle cx="923.1" cy="701.0" r="5.5" fill="#5881d8" class="dot" data-version="1.5" data-date="2013-01" data-tag="Reducers"/>
+<circle cx="923.1" cy="875.0" r="5.5" fill="#5881d8" class="dot" data-version="1.5" data-date="2013-01" data-tag="Reducers"/>
 
-<circle cx="975.2" cy="701.0" r="5.5" fill="#5881d8" class="dot" data-version="1.7" data-date="2015-06" data-tag="transducers"/>
-<text x="975.2" y="692.0" class="version-label" text-anchor="middle">1.7<tspan class="version-tag" dx="4">transducers</tspan></text>
+<circle cx="975.2" cy="875.0" r="5.5" fill="#5881d8" class="dot" data-version="1.7" data-date="2015-06" data-tag="transducers"/>
+<text x="975.2" y="866.0" class="version-label" text-anchor="middle">1.7<tspan class="version-tag" dx="4">transducers</tspan></text>
 
-<circle cx="987.8" cy="701.0" r="5.5" fill="#5881d8" class="dot" data-version="1.8" data-date="2016-01" data-tag="直接链接"/>
+<circle cx="987.8" cy="875.0" r="5.5" fill="#5881d8" class="dot" data-version="1.8" data-date="2016-01" data-tag="直接链接"/>
 
-<circle cx="1029.0" cy="701.0" r="5.5" fill="#5881d8" class="dot" data-version="1.9" data-date="2017-12" data-tag="spec"/>
+<circle cx="1029.0" cy="875.0" r="5.5" fill="#5881d8" class="dot" data-version="1.9" data-date="2017-12" data-tag="spec"/>
 
-<circle cx="1061.4" cy="701.0" r="5.5" fill="#5881d8" class="dot" data-version="1.10" data-date="2019-06" data-tag="错误信息"/>
+<circle cx="1061.4" cy="875.0" r="5.5" fill="#5881d8" class="dot" data-version="1.10" data-date="2019-06" data-tag="错误信息"/>
 
-<circle cx="1120.6" cy="701.0" r="5.5" fill="#5881d8" class="dot" data-version="1.11" data-date="2022-03" data-tag="clojure.math"/>
-<text x="1120.6" y="692.0" class="version-label" text-anchor="middle">1.11<tspan class="version-tag" dx="4">clojure.math</tspan></text>
+<circle cx="1120.6" cy="875.0" r="5.5" fill="#5881d8" class="dot" data-version="1.11" data-date="2022-03" data-tag="clojure.math"/>
+<text x="1120.6" y="866.0" class="version-label" text-anchor="middle">1.11<tspan class="version-tag" dx="4">clojure.math</tspan></text>
 
-<circle cx="1174.4" cy="701.0" r="5.5" fill="#5881d8" class="dot" data-version="1.12" data-date="2024-09" data-tag="Java 互操作"/>
+<circle cx="1174.4" cy="875.0" r="5.5" fill="#5881d8" class="dot" data-version="1.12" data-date="2024-09" data-tag="Java 互操作"/>
 
-<path d="M 750.82,684.30 L 752.11,687.72 L 755.77,687.89 L 752.91,690.18 L 753.88,693.71 L 750.82,691.70 L 747.76,693.71 L 748.73,690.18 L 745.87,687.89 L 749.53,687.72 Z" class="person-mark origin-mark" fill="#5881d8" stroke="var(--card)" stroke-width="1" data-odate="2005" data-otext="Rich Hickey 花了约两年时间独立设计这门 Lisp 方言，2007 年才对外发布——期间他写下的音频&#x2f;视频处理代码孕育了它。"><title>Clojure ✦ Rich Hickey 花了约两年时间独立设计这门 Lisp 方言，2007 年才对外发布——期间他写下的音频&#x2f;视频处理代码孕育了它。</title></path>
+<path d="M 750.82,858.30 L 752.11,861.72 L 755.77,861.89 L 752.91,864.18 L 753.88,867.71 L 750.82,865.70 L 747.76,867.71 L 748.73,864.18 L 745.87,861.89 L 749.53,861.72 Z" class="person-mark origin-mark" fill="#5881d8" stroke="var(--card)" stroke-width="1" data-odate="2005" data-otext="Rich Hickey 花了约两年时间独立设计这门 Lisp 方言，2007 年才对外发布——期间他写下的音频&#x2f;视频处理代码孕育了它。"><title>Clojure ✦ Rich Hickey 花了约两年时间独立设计这门 Lisp 方言，2007 年才对外发布——期间他写下的音频&#x2f;视频处理代码孕育了它。</title></path>
 
 </g>
 
 <g class="lane" data-id="go" data-name="Go" data-color="#00add8" data-categories="静态类型,编译型,系统语言" data-ext="go">
 
-<line x1="132" y1="724.0" x2="1244.0" y2="724.0" class="lane-sep"/>
+<line x1="132" y1="904.0" x2="1244.0" y2="904.0" class="lane-sep"/>
 
-<line x1="150.0" y1="747.0" x2="1244.0" y2="747.0" class="lane-base"/><a href="language/go"><g class="lane-label"><circle cx="16" cy="747.0" r="5" fill="#00add8"/><text x="30" y="751.0">Go</text></g></a>
-<circle cx="906.8" cy="747.0" r="5.5" fill="#00add8" class="dot" data-version="1.0" data-date="2012-03-28" data-tag="goroutine"/>
-<text x="906.8" y="738.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">goroutine</tspan></text>
+<line x1="150.0" y1="933.0" x2="1244.0" y2="933.0" class="lane-base"/><a href="language/go"><g class="lane-label"><circle cx="16" cy="933.0" r="5" fill="#00add8"/><text x="30" y="937.0">Go</text></g></a>
+<circle cx="906.8" cy="933.0" r="5.5" fill="#00add8" class="dot" data-version="1.0" data-date="2012-03-28" data-tag="goroutine"/>
+<text x="906.8" y="924.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">goroutine</tspan></text>
 
-<circle cx="978.8" cy="747.0" r="5.5" fill="#00add8" class="dot" data-version="1.5" data-date="2015-08" data-tag="自举"/>
-<text x="978.8" y="738.0" class="version-label" text-anchor="middle">1.5<tspan class="version-tag" dx="4">自举</tspan></text>
+<circle cx="978.8" cy="933.0" r="5.5" fill="#00add8" class="dot" data-version="1.5" data-date="2015-08" data-tag="自举"/>
+<text x="978.8" y="924.0" class="version-label" text-anchor="middle">1.5<tspan class="version-tag" dx="4">自举</tspan></text>
 
-<circle cx="1043.4" cy="747.0" r="5.5" fill="#00add8" class="dot" data-version="1.11" data-date="2018-08" data-tag="Go Modules"/>
+<circle cx="1043.4" cy="933.0" r="5.5" fill="#00add8" class="dot" data-version="1.11" data-date="2018-08" data-tag="Go Modules"/>
 
-<circle cx="1066.7" cy="747.0" r="5.5" fill="#00add8" class="dot" data-version="1.13" data-date="2019-09" data-tag="错误包装"/>
-<text x="1066.7" y="738.0" class="version-label" text-anchor="middle">1.13<tspan class="version-tag" dx="4">错误包装</tspan></text>
+<circle cx="1066.7" cy="933.0" r="5.5" fill="#00add8" class="dot" data-version="1.13" data-date="2019-09" data-tag="错误包装"/>
+<text x="1066.7" y="924.0" class="version-label" text-anchor="middle">1.13<tspan class="version-tag" dx="4">错误包装</tspan></text>
 
-<circle cx="1121.4" cy="747.0" r="5.5" fill="#00add8" class="dot" data-version="1.18" data-date="2022-03-15" data-tag="泛型"/>
+<circle cx="1121.4" cy="933.0" r="5.5" fill="#00add8" class="dot" data-version="1.18" data-date="2022-03-15" data-tag="泛型"/>
 
-<circle cx="1151.5" cy="747.0" r="5.5" fill="#00add8" class="dot" data-version="1.21" data-date="2023-08-08" data-tag="PGO"/>
-<text x="1151.5" y="738.0" class="version-label" text-anchor="middle">1.21<tspan class="version-tag" dx="4">PGO</tspan></text>
+<circle cx="1151.5" cy="933.0" r="5.5" fill="#00add8" class="dot" data-version="1.21" data-date="2023-08-08" data-tag="PGO"/>
+<text x="1151.5" y="924.0" class="version-label" text-anchor="middle">1.21<tspan class="version-tag" dx="4">PGO</tspan></text>
 
-<circle cx="1162.2" cy="747.0" r="5.5" fill="#00add8" class="dot" data-version="1.22" data-date="2024-02-06" data-tag="循环变量"/>
+<circle cx="1162.2" cy="933.0" r="5.5" fill="#00add8" class="dot" data-version="1.22" data-date="2024-02-06" data-tag="循环变量"/>
 
-<circle cx="1173.4" cy="747.0" r="5.5" fill="#00add8" class="dot" data-version="1.23" data-date="2024-08-13" data-tag="迭代器函数"/>
+<circle cx="1173.4" cy="933.0" r="5.5" fill="#00add8" class="dot" data-version="1.23" data-date="2024-08-13" data-tag="迭代器函数"/>
 
-<circle cx="1184.0" cy="747.0" r="5.5" fill="#00add8" class="dot" data-version="1.24" data-date="2025-02-11" data-tag="Swiss Tables"/>
+<circle cx="1184.0" cy="933.0" r="5.5" fill="#00add8" class="dot" data-version="1.24" data-date="2025-02-11" data-tag="Swiss Tables"/>
 
-<circle cx="1194.8" cy="747.0" r="5.5" fill="#00add8" class="dot" data-version="1.25" data-date="2025-08-12" data-tag="容器感知"/>
+<circle cx="1194.8" cy="933.0" r="5.5" fill="#00add8" class="dot" data-version="1.25" data-date="2025-08-12" data-tag="容器感知"/>
 
-<circle cx="1205.5" cy="747.0" r="5.5" fill="#00add8" class="dot" data-version="1.26" data-date="2026-02-10" data-tag="Green Tea"/>
+<circle cx="1205.5" cy="933.0" r="5.5" fill="#00add8" class="dot" data-version="1.26" data-date="2026-02-10" data-tag="Green Tea"/>
 
-<circle cx="1216.8" cy="747.0" r="5.5" fill="#00add8" class="dot" data-version="1.27" data-date="2026-08-19" data-tag="泛型方法"/>
+<circle cx="1216.8" cy="933.0" r="5.5" fill="#00add8" class="dot" data-version="1.27" data-date="2026-08-19" data-tag="泛型方法"/>
 
-<path d="M 808.26,730.30 L 809.55,733.72 L 813.21,733.89 L 810.35,736.18 L 811.32,739.71 L 808.26,737.70 L 805.20,739.71 L 806.17,736.18 L 803.31,733.89 L 806.97,733.72 Z" class="person-mark origin-mark" fill="#00add8" stroke="var(--card)" stroke-width="1" data-odate="2007-09" data-otext="Griesemer、Pike、Thompson 在 Google 等待一次漫长的 C++ 编译时，在白板上勾勒出一门新语言的构想，随后以 20% 时间立项。"><title>Go ✦ Griesemer、Pike、Thompson 在 Google 等待一次漫长的 C++ 编译时，在白板上勾勒出一门新语言的构想，随后以 20% 时间立项。</title></path>
+<path d="M -582.7 939.9 L -578.1 944.5 L -582.7 949.1 L -587.3 944.5 Z" class="person-mark" fill="var(--card)" stroke="#00add8" stroke-width="1.8" data-kind="born" data-pname="Ken Thompson" data-pborn="1943-02-04" data-pdied=""><title>Ken Thompson</title></path>
+
+<path d="M 808.26,916.30 L 809.55,919.72 L 813.21,919.89 L 810.35,922.18 L 811.32,925.71 L 808.26,923.70 L 805.20,925.71 L 806.17,922.18 L 803.31,919.89 L 806.97,919.72 Z" class="person-mark origin-mark" fill="#00add8" stroke="var(--card)" stroke-width="1" data-odate="2007-09" data-otext="Griesemer、Pike、Thompson 在 Google 等待一次漫长的 C++ 编译时，在白板上勾勒出一门新语言的构想，随后以 20% 时间立项。"><title>Go ✦ Griesemer、Pike、Thompson 在 Google 等待一次漫长的 C++ 编译时，在白板上勾勒出一门新语言的构想，随后以 20% 时间立项。</title></path>
+
+<a href="language/go#e2013-03-20"><path d="M 922.9 939.6 L 932.7 939.6 L 932.7 949.4 L 922.9 949.4 Z" class="person-mark event-mark software-mark" fill="var(--card)" stroke="#00add8" stroke-width="1.8" data-edate="2013-03-20" data-etitle="Docker 开源" data-etext="dotCloud 把容器工具以 Docker 之名开源——用 Go 写就的它引爆了容器革命，也让「Go 与云计算」画上等号。" data-etype="software"><title>Go ■ Docker 开源</title></path></a>
+
+
+<a href="language/go#e2014-06-25"><path d="M 950.2 939.6 L 960.0 939.6 L 960.0 949.4 L 950.2 949.4 Z" class="person-mark event-mark software-mark" fill="var(--card)" stroke="#00add8" stroke-width="1.8" data-edate="2014-06-25" data-etitle="Kubernetes 宣布开源" data-etext="谷歌在 I&#x2f;O 大会公开 Kubernetes——源自内部 Borg 系统的容器编排平台，以 Go 写就。它后来成为云原生的操作系统，也把 Go 推上基础设施语言王座。" data-etype="software"><title>Go ■ Kubernetes 宣布开源</title></path></a>
+<text x="955.1" y="956.9" class="event-label" text-anchor="middle">Kubernetes 宣布开源</text>
 
 </g>
 
 <g class="lane" data-id="rust" data-name="Rust" data-color="#dea584" data-categories="静态类型,编译型,系统语言" data-ext="rs">
 
-<line x1="132" y1="770.0" x2="1244.0" y2="770.0" class="lane-sep"/>
+<line x1="132" y1="962.0" x2="1244.0" y2="962.0" class="lane-sep"/>
 
-<line x1="150.0" y1="793.0" x2="1244.0" y2="793.0" class="lane-base"/><a href="language/rust"><g class="lane-label"><circle cx="16" cy="793.0" r="5" fill="#dea584"/><text x="30" y="797.0">Rust</text></g></a>
-<circle cx="974.2" cy="793.0" r="5.5" fill="#dea584" class="dot" data-version="1.0" data-date="2015-05-15" data-tag="所有权"/>
-<text x="974.2" y="784.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">所有权</tspan></text>
+<line x1="150.0" y1="991.0" x2="1244.0" y2="991.0" class="lane-base"/><a href="language/rust"><g class="lane-label"><circle cx="16" cy="991.0" r="5" fill="#dea584"/><text x="30" y="995.0">Rust</text></g></a>
+<circle cx="974.2" cy="991.0" r="5.5" fill="#dea584" class="dot" data-version="1.0" data-date="2015-05-15" data-tag="所有权"/>
+<text x="974.2" y="982.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">所有权</tspan></text>
 
-<circle cx="1038.5" cy="793.0" r="5.5" fill="#dea584" class="dot" data-version="1.26" data-date="2018-05-10" data-tag="impl Trait"/>
+<circle cx="1038.5" cy="991.0" r="5.5" fill="#dea584" class="dot" data-version="1.26" data-date="2018-05-10" data-tag="impl Trait"/>
 
-<circle cx="1050.9" cy="793.0" r="5.5" fill="#dea584" class="dot" data-version="1.31" data-date="2018-12-06" data-tag="Edition 2018"/>
+<circle cx="1050.9" cy="991.0" r="5.5" fill="#dea584" class="dot" data-version="1.31" data-date="2018-12-06" data-tag="Edition 2018"/>
 
-<circle cx="1070.7" cy="793.0" r="5.5" fill="#dea584" class="dot" data-version="1.39" data-date="2019-11-07" data-tag="async"/>
-<text x="1070.7" y="784.0" class="version-label" text-anchor="middle">1.39<tspan class="version-tag" dx="4">async</tspan></text>
+<circle cx="1070.7" cy="991.0" r="5.5" fill="#dea584" class="dot" data-version="1.39" data-date="2019-11-07" data-tag="async"/>
+<text x="1070.7" y="982.0" class="version-label" text-anchor="middle">1.39<tspan class="version-tag" dx="4">async</tspan></text>
 
-<circle cx="1112.8" cy="793.0" r="5.5" fill="#dea584" class="dot" data-version="1.56" data-date="2021-10-21" data-tag="Edition 2021"/>
+<circle cx="1112.8" cy="991.0" r="5.5" fill="#dea584" class="dot" data-version="1.56" data-date="2021-10-21" data-tag="Edition 2021"/>
 
-<circle cx="1117.7" cy="793.0" r="5.5" fill="#dea584" class="dot" data-version="1.58" data-date="2022-01-13" data-tag="格式化捕获"/>
+<circle cx="1117.7" cy="991.0" r="5.5" fill="#dea584" class="dot" data-version="1.58" data-date="2022-01-13" data-tag="格式化捕获"/>
 
-<circle cx="1135.1" cy="793.0" r="5.5" fill="#dea584" class="dot" data-version="1.65" data-date="2022-11-03" data-tag="GATs"/>
-<text x="1135.1" y="784.0" class="version-label" text-anchor="middle">1.65<tspan class="version-tag" dx="4">GATs</tspan></text>
+<circle cx="1135.1" cy="991.0" r="5.5" fill="#dea584" class="dot" data-version="1.65" data-date="2022-11-03" data-tag="GATs"/>
+<text x="1135.1" y="982.0" class="version-label" text-anchor="middle">1.65<tspan class="version-tag" dx="4">GATs</tspan></text>
 
-<circle cx="1159.9" cy="793.0" r="5.5" fill="#dea584" class="dot" data-version="1.75" data-date="2023-12-28" data-tag="async trait"/>
+<circle cx="1159.9" cy="991.0" r="5.5" fill="#dea584" class="dot" data-version="1.75" data-date="2023-12-28" data-tag="async trait"/>
 
-<circle cx="1184.5" cy="793.0" r="5.5" fill="#dea584" class="dot" data-version="1.85" data-date="2025-02-20" data-tag="Edition 2024"/>
+<circle cx="1184.5" cy="991.0" r="5.5" fill="#dea584" class="dot" data-version="1.85" data-date="2025-02-20" data-tag="Edition 2024"/>
 
-<circle cx="1221.8" cy="793.0" r="5.5" fill="#dea584" class="dot" data-version="1.100" data-date="2026-11-12" data-tag="never type"/>
+<circle cx="1221.8" cy="991.0" r="5.5" fill="#dea584" class="dot" data-version="1.100" data-date="2026-11-12" data-tag="never type"/>
 
-<path d="M 772.36,776.30 L 773.65,779.72 L 777.31,779.89 L 774.45,782.18 L 775.42,785.71 L 772.36,783.70 L 769.30,785.71 L 770.27,782.18 L 767.41,779.89 L 771.07,779.72 Z" class="person-mark origin-mark" fill="#dea584" stroke="var(--card)" stroke-width="1" data-odate="2006" data-otext="Graydon Hoare 作为个人项目开始设计 Rust，动机是忍受不了软件因内存错误而腐坏。"><title>Rust ✦ Graydon Hoare 作为个人项目开始设计 Rust，动机是忍受不了软件因内存错误而腐坏。</title></path>
+<path d="M 772.36,974.30 L 773.65,977.72 L 777.31,977.89 L 774.45,980.18 L 775.42,983.71 L 772.36,981.70 L 769.30,983.71 L 770.27,980.18 L 767.41,977.89 L 771.07,977.72 Z" class="person-mark origin-mark" fill="#dea584" stroke="var(--card)" stroke-width="1" data-odate="2006" data-otext="Graydon Hoare 作为个人项目开始设计 Rust，动机是忍受不了软件因内存错误而腐坏。"><title>Rust ✦ Graydon Hoare 作为个人项目开始设计 Rust，动机是忍受不了软件因内存错误而腐坏。</title></path>
 
-<path d="M 836.98,776.30 L 838.27,779.72 L 841.93,779.89 L 839.07,782.18 L 840.04,785.71 L 836.98,783.70 L 833.92,785.71 L 834.89,782.18 L 832.03,779.89 L 835.69,779.72 Z" class="person-mark origin-mark" fill="#dea584" stroke="var(--card)" stroke-width="1" data-odate="2009" data-otext="Mozilla 开始赞助 Rust 的开发，项目从个人爱好走向组织支持。"><title>Rust ✦ Mozilla 开始赞助 Rust 的开发，项目从个人爱好走向组织支持。</title></path>
+<path d="M 836.98,974.30 L 838.27,977.72 L 841.93,977.89 L 839.07,980.18 L 840.04,983.71 L 836.98,981.70 L 833.92,983.71 L 834.89,980.18 L 832.03,977.89 L 835.69,977.72 Z" class="person-mark origin-mark" fill="#dea584" stroke="var(--card)" stroke-width="1" data-odate="2009" data-otext="Mozilla 开始赞助 Rust 的开发，项目从个人爱好走向组织支持。"><title>Rust ✦ Mozilla 开始赞助 Rust 的开发，项目从个人爱好走向组织支持。</title></path>
+
+<a href="language/rust#e2021-02-08"><path d="M 1097.7 997.0 L 1103.2 1006.9 L 1092.2 1006.9 Z" class="person-mark event-mark" fill="var(--card)" stroke="#dea584" stroke-width="1.8" data-edate="2021-02-08" data-etitle="Rust Foundation 成立" data-etext="2020 年 Mozilla 大裁员几乎波及全部 Rust 团队，次年 AWS、谷歌、微软、Mozilla、华为联合成立 Rust Foundation——治理与商标独立于单一公司，语言得以长存。" data-etype=""><title>Rust ▲ Rust Foundation 成立</title></path></a>
+
+
+<a href="language/rust#e2022-12-11"><path d="M 1137.3 997.0 L 1142.8 1006.9 L 1131.8 1006.9 Z" class="person-mark event-mark" fill="var(--card)" stroke="#dea584" stroke-width="1.8" data-edate="2022-12-11" data-etitle="合入 Linux 内核" data-etext="Linux 6.1 正式合入 Rust 基础支持——内核这块 C 垄断了四十年的领地首次迎来第二门语言，Rust「安全系统语言」的立身之战拿下决定性阵地。" data-etype=""><title>Rust ▲ 合入 Linux 内核</title></path></a>
+<text x="1137.3" y="1014.4" class="event-label" text-anchor="middle">合入 Linux 内核</text>
 
 </g>
 
 <g class="lane" data-id="dart" data-name="Dart" data-color="#0175c2" data-categories="静态类型,编译型,面向对象" data-ext="dart">
 
-<line x1="132" y1="816.0" x2="1244.0" y2="816.0" class="lane-sep"/>
+<line x1="132" y1="1020.0" x2="1244.0" y2="1020.0" class="lane-sep"/>
 
-<line x1="150.0" y1="839.0" x2="1244.0" y2="839.0" class="lane-base"/><a href="language/dart"><g class="lane-label"><circle cx="16" cy="839.0" r="5" fill="#0175c2"/><text x="30" y="843.0">Dart</text></g></a>
-<circle cx="941.1" cy="839.0" r="5.5" fill="#0175c2" class="dot" data-version="1.0" data-date="2013-11" data-tag="稳定 SDK"/>
-<text x="941.1" y="830.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">稳定 SDK</tspan></text>
+<line x1="150.0" y1="1049.0" x2="1244.0" y2="1049.0" class="lane-base"/><a href="language/dart"><g class="lane-label"><circle cx="16" cy="1049.0" r="5" fill="#0175c2"/><text x="30" y="1053.0">Dart</text></g></a>
+<circle cx="941.1" cy="1049.0" r="5.5" fill="#0175c2" class="dot" data-version="1.0" data-date="2013-11" data-tag="稳定 SDK"/>
+<text x="941.1" y="1040.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">稳定 SDK</tspan></text>
 
-<circle cx="1043.4" cy="839.0" r="5.5" fill="#0175c2" class="dot" data-version="2.0" data-date="2018-08" data-tag="健全类型"/>
-<text x="1043.4" y="830.0" class="version-label" text-anchor="middle">2.0<tspan class="version-tag" dx="4">健全类型</tspan></text>
+<circle cx="1043.4" cy="1049.0" r="5.5" fill="#0175c2" class="dot" data-version="2.0" data-date="2018-08" data-tag="健全类型"/>
+<text x="1043.4" y="1040.0" class="version-label" text-anchor="middle">2.0<tspan class="version-tag" dx="4">健全类型</tspan></text>
 
-<circle cx="1059.6" cy="839.0" r="5.5" fill="#0175c2" class="dot" data-version="2.3" data-date="2019-05" data-tag="展开运算符"/>
+<circle cx="1059.6" cy="1049.0" r="5.5" fill="#0175c2" class="dot" data-version="2.3" data-date="2019-05" data-tag="展开运算符"/>
 
-<circle cx="1066.7" cy="839.0" r="5.5" fill="#0175c2" class="dot" data-version="2.5" data-date="2019-09" data-tag="dart:ffi"/>
+<circle cx="1066.7" cy="1049.0" r="5.5" fill="#0175c2" class="dot" data-version="2.5" data-date="2019-09" data-tag="dart:ffi"/>
 
-<circle cx="1099.0" cy="839.0" r="5.5" fill="#0175c2" class="dot" data-version="2.12" data-date="2021-03" data-tag="空安全"/>
+<circle cx="1099.0" cy="1049.0" r="5.5" fill="#0175c2" class="dot" data-version="2.12" data-date="2021-03" data-tag="空安全"/>
 
-<circle cx="1109.8" cy="839.0" r="5.5" fill="#0175c2" class="dot" data-version="2.14" data-date="2021-09" data-tag="Apple Silicon"/>
+<circle cx="1109.8" cy="1049.0" r="5.5" fill="#0175c2" class="dot" data-version="2.14" data-date="2021-09" data-tag="Apple Silicon"/>
 
-<circle cx="1115.2" cy="839.0" r="5.5" fill="#0175c2" class="dot" data-version="2.15" data-date="2021-12" data-tag="构造器引用"/>
+<circle cx="1115.2" cy="1049.0" r="5.5" fill="#0175c2" class="dot" data-version="2.15" data-date="2021-12" data-tag="构造器引用"/>
 
-<circle cx="1124.2" cy="839.0" r="5.5" fill="#0175c2" class="dot" data-version="2.17" data-date="2022-05" data-tag="增强枚举"/>
+<circle cx="1124.2" cy="1049.0" r="5.5" fill="#0175c2" class="dot" data-version="2.17" data-date="2022-05" data-tag="增强枚举"/>
 
-<circle cx="1138.5" cy="839.0" r="5.5" fill="#0175c2" class="dot" data-version="2.19" data-date="2023-01" data-tag="Records"/>
-<text x="1138.5" y="830.0" class="version-label" text-anchor="middle">2.19<tspan class="version-tag" dx="4">Records</tspan></text>
+<circle cx="1138.5" cy="1049.0" r="5.5" fill="#0175c2" class="dot" data-version="2.19" data-date="2023-01" data-tag="Records"/>
+<text x="1138.5" y="1040.0" class="version-label" text-anchor="middle">2.19<tspan class="version-tag" dx="4">Records</tspan></text>
 
-<circle cx="1145.7" cy="839.0" r="5.5" fill="#0175c2" class="dot" data-version="3.0" data-date="2023-05" data-tag="模式匹配"/>
+<circle cx="1145.7" cy="1049.0" r="5.5" fill="#0175c2" class="dot" data-version="3.0" data-date="2023-05" data-tag="模式匹配"/>
 
-<circle cx="1156.5" cy="839.0" r="5.5" fill="#0175c2" class="dot" data-version="3.2" data-date="2023-11" data-tag="WasmGC"/>
+<circle cx="1156.5" cy="1049.0" r="5.5" fill="#0175c2" class="dot" data-version="3.2" data-date="2023-11" data-tag="WasmGC"/>
 
-<circle cx="1161.9" cy="839.0" r="5.5" fill="#0175c2" class="dot" data-version="3.3" data-date="2024-02" data-tag="扩展类型"/>
+<circle cx="1161.9" cy="1049.0" r="5.5" fill="#0175c2" class="dot" data-version="3.3" data-date="2024-02" data-tag="扩展类型"/>
 
-<circle cx="1172.6" cy="839.0" r="5.5" fill="#0175c2" class="dot" data-version="3.5" data-date="2024-08" data-tag="Wasm 转正"/>
+<circle cx="1172.6" cy="1049.0" r="5.5" fill="#0175c2" class="dot" data-version="3.5" data-date="2024-08" data-tag="Wasm 转正"/>
 
-<circle cx="1179.8" cy="839.0" r="5.5" fill="#0175c2" class="dot" data-version="3.6" data-date="2024-12" data-tag="数字分隔符"/>
+<circle cx="1179.8" cy="1049.0" r="5.5" fill="#0175c2" class="dot" data-version="3.6" data-date="2024-12" data-tag="数字分隔符"/>
 
-<circle cx="1219.3" cy="839.0" r="5.5" fill="#0175c2" class="dot" data-version="3.14" data-date="2026-10" data-tag="季度演进"/>
+<circle cx="1219.3" cy="1049.0" r="5.5" fill="#0175c2" class="dot" data-version="3.14" data-date="2026-10" data-tag="季度演进"/>
+
+<a href="language/dart#e2015-03"><path d="M 969.8 1055.0 L 975.3 1064.9 L 964.3 1064.9 Z" class="person-mark event-mark" fill="var(--card)" stroke="#0175c2" stroke-width="1.8" data-edate="2015-03" data-etitle="Chrome 放弃内置 Dart VM" data-etext="谷歌宣布不把 Dart VM 集成进 Chrome，Dart 直取 Web 的战略受挫、生态跌入低谷——语言自此转向「编译到 JavaScript」路线，并把命运押注于移动端。" data-etype=""><title>Dart ▲ Chrome 放弃内置 Dart VM</title></path></a>
+<text x="969.8" y="1072.4" class="event-label" text-anchor="middle">Chrome 放弃内置 Dart VM</text>
+
+<a href="language/dart#e2018-12-04"><path d="M 1050.8 1055.0 L 1056.3 1064.9 L 1045.3 1064.9 Z" class="person-mark event-mark" fill="var(--card)" stroke="#0175c2" stroke-width="1.8" data-edate="2018-12-04" data-etitle="Flutter 1.0 发布" data-etext="Flutter 1.0 在 Flutter Live 大会发布，Dart 以跨端 UI 引擎语言的身份起死回生，成为移动开发的主流选择——一门语言的命运被完全改写。" data-etype=""><title>Dart ▲ Flutter 1.0 发布</title></path></a>
+
 
 </g>
 
 <g class="lane" data-id="elixir" data-name="Elixir" data-color="#6e4a7e" data-categories="动态类型,编译型,函数式" data-ext="ex,exs">
 
-<line x1="132" y1="862.0" x2="1244.0" y2="862.0" class="lane-sep"/>
+<line x1="132" y1="1078.0" x2="1244.0" y2="1078.0" class="lane-sep"/>
 
-<line x1="150.0" y1="885.0" x2="1244.0" y2="885.0" class="lane-base"/><a href="language/elixir"><g class="lane-label"><circle cx="16" cy="885.0" r="5" fill="#6e4a7e"/><text x="30" y="889.0">Elixir</text></g></a>
-<circle cx="959.0" cy="885.0" r="5.5" fill="#6e4a7e" class="dot" data-version="1.0" data-date="2014-09" data-tag="管道操作符"/>
-<text x="959.0" y="876.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">管道操作符</tspan></text>
+<line x1="150.0" y1="1107.0" x2="1244.0" y2="1107.0" class="lane-base"/><a href="language/elixir"><g class="lane-label"><circle cx="16" cy="1107.0" r="5" fill="#6e4a7e"/><text x="30" y="1111.0">Elixir</text></g></a>
+<circle cx="959.0" cy="1107.0" r="5.5" fill="#6e4a7e" class="dot" data-version="1.0" data-date="2014-09" data-tag="管道操作符"/>
+<text x="959.0" y="1098.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">管道操作符</tspan></text>
 
-<circle cx="987.8" cy="885.0" r="5.5" fill="#6e4a7e" class="dot" data-version="1.2" data-date="2016-01" data-tag="with"/>
+<circle cx="987.8" cy="1107.0" r="5.5" fill="#6e4a7e" class="dot" data-version="1.2" data-date="2016-01" data-tag="with"/>
 
-<circle cx="996.7" cy="885.0" r="5.5" fill="#6e4a7e" class="dot" data-version="1.3" data-date="2016-06" data-tag="时间类型"/>
+<circle cx="996.7" cy="1107.0" r="5.5" fill="#6e4a7e" class="dot" data-version="1.3" data-date="2016-06" data-tag="时间类型"/>
 
-<circle cx="1020.1" cy="885.0" r="5.5" fill="#6e4a7e" class="dot" data-version="1.5" data-date="2017-07" data-tag="IEx 增强"/>
+<circle cx="1020.1" cy="1107.0" r="5.5" fill="#6e4a7e" class="dot" data-version="1.5" data-date="2017-07" data-tag="IEx 增强"/>
 
-<circle cx="1061.4" cy="885.0" r="5.5" fill="#6e4a7e" class="dot" data-version="1.9" data-date="2019-06" data-tag="mix release"/>
+<circle cx="1061.4" cy="1107.0" r="5.5" fill="#6e4a7e" class="dot" data-version="1.9" data-date="2019-06" data-tag="mix release"/>
 
-<circle cx="1102.6" cy="885.0" r="5.5" fill="#6e4a7e" class="dot" data-version="1.12" data-date="2021-05" data-tag=""/>
-<text x="1102.6" y="876.0" class="version-label" text-anchor="middle">1.12</text>
+<circle cx="1102.6" cy="1107.0" r="5.5" fill="#6e4a7e" class="dot" data-version="1.12" data-date="2021-05" data-tag=""/>
+<text x="1102.6" y="1098.0" class="version-label" text-anchor="middle">1.12</text>
 
-<circle cx="1115.2" cy="885.0" r="5.5" fill="#6e4a7e" class="dot" data-version="1.13" data-date="2021-12" data-tag="dbg"/>
+<circle cx="1115.2" cy="1107.0" r="5.5" fill="#6e4a7e" class="dot" data-version="1.13" data-date="2021-12" data-tag="dbg"/>
 
-<circle cx="1131.4" cy="885.0" r="5.5" fill="#6e4a7e" class="dot" data-version="1.14" data-date="2022-09" data-tag=""/>
+<circle cx="1131.4" cy="1107.0" r="5.5" fill="#6e4a7e" class="dot" data-version="1.14" data-date="2022-09" data-tag=""/>
 
-<circle cx="1147.5" cy="885.0" r="5.5" fill="#6e4a7e" class="dot" data-version="1.15" data-date="2023-06" data-tag=""/>
-<text x="1147.5" y="876.0" class="version-label" text-anchor="middle">1.15</text>
+<circle cx="1147.5" cy="1107.0" r="5.5" fill="#6e4a7e" class="dot" data-version="1.15" data-date="2023-06" data-tag=""/>
+<text x="1147.5" y="1098.0" class="version-label" text-anchor="middle">1.15</text>
 
-<circle cx="1158.3" cy="885.0" r="5.5" fill="#6e4a7e" class="dot" data-version="1.16" data-date="2023-12" data-tag=""/>
+<circle cx="1158.3" cy="1107.0" r="5.5" fill="#6e4a7e" class="dot" data-version="1.16" data-date="2023-12" data-tag=""/>
 
-<circle cx="1169.1" cy="885.0" r="5.5" fill="#6e4a7e" class="dot" data-version="1.17" data-date="2024-06" data-tag="集合论类型"/>
+<circle cx="1169.1" cy="1107.0" r="5.5" fill="#6e4a7e" class="dot" data-version="1.17" data-date="2024-06" data-tag="集合论类型"/>
 
-<circle cx="1181.6" cy="885.0" r="5.5" fill="#6e4a7e" class="dot" data-version="1.18" data-date="2025-01" data-tag="自定义类型"/>
+<circle cx="1181.6" cy="1107.0" r="5.5" fill="#6e4a7e" class="dot" data-version="1.18" data-date="2025-01" data-tag="自定义类型"/>
 
-<circle cx="1212.3" cy="885.0" r="5.5" fill="#6e4a7e" class="dot" data-version="1.20" data-date="2026-06-03" data-tag="渐进类型"/>
+<circle cx="1212.3" cy="1107.0" r="5.5" fill="#6e4a7e" class="dot" data-version="1.20" data-date="2026-06-03" data-tag="渐进类型"/>
 
-<path d="M 880.06,868.30 L 881.35,871.72 L 885.00,871.89 L 882.15,874.18 L 883.12,877.71 L 880.06,875.70 L 877.00,877.71 L 877.97,874.18 L 875.11,871.89 L 878.77,871.72 Z" class="person-mark origin-mark" fill="#6e4a7e" stroke="var(--card)" stroke-width="1" data-odate="2011" data-otext="Rails 核心团队的 José Valim 在探索 Ruby 并发瓶颈时，决定为 Erlang VM 打造一门更现代的语言。"><title>Elixir ✦ Rails 核心团队的 José Valim 在探索 Ruby 并发瓶颈时，决定为 Erlang VM 打造一门更现代的语言。</title></path>
+<path d="M 880.06,1090.30 L 881.35,1093.72 L 885.00,1093.89 L 882.15,1096.18 L 883.12,1099.71 L 880.06,1097.70 L 877.00,1099.71 L 877.97,1096.18 L 875.11,1093.89 L 878.77,1093.72 Z" class="person-mark origin-mark" fill="#6e4a7e" stroke="var(--card)" stroke-width="1" data-odate="2011" data-otext="Rails 核心团队的 José Valim 在探索 Ruby 并发瓶颈时，决定为 Erlang VM 打造一门更现代的语言。"><title>Elixir ✦ Rails 核心团队的 José Valim 在探索 Ruby 并发瓶颈时，决定为 Erlang VM 打造一门更现代的语言。</title></path>
 
 </g>
 
 <g class="lane" data-id="kotlin" data-name="Kotlin" data-color="#7f52ff" data-categories="静态类型,编译型,面向对象" data-ext="kt,kts">
 
-<line x1="132" y1="908.0" x2="1244.0" y2="908.0" class="lane-sep"/>
+<line x1="132" y1="1136.0" x2="1244.0" y2="1136.0" class="lane-sep"/>
 
-<line x1="150.0" y1="931.0" x2="1244.0" y2="931.0" class="lane-base"/><a href="language/kotlin"><g class="lane-label"><circle cx="16" cy="931.0" r="5" fill="#7f52ff"/><text x="30" y="935.0">Kotlin</text></g></a>
-<circle cx="990.4" cy="931.0" r="5.5" fill="#7f52ff" class="dot" data-version="1.0" data-date="2016-02-15" data-tag="空安全"/>
-<text x="990.4" y="922.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">空安全</tspan></text>
+<line x1="150.0" y1="1165.0" x2="1244.0" y2="1165.0" class="lane-base"/><a href="language/kotlin"><g class="lane-label"><circle cx="16" cy="1165.0" r="5" fill="#7f52ff"/><text x="30" y="1169.0">Kotlin</text></g></a>
+<circle cx="990.4" cy="1165.0" r="5.5" fill="#7f52ff" class="dot" data-version="1.0" data-date="2016-02-15" data-tag="空安全"/>
+<text x="990.4" y="1156.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">空安全</tspan></text>
 
-<circle cx="1012.9" cy="931.0" r="5.5" fill="#7f52ff" class="dot" data-version="1.1" data-date="2017-03" data-tag="协程"/>
+<circle cx="1012.9" cy="1165.0" r="5.5" fill="#7f52ff" class="dot" data-version="1.1" data-date="2017-03" data-tag="协程"/>
 
-<circle cx="1027.2" cy="931.0" r="5.5" fill="#7f52ff" class="dot" data-version="1.2" data-date="2017-11" data-tag="多平台"/>
+<circle cx="1027.2" cy="1165.0" r="5.5" fill="#7f52ff" class="dot" data-version="1.2" data-date="2017-11" data-tag="多平台"/>
 
-<circle cx="1047.0" cy="931.0" r="5.5" fill="#7f52ff" class="dot" data-version="1.3" data-date="2018-10" data-tag="结构化并发"/>
+<circle cx="1047.0" cy="1165.0" r="5.5" fill="#7f52ff" class="dot" data-version="1.3" data-date="2018-10" data-tag="结构化并发"/>
 
-<circle cx="1086.5" cy="931.0" r="5.5" fill="#7f52ff" class="dot" data-version="1.4" data-date="2020-08" data-tag="SAM 转换"/>
-<text x="1086.5" y="922.0" class="version-label" text-anchor="middle">1.4<tspan class="version-tag" dx="4">SAM 转换</tspan></text>
+<circle cx="1086.5" cy="1165.0" r="5.5" fill="#7f52ff" class="dot" data-version="1.4" data-date="2020-08" data-tag="SAM 转换"/>
+<text x="1086.5" y="1156.0" class="version-label" text-anchor="middle">1.4<tspan class="version-tag" dx="4">SAM 转换</tspan></text>
 
-<circle cx="1102.6" cy="931.0" r="5.5" fill="#7f52ff" class="dot" data-version="1.5" data-date="2021-05" data-tag="密封接口"/>
+<circle cx="1102.6" cy="1165.0" r="5.5" fill="#7f52ff" class="dot" data-version="1.5" data-date="2021-05" data-tag="密封接口"/>
 
-<circle cx="1113.4" cy="931.0" r="5.5" fill="#7f52ff" class="dot" data-version="1.6" data-date="2021-11" data-tag="K2 计划"/>
+<circle cx="1113.4" cy="1165.0" r="5.5" fill="#7f52ff" class="dot" data-version="1.6" data-date="2021-11" data-tag="K2 计划"/>
 
-<circle cx="1126.0" cy="931.0" r="5.5" fill="#7f52ff" class="dot" data-version="1.7" data-date="2022-06" data-tag="内存管理器"/>
+<circle cx="1126.0" cy="1165.0" r="5.5" fill="#7f52ff" class="dot" data-version="1.7" data-date="2022-06" data-tag="内存管理器"/>
 
-<circle cx="1138.5" cy="931.0" r="5.5" fill="#7f52ff" class="dot" data-version="1.8" data-date="2023-01" data-tag="K2 Beta"/>
+<circle cx="1138.5" cy="1165.0" r="5.5" fill="#7f52ff" class="dot" data-version="1.8" data-date="2023-01" data-tag="K2 Beta"/>
 
-<circle cx="1149.3" cy="931.0" r="5.5" fill="#7f52ff" class="dot" data-version="1.9" data-date="2023-07" data-tag="K2 全平台"/>
+<circle cx="1149.3" cy="1165.0" r="5.5" fill="#7f52ff" class="dot" data-version="1.9" data-date="2023-07" data-tag="K2 全平台"/>
 
-<circle cx="1167.3" cy="931.0" r="5.5" fill="#7f52ff" class="dot" data-version="2.0" data-date="2024-05" data-tag="K2 编译器"/>
+<circle cx="1167.3" cy="1165.0" r="5.5" fill="#7f52ff" class="dot" data-version="2.0" data-date="2024-05" data-tag="K2 编译器"/>
 
-<circle cx="1178.0" cy="931.0" r="5.5" fill="#7f52ff" class="dot" data-version="2.1" data-date="2024-11" data-tag="守卫条件"/>
+<circle cx="1178.0" cy="1165.0" r="5.5" fill="#7f52ff" class="dot" data-version="2.1" data-date="2024-11" data-tag="守卫条件"/>
 
-<circle cx="1190.6" cy="931.0" r="5.5" fill="#7f52ff" class="dot" data-version="2.2" data-date="2025-06" data-tag="上下文参数"/>
+<circle cx="1190.6" cy="1165.0" r="5.5" fill="#7f52ff" class="dot" data-version="2.2" data-date="2025-06" data-tag="上下文参数"/>
 
-<circle cx="1223.0" cy="931.0" r="5.5" fill="#7f52ff" class="dot" data-version="2.5" data-date="2026-12-02" data-tag="Wasm 稳定"/>
+<circle cx="1223.0" cy="1165.0" r="5.5" fill="#7f52ff" class="dot" data-version="2.5" data-date="2026-12-02" data-tag="Wasm 稳定"/>
 
-<path d="M 858.52,914.30 L 859.81,917.72 L 863.47,917.89 L 860.61,920.18 L 861.58,923.71 L 858.52,921.70 L 855.46,923.71 L 856.43,920.18 L 853.57,917.89 L 857.23,917.72 Z" class="person-mark origin-mark" fill="#7f52ff" stroke="var(--card)" stroke-width="1" data-odate="2010" data-otext="JetBrains 立项开发 Kotlin，目标是解决自身产品线对 Java 的长期不满，2011 年 7 月才对外公布。"><title>Kotlin ✦ JetBrains 立项开发 Kotlin，目标是解决自身产品线对 Java 的长期不满，2011 年 7 月才对外公布。</title></path>
+<path d="M 858.52,1148.30 L 859.81,1151.72 L 863.47,1151.89 L 860.61,1154.18 L 861.58,1157.71 L 858.52,1155.70 L 855.46,1157.71 L 856.43,1154.18 L 853.57,1151.89 L 857.23,1151.72 Z" class="person-mark origin-mark" fill="#7f52ff" stroke="var(--card)" stroke-width="1" data-odate="2010" data-otext="JetBrains 立项开发 Kotlin，目标是解决自身产品线对 Java 的长期不满，2011 年 7 月才对外公布。"><title>Kotlin ✦ JetBrains 立项开发 Kotlin，目标是解决自身产品线对 Java 的长期不满，2011 年 7 月才对外公布。</title></path>
+
+<a href="language/kotlin#e2017-05-17"><path d="M 1017.4 1171.0 L 1022.9 1180.9 L 1011.9 1180.9 Z" class="person-mark event-mark" fill="var(--card)" stroke="#7f52ff" stroke-width="1.8" data-edate="2017-05-17" data-etitle="成为 Android 官方语言" data-etext="Google I&#x2f;O 2017 宣布 Kotlin 成为 Android 官方开发语言，这门 JVM 语言的使用量随即爆发，两年后 Android 进一步转向 Kotlin-first——语言史上罕见地，由平台一纸决定改写命运。" data-etype=""><title>Kotlin ▲ 成为 Android 官方语言</title></path></a>
+<text x="1017.4" y="1188.4" class="event-label" text-anchor="middle">成为 Android 官方语言</text>
 
 </g>
 
 <g class="lane" data-id="julia" data-name="Julia" data-color="#9558b2" data-categories="动态类型,编译型" data-ext="jl">
 
-<line x1="132" y1="954.0" x2="1244.0" y2="954.0" class="lane-sep"/>
+<line x1="132" y1="1194.0" x2="1244.0" y2="1194.0" class="lane-sep"/>
 
-<line x1="150.0" y1="977.0" x2="1244.0" y2="977.0" class="lane-base"/><a href="language/julia"><g class="lane-label"><circle cx="16" cy="977.0" r="5" fill="#9558b2"/><text x="30" y="981.0">Julia</text></g></a>
-<circle cx="903.4" cy="977.0" r="5.5" fill="#9558b2" class="dot" data-version="0.1" data-date="2012-02" data-tag="多重派发"/>
-<text x="903.4" y="968.0" class="version-label" text-anchor="middle">0.1<tspan class="version-tag" dx="4">多重派发</tspan></text>
+<line x1="150.0" y1="1223.0" x2="1244.0" y2="1223.0" class="lane-base"/><a href="language/julia"><g class="lane-label"><circle cx="16" cy="1223.0" r="5" fill="#9558b2"/><text x="30" y="1227.0">Julia</text></g></a>
+<circle cx="903.4" cy="1223.0" r="5.5" fill="#9558b2" class="dot" data-version="0.1" data-date="2012-02" data-tag="多重派发"/>
+<text x="903.4" y="1214.0" class="version-label" text-anchor="middle">0.1<tspan class="version-tag" dx="4">多重派发</tspan></text>
 
-<circle cx="982.4" cy="977.0" r="5.5" fill="#9558b2" class="dot" data-version="0.4" data-date="2015-10" data-tag="文档系统"/>
+<circle cx="982.4" cy="1223.0" r="5.5" fill="#9558b2" class="dot" data-version="0.4" data-date="2015-10" data-tag="文档系统"/>
 
-<circle cx="1018.3" cy="977.0" r="5.5" fill="#9558b2" class="dot" data-version="0.6" data-date="2017-06" data-tag="语法定型"/>
-<text x="1018.3" y="968.0" class="version-label" text-anchor="middle">0.6<tspan class="version-tag" dx="4">语法定型</tspan></text>
+<circle cx="1018.3" cy="1223.0" r="5.5" fill="#9558b2" class="dot" data-version="0.6" data-date="2017-06" data-tag="语法定型"/>
+<text x="1018.3" y="1214.0" class="version-label" text-anchor="middle">0.6<tspan class="version-tag" dx="4">语法定型</tspan></text>
 
-<circle cx="1043.8" cy="977.0" r="5.5" fill="#9558b2" class="dot" data-version="1.0" data-date="2018-08-08" data-tag="API 冻结"/>
+<circle cx="1043.8" cy="1223.0" r="5.5" fill="#9558b2" class="dot" data-version="1.0" data-date="2018-08-08" data-tag="API 冻结"/>
 
-<circle cx="1070.3" cy="977.0" r="5.5" fill="#9558b2" class="dot" data-version="1.3" data-date="2019-11" data-tag="多线程"/>
+<circle cx="1070.3" cy="1223.0" r="5.5" fill="#9558b2" class="dot" data-version="1.3" data-date="2019-11" data-tag="多线程"/>
 
-<circle cx="1086.5" cy="977.0" r="5.5" fill="#9558b2" class="dot" data-version="1.5" data-date="2020-08" data-tag=""/>
-<text x="1086.5" y="968.0" class="version-label" text-anchor="middle">1.5</text>
+<circle cx="1086.5" cy="1223.0" r="5.5" fill="#9558b2" class="dot" data-version="1.5" data-date="2020-08" data-tag=""/>
+<text x="1086.5" y="1214.0" class="version-label" text-anchor="middle">1.5</text>
 
-<circle cx="1099.0" cy="977.0" r="5.5" fill="#9558b2" class="dot" data-version="1.6 (LTS)" data-date="2021-03" data-tag="LTS"/>
+<circle cx="1099.0" cy="1223.0" r="5.5" fill="#9558b2" class="dot" data-version="1.6 (LTS)" data-date="2021-03" data-tag="LTS"/>
 
-<circle cx="1145.7" cy="977.0" r="5.5" fill="#9558b2" class="dot" data-version="1.9" data-date="2023-05" data-tag="编译缓存"/>
+<circle cx="1145.7" cy="1223.0" r="5.5" fill="#9558b2" class="dot" data-version="1.9" data-date="2023-05" data-tag="编译缓存"/>
 
-<circle cx="1158.3" cy="977.0" r="5.5" fill="#9558b2" class="dot" data-version="1.10" data-date="2023-12" data-tag="新 LTS"/>
-<text x="1158.3" y="968.0" class="version-label" text-anchor="middle">1.10<tspan class="version-tag" dx="4">新 LTS</tspan></text>
+<circle cx="1158.3" cy="1223.0" r="5.5" fill="#9558b2" class="dot" data-version="1.10" data-date="2023-12" data-tag="新 LTS"/>
+<text x="1158.3" y="1214.0" class="version-label" text-anchor="middle">1.10<tspan class="version-tag" dx="4">新 LTS</tspan></text>
 
-<circle cx="1176.2" cy="977.0" r="5.5" fill="#9558b2" class="dot" data-version="1.11" data-date="2024-10" data-tag="运行时重构"/>
+<circle cx="1176.2" cy="1223.0" r="5.5" fill="#9558b2" class="dot" data-version="1.11" data-date="2024-10" data-tag="运行时重构"/>
 
-<circle cx="1181.6" cy="977.0" r="5.5" fill="#9558b2" class="dot" data-version="1.12" data-date="2025" data-tag="并行运行时"/>
+<circle cx="1181.6" cy="1223.0" r="5.5" fill="#9558b2" class="dot" data-version="1.12" data-date="2025" data-tag="并行运行时"/>
 
-<circle cx="1221.8" cy="977.0" r="5.5" fill="#9558b2" class="dot" data-version="1.13" data-date="2026-11-13" data-tag="年度版"/>
+<circle cx="1221.8" cy="1223.0" r="5.5" fill="#9558b2" class="dot" data-version="1.13" data-date="2026-11-13" data-tag="年度版"/>
 
 </g>
 
 <g class="lane" data-id="typescript" data-name="TypeScript" data-color="#3178c6" data-categories="静态类型,编译型" data-ext="ts,tsx">
 
-<line x1="132" y1="1000.0" x2="1244.0" y2="1000.0" class="lane-sep"/>
+<line x1="132" y1="1252.0" x2="1244.0" y2="1252.0" class="lane-sep"/>
 
-<line x1="150.0" y1="1023.0" x2="1244.0" y2="1023.0" class="lane-base"/><a href="language/typescript"><g class="lane-label"><circle cx="16" cy="1023.0" r="5" fill="#3178c6"/><text x="30" y="1027.0">TypeScript</text></g></a>
-<circle cx="917.8" cy="1023.0" r="5.5" fill="#3178c6" class="dot" data-version="0.8" data-date="2012-10" data-tag="静态类型"/>
-<text x="917.8" y="1014.0" class="version-label" text-anchor="middle">0.8<tspan class="version-tag" dx="4">静态类型</tspan></text>
+<line x1="150.0" y1="1281.0" x2="1244.0" y2="1281.0" class="lane-base"/><a href="language/typescript"><g class="lane-label"><circle cx="16" cy="1281.0" r="5" fill="#3178c6"/><text x="30" y="1285.0">TypeScript</text></g></a>
+<circle cx="917.8" cy="1281.0" r="5.5" fill="#3178c6" class="dot" data-version="0.8" data-date="2012-10" data-tag="静态类型"/>
+<text x="917.8" y="1272.0" class="version-label" text-anchor="middle">0.8<tspan class="version-tag" dx="4">静态类型</tspan></text>
 
-<circle cx="932.1" cy="1023.0" r="5.5" fill="#3178c6" class="dot" data-version="0.9" data-date="2013-06" data-tag="泛型"/>
+<circle cx="932.1" cy="1281.0" r="5.5" fill="#3178c6" class="dot" data-version="0.9" data-date="2013-06" data-tag="泛型"/>
 
-<circle cx="950.1" cy="1023.0" r="5.5" fill="#3178c6" class="dot" data-version="1.0" data-date="2014-04" data-tag="生产可用"/>
+<circle cx="950.1" cy="1281.0" r="5.5" fill="#3178c6" class="dot" data-version="1.0" data-date="2014-04" data-tag="生产可用"/>
 
-<circle cx="966.2" cy="1023.0" r="5.5" fill="#3178c6" class="dot" data-version="1.4" data-date="2015-01" data-tag="联合类型"/>
+<circle cx="966.2" cy="1281.0" r="5.5" fill="#3178c6" class="dot" data-version="1.4" data-date="2015-01" data-tag="联合类型"/>
 
-<circle cx="977.0" cy="1023.0" r="5.5" fill="#3178c6" class="dot" data-version="1.5" data-date="2015-07" data-tag="ES6 模块"/>
+<circle cx="977.0" cy="1281.0" r="5.5" fill="#3178c6" class="dot" data-version="1.5" data-date="2015-07" data-tag="ES6 模块"/>
 
-<circle cx="1002.1" cy="1023.0" r="5.5" fill="#3178c6" class="dot" data-version="2.0" data-date="2016-09" data-tag="空值检查"/>
+<circle cx="1002.1" cy="1281.0" r="5.5" fill="#3178c6" class="dot" data-version="2.0" data-date="2016-09" data-tag="空值检查"/>
 
-<circle cx="1034.4" cy="1023.0" r="5.5" fill="#3178c6" class="dot" data-version="2.8" data-date="2018-03" data-tag="条件类型"/>
-<text x="1034.4" y="1014.0" class="version-label" text-anchor="middle">2.8<tspan class="version-tag" dx="4">条件类型</tspan></text>
+<circle cx="1034.4" cy="1281.0" r="5.5" fill="#3178c6" class="dot" data-version="2.8" data-date="2018-03" data-tag="条件类型"/>
+<text x="1034.4" y="1272.0" class="version-label" text-anchor="middle">2.8<tspan class="version-tag" dx="4">条件类型</tspan></text>
 
-<circle cx="1041.6" cy="1023.0" r="5.5" fill="#3178c6" class="dot" data-version="3.0" data-date="2018-07" data-tag="项目引用"/>
+<circle cx="1041.6" cy="1281.0" r="5.5" fill="#3178c6" class="dot" data-version="3.0" data-date="2018-07" data-tag="项目引用"/>
 
-<circle cx="1070.3" cy="1023.0" r="5.5" fill="#3178c6" class="dot" data-version="3.7" data-date="2019-11" data-tag="可选链"/>
+<circle cx="1070.3" cy="1281.0" r="5.5" fill="#3178c6" class="dot" data-version="3.7" data-date="2019-11" data-tag="可选链"/>
 
-<circle cx="1086.5" cy="1023.0" r="5.5" fill="#3178c6" class="dot" data-version="4.0" data-date="2020-08" data-tag="可变元组"/>
+<circle cx="1086.5" cy="1281.0" r="5.5" fill="#3178c6" class="dot" data-version="4.0" data-date="2020-08" data-tag="可变元组"/>
 
-<circle cx="1091.9" cy="1023.0" r="5.5" fill="#3178c6" class="dot" data-version="4.1" data-date="2020-11" data-tag="模板字面量"/>
+<circle cx="1091.9" cy="1281.0" r="5.5" fill="#3178c6" class="dot" data-version="4.1" data-date="2020-11" data-tag="模板字面量"/>
 
-<circle cx="1142.1" cy="1023.0" r="5.5" fill="#3178c6" class="dot" data-version="5.0" data-date="2023-03" data-tag="装饰器"/>
-<text x="1142.1" y="1014.0" class="version-label" text-anchor="middle">5.0<tspan class="version-tag" dx="4">装饰器</tspan></text>
+<circle cx="1142.1" cy="1281.0" r="5.5" fill="#3178c6" class="dot" data-version="5.0" data-date="2023-03" data-tag="装饰器"/>
+<text x="1142.1" y="1272.0" class="version-label" text-anchor="middle">5.0<tspan class="version-tag" dx="4">装饰器</tspan></text>
 
-<circle cx="1151.1" cy="1023.0" r="5.5" fill="#3178c6" class="dot" data-version="5.2" data-date="2023-08" data-tag="using 声明"/>
+<circle cx="1151.1" cy="1281.0" r="5.5" fill="#3178c6" class="dot" data-version="5.2" data-date="2023-08" data-tag="using 声明"/>
 
-<circle cx="1169.1" cy="1023.0" r="5.5" fill="#3178c6" class="dot" data-version="5.5" data-date="2024-06" data-tag="类型谓词"/>
+<circle cx="1169.1" cy="1281.0" r="5.5" fill="#3178c6" class="dot" data-version="5.5" data-date="2024-06" data-tag="类型谓词"/>
 
-<circle cx="1178.0" cy="1023.0" r="5.5" fill="#3178c6" class="dot" data-version="5.7" data-date="2024-11" data-tag="路径重写"/>
+<circle cx="1178.0" cy="1281.0" r="5.5" fill="#3178c6" class="dot" data-version="5.7" data-date="2024-11" data-tag="路径重写"/>
 
-<circle cx="1183.4" cy="1023.0" r="5.5" fill="#3178c6" class="dot" data-version="5.8" data-date="2025-02" data-tag="Node20 模块"/>
+<circle cx="1183.4" cy="1281.0" r="5.5" fill="#3178c6" class="dot" data-version="5.8" data-date="2025-02" data-tag="Node20 模块"/>
 
-<circle cx="1194.6" cy="1023.0" r="5.5" fill="#3178c6" class="dot" data-version="5.9" data-date="2025-08-08" data-tag="import defer"/>
+<circle cx="1194.6" cy="1281.0" r="5.5" fill="#3178c6" class="dot" data-version="5.9" data-date="2025-08-08" data-tag="import defer"/>
 
-<circle cx="1208.0" cy="1023.0" r="5.5" fill="#3178c6" class="dot" data-version="6.0" data-date="2026-03-23" data-tag="桥接版"/>
+<circle cx="1208.0" cy="1281.0" r="5.5" fill="#3178c6" class="dot" data-version="6.0" data-date="2026-03-23" data-tag="桥接版"/>
 
-<circle cx="1214.3" cy="1023.0" r="5.5" fill="#3178c6" class="dot" data-version="7.0" data-date="2026-07-08" data-tag="Go 原生"/>
+<circle cx="1214.3" cy="1281.0" r="5.5" fill="#3178c6" class="dot" data-version="7.0" data-date="2026-07-08" data-tag="Go 原生"/>
 
-<path d="M 858.52,1006.30 L 859.81,1009.72 L 863.47,1009.89 L 860.61,1012.18 L 861.58,1015.71 L 858.52,1013.70 L 855.46,1015.71 L 856.43,1012.18 L 853.57,1009.89 L 857.23,1009.72 Z" class="person-mark origin-mark" fill="#3178c6" stroke="var(--card)" stroke-width="1" data-odate="2010" data-otext="Anders Hejlsberg 的团队在微软内部启动这个「给 JavaScript 加类型」的项目，内部打磨近两年后于 2012 年公开。"><title>TypeScript ✦ Anders Hejlsberg 的团队在微软内部启动这个「给 JavaScript 加类型」的项目，内部打磨近两年后于 2012 年公开。</title></path>
+<path d="M -218.5 1287.9 L -213.9 1292.5 L -218.5 1297.1 L -223.1 1292.5 Z" class="person-mark" fill="var(--card)" stroke="#3178c6" stroke-width="1.8" data-kind="born" data-pname="Anders Hejlsberg" data-pborn="1960" data-pdied=""><title>Anders Hejlsberg</title></path>
+
+<path d="M 858.52,1264.30 L 859.81,1267.72 L 863.47,1267.89 L 860.61,1270.18 L 861.58,1273.71 L 858.52,1271.70 L 855.46,1273.71 L 856.43,1270.18 L 853.57,1267.89 L 857.23,1267.72 Z" class="person-mark origin-mark" fill="#3178c6" stroke="var(--card)" stroke-width="1" data-odate="2010" data-otext="Anders Hejlsberg 的团队在微软内部启动这个「给 JavaScript 加类型」的项目，内部打磨近两年后于 2012 年公开。"><title>TypeScript ✦ Anders Hejlsberg 的团队在微软内部启动这个「给 JavaScript 加类型」的项目，内部打磨近两年后于 2012 年公开。</title></path>
+
+<a href="language/typescript#e2015-04-29"><path d="M 968.4 1287.6 L 978.2 1287.6 L 978.2 1297.4 L 968.4 1297.4 Z" class="person-mark event-mark software-mark" fill="var(--card)" stroke="#3178c6" stroke-width="1.8" data-edate="2015-04-29" data-etitle="VS Code 发布" data-etext="微软在 Build 大会发布 VS Code——编辑器本体以 TypeScript 写就，它后来成为最流行的开发工具之一，也是 TypeScript 最佳的活广告。" data-etype="software"><title>TypeScript ■ VS Code 发布</title></path></a>
+<text x="973.3" y="1304.9" class="event-label" text-anchor="middle">VS Code 发布</text>
 
 </g>
 
 <g class="lane" data-id="swift" data-name="Swift" data-color="#f05138" data-categories="静态类型,编译型" data-ext="swift">
 
-<line x1="132" y1="1046.0" x2="1244.0" y2="1046.0" class="lane-sep"/>
+<line x1="132" y1="1310.0" x2="1244.0" y2="1310.0" class="lane-sep"/>
 
-<line x1="150.0" y1="1069.0" x2="1244.0" y2="1069.0" class="lane-base"/><a href="language/swift"><g class="lane-label"><circle cx="16" cy="1069.0" r="5" fill="#f05138"/><text x="30" y="1073.0">Swift</text></g></a>
-<circle cx="959.5" cy="1069.0" r="5.5" fill="#f05138" class="dot" data-version="1.0" data-date="2014-09-09" data-tag="Optional"/>
-<text x="959.5" y="1060.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">Optional</tspan></text>
+<line x1="150.0" y1="1339.0" x2="1244.0" y2="1339.0" class="lane-base"/><a href="language/swift"><g class="lane-label"><circle cx="16" cy="1339.0" r="5" fill="#f05138"/><text x="30" y="1343.0">Swift</text></g></a>
+<circle cx="959.5" cy="1339.0" r="5.5" fill="#f05138" class="dot" data-version="1.0" data-date="2014-09-09" data-tag="Optional"/>
+<text x="959.5" y="1330.0" class="version-label" text-anchor="middle">1.0<tspan class="version-tag" dx="4">Optional</tspan></text>
 
-<circle cx="980.6" cy="1069.0" r="5.5" fill="#f05138" class="dot" data-version="2.0" data-date="2015-09" data-tag="协议扩展"/>
+<circle cx="980.6" cy="1339.0" r="5.5" fill="#f05138" class="dot" data-version="2.0" data-date="2015-09" data-tag="协议扩展"/>
 
-<circle cx="1002.1" cy="1069.0" r="5.5" fill="#f05138" class="dot" data-version="3.0" data-date="2016-09" data-tag="大改名"/>
+<circle cx="1002.1" cy="1339.0" r="5.5" fill="#f05138" class="dot" data-version="3.0" data-date="2016-09" data-tag="大改名"/>
 
-<circle cx="1023.7" cy="1069.0" r="5.5" fill="#f05138" class="dot" data-version="4.0" data-date="2017-09" data-tag="Codable"/>
+<circle cx="1023.7" cy="1339.0" r="5.5" fill="#f05138" class="dot" data-version="4.0" data-date="2017-09" data-tag="Codable"/>
 
-<circle cx="1057.4" cy="1069.0" r="5.5" fill="#f05138" class="dot" data-version="5.0" data-date="2019-03-25" data-tag="ABI 稳定"/>
-<text x="1057.4" y="1060.0" class="version-label" text-anchor="middle">5.0<tspan class="version-tag" dx="4">ABI 稳定</tspan></text>
+<circle cx="1057.4" cy="1339.0" r="5.5" fill="#f05138" class="dot" data-version="5.0" data-date="2019-03-25" data-tag="ABI 稳定"/>
+<text x="1057.4" y="1330.0" class="version-label" text-anchor="middle">5.0<tspan class="version-tag" dx="4">ABI 稳定</tspan></text>
 
-<circle cx="1110.9" cy="1069.0" r="5.5" fill="#f05138" class="dot" data-version="5.5" data-date="2021-09-20" data-tag="async&#x2f;await"/>
+<circle cx="1110.9" cy="1339.0" r="5.5" fill="#f05138" class="dot" data-version="5.5" data-date="2021-09-20" data-tag="async&#x2f;await"/>
 
-<circle cx="1131.4" cy="1069.0" r="5.5" fill="#f05138" class="dot" data-version="5.7" data-date="2022-09" data-tag="正则表达式"/>
+<circle cx="1131.4" cy="1339.0" r="5.5" fill="#f05138" class="dot" data-version="5.7" data-date="2022-09" data-tag="正则表达式"/>
 
-<circle cx="1153.9" cy="1069.0" r="5.5" fill="#f05138" class="dot" data-version="5.9" data-date="2023-09-18" data-tag="宏系统"/>
-<text x="1153.9" y="1060.0" class="version-label" text-anchor="middle">5.9<tspan class="version-tag" dx="4">宏系统</tspan></text>
+<circle cx="1153.9" cy="1339.0" r="5.5" fill="#f05138" class="dot" data-version="5.9" data-date="2023-09-18" data-tag="宏系统"/>
+<text x="1153.9" y="1330.0" class="version-label" text-anchor="middle">5.9<tspan class="version-tag" dx="4">宏系统</tspan></text>
 
-<circle cx="1175.3" cy="1069.0" r="5.5" fill="#f05138" class="dot" data-version="6.0" data-date="2024-09-16" data-tag="数据竞争安全"/>
+<circle cx="1175.3" cy="1339.0" r="5.5" fill="#f05138" class="dot" data-version="6.0" data-date="2024-09-16" data-tag="数据竞争安全"/>
 
-<circle cx="1187.0" cy="1069.0" r="5.5" fill="#f05138" class="dot" data-version="6.1" data-date="2025-03-31" data-tag="人体工学"/>
+<circle cx="1187.0" cy="1339.0" r="5.5" fill="#f05138" class="dot" data-version="6.1" data-date="2025-03-31" data-tag="人体工学"/>
 
-<circle cx="1196.8" cy="1069.0" r="5.5" fill="#f05138" class="dot" data-version="6.2" data-date="2025-09-15" data-tag="并发人体工学"/>
+<circle cx="1196.8" cy="1339.0" r="5.5" fill="#f05138" class="dot" data-version="6.2" data-date="2025-09-15" data-tag="并发人体工学"/>
 
-<circle cx="1208.1" cy="1069.0" r="5.5" fill="#f05138" class="dot" data-version="6.3" data-date="2026-03-24" data-tag="C 互操作"/>
+<circle cx="1208.1" cy="1339.0" r="5.5" fill="#f05138" class="dot" data-version="6.3" data-date="2026-03-24" data-tag="C 互操作"/>
 
-<circle cx="1218.3" cy="1069.0" r="5.5" fill="#f05138" class="dot" data-version="6.4" data-date="2026-09-15" data-tag="统一构建"/>
+<circle cx="1218.3" cy="1339.0" r="5.5" fill="#f05138" class="dot" data-version="6.4" data-date="2026-09-15" data-tag="统一构建"/>
 
-<path d="M 858.52,1052.30 L 859.81,1055.72 L 863.47,1055.89 L 860.61,1058.18 L 861.58,1061.71 L 858.52,1059.70 L 855.46,1061.71 L 856.43,1058.18 L 853.57,1055.89 L 857.23,1055.72 Z" class="person-mark origin-mark" fill="#f05138" stroke="var(--card)" stroke-width="1" data-odate="2010" data-otext="LLVM 之父 Chris Lattner 在苹果内部启动 Swift 设计，先以个人项目孵化近四年才公开。"><title>Swift ✦ LLVM 之父 Chris Lattner 在苹果内部启动 Swift 设计，先以个人项目孵化近四年才公开。</title></path>
+<path d="M 858.52,1322.30 L 859.81,1325.72 L 863.47,1325.89 L 860.61,1328.18 L 861.58,1331.71 L 858.52,1329.70 L 855.46,1331.71 L 856.43,1328.18 L 853.57,1325.89 L 857.23,1325.72 Z" class="person-mark origin-mark" fill="#f05138" stroke="var(--card)" stroke-width="1" data-odate="2010" data-otext="LLVM 之父 Chris Lattner 在苹果内部启动 Swift 设计，先以个人项目孵化近四年才公开。"><title>Swift ✦ LLVM 之父 Chris Lattner 在苹果内部启动 Swift 设计，先以个人项目孵化近四年才公开。</title></path>
+
+<a href="language/swift#e2015-12-03"><path d="M 986.1 1345.0 L 991.6 1354.9 L 980.6 1354.9 Z" class="person-mark event-mark" fill="var(--card)" stroke="#f05138" stroke-width="1.8" data-edate="2015-12-03" data-etitle="开源并登陆 Linux" data-etext="苹果将 Swift 开源并发布 Linux 移植，语言从苹果私产变为社区项目，服务端 Swift 与跨平台工具链自此起步。" data-etype=""><title>Swift ▲ 开源并登陆 Linux</title></path></a>
+<text x="986.1" y="1362.4" class="event-label" text-anchor="middle">开源并登陆 Linux</text>
 
 </g>
 
 <g class="lane" data-id="zig" data-name="Zig" data-color="#f7a41d" data-categories="静态类型,编译型,系统语言" data-ext="zig">
 
-<line x1="132" y1="1092.0" x2="1244.0" y2="1092.0" class="lane-sep"/>
+<line x1="132" y1="1368.0" x2="1244.0" y2="1368.0" class="lane-sep"/>
 
-<line x1="150.0" y1="1115.0" x2="1244.0" y2="1115.0" class="lane-base"/><a href="language/zig"><g class="lane-label"><circle cx="16" cy="1115.0" r="5" fill="#f7a41d"/><text x="30" y="1119.0">Zig</text></g></a>
-<circle cx="989.6" cy="1115.0" r="5.5" fill="#f7a41d" class="dot" data-version="0.1" data-date="2016-02" data-tag="显式分配器"/>
-<text x="989.6" y="1106.0" class="version-label" text-anchor="middle">0.1<tspan class="version-tag" dx="4">显式分配器</tspan></text>
+<line x1="150.0" y1="1397.0" x2="1244.0" y2="1397.0" class="lane-base"/><a href="language/zig"><g class="lane-label"><circle cx="16" cy="1397.0" r="5" fill="#f7a41d"/><text x="30" y="1401.0">Zig</text></g></a>
+<circle cx="989.6" cy="1397.0" r="5.5" fill="#f7a41d" class="dot" data-version="0.1" data-date="2016-02" data-tag="显式分配器"/>
+<text x="989.6" y="1388.0" class="version-label" text-anchor="middle">0.1<tspan class="version-tag" dx="4">显式分配器</tspan></text>
 
-<circle cx="1079.3" cy="1115.0" r="5.5" fill="#f7a41d" class="dot" data-version="0.6" data-date="2020-04" data-tag="zig cc"/>
+<circle cx="1079.3" cy="1397.0" r="5.5" fill="#f7a41d" class="dot" data-version="0.6" data-date="2020-04" data-tag="zig cc"/>
 
-<circle cx="1104.4" cy="1115.0" r="5.5" fill="#f7a41d" class="dot" data-version="0.8" data-date="2021-06" data-tag="build.zig"/>
-<text x="1104.4" y="1106.0" class="version-label" text-anchor="middle">0.8<tspan class="version-tag" dx="4">build.zig</tspan></text>
+<circle cx="1104.4" cy="1397.0" r="5.5" fill="#f7a41d" class="dot" data-version="0.8" data-date="2021-06" data-tag="build.zig"/>
+<text x="1104.4" y="1388.0" class="version-label" text-anchor="middle">0.8<tspan class="version-tag" dx="4">build.zig</tspan></text>
 
-<circle cx="1115.2" cy="1115.0" r="5.5" fill="#f7a41d" class="dot" data-version="0.9" data-date="2021-12" data-tag="自举构建"/>
+<circle cx="1115.2" cy="1397.0" r="5.5" fill="#f7a41d" class="dot" data-version="0.9" data-date="2021-12" data-tag="自举构建"/>
 
-<circle cx="1133.2" cy="1115.0" r="5.5" fill="#f7a41d" class="dot" data-version="0.10" data-date="2022-10" data-tag="自研编译器"/>
+<circle cx="1133.2" cy="1397.0" r="5.5" fill="#f7a41d" class="dot" data-version="0.10" data-date="2022-10" data-tag="自研编译器"/>
 
-<circle cx="1151.1" cy="1115.0" r="5.5" fill="#f7a41d" class="dot" data-version="0.11" data-date="2023-08" data-tag="包管理器"/>
+<circle cx="1151.1" cy="1397.0" r="5.5" fill="#f7a41d" class="dot" data-version="0.11" data-date="2023-08" data-tag="包管理器"/>
 
-<circle cx="1165.5" cy="1115.0" r="5.5" fill="#f7a41d" class="dot" data-version="0.12" data-date="2024-04" data-tag="构建系统重构"/>
+<circle cx="1165.5" cy="1397.0" r="5.5" fill="#f7a41d" class="dot" data-version="0.12" data-date="2024-04" data-tag="构建系统重构"/>
 
-<circle cx="1169.1" cy="1115.0" r="5.5" fill="#f7a41d" class="dot" data-version="0.13" data-date="2024-06" data-tag=""/>
-<text x="1169.1" y="1106.0" class="version-label" text-anchor="middle">0.13</text>
+<circle cx="1169.1" cy="1397.0" r="5.5" fill="#f7a41d" class="dot" data-version="0.13" data-date="2024-06" data-tag=""/>
+<text x="1169.1" y="1388.0" class="version-label" text-anchor="middle">0.13</text>
 
-<circle cx="1185.2" cy="1115.0" r="5.5" fill="#f7a41d" class="dot" data-version="0.14" data-date="2025-03" data-tag="I&#x2f;O 迁移"/>
+<circle cx="1185.2" cy="1397.0" r="5.5" fill="#f7a41d" class="dot" data-version="0.14" data-date="2025-03" data-tag="I&#x2f;O 迁移"/>
 
-<circle cx="1194.2" cy="1115.0" r="5.5" fill="#f7a41d" class="dot" data-version="0.15" data-date="2025-08" data-tag="Writergate"/>
+<circle cx="1194.2" cy="1397.0" r="5.5" fill="#f7a41d" class="dot" data-version="0.15" data-date="2025-08" data-tag="Writergate"/>
 
-<circle cx="1205.0" cy="1115.0" r="5.5" fill="#f7a41d" class="dot" data-version="0.16" data-date="2026-02" data-tag="Io 接口"/>
+<circle cx="1205.0" cy="1397.0" r="5.5" fill="#f7a41d" class="dot" data-version="0.16" data-date="2026-02" data-tag="Io 接口"/>
 
-<circle cx="1221.2" cy="1115.0" r="5.5" fill="#f7a41d" class="dot" data-version="0.17" data-date="2026-11-02" data-tag="稳定化"/>
+<circle cx="1221.2" cy="1397.0" r="5.5" fill="#f7a41d" class="dot" data-version="0.17" data-date="2026-11-02" data-tag="稳定化"/>
+
+<a href="language/zig#e2023-09-03"><path d="M 1148.1 1403.6 L 1157.9 1403.6 L 1157.9 1413.4 L 1148.1 1413.4 Z" class="person-mark event-mark software-mark" fill="var(--card)" stroke="#f7a41d" stroke-width="1.8" data-edate="2023-09-03" data-etitle="Bun 1.0 发布" data-etext="Jarred Sumner 的 Bun 1.0 发布——以 Zig 写就的 JavaScript 运行时与打包器，主打数倍于 Node 的性能，是 Zig 工程能力最出圈的展示。" data-etype="software"><title>Zig ■ Bun 1.0 发布</title></path></a>
+<text x="1153.0" y="1420.9" class="event-label" text-anchor="middle">Bun 1.0 发布</text>
 
 </g>
+
 </svg>
   <div class="tooltip" id="tooltip"></div>
 </main>
@@ -1138,12 +1293,12 @@
 
 
   <footer class="footer">
-  <p>数据手工整理，如需纠错或补充语言欢迎修改数据文件。 · <a href="https://pl-tl.com">pl-tl.com</a></p>
+  <p>需纠错或补充 · <a href="https://github.com/keelii/pl-tl/issues">Github</a></p>
 </footer>
 
-  <script src="/js/theme.js?v=f45802d9" defer></script>
+  <script src="/js/theme.js?v=ba68b373" defer></script>
   
-<script src="/js/timeline.js?v=6a15c12b" defer></script>
+<script src="/js/timeline.js?v=a5e80ea2" defer></script>
 
 </body>
 </html>

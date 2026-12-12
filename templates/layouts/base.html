@@ -38,7 +38,7 @@
       </span>
     </a>
     <div class="topbar-actions">
-      <select id="locale-switcher" class="select" aria-label="{{ "siteLanguage" | t }}">
+      <select id="locale-switcher" class="select" aria-label="{{ "siteLanguage" | t }}"{% if isDefaultLocale %} data-default="1"{% endif %}>
         {% for alt in page.seo.alternates %}
         <option value="{{ alt.path }}"{% if alt.locale == page.locale %} selected{% endif %} data-locale="{{ alt.locale }}">{{ ("locale." ~ alt.locale) | t }}</option>
         {% endfor %}

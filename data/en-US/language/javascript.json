@@ -11,10 +11,16 @@
   "born": 1995,
   "ext": ["js","mjs"],
   "website": "https://developer.mozilla.org/docs/Web/JavaScript",
-  "governance": "Governance: Ecma International's TC39 committee develops the ECMAScript standard (ECMA-262); proposals enter the standard after maturing through the five Stage 0–4 process. Release process: one edition every June since ES2015, features admitted upon reaching Stage 4, with browser engines and Node.js implementing on their own schedules.",
+  "governance": "Ecma International's TC39 committee develops the ECMAScript standard (ECMA-262); proposals enter the standard after maturing through the five Stage 0–4 process. Release process: one edition every June since ES2015, features admitted upon reaching Stage 4, with browser engines and Node.js implementing on their own schedules.",
   "description": "A dynamic language born for the browser, evolving via the ECMAScript standard. From a ten-day rushed scripting language it grew into the most widely deployed programming language in the world, now spanning front end, back end, and edge through runtimes like Node.js and Deno.",
   "origins": [
     {"date":"1995-05","text":"Brendan Eich joined Netscape and wrote the Mocha prototype in ten days — it was later renamed LiveScript and finally JavaScript."}
+  ],
+  "events": [
+    {"date":"2006-01-14","type":"software","title":"jQuery Released","text":"John Resig released jQuery at BarCamp NYC. Its \"write less, do more\" philosophy took over the web — at its peak it powered most of the top sites, the de facto standard of the browser-compatibility dark ages."},
+    {"date":"2008-09-02","title":"V8 Open-Sourced with Chrome","text":"Chrome shipped with the V8 engine open-sourced the same day, and JIT compilation lifted JavaScript performance by an order of magnitude. Node.js, the front-end tooling era, and the ES6 renaissance were all built on this performance revolution."},
+    {"date":"2009-11","title":"Node.js Debuts","text":"Ryan Dahl presented Node.js at JSConf EU: V8 on the server, with an event loop for high concurrency. JavaScript broke out of the browser and became a full-stack language."},
+    {"date":"2013-05-29","type":"software","title":"React Open-Sourced","text":"Facebook open-sourced React at JSConf US. Components and the virtual DOM redefined front-end architecture, and React went on to dominate front-end frameworks for years."}
   ],
   "releases": [
     {

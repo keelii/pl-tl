@@ -11,10 +11,14 @@
   "born": 2000,
   "ext": ["cs"],
   "website": "https://dotnet.microsoft.com/languages/csharp",
-  "governance": "治理：微软主导设计与实现（Roslyn 编译器开源），无独立标准组织（ECMA-334 早期标准已停止演进）。发布机制：2020 年起随 .NET 每年 11 月年度发布（.NET 5→C# 9 起），语言提案在 dotnet/csharplang 仓库公开。",
+  "governance": "微软主导设计与实现（Roslyn 编译器开源），无独立标准组织（ECMA-334 早期标准已停止演进）。发布机制：2020 年起随 .NET 每年 11 月年度发布（.NET 5→C# 9 起），语言提案在 dotnet/csharplang 仓库公开。",
   "description": "运行于 .NET 之上的强类型托管语言，由 Turbo Pascal 与 Delphi 之父 Anders Hejlsberg 主导设计。兼具面向对象与函数式风格，从 LINQ 到 async/await 持续引领语言设计风潮，是企业后端、桌面应用与游戏开发（Unity）的主力语言。",
   "origins": [
     {"date":"1999","text":"微软内部代号 Cool 的项目开始成形——Anders Hejlsberg 的团队为 .NET 平台打造这门新语言，2000 年更名为 C#。"}
+  ],
+  "events": [
+    {"date":"2008-09-15","type":"software","title":"Stack Overflow 上线","text":"Jeff Atwood 与 Joel Spolsky 上线 Stack Overflow——以 C#/ASP.NET 写就的程序员问答社区，后成为全球开发者的默认求助站。"},
+    {"date":"2014-11-12","title":".NET 开源并跨平台","text":"微软宣布 .NET Core 以 MIT 开源并登陆 Linux 与 macOS，C# 挣脱 Windows 绑定，从「微软系语言」变为真正开放的跨平台生态——这也是微软拥抱开源的标志性一步。"}
   ],
   "releases": [
     {

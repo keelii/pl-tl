@@ -20,34 +20,61 @@
   <div class="lang-header" style="--lang-color: {{ page.language.color }}">
     <h1 class="name"><span class="lang-dot"></span>{{ page.language.name }}</h1>
     <div class="lang-meta">
-      {% if page.language.creator %}<span>{{ "creator" | t }}：{{ page.language.creator }}{% if page.language.people %}（{{ page.language.people[0].born }}–{{ page.language.people[0].died or "" }}）{% endif %}</span>{% endif %}
-      {% if page.language.born %}<span>{{ "born" | t }}：{{ page.language.born }}</span>{% endif %}
+      {% if page.language.creator %}<span>{{ "creator" | t }}：{{ page.language.creator }}{% if page.language.people %}{% endif %}</span>{% endif %}
       {% if page.language.ext %}<span>{{ "ext" | t }}：{% for e in page.language.ext %}{{ "." + e }} {% endfor %}</span>{% endif %}
       {% if page.language.website %}<a href="{{ page.language.website }}" target="_blank" rel="noopener">{{ "website" | t }}</a>{% endif %}
     </div>
     {% if page.language.description %}<p class="lang-desc">{{ page.language.description }}</p>{% endif %}
-    {% if page.language.governance %}<p class="lang-governance">{{ page.language.governance }}</p>{% endif %}
   </div>
-
-  {% if page.language.origins %}
-  <div class="origin-card" style="--lang-color: {{ page.language.color }}">
-    <h2 class="topic-nav-title">{{ "origin" | t }} ✦</h2>
-    {% for o in page.language.origins %}
-    <p class="origin-item"><span class="origin-date">{{ o.date }}</span>{{ o.text }}</p>
-    {% endfor %}
-  </div>
-  {% endif %}
 
   {% if page.topicChips %}
-  <div class="topic-nav" id="topic-nav" style="--lang-color: {{ page.language.color }}">
+  <nav class="topic-nav" id="topic-nav" style="--lang-color: {{ page.language.color }}">
     <h2 class="topic-nav-title">{{ "features" | t }}</h2>
     {% for c in page.topicChips %}
     <a class="topic-chip" href="../features/{{ c.id }}?lang={{ page.language.id }}" title="{{ c.summary }}">{{ c.name }}</a>
     {% endfor %}
-  </div>
+  </nav>
+  {% endif %}
+
+  {% if page.language.governance %}
+  <section class="governance-card" style="--lang-color: {{ page.language.color }}">
+    <h2 class="topic-nav-title">{{ "governanceTitle" | t }}</h2>
+    <p class="governance-item">{{ page.language.governance }}</p>
+  </section>
+  {% endif %}
+
+  {% set timeline = (page.language.origins or []) + (page.language.events or []) %}
+  {% if timeline %}
+  <section class="event-card" style="--lang-color: {{ page.language.color }}">
+    <h2 class="topic-nav-title">{{ "eventsTitle" | t }}</h2>
+    <ul class="event-list">
+    {% for e in timeline | sort(attribute="date") %}
+    <li class="event-item"{% if e.title %} id="e{{ e.date }}"{% endif %}>
+      <span class="event-date">{{ (e.date ~ '-01')[:7] }}</span>
+      <div>
+        {% if e.title %}
+        <strong class="event-title">{{ e.title }}</strong>
+        {% else %}
+        <span class="event-origin" aria-hidden="true">✦</span>
+        {% endif %}
+        <span class="event-text">{{ e.text }}</span></li>
+      </div>
+    {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if page.tiobe %}
+  <section class="rank-card" style="--lang-color: {{ page.language.color }}">
+    <h2 class="topic-nav-title">{{ "tiobeTitle" | t }}</h2>
+    <svg class="rank-chart" role="img" aria-label="{{ "tiobeAria" | t }}" viewBox="0 0 {{ page.tiobe.w }} {{ page.tiobe.h }}" preserveAspectRatio="xMidYMid meet" style="width:100%; height:auto; display:block" data-series="{{ page.tiobe.series }}" data-geo="{{ page.tiobe.geo }}">
+    {% include "partials/rank.svg.jinja" %}
+    </svg>
+  </section>
   {% endif %}
 
   <section class="releases">
+    <h2 class="topic-nav-title">{{ "releasesTitle" | t }}</h2>
     {% for rel in page.language.releases | sort(attribute="date", reverse=true) %}
     <article class="release" id="v{{ rel.version }}" style="--lang-color: {{ page.language.color }}">
       <span class="release-dot"></span>
@@ -55,7 +82,7 @@
         <header>
           <h2>{{ rel.version }}</h2>
           {% if rel.tag %}<span class="release-tag">{{ rel.tag }}</span>{% endif %}
-          <time>{{ rel.date }}</time>
+          <time datetime="{{ rel.date }}">{{ (rel.date ~ '-01')[:7] }}</time>
         </header>
         {% if rel.summary %}<p class="summary">{{ rel.summary }}</p>{% endif %}
         {% if rel.features %}
@@ -75,4 +102,5 @@
 
 {% block scripts %}
 <script src="{{ "js/detail.js" | asset_url }}" defer></script>
+{% if page.tiobe %}<script src="{{ "js/rank-chart.js" | asset_url }}" defer></script>{% endif %}
 {% endblock %}

@@ -10,7 +10,7 @@
 
   var LABEL_W = 132;                                  // 左侧语言名区宽度
   var PAD = { top: 34, right: 36, bottom: 22, left: 18 };
-  var LANE_H = 46;                                    // 单条泳道高度
+  var LANE_H = 58;                                    // 单条泳道高度（须与 Go 场景 tlLaneH 一致，避免 JS 接管时跳动；58 容纳两档事件标记+标签）
   var DOT_R = 5.5;                                    // 版本圆点半径
   var PEOPLE_DY = 11.5;                               // 创始人纪念点在泳道线下方的偏移
   var MIN_SPAN = 0.6;                                 // 最小可视跨度（年，约 7 个月）
@@ -26,6 +26,7 @@
   var searchEl = document.getElementById('search');
   var statLangsEl = document.getElementById('stat-langs');
   var statRelEl = document.getElementById('stat-releases');
+  var statEvEl = document.getElementById('stat-events');
 
   // UI 文案由 SSG 以 data-* 属性注入（wrap 上），语言数据由 #pl-data 注入
   var UI = wrap.dataset;
@@ -43,8 +44,11 @@
   var range = { min: Infinity, max: -Infinity };        // 可视边界：版本 + 创始人生卒点（允许平移缩放到）
   var releaseRange = { min: Infinity, max: -Infinity }; // 仅版本发布：默认视图聚焦于此
   var searchTerm = '';
-  var drag = null;                // 拖拽状态
+  var drag = null;                // 单指拖拽状态
   var dragMovedPx = 0;
+  var yPan = 0;                   // 纵向平移量（画布内容相对顶部的偏移，px）
+  var pointers = {};              // 活动触点（pointerId → 坐标），双指缩放判定用
+  var pinch = null;               // 双指缩放状态
   var resizeTimer = 0;
 
   /* ---------- 工具 ---------- */
@@ -67,6 +71,15 @@
     return String(s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
+  }
+
+  // 事件标题宽度估算（CJK 全角≈字号 9.5，其余≈0.6 倍），标签避让用（与 timelineScene 同规则）
+  function evTextWidth(s) {
+    var w = 0;
+    for (var i = 0; i < s.length; i++) {
+      w += s.charCodeAt(i) > 0x2E7F ? 9.5 : 5.6;
+    }
+    return w;
   }
 
   function plotW() {
@@ -108,10 +121,20 @@
   }
 
   /* ---------- 渲染 ---------- */
+  // 纵向平移约束：内容矮于画布时禁平移（顶对齐），否则限制在 [0, contentH - H]
+  function clampY(v) {
+    var contentH = PAD.top + visible.length * LANE_H + PAD.bottom;
+    return Math.min(Math.max(v, 0), Math.max(0, contentH - canvasH()));
+  }
+  function canvasH() {
+    return Math.max(wrap.clientHeight, 200);
+  }
+
   function render() {
     var W = Math.max(wrap.clientWidth, 320);
-    var H = PAD.top + visible.length * LANE_H + PAD.bottom;
-    if (!visible.length) H = Math.max(H, 140);   // 空状态预留显示空间
+    var H = canvasH();   // 画布模式：SVG 高 = 容器高（外层无滚动条），内容超出靠拖拽平移
+    var contentH = PAD.top + visible.length * LANE_H + PAD.bottom;
+    yPan = clampY(yPan);
     // 清除 SSG 首屏的 viewBox/自适应样式：JS 按实际像素接管坐标系统
     svg.removeAttribute('viewBox');
     svg.removeAttribute('preserveAspectRatio');
@@ -123,24 +146,24 @@
     var plotLeft = LABEL_W + PAD.left;
     var plotRight = W - PAD.right;
 
-    // 时间轴刻度与网格：按年画线，标签在放不下时自动稀疏
+    // 时间轴刻度与网格：按年画线，标签在放不下时自动稀疏（y 跟随纵向平移）
     var lastLabelX = -Infinity;
     computeTicks().forEach(function (tick) {
       var x = yearToX(tick.t, W);
       if (x < plotLeft - 0.5 || x > plotRight + 0.5) return;
-      el('line', { x1: x, y1: PAD.top - 10, x2: x, y2: H - PAD.bottom, class: 'grid' }, svg);
+      el('line', { x1: x, y1: PAD.top - 10 - yPan, x2: x, y2: contentH - PAD.bottom - yPan, class: 'grid' }, svg);
       // 标签避让：整 10 年优先保留，其余年份与前一标签距离不足则省略
       var isDecade = tick.t % 10 === 0;
       if (!isDecade && x - lastLabelX < 32) return;
       if (isDecade && x - lastLabelX < 26) return;
       lastLabelX = x;
-      var label = el('text', { x: x, y: 19, class: 'axis-label', 'text-anchor': 'middle' }, svg);
+      var label = el('text', { x: x, y: 19 - yPan, class: 'axis-label', 'text-anchor': 'middle' }, svg);
       label.textContent = tick.label;
     });
 
     // 泳道
     visible.forEach(function (lang, i) {
-      var cy = PAD.top + i * LANE_H + LANE_H / 2;
+      var cy = PAD.top + i * LANE_H + LANE_H / 2 - yPan;
       var g = el('g', { class: 'lane' }, svg);
 
       if (i > 0) {
@@ -172,11 +195,11 @@
         // 桌面：hover 已可预览 tooltip，点击直达详情；触屏：点击先展示 tooltip，链接再跳转
         dot.addEventListener('click', function () {
           if (dragMovedPx >= CLICK_SLOP) return;
-          if (CAN_HOVER) go(lang.id, rel.version);
+          if (CAN_HOVER) go(lang.id, 'v' + rel.version);
           else showTip(lang, rel, dot);
         });
         dot.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(lang.id, rel.version); }
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(lang.id, 'v' + rel.version); }
         });
 
         // 版本号 + 特性关键词：估算文字宽度，仅在放得下时显示（tag 用淡色小字）
@@ -204,6 +227,33 @@
       (lang.origins || []).forEach(function (o) {
         drawOriginMark(lang, o, cy - PEOPLE_DY, W, g);
       });
+
+      // 历史事件 ▲ / 标志性软件 ■：影响语言发展史的关键节点（置于泳道线下方，与版本标签错开、与创始人 ◇ 异形共层）；
+      // 档位错开（与 Go 场景同规则）：标记宽 12px，找第一个距上次 ≥10px 的档（允许轻微贴边），
+      // 最多两档——第三档会侵入下条泳道，宁可贴回第二档；标题短标签与相邻标签/下一事件避让，放不下时省略
+      var evY = cy + PEOPLE_DY;
+      var evs = (lang.events || []).map(function (e) {
+        return { e: e, x: yearToX(parseYear(e.date), W) };
+      });
+      var lastEvLabelRight = LABEL_W + PAD.left - 4;
+      var evLastX = [-Infinity, -Infinity];
+      evs.forEach(function (en, i) {
+        var slot = 0;
+        while (slot < 2 && en.x - evLastX[slot] < 10) slot++;
+        if (slot > 1) slot = 1;
+        evLastX[slot] = en.x;
+        var near = i > 0 && en.x - evs[i - 1].x < 16;
+        var showLabel = false;
+        if (!near && en.e.title) {
+          var half = evTextWidth(en.e.title) / 2 + 6;
+          var nextX = i + 1 < evs.length ? evs[i + 1].x : Infinity;
+          if (en.x - half > lastEvLabelRight + 4 && en.x + half < W - PAD.right - 4 && nextX - en.x > half + 8) {
+            showLabel = true;
+            lastEvLabelRight = en.x + half;
+          }
+        }
+        drawEventMark(lang, en.e, evY + slot * 12, W, g, showLabel);
+      });
     });
 
     if (!visible.length) {
@@ -212,9 +262,10 @@
     }
   }
 
-  function go(langId, version) {
+  function go(langId, anchor) {
+    // anchor 为完整锚点串（版本 'v1.0' / 事件 'e2017-05-17'），空则跳详情页顶部
     var url = 'language/' + encodeURIComponent(langId);
-    if (version) url += '#v' + encodeURIComponent(version);
+    if (anchor) url += '#' + encodeURIComponent(anchor);
     location.href = url;
   }
 
@@ -308,6 +359,58 @@
     });
   }
 
+  /* ---------- 历史事件点 ▲ ---------- */
+  function drawEventMark(lang, ev, y, W, parent, showLabel) {
+    var x = yearToX(parseYear(ev.date), W);
+    if (x < LABEL_W + PAD.left - 8 || x > W - PAD.right + 8) return;
+    var soft = ev.type === 'software';
+    var s = soft ? 4.9 : 5.5;   // 标志性软件 ■ / 历史事件 ▲：与版本圆点（r5.5）等面积/等宽，视觉等大（与 Go 场景同步）
+    var d = soft
+      ? 'M ' + (x - s) + ' ' + (y - s) + ' L ' + (x + s) + ' ' + (y - s) + ' L ' + (x + s) + ' ' + (y + s) + ' L ' + (x - s) + ' ' + (y + s) + ' Z'
+      : 'M ' + x + ' ' + (y - s) + ' L ' + (x + s) + ' ' + (y + s * 0.8) + ' L ' + (x - s) + ' ' + (y + s * 0.8) + ' Z';
+    var node = el('path', {
+      d: d,
+      class: 'person-mark event-mark' + (soft ? ' software-mark' : ''),
+      fill: 'var(--card)',
+      stroke: lang.color,
+      'stroke-width': 1.8,
+      tabindex: 0,
+    }, parent);
+    // 标题短标签（简单介绍）：标记下方，与图标错开一档文字高度
+    if (showLabel) {
+      var base = soft ? s : s * 0.8;   // 标记底边（方块全高 / 三角 0.8 倍）
+      var lb = el('text', { x: x, y: y + base + 7.5, class: 'event-label', 'text-anchor': 'middle' }, parent);
+      lb.textContent = ev.title;
+    }
+    var link = 'language/' + encodeURIComponent(lang.id) + '/#e' + encodeURIComponent(ev.date);
+    function fillTip() {
+      tooltip.innerHTML =
+        '<strong>' + esc(lang.name) + ' · ' + esc(ev.title) + (soft ? ' ■</strong>' : ' ▲</strong>') +
+        '<span class="tooltip-date">' + esc(ev.date) + '</span>' +
+        '<span class="tooltip-story">' + esc(ev.text) + '</span>' +
+        '<a class="tooltip-link" href="' + esc(link) + '">' + esc(UI.uiView) + '</a>';
+    }
+    node.addEventListener('pointerenter', function (e) {
+      fillTip();
+      activeLink = link;
+      tooltip.classList.add('show');
+      positionTip(e.target);
+    });
+    node.addEventListener('pointerleave', function () { if (!tooltip.contains(document.activeElement)) hideTip(); });
+    // 桌面：hover 已可预览 tooltip，点击直达详情锚点；触屏：点击先展示 tooltip，链接再跳转
+    node.addEventListener('click', function () {
+      if (dragMovedPx >= CLICK_SLOP) return;
+      if (CAN_HOVER) { go(lang.id, 'e' + ev.date); return; }
+      fillTip();
+      activeLink = link;
+      tooltip.classList.add('show');
+      positionTip(node);
+    });
+    node.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(lang.id, 'e' + ev.date); }
+    });
+  }
+
   /* ---------- 创始人纪念点 ---------- */
   function drawPersonMark(lang, person, kind, dateStr, y, W, parent) {
     if (!dateStr) return;
@@ -354,60 +457,108 @@
   }
 
   wrap.addEventListener('wheel', function (e) {
-    // 仅按住 Meta（⌘/Win）时缩放；普通滚轮放行给页面滚动
-    if (!e.metaKey) return;
     e.preventDefault();
-    var delta = e.deltaY * (e.deltaMode === 1 ? 33 : 1);
-    zoomAt(xToYear(e.clientX - svg.getBoundingClientRect().left), Math.pow(1.0016, delta));
+    var mult = e.deltaMode === 1 ? 33 : 1;
+    // 横向滚轮（shift+wheel / 触控板横滑）→ 时间窗横向平移
+    if (e.deltaX && !e.metaKey && !e.ctrlKey) {
+      var span = view.end - view.start;
+      var dYears = e.deltaX * mult / plotW() * span;
+      view.start += dYears;
+      view.end += dYears;
+      clampView();
+      render();
+      return;
+    }
+    // 滚轮直接缩放（画布模式页面无滚动条，无需修饰键）；触控板捏合（ctrl+wheel）同路径
+    var delta = e.deltaY * mult;
+    if (delta) zoomAt(xToYear(e.clientX - svg.getBoundingClientRect().left), Math.pow(1.0016, delta));
   }, { passive: false });
-
-  document.getElementById('zoom-in').addEventListener('click', function () {
-    zoomAt((view.start + view.end) / 2, 1 / 1.4);
-  });
-  document.getElementById('zoom-out').addEventListener('click', function () {
-    zoomAt((view.start + view.end) / 2, 1.4);
-  });
-  document.getElementById('zoom-reset').addEventListener('click', fitAll);
 
   function fitAll() {
     // 默认视图聚焦版本发布时间线；创始人生卒点通过缩小/平移可见
     var pad = Math.max((releaseRange.max - releaseRange.min) * 0.02, 0.5);
     view = { start: releaseRange.min - pad, end: releaseRange.max + pad };
+    yPan = 0;
     render();
   }
 
-  // 拖拽平移（窗口级监听，保证拖出画布仍然有效；不影响圆点的 click）
+  /* ---------- 画布交互：拖拽平移（双轴） + 双指缩放 ----------
+     单指/鼠标左键拖动 = 平移（x 平移时间窗，y 平移泳道）；
+     双指 = 缩放（围绕双指中点）兼纵向平移。监听挂 window 级保证拖出画布仍有效；
+     点击与拖拽靠 dragMovedPx < CLICK_SLOP 区分，不影响圆点/语言名的 click。 */
   svg.addEventListener('pointerdown', function (e) {
     if (e.button !== 0) return;
     e.preventDefault();
-    drag = { x: e.clientX, start: view.start, end: view.end };
+    pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var ids = Object.keys(pointers);
+    if (ids.length === 2) {
+      // 进入双指缩放：取消拖拽，本次手势内禁止点击（抬指后 dragMovedPx 复位）
+      drag = null;
+      dragMovedPx = CLICK_SLOP * 10;
+      var a = pointers[ids[0]], b = pointers[ids[1]];
+      pinch = {
+        d0: Math.max(Math.hypot(a.x - b.x, a.y - b.y), 1),
+        midX0: (a.x + b.x) / 2, midY0: (a.y + b.y) / 2,
+        start: view.start, end: view.end, yPan: yPan
+      };
+      svg.classList.add('dragging');
+      return;
+    }
+    if (ids.length > 2) return;
+    drag = { x: e.clientX, y: e.clientY, start: view.start, end: view.end, yPan: yPan };
     dragMovedPx = 0;
     svg.classList.add('dragging');
-    window.addEventListener('pointermove', onDragMove);
-    window.addEventListener('pointerup', onDragEnd);
-    window.addEventListener('pointercancel', onDragEnd);
   });
 
-  function onDragMove(e) {
+  window.addEventListener('pointermove', function (e) {
+    if (pointers[e.pointerId]) pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+
+    if (pinch) {
+      var ids = Object.keys(pointers);
+      if (ids.length < 2) return;
+      var a = pointers[ids[0]], b = pointers[ids[1]];
+      var d = Math.max(Math.hypot(a.x - b.x, a.y - b.y), 1);
+      var factor = pinch.d0 / d;   // 张开（d>d0）→ factor<1 → 时间窗变窄 = 放大
+      var span = Math.min(Math.max((pinch.end - pinch.start) * factor, MIN_SPAN), maxSpan());
+      // 锚点：手势开始时双指中点对应的世界年份，跟随当前中点
+      var rect = svg.getBoundingClientRect();
+      var plotLeft = LABEL_W + PAD.left;
+      var ax0 = (pinch.midX0 - rect.left - plotLeft) / plotW();
+      var anchor = pinch.start + ax0 * (pinch.end - pinch.start);
+      var ax1 = ((a.x + b.x) / 2 - rect.left - plotLeft) / plotW();
+      view.start = anchor - ax1 * span;
+      view.end = view.start + span;
+      // 双指中点纵向移动 → 平移（1:1，不随缩放系数放大）
+      yPan = clampY(pinch.yPan - ((a.y + b.y) / 2 - pinch.midY0));
+      clampView();
+      render();
+      return;
+    }
+
     if (!drag) return;
     var dx = e.clientX - drag.x;
-    dragMovedPx = Math.max(dragMovedPx, Math.abs(dx));
+    var dy = e.clientY - drag.y;
+    dragMovedPx = Math.max(dragMovedPx, Math.abs(dx), Math.abs(dy));
     if (dragMovedPx >= CLICK_SLOP) hideTip();
     var span = drag.end - drag.start;
     var dYears = -dx / plotW() * span;
     view.start = drag.start + dYears;
     view.end = drag.end + dYears;
     clampView();
+    yPan = clampY(drag.yPan - dy);
     render();
-  }
+  });
 
-  function onDragEnd() {
-    drag = null;
-    svg.classList.remove('dragging');
-    window.removeEventListener('pointermove', onDragMove);
-    window.removeEventListener('pointerup', onDragEnd);
-    window.removeEventListener('pointercancel', onDragEnd);
+  function onPointerEnd(e) {
+    delete pointers[e.pointerId];
+    if (Object.keys(pointers).length < 2) pinch = null;
+    if (Object.keys(pointers).length === 0) {
+      drag = null;
+      svg.classList.remove('dragging');
+    }
   }
+  window.addEventListener('pointerup', onPointerEnd);
+  window.addEventListener('pointercancel', onPointerEnd);
 
   /* ---------- 筛选 ---------- */
   var allChip = chipsEl.querySelector('.chip');   // 第一个 chip 即「全部」
@@ -423,9 +574,11 @@
       return (l.ext || []).indexOf(extTerm) >= 0;   // 按扩展名精确匹配（py / rs / m）
     });
     var count = visible.reduce(function (n, l) { return n + l.releases.length; }, 0);
+    var evCount = visible.reduce(function (n, l) { return n + (l.events || []).length; }, 0);
     // 统计行文案为 SSG 输出，JS 只更新数字
     statLangsEl.textContent = visible.length;
     statRelEl.textContent = count;
+    if (statEvEl) statEvEl.textContent = evCount;
     render();
   }
 
@@ -476,6 +629,11 @@
         if (y < range.min) range.min = y;
         if (y > range.max) range.max = y;
       });
+      (l.events || []).forEach(function (e) {    // 历史事件同理
+        var y = parseYear(e.date);
+        if (y < range.min) range.min = y;
+        if (y > range.max) range.max = y;
+      });
     });
   }
 
@@ -485,8 +643,7 @@
   });
 
   function fail(msg) {
-    wrap.innerHTML = '<div class="error"><p>' + esc(msg) + '</p>' +
-      '<p>' + UI.uiServerHint + '</p></div>';
+    wrap.innerHTML = '<div class="error"><p>' + esc(msg) + '</p></div>';
   }
 
   // 语言数据由 SSG 渲染进 SVG（泳道 g.lane 的 data-*，圆点/纪念点各自携带），
@@ -499,7 +656,7 @@
         id: d.id, name: d.name, color: d.color,
         categories: (d.categories || '').split(',').filter(Boolean),
         ext: (d.ext || '').split(',').filter(Boolean),
-        releases: [], people: [], origins: []
+        releases: [], people: [], origins: [], events: []
       };
       lane.querySelectorAll('circle.dot').forEach(function (dot) {
         lang.releases.push({ version: dot.dataset.version, date: dot.dataset.date, tag: dot.dataset.tag || '' });
@@ -514,6 +671,9 @@
       lane.querySelectorAll('.origin-mark[data-odate]').forEach(function (m) {
         lang.origins.push({ date: m.dataset.odate, text: m.dataset.otext });
       });
+      lane.querySelectorAll('.event-mark[data-edate]').forEach(function (m) {
+        lang.events.push({ date: m.dataset.edate, title: m.dataset.etitle, text: m.dataset.etext, type: m.dataset.etype });
+      });
       out.push(lang);
     });
     return out;
@@ -522,6 +682,8 @@
   (function () {
     langs = extractLangs();
     if (!langs.length) { fail(UI.uiNodata); return; }
+    // 画布模式：JS 就绪后接管布局（无外层滚动条），失败/无 JS 时页面保持自然高度可滚动
+    document.body.classList.add('timeline-canvas');
     computeRange();
     fitAll();
     applyFilter();

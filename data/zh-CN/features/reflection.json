@@ -1,0 +1,109 @@
+{
+  "id": "reflection",
+  "name": "反射与运行时元编程",
+  "nameEn": "Reflection & Runtime Metaprogramming",
+  "summary": "运行时把程序本身当作数据：检视类型与方法、拦截未知消息、动态拼装行为。普通 API 操作值，反射操作程序的形状。从 Java 的反射工业化、动态语言的 method_missing/__call/Proxy，到 Go 靠它撑起 encoding/json——Rust、Zig 则刻意不设运行时反射，用编译期安全换取这份灵活的放弃。",
+  "aliases": [
+    "反射",
+    "reflection",
+    "元编程",
+    "metaprogramming",
+    "method_missing",
+    "decorator",
+    "Proxy"
+  ],
+  "code": {
+    "perl": {
+      "since": "5.0",
+      "date": "1994-10",
+      "lines": [
+        "sub AUTOLOAD {",
+        "    my $name = $AUTOLOAD;   # 被调方法的全名",
+        "    $name =~ s/.*:://;",
+        "    return \"no method: $name\";",
+        "}"
+      ]
+    },
+    "java": {
+      "since": "1.1",
+      "date": "1997-02",
+      "lines": [
+        "Method m = String.class.getMethod(\"length\");",
+        "int n = (int) m.invoke(\"hello\"); // 5"
+      ]
+    },
+    "ruby": {
+      "since": "1.0",
+      "date": "1996-12",
+      "lines": [
+        "class Ghost",
+        "  def method_missing(name, *args)",
+        "    \"no method: #{name}\"",
+        "  end",
+        "end",
+        "Ghost.new.foo # => \"no method: foo\""
+      ]
+    },
+    "php": {
+      "since": "5.0",
+      "date": "2004-07",
+      "lines": [
+        "class Ghost {",
+        "    public function __call($name, $args) {",
+        "        return \"no method: $name\";",
+        "    }",
+        "}"
+      ]
+    },
+    "python": {
+      "since": "2.4",
+      "date": "2004-11",
+      "lines": [
+        "def log(f):",
+        "    def wrap(*args, **kw):",
+        "        print(f.__name__, 'called')",
+        "        return f(*args, **kw)",
+        "    return wrap",
+        "",
+        "@log",
+        "def run(): ..."
+      ]
+    },
+    "go": {
+      "since": "1.0",
+      "date": "2012-03",
+      "lines": [
+        "v := reflect.ValueOf(42)",
+        "t := v.Type() // int",
+        "// encoding/json 的全部魔法都建立在 reflect 之上"
+      ]
+    },
+    "javascript": {
+      "since": "ES2015",
+      "date": "2015-06",
+      "lines": [
+        "const h = new Proxy({}, {",
+        "  get(t, k) { return k === 'hi' ? 42 : undefined; },",
+        "});",
+        "h.hi // 42"
+      ]
+    },
+    "lua": {
+      "since": "5.0",
+      "date": "2003",
+      "lines": [
+        "local base = { greet = function() return 'hi' end }",
+        "local obj = setmetatable({}, { __index = base })",
+        "obj.greet() -- 查找落到元表"
+      ]
+    },
+    "csharp": {
+      "since": "1.0",
+      "date": "2002-02",
+      "lines": [
+        "foreach (var m in typeof(string).GetMethods())",
+        "    Console.WriteLine(m.Name);"
+      ]
+    }
+  }
+}

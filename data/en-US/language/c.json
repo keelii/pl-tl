@@ -2,19 +2,51 @@
   "id": "c",
   "name": "C",
   "color": "#a8b9cc",
-  "categories": ["Statically typed","Compiled","Systems"],
+  "categories": [
+    "Statically typed",
+    "Compiled",
+    "Systems"
+  ],
   "creator": "Dennis Ritchie (Bell Labs)",
   "people": [
-    {"name":"Dennis Ritchie","born":"1941-09-09","died":"2011-10-12"}
+    {
+      "name": "Dennis Ritchie",
+      "born": "1941-09-09",
+      "died": "2011-10-12"
+    }
   ],
-
   "born": 1972,
-  "ext": ["c","h"],
+  "ext": [
+    "c",
+    "h"
+  ],
   "website": "https://www.open-std.org/jtc1/sc22/wg14/",
-  "governance": "Governance: the ISO/IEC JTC1/SC22/WG14 committee maintains the C standard (ISO/IEC 9899). Release process: no fixed cadence — C89/C99/C11/C17/C23 arrived roughly a decade apart, driven by committee proposals and national-body votes.",
+  "governance": "the ISO/IEC JTC1/SC22/WG14 committee maintains the C standard (ISO/IEC 9899). Release process: no fixed cadence — C89/C99/C11/C17/C23 arrived roughly a decade apart, driven by committee proposals and national-body votes.",
   "description": "A systems programming language born at Bell Labs in 1972 to rewrite UNIX. Compact syntax that stays close to the hardware while remaining portable, built on the creed of \"trust the programmer.\" It is the foundation of operating systems, embedded systems, and nearly every modern language runtime.",
   "origins": [
-    {"date":"1971","text":"Ken Thompson's B language strained at the PDP-11 port, so Dennis Ritchie evolved it into \"New B\" (NB) to rewrite UNIX — the precursor of C."}
+    {
+      "date": "1971",
+      "text": "Ken Thompson's B language strained at the PDP-11 port, so Dennis Ritchie evolved it into \"New B\" (NB) to rewrite UNIX — the precursor of C."
+    }
+  ],
+  "events": [
+    {
+      "date": "1973",
+      "title": "Unix Kernel Rewritten in C",
+      "text": "Thompson and Ritchie rewrote the entire Unix kernel in C, proving for the first time that an operating system could be written in a high-level language and still be fast and portable — the event that set C on the path to ruling systems programming."
+    },
+    {
+      "date": "1991-09-17",
+      "type": "software",
+      "title": "Linux 0.01 Released",
+      "text": "Linus Torvalds released the first version of the Linux kernel — a Unix-like kernel written in C. It grew from a hobby project into the foundation of nearly all modern infrastructure: the ultimate proof that C still rules systems programming."
+    },
+    {
+      "date": "2005-04-07",
+      "type": "software",
+      "title": "git Is Born",
+      "text": "After BitKeeper revoked its free license, Linus wrote git in about ten days and immediately took over Linux kernel development with it. Today nearly all software collaboration runs on this tool written in C."
+    }
   ],
   "releases": [
     {
@@ -23,9 +55,22 @@
       "tag": "De facto standard",
       "summary": "The C Programming Language is published, establishing a decade-long de facto standard.",
       "features": [
-        { "name": "The K&R Book", "description": "Before standardization, this slim bible of the language was the specification; \"K&R C\" became the common denominator across dialects, and it contributed the famous Hello, World example." },
-        { "name": "Compact Type System", "description": "Structs, pointer arithmetic, increment and compound assignment were all there; but functions had no prototypes, no const or void, implicit int was everywhere — minimalism on full display." },
-        { "name": "Co-evolution with UNIX", "description": "Most of the UNIX kernel was rewritten in C, proving an operating system could be written without assembly; language and system made each other, and portability became part of C's DNA." }
+        {
+          "name": "The K&R Book",
+          "description": "Before standardization, this slim bible of the language was the specification; \"K&R C\" became the common denominator across dialects, and it contributed the famous Hello, World example."
+        },
+        {
+          "name": "Compact Type System",
+          "description": "Structs, pointer arithmetic, increment and compound assignment were all there; but functions had no prototypes, no const or void, implicit int was everywhere — minimalism on full display."
+        },
+        {
+          "name": "Co-evolution with UNIX",
+          "description": "Most of the UNIX kernel was rewritten in C, proving an operating system could be written without assembly; language and system made each other, and portability became part of C's DNA."
+        },
+        {
+          "name": "Preprocessor Macros",
+          "description": "#define substitution and #include predate standardization — the cpp preprocessor landed years before any ANSI draft and K&R cemented its place. Type-blind textual replacement is metaprogramming in its most primitive form, and the ancestor later hygienic macros and compile-time computation set out to improve upon."
+        }
       ]
     },
     {
@@ -34,10 +79,22 @@
       "tag": "Standardization",
       "summary": "ANSI standardization complete — the language is unified for the first time.",
       "features": [
-        { "name": "Function Prototypes", "description": "Declarations carry parameter types, giving function calls compile-time checks — a sea change from the unchecked K&R era, and a major boost to program reliability." },
-        { "name": "The Standard Library", "description": "stdio.h, stdlib.h, string.h and a batch of standard headers and functions were formally defined, giving portable C programs a common base." },
-        { "name": "New Keywords (void, const, enum)", "description": "void enabled no-return functions and generic pointers, const expressed immutability, enum provided named constants — the language's expressive power grew markedly." },
-        { "name": "Internationalization (ISO/IEC 9899:1990)", "description": "The following year the ANSI standard was adopted nearly verbatim by ISO as an international standard, hence the common name C89/C90; dialect implementations have aligned with the standard ever since." }
+        {
+          "name": "Function Prototypes",
+          "description": "Declarations carry parameter types, giving function calls compile-time checks — a sea change from the unchecked K&R era, and a major boost to program reliability."
+        },
+        {
+          "name": "The Standard Library",
+          "description": "stdio.h, stdlib.h, string.h and a batch of standard headers and functions were formally defined, giving portable C programs a common base."
+        },
+        {
+          "name": "New Keywords (void, const, enum)",
+          "description": "void enabled no-return functions and generic pointers, const expressed immutability, enum provided named constants — the language's expressive power grew markedly."
+        },
+        {
+          "name": "Internationalization (ISO/IEC 9899:1990)",
+          "description": "The following year the ANSI standard was adopted nearly verbatim by ISO as an international standard, hence the common name C89/C90; dialect implementations have aligned with the standard ever since."
+        }
       ]
     },
     {
@@ -46,11 +103,26 @@
       "tag": "VLAs",
       "summary": "A revision for the new millennium: more flexibility and stronger numerical computing.",
       "features": [
-        { "name": "Variable-Length Arrays", "description": "Array lengths can be set by runtime expressions (int a[n]) — dynamically sized stack arrays entered the language core." },
-        { "name": "long long & <stdint.h>", "description": "64-bit integers were formally adopted, along with standardized fixed-width types and format macros, giving numerical work and cross-platform code a reliable basis." },
-        { "name": "Line Comments & inline", "description": "Two conveniences borrowed from C++: single-line comments and the inline keyword, in line with mainstream development habits." },
-        { "name": "Mixed Declarations & Flexible Array Members", "description": "Declarations can interleave with statements, and a struct's end may declare a sizeless array — convenient and practical." },
-        { "name": "_Complex", "description": "Built-in complex floating types and <complex.h>, together with type-generic math functions in <tgmath.h>, closed the numerical computing gap." }
+        {
+          "name": "Variable-Length Arrays",
+          "description": "Array lengths can be set by runtime expressions (int a[n]) — dynamically sized stack arrays entered the language core."
+        },
+        {
+          "name": "long long & <stdint.h>",
+          "description": "64-bit integers were formally adopted, along with standardized fixed-width types and format macros, giving numerical work and cross-platform code a reliable basis."
+        },
+        {
+          "name": "Line Comments & inline",
+          "description": "Two conveniences borrowed from C++: single-line comments and the inline keyword, in line with mainstream development habits."
+        },
+        {
+          "name": "Mixed Declarations & Flexible Array Members",
+          "description": "Declarations can interleave with statements, and a struct's end may declare a sizeless array — convenient and practical."
+        },
+        {
+          "name": "_Complex",
+          "description": "Built-in complex floating types and <complex.h>, together with type-generic math functions in <tgmath.h>, closed the numerical computing gap."
+        }
       ]
     },
     {
@@ -59,11 +131,26 @@
       "tag": "Multithreading",
       "summary": "Multithreading and a memory model, answering modern hardware.",
       "features": [
-        { "name": "Threads & Atomics", "description": "<threads.h> provides a thread API, <stdatomic.h> provides atomic types and operations, and C's memory model was defined for the first time — concurrent C code finally had a normative basis." },
-        { "name": "_Thread_local", "description": "Thread-private variables became a language feature; paired with the new TLS support, global-state management in multithreaded programs was put on a regular footing." },
-        { "name": "Generic Selection (_Generic)", "description": "Compile-time branch selection by expression type — type-generic macros no longer need built-in magic, bringing generic capabilities to library authors." },
-        { "name": "Anonymous Structs & Unions", "description": "Members can be unnamed and accessed directly, greatly simplifying the writing of and access to nested data structures." },
-        { "name": "_Alignas & Annex K", "description": "_Alignas/_Alignof handle hardware alignment requirements; bounds-checked interfaces were added (Annex K), and the notorious gets function was removed." }
+        {
+          "name": "Threads & Atomics",
+          "description": "<threads.h> provides a thread API, <stdatomic.h> provides atomic types and operations, and C's memory model was defined for the first time — concurrent C code finally had a normative basis."
+        },
+        {
+          "name": "_Thread_local",
+          "description": "Thread-private variables became a language feature; paired with the new TLS support, global-state management in multithreaded programs was put on a regular footing."
+        },
+        {
+          "name": "Generic Selection (_Generic)",
+          "description": "Compile-time branch selection by expression type — type-generic macros no longer need built-in magic, bringing generic capabilities to library authors."
+        },
+        {
+          "name": "Anonymous Structs & Unions",
+          "description": "Members can be unnamed and accessed directly, greatly simplifying the writing of and access to nested data structures."
+        },
+        {
+          "name": "_Alignas & Annex K",
+          "description": "_Alignas/_Alignof handle hardware alignment requirements; bounds-checked interfaces were added (Annex K), and the notorious gets function was removed."
+        }
       ]
     },
     {
@@ -71,8 +158,14 @@
       "date": "2018-06",
       "summary": "A pure defect-fix release with no new features.",
       "features": [
-        { "name": "Defect Fixes Only", "description": "ISO/IEC 9899:2018 only fixes known C11 defects and clarifies ambiguous wording, adding no language features; __STDC_VERSION__ was updated to 201710L." },
-        { "name": "Preparation for C23", "description": "A housekeeping release ahead of the big version, building momentum for the next round of major language updates." }
+        {
+          "name": "Defect Fixes Only",
+          "description": "ISO/IEC 9899:2018 only fixes known C11 defects and clarifies ambiguous wording, adding no language features; __STDC_VERSION__ was updated to 201710L."
+        },
+        {
+          "name": "Preparation for C23",
+          "description": "A housekeeping release ahead of the big version, building momentum for the next round of major language updates."
+        }
       ]
     },
     {
@@ -81,11 +174,26 @@
       "tag": "#embed",
       "summary": "The biggest update in twelve years, with a batch of modernized syntax.",
       "features": [
-        { "name": "bool, true, false Keywords", "description": "_Bool is promoted to a true bool keyword and true/false no longer depend on stdbool.h macros — everyday code reads more naturally." },
-        { "name": "constexpr & typeof", "description": "Object-level constexpr enters C, making compile-time constants more direct; typeof is standardized from a GCC extension, easing generic macros." },
-        { "name": "The #embed Directive", "description": "Binary resources can be embedded into source at preprocessing time — compile-time packaging of images, fonts, and other assets no longer needs fragile third-party tricks." },
-        { "name": "Standardized Attributes", "description": "[[deprecated]], [[nodiscard]], [[fallthrough]] and other attribute syntax are standardized, replacing compiler-specific spellings." },
-        { "name": "Binary Literals & Digit Separators", "description": "0b1010 and 1'000'000 enter the language, solving the readability of bitmasks and long numbers." }
+        {
+          "name": "bool, true, false Keywords",
+          "description": "_Bool is promoted to a true bool keyword and true/false no longer depend on stdbool.h macros — everyday code reads more naturally."
+        },
+        {
+          "name": "constexpr & typeof",
+          "description": "Object-level constexpr enters C, making compile-time constants more direct; typeof is standardized from a GCC extension, easing generic macros."
+        },
+        {
+          "name": "The #embed Directive",
+          "description": "Binary resources can be embedded into source at preprocessing time — compile-time packaging of images, fonts, and other assets no longer needs fragile third-party tricks."
+        },
+        {
+          "name": "Standardized Attributes",
+          "description": "[[deprecated]], [[nodiscard]], [[fallthrough]] and other attribute syntax are standardized, replacing compiler-specific spellings."
+        },
+        {
+          "name": "Binary Literals & Digit Separators",
+          "description": "0b1010 and 1'000'000 enter the language, solving the readability of bitmasks and long numbers."
+        }
       ]
     }
   ]

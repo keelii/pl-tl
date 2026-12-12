@@ -11,10 +11,14 @@
   "born": 2004,
   "ext": ["scala","sc"],
   "website": "https://www.scala-lang.org",
-  "governance": "治理：EPFL（Odersky 团队）主导，Scala 改进流程（SIP/scala/scala3 仓库提案）驱动。发布机制：2.x 长线 + 3.x 重设计线；3.3 起引入 LTS 版本（3.3、3.7），非 LTS 版本快速迭代。",
+  "governance": "EPFL（Odersky 团队）主导，Scala 改进流程（SIP/scala/scala3 仓库提案）驱动。发布机制：2.x 长线 + 3.x 重设计线；3.3 起引入 LTS 版本（3.3、3.7），非 LTS 版本快速迭代。",
   "description": "运行于 JVM 之上、深度融合面向对象与函数式编程的强类型语言。以富有表达力的类型系统和「从纯 OO 到纯 FP 自由滑动」的设计著称，既是 Spark、Kafka、Akka 等大数据与分布式基础设施的实现语言，也在后端服务领域广泛使用。",
   "origins": [
     {"date":"2001","text":"Martin Odersky 在洛桑联邦理工学院（EPFL）开始设计 Scala——「scalable language」之意，试图统一面向对象与函数式。"}
+  ],
+  "events": [
+    {"date":"2010","type":"software","title":"Apache Spark 开源","text":"UC Berkeley AMPLab 将 Spark 开源——用 Scala 写就的大数据引擎，函数式 API 与 RDD 抽象证明了 Scala 在数据领域的表达力。"},
+    {"date":"2011","type":"software","title":"Apache Kafka 开源","text":"LinkedIn 开源以 Scala 编写的高吞吐消息系统 Kafka，它日后成为现代流式数据管线的中枢。"}
   ],
   "releases": [
     {

@@ -11,10 +11,18 @@
   "born": 1995,
   "ext": ["java"],
   "website": "https://www.java.com",
-  "governance": "Governance: the JSR/JEP process under the JCP (Java Community Process), developed by the OpenJDK community and led by Oracle. Release process: every six months since 2017 (March/September), with an LTS every 6 versions (11, 17, 21, 25).",
+  "governance": "the JSR/JEP process under the JCP (Java Community Process), developed by the OpenJDK community and led by Oracle. Release process: every six months since 2017 (March/September), with an LTS every 6 versions (11, 17, 21, 25).",
   "description": "A general-purpose managed language built on the creed of \"write once, run anywhere.\" JVM bytecode and automatic garbage collection deliver cross-platform support, while the language itself stays conservative with backward compatibility as the top priority. It has long dominated enterprise backends, big data, and Android development.",
   "origins": [
     {"date":"1991-06","text":"Sun launched the Green Project: Gosling, Sheridan, and Naughton set out to build a new language for set-top boxes and other embedded devices, initially named Oak after an oak tree outside the window."}
+  ],
+  "events": [
+    {"date":"2001-01","type":"software","title":"IntelliJ IDEA Released","text":"JetBrains released IntelliJ IDEA — a Java IDE written in Java. Its platform later gave birth to Android Studio and PyCharm, proof of a mature Java desktop ecosystem."},
+    {"date":"2006-11-13","title":"Java Open-Sourced under the GPL","text":"Sun announced at JavaOne that Java would be open-sourced under the GPL, giving birth to OpenJDK. Every major distribution since — including Oracle's own JDK — is built on OpenJDK: Java went from one company's asset to the industry's shared foundation."},
+    {"date":"2009-05-17","type":"software","title":"Minecraft Classic Goes Public","text":"Markus Persson released Minecraft Classic — a sandbox game written in Java that became the best-selling game of all time, carrying Java onto hundreds of millions of desktops."},
+    {"date":"2010-01-27","title":"Oracle Completes the Sun Acquisition","text":"Oracle closed its $7.4 billion acquisition of Sun, taking over Java's trademarks and copyrights. Tighter licensing and the Google lawsuit followed as Java entered its post-Sun era."},
+    {"date":"2010-02-08","type":"software","title":"Elasticsearch Open-Sourced","text":"Shay Banon open-sourced Elasticsearch — a distributed search engine built on Lucene, written in Java and a flagship of the Java ecosystem in search and observability."},
+    {"date":"2010-08","title":"Oracle Sues Google over Java APIs","text":"Oracle sued Google over its use of Java APIs in Android. After a decade of litigation, the U.S. Supreme Court ruled in April 2021 that Google's use was fair — a landmark precedent for the copyright boundaries of programming-language APIs."}
   ],
   "releases": [
     {

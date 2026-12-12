@@ -7,10 +7,13 @@
   "born": 2011,
   "ext": ["kt","kts"],
   "website": "https://kotlinlang.org",
-  "governance": "治理：JetBrains 主导，Kotlin Evolution and Enhancement Process（KEEP）流程管理提案，Google Android 团队深度参与。发布机制：每年两个特性版（语言/编译器路线图公开），1.x 期间向后兼容承诺极强。",
+  "governance": "JetBrains 主导，Kotlin Evolution and Enhancement Process（KEEP）流程管理提案，Google Android 团队深度参与。发布机制：每年两个特性版（语言/编译器路线图公开），1.x 期间向后兼容承诺极强。",
   "description": "JetBrains 打造的 JVM 静态类型语言，设计目标是与 Java 100% 互操作的同时更简洁、更安全。空安全、协程与跨平台能力是核心卖点；2017 年成为 Android 官方开发语言，2019 年升级为 Android 首选语言，并通过 Kotlin Multiplatform 扩展到 iOS、桌面、Web 与原生平台。",
   "origins": [
     {"date":"2010","text":"JetBrains 立项开发 Kotlin，目标是解决自身产品线对 Java 的长期不满，2011 年 7 月才对外公布。"}
+  ],
+  "events": [
+    {"date":"2017-05-17","title":"成为 Android 官方语言","text":"Google I/O 2017 宣布 Kotlin 成为 Android 官方开发语言，这门 JVM 语言的使用量随即爆发，两年后 Android 进一步转向 Kotlin-first——语言史上罕见地，由平台一纸决定改写命运。"}
   ],
   "releases": [
     {

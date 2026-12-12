@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Clojure 版本发布时间线 · PL-TL</title>
-  <meta name="description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <meta name="description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、19 个特性主题。">
   <link rel="canonical" href="https://pl-tl.com/language/clojure">
   
   <link rel="alternate" hreflang="en-US" href="https://pl-tl.com/en-US/language/clojure">
@@ -15,11 +15,11 @@
   <meta property="og:site_name" content="PL-TL">
   <meta property="og:type" content="website">
   <meta property="og:title" content="PL-TL · 编程语言时间线">
-  <meta property="og:description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <meta property="og:description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、19 个特性主题。">
   <meta property="og:url" content="https://pl-tl.com/language/clojure">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=58f87aec">
-  <link rel="stylesheet" href="/css/style.css?v=72ffcf6e">
+  <link rel="stylesheet" href="/css/style.css?v=7f602227">
   
 </head>
 <body>
@@ -40,7 +40,7 @@
       </span>
     </a>
     <div class="topbar-actions">
-      <select id="locale-switcher" class="select" aria-label="界面语言">
+      <select id="locale-switcher" class="select" aria-label="界面语言" data-default="1">
         
         <option value="&#x2f;en-US&#x2f;language&#x2f;clojure" data-locale="en-US">English</option>
         
@@ -114,32 +114,21 @@
     <h1 class="name"><span class="lang-dot"></span>Clojure</h1>
     <div class="lang-meta">
       <span>创造者：Rich Hickey</span>
-      <span>诞生：2007.0</span>
       <span>扩展名：.clj .cljc .edn </span>
       <a href="https:&#x2f;&#x2f;clojure.org" target="_blank" rel="noopener">官网 ↗</a>
     </div>
     <p class="lang-desc">运行于 JVM 之上的现代 Lisp 方言，以函数式编程、不可变数据与「简单胜于复杂」的哲学著称。结构共享的持久数据结构、 Lisp 宏带来的同像性以及与 Java 的无缝互操作，使其在数据处理与大型系统（Nubank、Netflix 等）中被广泛采用。</p>
-    <p class="lang-governance">治理：Rich Hickey（Cognitect）个人主导，语言变更经 Clojure JIRA&#x2f;GitHub 讨论，Rich 对设计哲学有最终裁决。发布机制：不定版本节奏，功能极少而精，破坏性变更罕见。</p>
   </div>
 
   
-  <div class="origin-card" style="--lang-color: #5881d8">
-    <h2 class="topic-nav-title">起源 ✦</h2>
-    
-    <p class="origin-item"><span class="origin-date">2005</span>Rich Hickey 花了约两年时间独立设计这门 Lisp 方言，2007 年才对外发布——期间他写下的音频&#x2f;视频处理代码孕育了它。</p>
-    
-  </div>
-  
-
-  
-  <div class="topic-nav" id="topic-nav" style="--lang-color: #5881d8">
+  <nav class="topic-nav" id="topic-nav" style="--lang-color: #5881d8">
     <h2 class="topic-nav-title">特性</h2>
     
     <a class="topic-chip" href="../features/closure?lang=clojure" title="闭包是捕获了其词法环境变量的函数值：函数作为一等公民四处传递的同时，仍能引用定义处的作用域。它是回调、延迟计算与函数式风格的基础构件，也是各语言演进中反复出现的主题。">闭包</a>
     
     <a class="topic-chip" href="../features/lazy-eval?lang=clojure" title="值只有在真正被用到时才计算：定义不求值，取值才触发。Haskell 把惰性作为默认语义，Clojure&#x2f;Elixir&#x2f;Scala 则以惰性序列&#x2f;Stream 的形式提供按需计算。">惰性求值</a>
     
-    <a class="topic-chip" href="../features/macros?lang=clojure" title="宏在编译期生成与变换代码：普通函数变换值，宏变换程序本身。从 C 预处理的文本替换，到 Lisp 系的 quote&#x2f;unquote，再到 Rust 的模式宏与 Swift 的 attached macro，表达力与卫生性逐级演进。">宏与元编程</a>
+    <a class="topic-chip" href="../features/macros?lang=clojure" title="宏在编译期生成与变换代码：普通函数变换值，宏变换程序本身。从 C 预处理的文本替换，到 Lisp 系的 quote&#x2f;unquote，再到 Rust 的模式宏与 Swift 的 attached macro，表达力与卫生性逐级演进。">宏</a>
     
     <a class="topic-chip" href="../features/multiple-dispatch?lang=clojure" title="方法按全部参数的运行时类型组合选择，而非仅由接收者单方面决定。Julia 的核心设计：函数不属于任何类，行为由参数组合决定——科学计算库因此可以自由重载内置运算。">多重派发</a>
     
@@ -147,10 +136,39 @@
     
     <a class="topic-chip" href="../features/traits?lang=clojure" title="以类型契约实现无继承的多态：调用方只依赖「能做什么」而非「是什么」。形态各异——Go&#x2f;Java 的 interface、Rust&#x2f;Swift 的 trait&#x2f;protocol、Haskell 的 type class、PHP 的 trait（代码复用变体）——Haskell 类型类是概念上的共同鼻祖。">类型抽象与多态</a>
     
-  </div>
+  </nav>
+  
+
+  
+  <section class="governance-card" style="--lang-color: #5881d8">
+    <h2 class="topic-nav-title">治理</h2>
+    <p class="governance-item">Rich Hickey（Cognitect）个人主导，语言变更经 Clojure JIRA&#x2f;GitHub 讨论，Rich 对设计哲学有最终裁决。发布机制：不定版本节奏，功能极少而精，破坏性变更罕见。</p>
+  </section>
+  
+
+  
+  
+  <section class="event-card" style="--lang-color: #5881d8">
+    <h2 class="topic-nav-title">历史事件</h2>
+    <ul class="event-list">
+    
+    <li class="event-item">
+      <span class="event-date">2005-01</span>
+      <div>
+        
+        <span class="event-origin" aria-hidden="true">✦</span>
+        
+        <span class="event-text">Rich Hickey 花了约两年时间独立设计这门 Lisp 方言，2007 年才对外发布——期间他写下的音频&#x2f;视频处理代码孕育了它。</span></li>
+      </div>
+    
+    </ul>
+  </section>
+  
+
   
 
   <section class="releases">
+    <h2 class="topic-nav-title">版本发布</h2>
     
     <article class="release" id="v1.12" style="--lang-color: #5881d8">
       <span class="release-dot"></span>
@@ -158,7 +176,7 @@
         <header>
           <h2>1.12</h2>
           <span class="release-tag">Java 互操作</span>
-          <time>2024-09</time>
+          <time datetime="2024-09">2024-09</time>
         </header>
         <p class="summary">Java 互操作再进化。</p>
         
@@ -179,7 +197,7 @@
         <header>
           <h2>1.11</h2>
           <span class="release-tag">clojure.math</span>
-          <time>2022-03</time>
+          <time datetime="2022-03">2022-03</time>
         </header>
         <p class="summary">标准库的实用主义扩充。</p>
         
@@ -202,7 +220,7 @@
         <header>
           <h2>1.10</h2>
           <span class="release-tag">错误信息</span>
-          <time>2019-06</time>
+          <time datetime="2019-06">2019-06</time>
         </header>
         <p class="summary">错误处理体验的全面翻新。</p>
         
@@ -223,7 +241,7 @@
         <header>
           <h2>1.9</h2>
           <span class="release-tag">spec</span>
-          <time>2017-12</time>
+          <time datetime="2017-12">2017-12</time>
         </header>
         <p class="summary">clojure.spec：数据规格即一等公民。</p>
         
@@ -246,7 +264,7 @@
         <header>
           <h2>1.8</h2>
           <span class="release-tag">直接链接</span>
-          <time>2016-01</time>
+          <time datetime="2016-01">2016-01</time>
         </header>
         <p class="summary">性能与运维体验版本。</p>
         
@@ -269,7 +287,7 @@
         <header>
           <h2>1.7</h2>
           <span class="release-tag">transducers</span>
-          <time>2015-06</time>
+          <time datetime="2015-06">2015-06</time>
         </header>
         <p class="summary">transducers 登场，变换与上下文解耦。</p>
         
@@ -292,7 +310,7 @@
         <header>
           <h2>1.5</h2>
           <span class="release-tag">Reducers</span>
-          <time>2013-01</time>
+          <time datetime="2013-01">2013-01</time>
         </header>
         <p class="summary">Reducers 与线程宏，函数式数据处理成型。</p>
         
@@ -315,7 +333,7 @@
         <header>
           <h2>1.3</h2>
           <span class="release-tag">ex-info</span>
-          <time>2011-09</time>
+          <time datetime="2011-09">2011-09</time>
         </header>
         <p class="summary">异常与算术语义的规范化。</p>
         
@@ -336,7 +354,7 @@
         <header>
           <h2>1.2</h2>
           <span class="release-tag">协议</span>
-          <time>2010-08</time>
+          <time datetime="2010-08">2010-08</time>
         </header>
         <p class="summary">协议与类型：性能多态的抽象机制落地。</p>
         
@@ -359,7 +377,7 @@
         <header>
           <h2>1.0</h2>
           <span class="release-tag">持久数据结构</span>
-          <time>2009-05</time>
+          <time datetime="2009-05">2009-05</time>
         </header>
         <p class="summary">首个正式稳定版，语言的核心模型齐备。</p>
         
@@ -384,12 +402,13 @@
 
 
   <footer class="footer">
-  <p>数据手工整理，如需纠错或补充语言欢迎修改数据文件。 · <a href="https://pl-tl.com">pl-tl.com</a></p>
+  <p>需纠错或补充 · <a href="https://github.com/keelii/pl-tl/issues">Github</a></p>
 </footer>
 
-  <script src="/js/theme.js?v=f45802d9" defer></script>
+  <script src="/js/theme.js?v=ba68b373" defer></script>
   
 <script src="/js/detail.js?v=6854bf03" defer></script>
+
 
 </body>
 </html>

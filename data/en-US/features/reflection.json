@@ -1,0 +1,109 @@
+{
+  "id": "reflection",
+  "name": "Reflection & Runtime Metaprogramming",
+  "nameEn": "",
+  "summary": "Treating the program itself as data at runtime: inspecting types and methods, intercepting unknown messages, assembling behavior on the fly. Ordinary APIs operate on values; reflection operates on the shape of the program. From Java's industrialized reflection and the dynamic languages' method_missing/__call/Proxy, to Go leaning on it for all of encoding/json — while Rust and Zig deliberately ship no runtime reflection, trading that flexibility for compile-time safety.",
+  "aliases": [
+    "反射",
+    "reflection",
+    "元编程",
+    "metaprogramming",
+    "method_missing",
+    "decorator",
+    "Proxy"
+  ],
+  "code": {
+    "perl": {
+      "since": "5.0",
+      "date": "1994-10",
+      "lines": [
+        "sub AUTOLOAD {",
+        "    my $name = $AUTOLOAD;   # fully qualified name of the call",
+        "    $name =~ s/.*:://;",
+        "    return \"no method: $name\";",
+        "}"
+      ]
+    },
+    "java": {
+      "since": "1.1",
+      "date": "1997-02",
+      "lines": [
+        "Method m = String.class.getMethod(\"length\");",
+        "int n = (int) m.invoke(\"hello\"); // 5"
+      ]
+    },
+    "ruby": {
+      "since": "1.0",
+      "date": "1996-12",
+      "lines": [
+        "class Ghost",
+        "  def method_missing(name, *args)",
+        "    \"no method: #{name}\"",
+        "  end",
+        "end",
+        "Ghost.new.foo # => \"no method: foo\""
+      ]
+    },
+    "php": {
+      "since": "5.0",
+      "date": "2004-07",
+      "lines": [
+        "class Ghost {",
+        "    public function __call($name, $args) {",
+        "        return \"no method: $name\";",
+        "    }",
+        "}"
+      ]
+    },
+    "python": {
+      "since": "2.4",
+      "date": "2004-11",
+      "lines": [
+        "def log(f):",
+        "    def wrap(*args, **kw):",
+        "        print(f.__name__, 'called')",
+        "        return f(*args, **kw)",
+        "    return wrap",
+        "",
+        "@log",
+        "def run(): ..."
+      ]
+    },
+    "go": {
+      "since": "1.0",
+      "date": "2012-03",
+      "lines": [
+        "v := reflect.ValueOf(42)",
+        "t := v.Type() // int",
+        "// all of encoding/json's magic is built on reflect"
+      ]
+    },
+    "javascript": {
+      "since": "ES2015",
+      "date": "2015-06",
+      "lines": [
+        "const h = new Proxy({}, {",
+        "  get(t, k) { return k === 'hi' ? 42 : undefined; },",
+        "});",
+        "h.hi // 42"
+      ]
+    },
+    "lua": {
+      "since": "5.0",
+      "date": "2003",
+      "lines": [
+        "local base = { greet = function() return 'hi' end }",
+        "local obj = setmetatable({}, { __index = base })",
+        "obj.greet() -- lookup falls through to the metatable"
+      ]
+    },
+    "csharp": {
+      "since": "1.0",
+      "date": "2002-02",
+      "lines": [
+        "foreach (var m in typeof(string).GetMethods())",
+        "    Console.WriteLine(m.Name);"
+      ]
+    }
+  }
+}

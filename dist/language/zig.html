@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zig 版本发布时间线 · PL-TL</title>
-  <meta name="description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <meta name="description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、19 个特性主题。">
   <link rel="canonical" href="https://pl-tl.com/language/zig">
   
   <link rel="alternate" hreflang="en-US" href="https://pl-tl.com/en-US/language/zig">
@@ -15,11 +15,11 @@
   <meta property="og:site_name" content="PL-TL">
   <meta property="og:type" content="website">
   <meta property="og:title" content="PL-TL · 编程语言时间线">
-  <meta property="og:description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <meta property="og:description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、19 个特性主题。">
   <meta property="og:url" content="https://pl-tl.com/language/zig">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=58f87aec">
-  <link rel="stylesheet" href="/css/style.css?v=72ffcf6e">
+  <link rel="stylesheet" href="/css/style.css?v=7f602227">
   
 </head>
 <body>
@@ -40,7 +40,7 @@
       </span>
     </a>
     <div class="topbar-actions">
-      <select id="locale-switcher" class="select" aria-label="界面语言">
+      <select id="locale-switcher" class="select" aria-label="界面语言" data-default="1">
         
         <option value="&#x2f;en-US&#x2f;language&#x2f;zig" data-locale="en-US">English</option>
         
@@ -114,26 +114,51 @@
     <h1 class="name"><span class="lang-dot"></span>Zig</h1>
     <div class="lang-meta">
       <span>创造者：Andrew Kelley</span>
-      <span>诞生：2016.0</span>
       <span>扩展名：.zig </span>
       <a href="https:&#x2f;&#x2f;ziglang.org" target="_blank" rel="noopener">官网 ↗</a>
     </div>
     <p class="lang-desc">定位「更好的 C」的系统语言：手动内存管理与显式分配器、无隐式控制流、以 comptime 编译期求值取代宏系统，交叉编译开箱即用。坚持在 0.x 阶段以激进的破坏性变更换取长期正确性，自举编译器、包管理器与全新 I&#x2f;O 接口已相继落地。适合系统编程、CLI 工具与替代 C&#x2f;C++ 的场景，至今未发布 1.0。</p>
-    <p class="lang-governance">治理：Andrew Kelley 创立、Zig 软件基金会（ZSF）持有，提案经 GitHub issue 与核心团队评审，0.x 阶段随时可有破坏性变更。发布机制：2024 年起转向时间驱动（0.12→0.13 仅隔两月，目标约每 4 个月一版）。</p>
   </div>
 
   
-
-  
-  <div class="topic-nav" id="topic-nav" style="--lang-color: #f7a41d">
+  <nav class="topic-nav" id="topic-nav" style="--lang-color: #f7a41d">
     <h2 class="topic-nav-title">特性</h2>
     
     <a class="topic-chip" href="../features/async?lang=zig" title="async&#x2f;await 用同步的书写风格表达异步计算：编译器把函数变换为状态机，await 处即挂起点。由 C# 5.0 首创，此后十年席卷 JavaScript、Python、Rust、Swift、Kotlin 与 C++。">async&#x2f;await</a>
     
-  </div>
+  </nav>
+  
+
+  
+  <section class="governance-card" style="--lang-color: #f7a41d">
+    <h2 class="topic-nav-title">治理</h2>
+    <p class="governance-item">Andrew Kelley 创立、Zig 软件基金会（ZSF）持有，提案经 GitHub issue 与核心团队评审，0.x 阶段随时可有破坏性变更。发布机制：2024 年起转向时间驱动（0.12→0.13 仅隔两月，目标约每 4 个月一版）。</p>
+  </section>
+  
+
+  
+  
+  <section class="event-card" style="--lang-color: #f7a41d">
+    <h2 class="topic-nav-title">历史事件</h2>
+    <ul class="event-list">
+    
+    <li class="event-item" id="e2023-09-03">
+      <span class="event-date">2023-09</span>
+      <div>
+        
+        <strong class="event-title">Bun 1.0 发布</strong>
+        
+        <span class="event-text">Jarred Sumner 的 Bun 1.0 发布——以 Zig 写就的 JavaScript 运行时与打包器，主打数倍于 Node 的性能，是 Zig 工程能力最出圈的展示。</span></li>
+      </div>
+    
+    </ul>
+  </section>
+  
+
   
 
   <section class="releases">
+    <h2 class="topic-nav-title">版本发布</h2>
     
     <article class="release" id="v0.17" style="--lang-color: #f7a41d">
       <span class="release-dot"></span>
@@ -141,7 +166,7 @@
         <header>
           <h2>0.17</h2>
           <span class="release-tag">稳定化</span>
-          <time>2026-11-02</time>
+          <time datetime="2026-11-02">2026-11</time>
         </header>
         <p class="summary">0.16 大重构后的稳定化版本。</p>
         
@@ -160,7 +185,7 @@
         <header>
           <h2>0.16</h2>
           <span class="release-tag">Io 接口</span>
-          <time>2026-02</time>
+          <time datetime="2026-02">2026-02</time>
         </header>
         <p class="summary">I&#x2f;O 成为接口：阻塞与非确定性全部显式化。</p>
         
@@ -183,7 +208,7 @@
         <header>
           <h2>0.15</h2>
           <span class="release-tag">Writergate</span>
-          <time>2025-08</time>
+          <time datetime="2025-08">2025-08</time>
         </header>
         <p class="summary">「Writergate」全面落地：新 I&#x2f;O 成为唯一方式，启动代码重写。</p>
         
@@ -204,7 +229,7 @@
         <header>
           <h2>0.14</h2>
           <span class="release-tag">I&#x2f;O 迁移</span>
-          <time>2025-03</time>
+          <time datetime="2025-03">2025-03</time>
         </header>
         <p class="summary">新 I&#x2f;O 接口扩大到文件与格式化，旧 API 加速退役。</p>
         
@@ -225,7 +250,7 @@
         <header>
           <h2>0.13</h2>
           
-          <time>2024-06</time>
+          <time datetime="2024-06">2024-06</time>
         </header>
         <p class="summary">时间驱动节奏下的第二个小版本；新 std.Io 接口此间在主干开发推进，尚未随稳定版提供。</p>
         
@@ -246,7 +271,7 @@
         <header>
           <h2>0.12</h2>
           <span class="release-tag">构建系统重构</span>
-          <time>2024-04</time>
+          <time datetime="2024-04">2024-04</time>
         </header>
         <p class="summary">构建系统 API 大重构与标准库整理的过渡版本。</p>
         
@@ -267,7 +292,7 @@
         <header>
           <h2>0.11</h2>
           <span class="release-tag">包管理器</span>
-          <time>2023-08</time>
+          <time datetime="2023-08">2023-08</time>
         </header>
         <p class="summary">包管理器发布、C++ 源码清零、移除 async&#x2f;await——完全自举时代的大版本。</p>
         
@@ -290,7 +315,7 @@
         <header>
           <h2>0.10</h2>
           <span class="release-tag">自研编译器</span>
-          <time>2022-10</time>
+          <time datetime="2022-10">2022-10</time>
         </header>
         <p class="summary">自研编译器成为默认，C++ 实现进入退役流程。</p>
         
@@ -311,7 +336,7 @@
         <header>
           <h2>0.9</h2>
           <span class="release-tag">自举构建</span>
-          <time>2021-12</time>
+          <time datetime="2021-12">2021-12</time>
         </header>
         <p class="summary">编译器自身改用 zig build 构建，自研编译器进入冲刺阶段。</p>
         
@@ -332,7 +357,7 @@
         <header>
           <h2>0.8</h2>
           <span class="release-tag">build.zig</span>
-          <time>2021-06</time>
+          <time datetime="2021-06">2021-06</time>
         </header>
         <p class="summary">构建脚本全面转向 Zig 语言，破坏性变更的演进节奏确立。</p>
         
@@ -353,7 +378,7 @@
         <header>
           <h2>0.6</h2>
           <span class="release-tag">zig cc</span>
-          <time>2020-04</time>
+          <time datetime="2020-04">2020-04</time>
         </header>
         <p class="summary">交叉编译故事成型：zig cc 与捆绑 libc 让任意目标开箱即用。</p>
         
@@ -374,7 +399,7 @@
         <header>
           <h2>0.1</h2>
           <span class="release-tag">显式分配器</span>
-          <time>2016-02</time>
+          <time datetime="2016-02">2016-02</time>
         </header>
         <p class="summary">Andrew Kelley 发布首个版本，给出「显式优于隐式」的系统语言蓝图。</p>
         
@@ -397,12 +422,13 @@
 
 
   <footer class="footer">
-  <p>数据手工整理，如需纠错或补充语言欢迎修改数据文件。 · <a href="https://pl-tl.com">pl-tl.com</a></p>
+  <p>需纠错或补充 · <a href="https://github.com/keelii/pl-tl/issues">Github</a></p>
 </footer>
 
-  <script src="/js/theme.js?v=f45802d9" defer></script>
+  <script src="/js/theme.js?v=ba68b373" defer></script>
   
 <script src="/js/detail.js?v=6854bf03" defer></script>
+
 
 </body>
 </html>

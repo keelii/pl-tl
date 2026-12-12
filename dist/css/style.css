@@ -163,7 +163,8 @@ button:hover { border-color: var(--accent); color: var(--accent); }
 .search:focus, .select:focus { outline: none; border-color: var(--accent); }
 .search::placeholder { color: var(--fg-faint); }
 
-.icon-btn { padding: 5px 9px; font-size: var(--fs-md); line-height: 1; }
+/* 顶栏控件统一高度 30px（对齐原则）：select/search padding 6px、icon-btn padding 7px */
+.icon-btn { padding: 7px 9px; font-size: var(--fs-md); line-height: 1; }
 
 /* ---------- 工具栏 ---------- */
 .toolbar {
@@ -195,13 +196,7 @@ button:hover { border-color: var(--accent); color: var(--accent); }
 
 .toolbar-right { display: flex; align-items: center; gap: 14px; }
 
-.hint { font-size: var(--fs-xs); color: var(--fg-faint); white-space: nowrap; }
-
 .stats { font-size: var(--fs-sm); color: var(--fg-faint); white-space: nowrap; }
-
-.zoom-controls { display: flex; gap: 6px; }
-.zoom-controls #zoom-in,
-.zoom-controls #zoom-out { width: 34px; font-size: var(--fs-body); }
 
 /* ---------- 时间线总览 ---------- */
 .timeline-wrap {
@@ -213,6 +208,18 @@ button:hover { border-color: var(--accent); color: var(--accent); }
   box-sizing: border-box;
 }
 
+/* 画布模式（JS 接管后挂 body.timeline-canvas）：页面 app-shell 化、无外层滚动条，
+   时间线填满剩余视口，内容靠拖拽/滚轮在画布内平移。无 JS 时保持自然高度可滚动。 */
+body.timeline-canvas {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+body.timeline-canvas .timeline-wrap { flex: 1; min-height: 0; margin: 8px 12px 14px; overflow: hidden; }
+body.timeline-canvas .footer { display: none; }
+
 #timeline {
   display: block;
   touch-action: pan-y;
@@ -221,6 +228,7 @@ button:hover { border-color: var(--accent); color: var(--accent); }
   -webkit-user-select: none;
 }
 #timeline.dragging { cursor: grabbing; }
+body.timeline-canvas #timeline { touch-action: none; }
 
 #timeline .grid { stroke: var(--line); stroke-width: 1; }
 #timeline .axis-label { fill: var(--fg-faint); font-size: var(--fs-xs); font-family: var(--mono); }
@@ -243,7 +251,17 @@ button:hover { border-color: var(--accent); color: var(--accent); }
   pointer-events: none;
 }
 #timeline .version-tag { fill: var(--fg-faint); font-size: 9px; }
+#timeline .event-label {
+  fill: var(--fg-faint);
+  font-size: 9.5px;
+  font-family: var(--mono);
+  pointer-events: none;
+}
 #timeline .person-mark { cursor: help; }
+/* 事件标记 ▲/■ 与版本圆点交互一致：pointer 光标 + 悬停/聚焦放大 */
+#timeline .event-mark { cursor: pointer; transition: transform .12s ease; transform-box: fill-box; transform-origin: center; }
+#timeline .event-mark:hover,
+#timeline .event-mark:focus-visible { transform: scale(1.3); }
 #timeline .empty { fill: var(--fg-faint); font-size: var(--fs-md); }
 
 .tooltip {
@@ -283,8 +301,8 @@ button:hover { border-color: var(--accent); color: var(--accent); }
 
 /* ---------- 语言详情页 ---------- */
 
-#lang-header { margin: 14px 0 28px; }
-#lang-header .name {
+.lang-header { margin-top: 14px; }
+.lang-header .name {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -306,20 +324,25 @@ button:hover { border-color: var(--accent); color: var(--accent); }
   font-size: var(--fs-md);
   color: var(--fg-muted);
 }
-.lang-desc { margin: 14px 0 14px; color: var(--fg-muted); line-height: 1.75; }
-.lang-governance {
-  margin: 0 0 4px;
-  color: var(--fg-muted);
-  line-height: 1.75;
-  font-size: var(--fs-md);
-  border-top: 1px dashed var(--line);
-  padding-top: 12px;
+/* 导语用正文色与灰阶元信息形成对比（亲密性：头部只留语言本体信息） */
+.lang-desc { margin: 14px 0 0; line-height: 1.75; }
+
+/* 详情页区块统一节奏：同一上边线、同一间距、同一样式的小节标题（重复原则） */
+.event-card,
+.topic-nav,
+.governance-card,
+.rank-card,
+.releases {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
 }
 
-/* 版本垂直时间线 */
-.releases { position: relative; }
+/* 详情页「治理」（区块节奏见上方统一规则） */
+.governance-item { margin: 8px 0 0; color: var(--fg-muted); font-size: var(--fs-md); line-height: 1.7; }
 
-.release { position: relative; padding-left: 42px; padding-bottom: 26px; }
+/* 版本垂直时间线（卡片不设底边线：时间轴轨道已是分组线索，避免双重分隔） */
+.release { position: relative; padding-left: 42px; padding-bottom: 28px; }
 .release::before {
   content: "";
   position: absolute;
@@ -343,9 +366,6 @@ button:hover { border-color: var(--accent); color: var(--accent); }
   border: 3px solid var(--bg);
   box-shadow: 0 0 0 1.5px var(--line-strong);
 }
-
-.release-card { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
-.release:last-child .release-card { border-bottom: 0; }
 
 .release-card header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
 .release-card h2 {
@@ -378,7 +398,7 @@ button:hover { border-color: var(--accent); color: var(--accent); }
 .features-head { margin: 14px 0 28px; }
 .features-head h1 { margin: 0 0 6px; font-size: var(--fs-h1); }
 .features-head .muted { margin: 0 0 16px; color: var(--fg-muted); }
-.topic-search { display: block; width: 100%; padding: 8px 12px; }
+.topic-search { display: block; width: 180px; padding: 6px 12px; }
 
 .topic-cards {
   display: grid;
@@ -448,14 +468,11 @@ pre.code code {
 /* 详情页特性 → 主题链接 */
 .topic-link { font-size: var(--fs-xs); color: var(--accent); white-space: nowrap; margin-left: 8px; font-weight: 500; }
 
-/* 详情页「特性」模块 */
-.topic-nav {
-  margin: 0 0 28px;
-  padding: 12px 0;
-  border-block: 1px solid var(--line);
-}
+/* 详情页「特性」模块（区块节奏见上方统一规则） */
+.topic-nav { display: flex; flex-wrap: wrap; gap: 8px; }
 .topic-nav-title {
   margin: 0 0 10px;
+  flex-basis: 100%;
   font-size: var(--fs-md);
   font-weight: 600;
   color: var(--fg-muted);
@@ -463,7 +480,6 @@ pre.code code {
 }
 .topic-chip {
   display: inline-block;
-  margin: 0 8px 8px 0;
   padding: 2px 4px 2px 0;
   text-decoration: underline;
   text-decoration-color: var(--line-strong);
@@ -474,19 +490,46 @@ pre.code code {
 }
 .topic-chip:hover { border-color: var(--lang-color, var(--accent)); color: var(--lang-color, var(--accent)); text-decoration: none; }
 
-/* 详情页「起源」卡片 */
-.origin-card {
-  margin: 0 0 24px;
-  padding: 0 0 16px;
-  border-bottom: 1px solid var(--line);
-}
-.origin-item { margin: 6px 0 0; color: var(--fg-muted); font-size: var(--fs-md); line-height: 1.7; }
-.origin-date {
+/* 详情页「历史事件」（含起源，区块节奏见上方统一规则） */
+.event-list { list-style: none; margin: 0; padding: 0; }
+.event-item { display: flex; margin: 8px 0 0; color: var(--fg-muted); font-size: var(--fs-md); line-height: 1.7; }
+.event-item .event-date {
+  flex-grow: 1;
+  white-space: nowrap;
   font-family: var(--mono);
   font-size: var(--fs-sm);
   color: var(--lang-color, var(--accent));
   margin-right: 10px;
 }
+.event-item .event-title { color: var(--fg); margin-right: 6px; }
+/* 起源故事条目：✦ 与首页时间线图例一致（前史故事，区别于「诞生」年份） */
+.event-item .event-origin { color: var(--lang-color, var(--accent)); margin-right: 6px; font-size: var(--fs-sm); }
+
+/* 详情页「TIOBE 排名」卡片（SVG 由 SSG 渲染，rank-chart.js 增强；区块节奏见上方统一规则） */
+.rank-card { position: relative; /* tooltip 定位包含块 */ }
+.rank-chart { display: block; width: 100%; height: auto; }
+.rank-chart .rank-grid { stroke: var(--line); stroke-width: 1; }
+.rank-chart .rank-axis-label { fill: var(--fg-faint); font-size: 11px; font-family: var(--mono); }
+.rank-chart .rank-line {
+  fill: none; stroke: var(--lang-color, var(--accent));
+  stroke-width: 2; stroke-linejoin: round; stroke-linecap: round;
+}
+.rank-chart .rank-area { fill: var(--lang-color, var(--accent)); opacity: .08; }
+.rank-chart .rank-enddot { fill: var(--lang-color, var(--accent)); }
+.rank-chart .rank-now { fill: var(--lang-color, var(--accent)); font-family: var(--mono); font-size: 11.5px; }
+.rank-chart .rank-xh { stroke: var(--line-strong); stroke-width: 1; }
+.rank-chart .rank-xh-dot { fill: var(--lang-color, var(--accent)); stroke: var(--card); stroke-width: 1.5; }
+.rank-note { margin: 6px 0 0; font-size: var(--fs-xs); color: var(--fg-faint); line-height: 1.6; }
+.rank-tip {
+  position: absolute; z-index: 5; pointer-events: none;
+  padding: 6px 10px;
+  border: 1px solid var(--line); border-radius: var(--r-sm);
+  background: var(--card); box-shadow: var(--shadow);
+  font-family: var(--mono); font-size: var(--fs-sm); color: var(--fg);
+  opacity: 0; transition: opacity .12s ease;
+}
+.rank-tip.show { opacity: 1; }
+.rank-tip .rank-tip-month { display: block; margin-bottom: 1px; color: var(--fg-muted); font-size: var(--fs-xs); }
 
 /* 特性页：示例验证版本标注 */
 .code-verified {
@@ -518,13 +561,11 @@ pre.code code {
   .detail { padding: 20px 14px 70px; }
   .page { padding: 20px 14px 70px; }
   .features-head h1, .topic-title { font-size: calc(var(--fs-h1) * .8); }
-  #lang-header .name { font-size: calc(var(--fs-h1) * .9); }
-  .release { padding-left: 32px; }
+  .lang-header .name { font-size: calc(var(--fs-h1) * .9); }
+  .event-card, .topic-nav, .governance-card, .rank-card, .releases { margin-top: 28px; padding-top: 12px; }
+  .release { padding-left: 32px; padding-bottom: 24px; }
   .release::before { left: 7px; }
   .release-dot { left: 0; }
-  .release-card { padding-bottom: 16px; }
-  .zoom-controls #zoom-reset { padding: 5px 8px; }
-  .hint { display: none; }
   pre.code { padding: 12px 14px; margin-top: 12px; }
   pre.code code { font-size: var(--fs-sm); line-height: 1.7; }
 }

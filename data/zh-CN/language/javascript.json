@@ -11,10 +11,16 @@
   "born": 1995,
   "ext": ["js","mjs"],
   "website": "https://developer.mozilla.org/docs/Web/JavaScript",
-  "governance": "治理：Ecma 国际 TC39 技术委员会制定 ECMAScript 标准（ECMA-262），提案经 Stage 0~4 五阶段成熟后进入标准。发布机制：自 ES2015 起每年 6 月发布一版，特性按提案到达 Stage 4 为准，各浏览器引擎与 Node.js 自行跟进实现。",
+  "governance": "Ecma 国际 TC39 技术委员会制定 ECMAScript 标准（ECMA-262），提案经 Stage 0~4 五阶段成熟后进入标准。发布机制：自 ES2015 起每年 6 月发布一版，特性按提案到达 Stage 4 为准，各浏览器引擎与 Node.js 自行跟进实现。",
   "description": "为浏览器而生的动态语言，以 ECMAScript 标准演进。从 10 天赶工的脚本语言成长为世界上部署最广的编程语言，如今通过 Node.js、Deno 等运行时横跨前后端与边缘计算。",
   "origins": [
     {"date":"1995-05","text":"Brendan Eich 加入 Netscape，在十天内写出 Mocha 原型——它后来更名为 LiveScript、最终定名 JavaScript。"}
+  ],
+  "events": [
+    {"date":"2006-01-14","type":"software","title":"jQuery 发布","text":"John Resig 在 BarCamp NYC 上发布 jQuery，「写得少、做得多」的哲学让它一度覆盖大半个 Web，成为浏览器兼容黑暗时代的事实标准。"},
+    {"date":"2008-09-02","title":"V8 引擎随 Chrome 开源","text":"Chrome 发布当天 V8 引擎一并开源，JIT 编译把 JavaScript 性能抬升一个数量级——此后的 Node.js、前端工程化与 ES6 复兴，都建立在这次性能革命之上。"},
+    {"date":"2009-11","title":"Node.js 问世","text":"Ryan Dahl 在 JSConf EU 演示 Node.js：把 V8 搬进服务端，用事件循环承载高并发。JavaScript 自此挣脱浏览器，成为一门全栈语言。"},
+    {"date":"2013-05-29","type":"software","title":"React 开源","text":"Facebook 在 JSConf US 上开源 React，组件化与虚拟 DOM 重新定义了前端架构，React 此后常年占据前端框架统治地位。"}
   ],
   "releases": [
     {

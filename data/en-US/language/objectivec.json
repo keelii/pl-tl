@@ -11,10 +11,14 @@
   "born": 1984,
   "ext": ["m","mm"],
   "website": "https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/",
-  "governance": "Governance: exclusively driven by Apple, with no open standardization process (the earlier eras of Brad Cox's Stepstone and NeXT are long over). Releases: fully tied to Apple platforms and the Xcode toolchain, updated annually with the macOS/iOS SDKs; after 2014 the focus of evolution shifted to Swift.",
+  "governance": "exclusively driven by Apple, with no open standardization process (the earlier eras of Brad Cox's Stepstone and NeXT are long over). Releases: fully tied to Apple platforms and the Xcode toolchain, updated annually with the macOS/iOS SDKs; after 2014 the focus of evolution shifted to Swift.",
   "description": "An object-oriented extension of C grafted with Smalltalk-style messaging, marked by @interface/@implementation declarations and bracketed message syntax. Its design philosophy: add the thinnest possible object layer to C — fully C-compatible, with dynamic dispatch delegated to the runtime. Evolved in a straight line from NeXTSTEP into Cocoa, long the primary native language of macOS and iOS development, and a deep influence on Swift's design.",
   "origins": [
     {"date":"1981","text":"At ITT, Brad Cox began researching whether Smalltalk's objects and messaging could be grafted onto C — that research became Objective-C."}
+  ],
+  "events": [
+    {"date":"1996-12-20","title":"Apple Acquires NeXT","text":"Apple bought NeXT for roughly $429 million, and its Objective-C codebase became the foundation of Mac OS X and iOS — lifting a nearly forgotten language onto the center of the industry's stage."},
+    {"date":"2007-01-09","type":"software","title":"iPhone Announced","text":"The iPhone debuted with its first apps and system frameworks built in Objective-C, putting the language at the center of the mobile era."}
   ],
   "releases": [
     {

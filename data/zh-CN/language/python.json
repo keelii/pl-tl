@@ -11,10 +11,17 @@
   "born": 1991,
   "ext": ["py"],
   "website": "https://www.python.org",
-  "governance": "治理：PEP（Python Enhancement Proposal）流程定义语言演进，PEP 8 定代码风格、PEP 1 定流程、PEP 20 之禅；Guido 卸任 BDFL（PEP 13）后由 5 人指导委员会掌舵。发布机制：每年 10 月一个特性版本（PEP 602），由 CPython 团队与 PSF 维护。",
+  "governance": "PEP（Python Enhancement Proposal）流程定义语言演进，PEP 8 定代码风格、PEP 1 定流程、PEP 20 之禅；Guido 卸任 BDFL（PEP 13）后由 5 人指导委员会掌舵。发布机制：每年 10 月一个特性版本（PEP 602），由 CPython 团队与 PSF 维护。",
   "description": "一门强调可读性与开发效率的通用脚本语言。凭借庞大的标准库和科学计算、数据科学、Web 开发、自动化等领域的丰富生态，成为当今最流行的编程语言之一。",
   "origins": [
     {"date":"1989-12","text":"Guido van Rossum 在 CWI 度圣诞假期时，作为兴趣项目开始编写 Python 解释器——他后来称之为「a hobby programming project」。"}
+  ],
+  "events": [
+    {"date":"2005-07","type":"software","title":"Django 开源","text":"Lawrence Journal-World 的两个程序员把新闻室 CMS 框架以 Django 之名开源，「自带电池」的哲学让 Python 成为 Web 开发的主力语言之一。"},
+    {"date":"2006-10-25","type":"software","title":"NumPy 1.0 发布","text":"Travis Oliphant 发布 NumPy 1.0，统一了此前的 Numeric 与 numarray。此后「Python + NumPy」成为科学计算的事实标准，为 Python 的数据科学之路铺下第一块砖。"},
+    {"date":"2008","type":"software","title":"pandas 诞生","text":"Wes McKinney 在 AQR 开始编写 pandas，为 Python 补上数据帧这块拼图。此后 Python 在数据科学版图上一路收割，pandas 是其中最重要的一件兵器。"},
+    {"date":"2018-07-12","title":"Guido 卸任 BDFL","text":"PEP 572（海象运算符）引发的激烈争论后，Guido van Rossum 宣布永久卸任「终身仁慈独裁者」，Python 转入指导委员会治理——语言治理模式的一次历史转折。"},
+    {"date":"2020-01-01","title":"Python 2 终结","text":"Python 2.7 在多次延期后正式停止维护，二十年的 2/3 双版本时代落幕——历史上罕见地，一门语言的主版本退役成了全球性的工程事件。"}
   ],
   "releases": [
     {

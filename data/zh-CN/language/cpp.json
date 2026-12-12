@@ -11,10 +11,15 @@
   "born": 1985,
   "ext": ["cpp","cc","hpp"],
   "website": "https://isocpp.org",
-  "governance": "治理：ISO/IEC JTC1/SC22/WG21 委员会维护 C++ 标准（ISO/IEC 14882），提案经论文、工作组评审、全体投票进入标准。发布机制：C++11 之后定为每 3 年一版火车（14/17/20/23/26）。",
+  "governance": "ISO/IEC JTC1/SC22/WG21 委员会维护 C++ 标准（ISO/IEC 14882），提案经论文、工作组评审、全体投票进入标准。发布机制：C++11 之后定为每 3 年一版火车（14/17/20/23/26）。",
   "description": "以「零开销抽象」为信条的多范式系统语言，由 Bjarne Stroustrup 自 1979 年的「带类的 C」演进而来。既提供面向对象、泛型与模板元编程的强大表达力，又不放弃 C 级别的性能控制，广泛用于游戏引擎、浏览器、数据库与高频交易等性能敏感领域。",
   "origins": [
     {"date":"1979","text":"Bjarne Stroustrup 在贝尔实验室开始「带类的 C」（C with Classes）——他在剑桥的博士研究延续成了 C++ 的起点。"}
+  ],
+  "events": [
+    {"date":"1995","type":"software","title":"MySQL 发布","text":"Michael Widenius 发布开源数据库 MySQL，与 Linux、Apache 一同构成 LAMP 时代的存储底座——用 C/C++ 写就的数据库驱动了 Web 1.0 的大量网站。"},
+    {"date":"2003-10","type":"software","title":"LLVM 开源","text":"Chris Lattner 把博士论文中的编译基础设施以 LLVM 之名开源，日后成为 Swift、Rust、Julia 等语言共用的编译后端——编译器世界的新基座由 C++ 写就。"},
+    {"date":"2008-09-02","type":"software","title":"Chrome 发布","text":"谷歌发布 Chrome 浏览器，其渲染与脚本引擎（V8）的主体由 C++ 写就——现代浏览器是 C++ 工程能力的最大活体展示。"}
   ],
   "releases": [
     {

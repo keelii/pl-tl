@@ -19,7 +19,7 @@
   <meta property="og:url" content="https://pl-tl.com/en-US/language/typescript">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=58f87aec">
-  <link rel="stylesheet" href="/css/style.css?v=72ffcf6e">
+  <link rel="stylesheet" href="/css/style.css?v=7f602227">
   
 </head>
 <body>
@@ -113,26 +113,15 @@
   <div class="lang-header" style="--lang-color: #3178c6">
     <h1 class="name"><span class="lang-dot"></span>TypeScript</h1>
     <div class="lang-meta">
-      <span>Creator：Anders Hejlsberg (Microsoft)（1960–）</span>
-      <span>Born：2012.0</span>
+      <span>Creator：Anders Hejlsberg (Microsoft)</span>
       <span>Extensions：.ts .tsx </span>
       <a href="https:&#x2f;&#x2f;www.typescriptlang.org" target="_blank" rel="noopener">Website ↗</a>
     </div>
     <p class="lang-desc">A typed superset of JavaScript that compiles to plain JavaScript, designed under the leadership of Anders Hejlsberg — the father of C# and Turbo Pascal. Gradual static typing helps large projects catch errors during development while fully tracking the ECMAScript standard; today it is the de facto standard for large web front ends and Node.js engineering.</p>
-    <p class="lang-governance">Governance: Microsoft-led, with no formal standards body; language evolution is discussed openly on GitHub via proposal issues and PRs, with design anchored to following ECMAScript and established C# conventions. Release process: roughly quarterly (the 5.x line); from 2025, the 6.x line is the transition line for the JS implementation and the 7.x line is the native Go implementation.</p>
   </div>
 
   
-  <div class="origin-card" style="--lang-color: #3178c6">
-    <h2 class="topic-nav-title">Origin ✦</h2>
-    
-    <p class="origin-item"><span class="origin-date">2010</span>Anders Hejlsberg&#x27;s team started this &quot;add types to JavaScript&quot; project inside Microsoft; after nearly two years of internal polishing it went public in 2012.</p>
-    
-  </div>
-  
-
-  
-  <div class="topic-nav" id="topic-nav" style="--lang-color: #3178c6">
+  <nav class="topic-nav" id="topic-nav" style="--lang-color: #3178c6">
     <h2 class="topic-nav-title">Features</h2>
     
     <a class="topic-chip" href="../features/adt?lang=typescript" title="Enums and algebraic data types (ADTs) model mutually exclusive values precisely with sum types: each variant can carry different data, and pattern matching enables exhaustive branching. C-era integer enums are the plainest form; Swift&#x2f;Rust&#x2f;Haskell enums and data declarations are the full form.">Enums &amp; Algebraic Data Types</a>
@@ -141,12 +130,52 @@
     
     <a class="topic-chip" href="../features/null-safety?lang=typescript" title="Null safety uses the type system to answer &#x27;might this value be absent?&#x27;: possibly missing values must be modeled explicitly (Optional&#x2f;?&#x2f;Maybe) and handled before use. Starting from Tony Hoare&#x27;s self-mocking &#x27;billion-dollar mistake&#x27;, languages have produced different answers — option types, nullable reference annotations, and safe-access operators.">Null Safety</a>
     
+    <a class="topic-chip" href="../features/reflection?lang=typescript" title="Treating the program itself as data at runtime: inspecting types and methods, intercepting unknown messages, assembling behavior on the fly. Ordinary APIs operate on values; reflection operates on the shape of the program. From Java&#x27;s industrialized reflection and the dynamic languages&#x27; method_missing&#x2f;__call&#x2f;Proxy, to Go leaning on it for all of encoding&#x2f;json — while Rust and Zig deliberately ship no runtime reflection, trading that flexibility for compile-time safety.">Reflection &amp; Runtime Metaprogramming</a>
+    
     <a class="topic-chip" href="../features/type-inference?lang=typescript" title="Type inference lets the compiler derive types from context: fewer type annotations while keeping static checking. Haskell&#x27;s Hindley-Milner is the theoretical benchmark of complete inference; C++&#x2f;Java&#x2f;C# adopted it in a restrained, local form; Go&#x2f;Rust&#x2f;Swift&#x2f;Kotlin make inference the default experience.">Type Inference</a>
     
-  </div>
+  </nav>
+  
+
+  
+  <section class="governance-card" style="--lang-color: #3178c6">
+    <h2 class="topic-nav-title">Governance</h2>
+    <p class="governance-item">Microsoft-led, with no formal standards body; language evolution is discussed openly on GitHub via proposal issues and PRs, with design anchored to following ECMAScript and established C# conventions. Release process: roughly quarterly (the 5.x line); from 2025, the 6.x line is the transition line for the JS implementation and the 7.x line is the native Go implementation.</p>
+  </section>
+  
+
+  
+  
+  <section class="event-card" style="--lang-color: #3178c6">
+    <h2 class="topic-nav-title">Historic Events</h2>
+    <ul class="event-list">
+    
+    <li class="event-item">
+      <span class="event-date">2010-01</span>
+      <div>
+        
+        <span class="event-origin" aria-hidden="true">✦</span>
+        
+        <span class="event-text">Anders Hejlsberg&#x27;s team started this &quot;add types to JavaScript&quot; project inside Microsoft; after nearly two years of internal polishing it went public in 2012.</span></li>
+      </div>
+    
+    <li class="event-item" id="e2015-04-29">
+      <span class="event-date">2015-04</span>
+      <div>
+        
+        <strong class="event-title">VS Code Released</strong>
+        
+        <span class="event-text">Microsoft released VS Code at Build. The editor itself is written in TypeScript; it became one of the most popular development tools — and TypeScript&#x27;s best advertisement.</span></li>
+      </div>
+    
+    </ul>
+  </section>
+  
+
   
 
   <section class="releases">
+    <h2 class="topic-nav-title">Releases</h2>
     
     <article class="release" id="v7.0" style="--lang-color: #3178c6">
       <span class="release-dot"></span>
@@ -154,7 +183,7 @@
         <header>
           <h2>7.0</h2>
           <span class="release-tag">Native Go</span>
-          <time>2026-07-08</time>
+          <time datetime="2026-07-08">2026-07</time>
         </header>
         <p class="summary">Official release: the Go-rewritten native compiler, 8–12x faster full builds.</p>
         
@@ -177,7 +206,7 @@
         <header>
           <h2>6.0</h2>
           <span class="release-tag">Bridge release</span>
-          <time>2026-03-23</time>
+          <time datetime="2026-03-23">2026-03</time>
         </header>
         <p class="summary">A transitional bridge toward the 7.0 native compiler: new defaults and deprecation cleanup.</p>
         
@@ -200,7 +229,7 @@
         <header>
           <h2>5.9</h2>
           <span class="release-tag">import defer</span>
-          <time>2025-08-08</time>
+          <time datetime="2025-08-08">2025-08</time>
         </header>
         <p class="summary">import defer and a leaner tsc --init.</p>
         
@@ -223,7 +252,7 @@
         <header>
           <h2>5.8</h2>
           <span class="release-tag">Node20 modules</span>
-          <time>2025-02</time>
+          <time datetime="2025-02">2025-02</time>
         </header>
         <p class="summary">Module resolution aligns with Node 20&#x27;s real behavior.</p>
         
@@ -244,7 +273,7 @@
         <header>
           <h2>5.7</h2>
           <span class="release-tag">Path rewriting</span>
-          <time>2024-11</time>
+          <time datetime="2024-11">2024-11</time>
         </header>
         <p class="summary">Path rewriting keeps relative imports correct as files move.</p>
         
@@ -265,7 +294,7 @@
         <header>
           <h2>5.5</h2>
           <span class="release-tag">Type predicates</span>
-          <time>2024-06</time>
+          <time datetime="2024-06">2024-06</time>
         </header>
         <p class="summary">Inferred type predicates improve the everyday coding experience.</p>
         
@@ -288,7 +317,7 @@
         <header>
           <h2>5.2</h2>
           <span class="release-tag">using declarations</span>
-          <time>2023-08</time>
+          <time datetime="2023-08">2023-08</time>
         </header>
         <p class="summary">using declarations support automatic resource management.</p>
         
@@ -296,7 +325,7 @@
           
           <li><strong>using Declarations</strong><p>Support for the Explicit Resource Management proposal — the Symbol.dispose release pattern automatically cleans up files, locks, and other resources at scope end.</p></li>
           
-          <li><strong>Decorator Metadata</strong><p>Decorators can carry metadata, paving the way for dependency injection and other framework scenarios.</p></li>
+          <li><strong>Decorator Metadata</strong><a class="topic-link" href="../features/reflection?lang=typescript">↗ View details →</a><p>Decorators can carry metadata, paving the way for dependency injection and other framework scenarios.</p></li>
           
         </ul>
         
@@ -309,7 +338,7 @@
         <header>
           <h2>5.0</h2>
           <span class="release-tag">Decorators</span>
-          <time>2023-03</time>
+          <time datetime="2023-03">2023-03</time>
         </header>
         <p class="summary">Standardized decorators and const type parameters land.</p>
         
@@ -332,7 +361,7 @@
         <header>
           <h2>4.1</h2>
           <span class="release-tag">Template literals</span>
-          <time>2020-11</time>
+          <time datetime="2020-11">2020-11</time>
         </header>
         <p class="summary">Template literal types unlock string type programming.</p>
         
@@ -355,7 +384,7 @@
         <header>
           <h2>4.0</h2>
           <span class="release-tag">Variadic tuples</span>
-          <time>2020-08</time>
+          <time datetime="2020-08">2020-08</time>
         </header>
         <p class="summary">Variadic tuple types bring precise types to function composition.</p>
         
@@ -378,7 +407,7 @@
         <header>
           <h2>3.7</h2>
           <span class="release-tag">Optional chaining</span>
-          <time>2019-11</time>
+          <time datetime="2019-11">2019-11</time>
         </header>
         <p class="summary">Optional chaining and nullish coalescing land in sync with the JS standard.</p>
         
@@ -401,7 +430,7 @@
         <header>
           <h2>3.0</h2>
           <span class="release-tag">Project references</span>
-          <time>2018-07</time>
+          <time datetime="2018-07">2018-07</time>
         </header>
         <p class="summary">Project references and the unknown type, aimed at large codebases.</p>
         
@@ -424,7 +453,7 @@
         <header>
           <h2>2.8</h2>
           <span class="release-tag">Conditional types</span>
-          <time>2018-03</time>
+          <time datetime="2018-03">2018-03</time>
         </header>
         <p class="summary">Conditional types and infer open the door to type-level metaprogramming.</p>
         
@@ -447,7 +476,7 @@
         <header>
           <h2>2.0</h2>
           <span class="release-tag">Null checks</span>
-          <time>2016-09</time>
+          <time datetime="2016-09">2016-09</time>
         </header>
         <p class="summary">Strict null checking intercepts null errors at compile time.</p>
         
@@ -472,7 +501,7 @@
         <header>
           <h2>1.5</h2>
           <span class="release-tag">ES6 modules</span>
-          <time>2015-07</time>
+          <time datetime="2015-07">2015-07</time>
         </header>
         <p class="summary">A full embrace of ES6: modules, decorators, and tsconfig arrive together.</p>
         
@@ -495,7 +524,7 @@
         <header>
           <h2>1.4</h2>
           <span class="release-tag">Union types</span>
-          <time>2015-01</time>
+          <time datetime="2015-01">2015-01</time>
         </header>
         <p class="summary">Union types land — a pivotal expansion of the type system.</p>
         
@@ -518,7 +547,7 @@
         <header>
           <h2>1.0</h2>
           <span class="release-tag">Production ready</span>
-          <time>2014-04</time>
+          <time datetime="2014-04">2014-04</time>
         </header>
         <p class="summary">The first official release — language and toolchain reach production quality.</p>
         
@@ -541,7 +570,7 @@
         <header>
           <h2>0.9</h2>
           <span class="release-tag">Generics</span>
-          <time>2013-06</time>
+          <time datetime="2013-06">2013-06</time>
         </header>
         <p class="summary">A major compiler rewrite adds the key missing piece: generics.</p>
         
@@ -562,7 +591,7 @@
         <header>
           <h2>0.8</h2>
           <span class="release-tag">Static typing</span>
-          <time>2012-10</time>
+          <time datetime="2012-10">2012-10</time>
         </header>
         <p class="summary">The first version debuts at the Goto conference — a typed superset of JavaScript is born.</p>
         
@@ -585,12 +614,13 @@
 
 
   <footer class="footer">
-  <p>Data is hand-curated. Contributions welcome. · <a href="https://pl-tl.com">pl-tl.com</a></p>
+  <p>Contributions · <a href="https://github.com/keelii/pl-tl/issues">Github</a></p>
 </footer>
 
-  <script src="/js/theme.js?v=f45802d9" defer></script>
+  <script src="/js/theme.js?v=ba68b373" defer></script>
   
 <script src="/js/detail.js?v=6854bf03" defer></script>
+
 
 </body>
 </html>

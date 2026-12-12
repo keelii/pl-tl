@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Macros &amp; Metaprogramming · Cross-language comparison · PL-TL</title>
+  <title>Macros · Cross-language comparison · PL-TL</title>
   <meta name="description" content="Programming language release timeline and feature comparison.">
   <link rel="canonical" href="https://pl-tl.com/en-US/features/macros">
   
@@ -19,7 +19,7 @@
   <meta property="og:url" content="https://pl-tl.com/en-US/features/macros">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=58f87aec">
-  <link rel="stylesheet" href="/css/style.css?v=72ffcf6e">
+  <link rel="stylesheet" href="/css/style.css?v=7f602227">
   
 </head>
 <body>
@@ -60,11 +60,22 @@
 <main class="page">
   <section id="topic-view">
     <a class="back" href=".&#x2f;">All features</a>
-    <h1 class="topic-title" id="topic-title">Macros &amp; Metaprogramming</h1>
+    <h1 class="topic-title" id="topic-title">Macros</h1>
     <p class="topic-summary" id="topic-summary">Macros generate and transform code at compile time: ordinary functions transform values, macros transform the program itself. From text substitution in the C preprocessor, to quote&#x2f;unquote in the Lisp family, to Rust&#x27;s pattern macros and Swift&#x27;s attached macros — expressiveness and hygiene advance step by step.</p>
-    <p class="topic-count-line" id="topic-count">8 languages · sorted by introduction</p>
+    <p class="topic-count-line" id="topic-count">9 languages · sorted by introduction</p>
     <ol class="topic-list" id="topic-entries" data-current-lang="Current language"
      data-paren-l=" (" data-paren-r=")" data-pinned="pinned">
+      
+      <li class="topic-entry" data-lang-id="c" style="--lang-color: #a8b9cc">
+        <div class="topic-entry-head">
+          <span class="lang-dot"></span>
+          <a href="../language/c#vK&R C">C</a>
+          <span class="topic-version">K&amp;R C · 1978-02</span>
+        </div>
+        <p class="feature-desc">#define substitution and #include predate standardization — the cpp preprocessor landed years before any ANSI draft and K&amp;R cemented its place. Type-blind textual replacement is metaprogramming in its most primitive form, and the ancestor later hygienic macros and compile-time computation set out to improve upon.</p>
+        
+        
+      </li>
       
       <li class="topic-entry" data-lang-id="cpp" style="--lang-color: #00599c">
         <div class="topic-entry-head">
@@ -181,10 +192,10 @@ squares![1, 2, 3]; &#x2f;&#x2f; [1, 4, 9]</code></pre>
 
 
   <footer class="footer">
-  <p>Data is hand-curated. Contributions welcome. · <a href="https://pl-tl.com">pl-tl.com</a></p>
+  <p>Contributions · <a href="https://github.com/keelii/pl-tl/issues">Github</a></p>
 </footer>
 
-  <script src="/js/theme.js?v=f45802d9" defer></script>
+  <script src="/js/theme.js?v=ba68b373" defer></script>
   
 <script src="/js/features.js?v=61f08550" defer></script>
 

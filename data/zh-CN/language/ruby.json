@@ -11,10 +11,14 @@
   "born": 1995,
   "ext": ["rb"],
   "website": "https://www.ruby-lang.org",
-  "governance": "治理：Matz（松本行弘）作为语言设计者拥有最终裁决（Ruby 之父模式），ruby-core 团队实现，特性经红票/工单讨论。发布机制：每年圣诞（12 月 25 日）发布年度版本，偶有 preview 预览版。",
+  "governance": "Matz（松本行弘）作为语言设计者拥有最终裁决（Ruby 之父模式），ruby-core 团队实现，特性经红票/工单讨论。发布机制：每年圣诞（12 月 25 日）发布年度版本，偶有 preview 预览版。",
   "description": "一门为「程序员的快乐」设计的纯面向对象动态语言，一切皆对象，块与迭代器是其灵魂。语法优雅表达力强，因 Ruby on Rails 框架在 Web 领域广为人知；近年通过 YJIT、Ractor 与类型工具持续刷新性能与工程化能力。",
   "origins": [
     {"date":"1993-02-24","text":"松本行弘开始开发 Ruby：想要一门「比 Perl 更强大、比 Python 更面向对象」的脚本语言。这一天被 Matz 视为 Ruby 的诞生日。"}
+  ],
+  "events": [
+    {"date":"2004-07","title":"Ruby on Rails 开源发布","text":"DHH 把从 Basecamp 抽出的 Rails 框架开源，「约定优于配置」重塑了 Web 开发范式——Ruby 也随之从日本小众语言一跃成为全球主流。"},
+    {"date":"2008-04-10","type":"software","title":"GitHub 上线","text":"git 诞生三年后，GitHub 以 Rails 写就上线，让开源协作走进千家万户。Ruby on Rails 也借此成为 2008 年前后最炙手可热的 Web 技术栈。"}
   ],
   "releases": [
     {

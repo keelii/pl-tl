@@ -78,9 +78,11 @@ func (c *Config) path(elem ...string) string {
 type store struct {
 	locale string
 	data   map[string]any
+	shared map[string]any // data/ 顶层（locale 无关）的 .json，key 为文件名（如 "tiobe"）
 }
 
 // loadLocale 递归读取 localeDir 下全部 .json；语法错误立即返回。
+// 附带读取 data/ 顶层 .json（locale 无关数据，如 tiobe.json）存入 shared。
 func loadLocale(localeDir string) (*store, error) {
 	s := &store{locale: filepath.Base(localeDir), data: map[string]any{}}
 	err := filepath.WalkDir(localeDir, func(path string, d fs.DirEntry, err error) error {
@@ -105,7 +107,36 @@ func loadLocale(localeDir string) (*store, error) {
 	if err != nil {
 		return nil, fmt.Errorf("load %s: %w", localeDir, err)
 	}
+	if shared, err := loadShared(filepath.Dir(localeDir)); err != nil {
+		return nil, err
+	} else {
+		s.shared = shared
+	}
 	return s, nil
+}
+
+// loadShared 读取 data/ 顶层 .json（仅文件，目录是各 locale，不递归）。
+func loadShared(dataDir string) (map[string]any, error) {
+	entries, err := os.ReadDir(dataDir)
+	if err != nil {
+		return nil, fmt.Errorf("read %s: %w", dataDir, err)
+	}
+	shared := map[string]any{}
+	for _, e := range entries {
+		if e.IsDir() || !strings.HasSuffix(e.Name(), ".json") {
+			continue
+		}
+		raw, err := os.ReadFile(filepath.Join(dataDir, e.Name()))
+		if err != nil {
+			return nil, fmt.Errorf("read %s: %w", e.Name(), err)
+		}
+		var v any
+		if err := json.Unmarshal(raw, &v); err != nil {
+			return nil, fmt.Errorf("parse %s: %w", e.Name(), err)
+		}
+		shared[strings.TrimSuffix(e.Name(), ".json")] = v
+	}
+	return shared, nil
 }
 
 // get 按路径 key 取数据。
@@ -639,7 +670,7 @@ func assembleContext(cfg *Config, r rule, p page, st *store, rules []rule, pages
 		// 首页 SVG 首屏 SSR（数据随泳道 data-* 属性注入 DOM；JS 从 DOM 提取后交互）
 		pageCtx["scene"] = timelineScene(langs)
 		pageCtx["timelineChips"] = timelineChips(langs, st.ui())
-		pageCtx["timelineStats"] = map[string]any{"langs": len(langs), "releases": countReleases(langs)}
+		pageCtx["timelineStats"] = map[string]any{"langs": len(langs), "releases": countReleases(langs), "events": countEvents(langs)}
 	case p.pagePath == "/language/":
 		pageCtx["languages"] = langs
 	case strings.HasPrefix(p.pagePath, "/language/"):
@@ -649,6 +680,8 @@ func assembleContext(cfg *Config, r rule, p page, st *store, rules []rule, pages
 			// 特性模块：主题 chips 与「查看对比」链接（SSR，替代 detail.js 匹配）
 			pageCtx["topicChips"] = langTopicChips(st.topics(), m)
 			pageCtx["featureLinks"] = langFeatureLinks(st.topics(), m)
+			// TIOBE 排名图（无数据为 nil，模板整段省略）
+			pageCtx["tiobe"] = tiobeScene(m, st.shared)
 		}
 		pageCtx["langList"] = idNameList(langs)
 	case strings.HasPrefix(p.pagePath, "/features/"):
@@ -770,7 +803,7 @@ func mustMap(v any) map[string]any {
 // JS 加载后按实际像素宽重渲染替换，此标记服务 SEO 与无 JS 场景。
 const (
 	tlLabelW    = 132
-	tlLaneH     = 46
+	tlLaneH     = 58 // 泳道高：需容纳线下两档事件标记及其标签（第二档标签底 ≈ cy+39），并避开下条泳道版本标签（顶 ≈ cy+LANE_H-16.5）；46 时二者叠字
 	tlDotR      = 5.5
 	tlPeopleDY  = 11.5
 	tlPadTop    = 34
@@ -881,7 +914,9 @@ func timelineScene(langs []any) map[string]any {
 		}
 		lane["dots"] = dots
 
-		// 创始人纪念点 ◇/◆（泳道线下方）
+		// 创始人纪念点 ◇/◆（泳道线下方）。
+		// 标记不做 x 裁剪：DOM 是 JS 的唯一数据源，裁掉即丢失（缩放到早期历史时需要）；
+		// 默认视图下画布外的由 SVG viewBox 物理裁掉，无 JS 视觉不受影响。
 		var people []map[string]any
 		for _, p := range mustSlice(lang["people"]) {
 			person := mustMap(p)
@@ -891,9 +926,6 @@ func timelineScene(langs []any) map[string]any {
 					continue
 				}
 				px := yearToX(yearFrac(date))
-				if px < float64(tlLabelW+tlPadLeft-8) || px > plotRight+8 {
-					continue
-				}
 				sv := 4.6
 				people = append(people, map[string]any{
 					"d": fmt.Sprintf("M %.1f %.1f L %.1f %.1f L %.1f %.1f L %.1f %.1f Z",
@@ -905,7 +937,7 @@ func timelineScene(langs []any) map[string]any {
 		}
 		lane["people"] = people
 
-		// 起源事件 ✦（泳道线上方）：预生成五角星路径点
+		// 起源事件 ✦（泳道线上方）：预生成五角星路径点（同上，不做 x 裁剪）
 		var origins []map[string]any
 		for _, o := range mustSlice(lang["origins"]) {
 			origin := mustMap(o)
@@ -914,9 +946,6 @@ func timelineScene(langs []any) map[string]any {
 				continue
 			}
 			px := yearToX(yearFrac(date))
-			if px < float64(tlLabelW+tlPadLeft-8) || px > plotRight+8 {
-				continue
-			}
 			var pts []string
 			for k := 0; k < 10; k++ {
 				r := 5.2
@@ -932,6 +961,76 @@ func timelineScene(langs []any) map[string]any {
 			})
 		}
 		lane["origins"] = origins
+
+		// 历史事件 ▲ / 标志性软件 ■（泳道线下方，与创始人 ◇ 异形共层、错开版本标签）；
+		// 相邻过近的事件向下错开一档避免叠影；标题短标签放标记下方（简单介绍），
+		// 与相邻标签/下一事件图标避让，放不下时省略（与 timeline.js render 同规则）
+		type evEntry struct {
+			x  float64
+			ev map[string]any
+		}
+		var evs []evEntry
+		for _, e := range mustSlice(lang["events"]) {
+			ev := mustMap(e)
+			if date, _ := ev["date"].(string); date == "" {
+				continue
+			}
+			evs = append(evs, evEntry{yearToX(yearFrac(str(ev["date"]))), ev})
+		}
+		var events []map[string]any
+		// 档位错开（与 timeline.js 同规则）：标记宽 12px，找第一个距上次 ≥10px 的档
+		// （允许轻微贴边）；最多两档——第三档会侵入下条泳道，宁可贴回第二档
+		var evLastX [2]float64 = [2]float64{math.Inf(-1), math.Inf(-1)}
+		lastEvLabelRight := plotLeft - 4
+		for i, en := range evs {
+			slot := 0
+			for slot < 2 && en.x-evLastX[slot] < 10 {
+				slot++
+			}
+			if slot > 1 {
+				slot = 1
+			}
+			evLastX[slot] = en.x
+			near := i > 0 && en.x-evs[i-1].x < 16
+			y := cy + tlPeopleDY + float64(slot)*12
+			typ, _ := en.ev["type"].(string)
+			soft := typ == "software"
+			var path string
+			if soft { // 空心方块 ■（标志性软件）：边长 ≈ 9.8，与版本圆点（r5.5）等面积，视觉等大
+				s := 4.9
+				path = fmt.Sprintf("M %.1f %.1f L %.1f %.1f L %.1f %.1f L %.1f %.1f Z",
+					en.x-s, y-s, en.x+s, y-s, en.x+s, y+s, en.x-s, y+s)
+			} else { // 里程碑三角 ▲（历史事件）：宽 11 与圆点直径一致
+				sv := 5.5
+				path = fmt.Sprintf("M %.1f %.1f L %.1f %.1f L %.1f %.1f Z",
+					en.x, y-sv, en.x+sv, y+sv*0.8, en.x-sv, y+sv*0.8)
+			}
+			labelBase := 4.4 // 标记底边到中心的偏移（三角 0.8 倍）
+			if soft {
+				labelBase = 4.9
+			}
+			m := map[string]any{
+				"path":   path,
+				"type":   typ,
+				"x":      fmt.Sprintf("%.1f", en.x),
+				"labelY": fmt.Sprintf("%.1f", y+labelBase+7.5),
+				"date":   str(en.ev["date"]), "title": str(en.ev["title"]), "text": str(en.ev["text"]),
+				"showLabel": false,
+			}
+			if title := str(en.ev["title"]); !near && title != "" {
+				half := evTextWidth(title)/2 + 6
+				nextX := math.Inf(1)
+				if i+1 < len(evs) {
+					nextX = evs[i+1].x
+				}
+				if en.x-half > lastEvLabelRight+4 && en.x+half < plotRight-4 && nextX-en.x > half+8 {
+					m["showLabel"] = true
+					lastEvLabelRight = en.x + half
+				}
+			}
+			events = append(events, m)
+		}
+		lane["events"] = events
 		lanes = append(lanes, lane)
 	}
 
@@ -940,6 +1039,146 @@ func timelineScene(langs []any) map[string]any {
 		"width": tlW, "height": H,
 		"ticks": ticks, "lanes": lanes,
 		"gridBottom": H - tlPadBottom,
+	}
+}
+
+// ======================= 语言详情页 TIOBE 排名图（SSR） ========================
+
+const (
+	rkW         = 820 // 标称宽度：SVG 经 viewBox 缩放到容器
+	rkH         = 240
+	rkPadTop    = 14
+	rkPadRight  = 8 // 右侧仅留末端点半径余量，数据线顶到 SVG 边缘不留空白
+	rkPadBottom = 24
+	rkPadLeft   = 34
+)
+
+// rkMonthIdx "2001-06" → 整数月份序号（year*12+month-1），月度均匀映射 x 用。
+func rkMonthIdx(s string) int {
+	var y, m int
+	if _, err := fmt.Sscanf(s, "%d-%d", &y, &m); err != nil || m < 1 || m > 12 {
+		return y * 12
+	}
+	return y*12 + m - 1
+}
+
+// evTextWidth 事件标题宽度估算（CJK 全角≈字号 9.5，其余≈0.6 倍），标签避让用，
+// 与 timeline.js evTextWidth 同规则。
+func evTextWidth(s string) float64 {
+	w := 0.0
+	for _, r := range s {
+		if r > 0x2E7F {
+			w += 9.5
+		} else {
+			w += 5.6
+		}
+	}
+	return w
+}
+
+// tiobeScene 语言详情页「TIOBE 排名」折线图：Go 只准备几何（坐标/刻度/路径串），
+// SVG 标记由模板 rank.svg.jinja 输出；rank-chart.js 读 data-* 做悬停十字线。
+// 数据：data/tiobe.json（locale 无关，loadLocale 附带读入 store.shared）。
+// 返回 nil 表示该语言无数据（模板整段省略）。
+func tiobeScene(lang map[string]any, shared map[string]any) map[string]any {
+	id, _ := lang["id"].(string)
+	tiobe, _ := shared["tiobe"].(map[string]any)
+	langs, _ := tiobe["languages"].(map[string]any)
+	raw, _ := langs[id].([]any)
+	if len(raw) < 2 {
+		return nil
+	}
+
+	type rkPt struct {
+		idx, rank int
+		rating    float64
+	}
+	var pts []rkPt
+	maxRank := 1
+	for _, e := range raw {
+		a, _ := e.([]any)
+		if len(a) != 3 {
+			continue
+		}
+		rank, _ := a[1].(float64)
+		rating, _ := a[2].(float64)
+		pts = append(pts, rkPt{rkMonthIdx(str(a[0])), int(rank), rating})
+		if int(rank) > maxRank {
+			maxRank = int(rank)
+		}
+	}
+	if len(pts) < 2 {
+		return nil
+	}
+
+	// x 域：数据文件 range（跨语言一致，语言入榜起点自然呈现）
+	start, end := pts[0].idx, pts[len(pts)-1].idx
+	if rng, _ := tiobe["range"].([]any); len(rng) == 2 {
+		start, end = rkMonthIdx(str(rng[0])), rkMonthIdx(str(rng[1]))
+	}
+	// y 域：排名 1 在顶部；上限取整到 5（至少 10），留出读数余量
+	axisMax := 5 * ((maxRank + 4) / 5)
+	if axisMax < 10 {
+		axisMax = 10
+	}
+
+	plotLeft, plotRight := float64(rkPadLeft), float64(rkW-rkPadRight)
+	plotTop, plotBottom := float64(rkPadTop), float64(rkH-rkPadBottom)
+	xAt := func(idx int) float64 {
+		return plotLeft + float64(idx-start)/float64(end-start)*(plotRight-plotLeft)
+	}
+	yAt := func(rank int) float64 {
+		return plotTop + float64(rank-1)/float64(axisMax-1)*(plotBottom-plotTop)
+	}
+
+	// 折线与面积路径（面积填到 plotBottom，视觉锚定）
+	var line strings.Builder
+	for i, p := range pts {
+		if i == 0 {
+			fmt.Fprintf(&line, "M%.1f,%.1f", xAt(p.idx), yAt(p.rank))
+		} else {
+			fmt.Fprintf(&line, " L%.1f,%.1f", xAt(p.idx), yAt(p.rank))
+		}
+	}
+	area := fmt.Sprintf("M%.1f,%.1f L", plotLeft, plotBottom) + line.String()[1:] +
+		fmt.Sprintf(" L%.1f,%.1f Z", xAt(pts[len(pts)-1].idx), plotBottom)
+
+	// x 刻度：整 5 年（1 月对齐）；y 刻度：1 与 5 的倍数
+	var ticks []map[string]any
+	for y := (start/12 + 4) / 5 * 5; y <= end/12; y += 5 {
+		if y%5 != 0 || y*12 < start {
+			continue
+		}
+		ticks = append(ticks, map[string]any{"x": xAt(y * 12), "label": strconv.Itoa(y)})
+	}
+	var yticks []map[string]any
+	for r := 1; r <= axisMax; r++ {
+		if r != 1 && r%5 != 0 {
+			continue
+		}
+		yticks = append(yticks, map[string]any{"y": yAt(r), "label": strconv.Itoa(r)})
+	}
+
+	// 末端标注：当前排名与评分；贴顶时放到点下方避让
+	last := pts[len(pts)-1]
+	lastX, lastY := xAt(last.idx), yAt(last.rank)
+	labelY := lastY - 9
+	if lastY < plotTop+30 {
+		labelY = lastY + 18
+	}
+	seriesJSON, _ := json.Marshal(raw) // 原始 [[月,排名,评分]…] 供 JS 十字线
+	geo := fmt.Sprintf(`{"l":%d,"r":%d,"t":%d,"b":%d,"s":%d,"e":%d,"a":%d}`,
+		rkPadLeft, rkW-rkPadRight, rkPadTop, rkH-rkPadBottom, start, end, axisMax)
+
+	// 数值型坐标（模板直接参与算术与输出）
+	return map[string]any{
+		"w": rkW, "h": rkH,
+		"plotLeft": plotLeft, "plotRight": plotRight, "plotTop": plotTop, "plotBottom": plotBottom,
+		"ticks": ticks, "yticks": yticks,
+		"line": line.String(), "area": area,
+		"lastX": lastX, "lastY": lastY, "lastLabelY": labelY,
+		"endLabel": fmt.Sprintf("#%d · %.2f%%", last.rank, last.rating),
+		"series":   string(seriesJSON), "geo": geo,
 	}
 }
 
@@ -985,6 +1224,15 @@ func countReleases(langs []any) int {
 	n := 0
 	for _, l := range langs {
 		n += len(mustSlice(mustMap(l)["releases"]))
+	}
+	return n
+}
+
+// countEvents 首页统计的事件数（历史事件 ▲ + 标志性软件 ■）。
+func countEvents(langs []any) int {
+	n := 0
+	for _, l := range langs {
+		n += len(mustSlice(mustMap(l)["events"]))
 	}
 	return n
 }

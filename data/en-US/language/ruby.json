@@ -11,10 +11,14 @@
   "born": 1995,
   "ext": ["rb"],
   "website": "https://www.ruby-lang.org",
-  "governance": "Governance: Matz (Yukihiro Matsumoto), the language's designer, has the final say (the \"father of the language\" model); the ruby-core team handles implementation, and features are debated through Redmine tickets. Release process: an annual version ships every Christmas (December 25), with occasional preview releases.",
+  "governance": "Matz (Yukihiro Matsumoto), the language's designer, has the final say (the \"father of the language\" model); the ruby-core team handles implementation, and features are debated through Redmine tickets. Release process: an annual version ships every Christmas (December 25), with occasional preview releases.",
   "description": "A purely object-oriented dynamic language designed for \"programmer happiness\" — everything is an object, and blocks and iterators are its soul. With elegant, expressive syntax, it became widely known on the Web through Ruby on Rails, and in recent years has kept renewing its performance and engineering capabilities with YJIT, Ractor, and typing tools.",
   "origins": [
     {"date":"1993-02-24","text":"Yukihiro Matsumoto began developing Ruby: he wanted a scripting language \"more powerful than Perl and more object-oriented than Python.\" Matz regards this day as Ruby's birthday."}
+  ],
+  "events": [
+    {"date":"2004-07","title":"Ruby on Rails Open-Sourced","text":"DHH open-sourced the framework he had extracted from Basecamp. \"Convention over configuration\" reshaped web development, and Ruby rose with it from a niche Japanese language to the global mainstream."},
+    {"date":"2008-04-10","type":"software","title":"GitHub Launches","text":"Three years after git, GitHub — built on Rails — went live and made open-source collaboration mainstream. Ruby on Rails became the hottest web stack of its era."}
   ],
   "releases": [
     {

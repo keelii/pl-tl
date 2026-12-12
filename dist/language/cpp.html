@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>C++ 版本发布时间线 · PL-TL</title>
-  <meta name="description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <meta name="description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、19 个特性主题。">
   <link rel="canonical" href="https://pl-tl.com/language/cpp">
   
   <link rel="alternate" hreflang="en-US" href="https://pl-tl.com/en-US/language/cpp">
@@ -15,11 +15,11 @@
   <meta property="og:site_name" content="PL-TL">
   <meta property="og:type" content="website">
   <meta property="og:title" content="PL-TL · 编程语言时间线">
-  <meta property="og:description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <meta property="og:description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、19 个特性主题。">
   <meta property="og:url" content="https://pl-tl.com/language/cpp">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=58f87aec">
-  <link rel="stylesheet" href="/css/style.css?v=72ffcf6e">
+  <link rel="stylesheet" href="/css/style.css?v=7f602227">
   
 </head>
 <body>
@@ -40,7 +40,7 @@
       </span>
     </a>
     <div class="topbar-actions">
-      <select id="locale-switcher" class="select" aria-label="界面语言">
+      <select id="locale-switcher" class="select" aria-label="界面语言" data-default="1">
         
         <option value="&#x2f;en-US&#x2f;language&#x2f;cpp" data-locale="en-US">English</option>
         
@@ -113,26 +113,15 @@
   <div class="lang-header" style="--lang-color: #00599c">
     <h1 class="name"><span class="lang-dot"></span>C++</h1>
     <div class="lang-meta">
-      <span>创造者：Bjarne Stroustrup（1950-12-30–）</span>
-      <span>诞生：1985.0</span>
+      <span>创造者：Bjarne Stroustrup</span>
       <span>扩展名：.cpp .cc .hpp </span>
       <a href="https:&#x2f;&#x2f;isocpp.org" target="_blank" rel="noopener">官网 ↗</a>
     </div>
     <p class="lang-desc">以「零开销抽象」为信条的多范式系统语言，由 Bjarne Stroustrup 自 1979 年的「带类的 C」演进而来。既提供面向对象、泛型与模板元编程的强大表达力，又不放弃 C 级别的性能控制，广泛用于游戏引擎、浏览器、数据库与高频交易等性能敏感领域。</p>
-    <p class="lang-governance">治理：ISO&#x2f;IEC JTC1&#x2f;SC22&#x2f;WG21 委员会维护 C++ 标准（ISO&#x2f;IEC 14882），提案经论文、工作组评审、全体投票进入标准。发布机制：C++11 之后定为每 3 年一版火车（14&#x2f;17&#x2f;20&#x2f;23&#x2f;26）。</p>
   </div>
 
   
-  <div class="origin-card" style="--lang-color: #00599c">
-    <h2 class="topic-nav-title">起源 ✦</h2>
-    
-    <p class="origin-item"><span class="origin-date">1979</span>Bjarne Stroustrup 在贝尔实验室开始「带类的 C」（C with Classes）——他在剑桥的博士研究延续成了 C++ 的起点。</p>
-    
-  </div>
-  
-
-  
-  <div class="topic-nav" id="topic-nav" style="--lang-color: #00599c">
+  <nav class="topic-nav" id="topic-nav" style="--lang-color: #00599c">
     <h2 class="topic-nav-title">特性</h2>
     
     <a class="topic-chip" href="../features/adt?lang=cpp" title="枚举与代数数据类型（ADT）用「和类型」精确建模互斥的取值：每个变体可携带不同的数据，配合模式匹配实现穷尽分支。C 时代的整型枚举是其最朴素的形态，Swift&#x2f;Rust&#x2f;Haskell 的 enum&#x2f;data 则是完整体。">枚举与代数数据类型</a>
@@ -145,7 +134,7 @@
     
     <a class="topic-chip" href="../features/generics?lang=cpp" title="泛型让类型成为参数：容器与算法一次定义、按类型安全地复用。C++ 模板在编译期单态化，JVM&#x2f;C# 在运行时具化并保留类型信息，Go&#x2f;Rust&#x2f;Swift 用约束描述类型需要的能力——同一目标，多种取舍。">泛型</a>
     
-    <a class="topic-chip" href="../features/macros?lang=cpp" title="宏在编译期生成与变换代码：普通函数变换值，宏变换程序本身。从 C 预处理的文本替换，到 Lisp 系的 quote&#x2f;unquote，再到 Rust 的模式宏与 Swift 的 attached macro，表达力与卫生性逐级演进。">宏与元编程</a>
+    <a class="topic-chip" href="../features/macros?lang=cpp" title="宏在编译期生成与变换代码：普通函数变换值，宏变换程序本身。从 C 预处理的文本替换，到 Lisp 系的 quote&#x2f;unquote，再到 Rust 的模式宏与 Swift 的 attached macro，表达力与卫生性逐级演进。">宏</a>
     
     <a class="topic-chip" href="../features/null-safety?lang=cpp" title="空安全用类型系统回答「这个值可能不存在吗」：可能缺失的值必须显式建模（Optional&#x2f;?&#x2f;Maybe），访问前必须处理。从 Tony Hoare 自嘲的「十亿美元错误」出发，各语言交出了可选类型、可空引用标注与安全访问运算符等不同答卷。">空安全</a>
     
@@ -153,10 +142,100 @@
     
     <a class="topic-chip" href="../features/type-inference?lang=cpp" title="类型推断让编译器从上下文推导类型：少写类型标注，保留静态检查。Haskell 的 Hindley-Milner 是完全推断的理论标杆；C++&#x2f;Java&#x2f;C# 以局部推断的克制形态落地；Go&#x2f;Rust&#x2f;Swift&#x2f;Kotlin 则把推断作为默认体验。">类型推断</a>
     
-  </div>
+  </nav>
+  
+
+  
+  <section class="governance-card" style="--lang-color: #00599c">
+    <h2 class="topic-nav-title">治理</h2>
+    <p class="governance-item">ISO&#x2f;IEC JTC1&#x2f;SC22&#x2f;WG21 委员会维护 C++ 标准（ISO&#x2f;IEC 14882），提案经论文、工作组评审、全体投票进入标准。发布机制：C++11 之后定为每 3 年一版火车（14&#x2f;17&#x2f;20&#x2f;23&#x2f;26）。</p>
+  </section>
+  
+
+  
+  
+  <section class="event-card" style="--lang-color: #00599c">
+    <h2 class="topic-nav-title">历史事件</h2>
+    <ul class="event-list">
+    
+    <li class="event-item">
+      <span class="event-date">1979-01</span>
+      <div>
+        
+        <span class="event-origin" aria-hidden="true">✦</span>
+        
+        <span class="event-text">Bjarne Stroustrup 在贝尔实验室开始「带类的 C」（C with Classes）——他在剑桥的博士研究延续成了 C++ 的起点。</span></li>
+      </div>
+    
+    <li class="event-item" id="e1995">
+      <span class="event-date">1995-01</span>
+      <div>
+        
+        <strong class="event-title">MySQL 发布</strong>
+        
+        <span class="event-text">Michael Widenius 发布开源数据库 MySQL，与 Linux、Apache 一同构成 LAMP 时代的存储底座——用 C&#x2f;C++ 写就的数据库驱动了 Web 1.0 的大量网站。</span></li>
+      </div>
+    
+    <li class="event-item" id="e2003-10">
+      <span class="event-date">2003-10</span>
+      <div>
+        
+        <strong class="event-title">LLVM 开源</strong>
+        
+        <span class="event-text">Chris Lattner 把博士论文中的编译基础设施以 LLVM 之名开源，日后成为 Swift、Rust、Julia 等语言共用的编译后端——编译器世界的新基座由 C++ 写就。</span></li>
+      </div>
+    
+    <li class="event-item" id="e2008-09-02">
+      <span class="event-date">2008-09</span>
+      <div>
+        
+        <strong class="event-title">Chrome 发布</strong>
+        
+        <span class="event-text">谷歌发布 Chrome 浏览器，其渲染与脚本引擎（V8）的主体由 C++ 写就——现代浏览器是 C++ 工程能力的最大活体展示。</span></li>
+      </div>
+    
+    </ul>
+  </section>
+  
+
+  
+  <section class="rank-card" style="--lang-color: #00599c">
+    <h2 class="topic-nav-title">TIOBE 排名变化</h2>
+    <svg class="rank-chart" role="img" aria-label="TIOBE 编程语言排名随时间变化折线图" viewBox="0 0 820 240" preserveAspectRatio="xMidYMid meet" style="width:100%; height:auto; display:block" data-series="[[&quot;2001-06&quot;,3,14.2],[&quot;2001-07&quot;,3,16.11],[&quot;2001-08&quot;,3,16.12],[&quot;2001-09&quot;,3,15.85],[&quot;2001-10&quot;,3,16.1],[&quot;2001-11&quot;,3,15.67],[&quot;2001-12&quot;,3,14.96],[&quot;2002-01&quot;,3,15.18],[&quot;2002-02&quot;,3,15.54],[&quot;2002-03&quot;,3,15.91],[&quot;2002-04&quot;,3,15.37],[&quot;2002-05&quot;,3,14.86],[&quot;2002-06&quot;,3,14.18],[&quot;2002-07&quot;,3,14.94],[&quot;2002-08&quot;,3,14.77],[&quot;2002-09&quot;,3,15.9],[&quot;2002-10&quot;,3,15.03],[&quot;2002-11&quot;,3,13.64],[&quot;2002-12&quot;,3,13.19],[&quot;2003-01&quot;,3,14.63],[&quot;2003-02&quot;,3,15.53],[&quot;2003-03&quot;,3,14.57],[&quot;2003-04&quot;,3,15.8],[&quot;2003-05&quot;,3,15.58],[&quot;2003-06&quot;,3,16.72],[&quot;2003-07&quot;,3,16.58],[&quot;2003-08&quot;,3,17.53],[&quot;2003-09&quot;,3,16.17],[&quot;2003-10&quot;,3,16.31],[&quot;2003-11&quot;,3,17.42],[&quot;2003-12&quot;,3,16.08],[&quot;2004-01&quot;,3,15.71],[&quot;2004-02&quot;,3,14.5],[&quot;2004-03&quot;,3,15.99],[&quot;2004-04&quot;,3,12.27],[&quot;2004-05&quot;,3,12.55],[&quot;2004-06&quot;,3,13.44],[&quot;2004-07&quot;,3,15.31],[&quot;2004-08&quot;,3,14.92],[&quot;2004-09&quot;,3,15.02],[&quot;2004-10&quot;,3,13.86],[&quot;2004-11&quot;,3,11.91],[&quot;2004-12&quot;,3,11.93],[&quot;2005-01&quot;,3,11.34],[&quot;2005-02&quot;,3,11.63],[&quot;2005-03&quot;,4,10.19],[&quot;2005-04&quot;,4,9.9],[&quot;2005-05&quot;,4,9.72],[&quot;2005-06&quot;,3,11.06],[&quot;2005-07&quot;,3,10.51],[&quot;2005-08&quot;,3,11.17],[&quot;2005-09&quot;,3,11.82],[&quot;2005-12&quot;,3,11.03],[&quot;2006-01&quot;,3,11.46],[&quot;2006-02&quot;,3,11.3],[&quot;2006-03&quot;,3,11.16],[&quot;2006-04&quot;,3,10.9],[&quot;2006-05&quot;,3,10.94],[&quot;2006-06&quot;,3,10.67],[&quot;2006-07&quot;,4,9.78],[&quot;2006-08&quot;,3,10.25],[&quot;2006-09&quot;,3,10.75],[&quot;2006-10&quot;,3,11.06],[&quot;2006-11&quot;,3,11.05],[&quot;2006-12&quot;,3,10.41],[&quot;2007-01&quot;,3,10.42],[&quot;2007-02&quot;,3,10.77],[&quot;2007-03&quot;,3,11.11],[&quot;2007-04&quot;,3,10.72],[&quot;2007-05&quot;,3,10.11],[&quot;2007-06&quot;,3,11.12],[&quot;2007-07&quot;,3,10.5],[&quot;2007-08&quot;,3,10.11],[&quot;2007-09&quot;,4,9.94],[&quot;2007-10&quot;,3,9.58],[&quot;2007-11&quot;,3,8.75],[&quot;2007-12&quot;,4,7.87],[&quot;2008-01&quot;,4,8.73],[&quot;2008-02&quot;,4,9.27],[&quot;2008-06&quot;,3,10.81],[&quot;2008-07&quot;,3,10.69],[&quot;2008-08&quot;,3,10.06],[&quot;2008-09&quot;,3,10.72],[&quot;2008-10&quot;,3,10.95],[&quot;2008-11&quot;,3,10.36],[&quot;2008-12&quot;,3,10.1],[&quot;2009-01&quot;,3,10.12],[&quot;2009-02&quot;,3,9.63],[&quot;2009-03&quot;,3,10.36],[&quot;2009-04&quot;,3,10.74],[&quot;2009-05&quot;,3,11.07],[&quot;2009-06&quot;,3,10.59],[&quot;2009-07&quot;,3,10.42],[&quot;2009-08&quot;,3,10.5],[&quot;2009-09&quot;,4,9.99],[&quot;2009-10&quot;,4,9.88],[&quot;2009-11&quot;,4,10],[&quot;2009-12&quot;,4,9.18],[&quot;2010-01&quot;,4,9.71],[&quot;2010-02&quot;,4,9.45],[&quot;2010-03&quot;,4,9.61],[&quot;2010-04&quot;,3,9.71],[&quot;2010-05&quot;,3,10.38],[&quot;2010-07&quot;,3,9.66],[&quot;2010-09&quot;,3,9.81],[&quot;2010-10&quot;,3,9.8],[&quot;2010-11&quot;,3,9.5],[&quot;2010-12&quot;,3,9.01],[&quot;2011-01&quot;,3,8.78],[&quot;2011-02&quot;,3,8.19],[&quot;2011-03&quot;,3,8.75],[&quot;2011-04&quot;,3,9.23],[&quot;2011-05&quot;,3,9.15],[&quot;2011-06&quot;,3,9.83],[&quot;2011-07&quot;,3,9.02],[&quot;2011-08&quot;,3,8.43],[&quot;2011-09&quot;,3,8.85],[&quot;2011-10&quot;,3,9.07],[&quot;2011-11&quot;,3,8.08],[&quot;2011-12&quot;,3,8.25],[&quot;2012-01&quot;,4,8.05],[&quot;2012-02&quot;,4,7.85],[&quot;2012-03&quot;,4,8.05],[&quot;2012-04&quot;,3,8.9],[&quot;2012-05&quot;,3,9.82],[&quot;2012-06&quot;,3,9.36],[&quot;2012-07&quot;,4,9.12],[&quot;2012-08&quot;,4,9.33],[&quot;2012-09&quot;,4,9.15],[&quot;2012-10&quot;,4,9.26],[&quot;2012-11&quot;,4,9.7],[&quot;2012-12&quot;,4,9.2],[&quot;2013-01&quot;,4,9.14],[&quot;2013-02&quot;,4,8.76],[&quot;2013-03&quot;,4,9.11],[&quot;2013-04&quot;,3,9.71],[&quot;2013-05&quot;,4,9.2],[&quot;2013-06&quot;,4,8.82],[&quot;2013-07&quot;,4,8.75],[&quot;2013-08&quot;,3,9.37],[&quot;2013-09&quot;,3,8.66],[&quot;2013-10&quot;,4,8.66],[&quot;2013-11&quot;,4,8.37],[&quot;2013-12&quot;,4,8.27],[&quot;2014-01&quot;,4,7.56],[&quot;2014-02&quot;,4,6.89],[&quot;2014-03&quot;,4,6.31],[&quot;2014-04&quot;,4,6.14],[&quot;2014-05&quot;,4,5.99],[&quot;2014-06&quot;,4,6.43],[&quot;2014-07&quot;,4,5.52],[&quot;2014-08&quot;,4,4.7],[&quot;2014-09&quot;,4,4.67],[&quot;2014-10&quot;,4,4.87],[&quot;2014-11&quot;,4,6.1],[&quot;2014-12&quot;,4,6.1],[&quot;2015-01&quot;,4,6.7],[&quot;2015-02&quot;,3,6.61],[&quot;2015-03&quot;,4,6.64],[&quot;2015-04&quot;,3,6.96],[&quot;2015-05&quot;,3,7.87],[&quot;2015-06&quot;,3,7.76],[&quot;2015-07&quot;,3,8.64],[&quot;2015-08&quot;,3,7.74],[&quot;2015-09&quot;,3,6.78],[&quot;2015-10&quot;,3,5.75],[&quot;2015-11&quot;,3,6.2],[&quot;2015-12&quot;,3,5.94],[&quot;2016-01&quot;,3,6.91],[&quot;2016-02&quot;,3,6.91],[&quot;2016-03&quot;,3,6.72],[&quot;2016-04&quot;,3,5.92],[&quot;2016-05&quot;,3,6.7],[&quot;2016-06&quot;,3,6.2],[&quot;2016-07&quot;,3,6.31],[&quot;2016-08&quot;,3,5.8],[&quot;2016-09&quot;,3,6.66],[&quot;2016-10&quot;,3,5.8],[&quot;2016-11&quot;,3,5.41],[&quot;2016-12&quot;,3,5.34],[&quot;2017-01&quot;,3,6.3],[&quot;2017-02&quot;,3,5.43],[&quot;2017-03&quot;,3,5.18],[&quot;2017-04&quot;,3,4.55],[&quot;2017-05&quot;,3,4.75],[&quot;2017-06&quot;,3,5.72],[&quot;2017-07&quot;,3,5.58],[&quot;2017-08&quot;,3,5.55],[&quot;2017-09&quot;,3,5.56],[&quot;2017-10&quot;,3,5.01],[&quot;2017-11&quot;,3,5.34],[&quot;2017-12&quot;,3,4.72],[&quot;2018-01&quot;,3,5.6],[&quot;2018-02&quot;,3,5.73],[&quot;2018-03&quot;,3,6.45],[&quot;2018-04&quot;,3,7.22],[&quot;2018-05&quot;,3,7.67],[&quot;2018-06&quot;,3,8.34],[&quot;2018-07&quot;,3,7.62],[&quot;2018-08&quot;,3,7.47],[&quot;2018-09&quot;,4,7.39],[&quot;2018-10&quot;,3,7.59],[&quot;2018-11&quot;,3,8.28],[&quot;2018-12&quot;,4,7.56],[&quot;2019-01&quot;,4,8.16],[&quot;2019-02&quot;,4,7.44],[&quot;2019-03&quot;,4,8.13],[&quot;2019-04&quot;,3,8.84],[&quot;2019-05&quot;,3,8.1],[&quot;2019-06&quot;,4,7.38],[&quot;2019-07&quot;,4,6.7],[&quot;2019-08&quot;,4,6.06],[&quot;2019-09&quot;,4,5.64],[&quot;2019-10&quot;,4,6.23],[&quot;2019-11&quot;,4,5.6],[&quot;2019-12&quot;,4,6.2],[&quot;2020-01&quot;,4,5.57],[&quot;2020-02&quot;,4,6.16],[&quot;2020-03&quot;,4,6.79],[&quot;2020-04&quot;,4,6.78],[&quot;2020-05&quot;,4,6.13],[&quot;2020-06&quot;,4,5.95],[&quot;2020-07&quot;,4,6.21],[&quot;2020-08&quot;,4,6.84],[&quot;2020-09&quot;,4,7.11],[&quot;2020-10&quot;,4,6.94],[&quot;2020-11&quot;,4,7.6],[&quot;2020-12&quot;,4,6.91],[&quot;2021-01&quot;,4,7.56],[&quot;2021-02&quot;,4,6.88],[&quot;2021-03&quot;,4,6.52],[&quot;2021-04&quot;,4,7.14],[&quot;2021-05&quot;,4,7.81],[&quot;2021-06&quot;,4,7.36],[&quot;2021-07&quot;,4,8.02],[&quot;2021-08&quot;,4,7.36],[&quot;2021-09&quot;,4,7.13],[&quot;2021-10&quot;,4,7.5],[&quot;2021-11&quot;,4,8.28],[&quot;2021-12&quot;,4,7.73],[&quot;2022-01&quot;,4,8.29],[&quot;2022-02&quot;,4,8.01],[&quot;2022-03&quot;,4,8.66],[&quot;2022-04&quot;,4,8.28],[&quot;2022-05&quot;,4,8.83],[&quot;2022-06&quot;,4,9.63],[&quot;2022-07&quot;,4,10],[&quot;2022-08&quot;,4,10.14],[&quot;2022-09&quot;,4,9.76],[&quot;2022-10&quot;,4,9.92],[&quot;2022-11&quot;,4,10.75],[&quot;2022-12&quot;,3,12.91],[&quot;2023-02&quot;,3,13.94],[&quot;2023-03&quot;,4,13.29],[&quot;2023-04&quot;,4,12.96],[&quot;2023-05&quot;,4,11.96],[&quot;2023-06&quot;,3,11.36],[&quot;2023-07&quot;,3,10.8],[&quot;2023-08&quot;,3,10.63],[&quot;2023-09&quot;,3,10.65],[&quot;2023-10&quot;,3,10.67],[&quot;2023-11&quot;,3,10.36],[&quot;2023-12&quot;,3,10.01],[&quot;2024-01&quot;,3,9.96],[&quot;2024-02&quot;,3,10.53],[&quot;2024-03&quot;,3,10.7],[&quot;2024-04&quot;,3,9.76],[&quot;2024-05&quot;,3,9.53],[&quot;2024-06&quot;,2,10.03],[&quot;2024-07&quot;,2,10.34],[&quot;2024-08&quot;,2,10.04],[&quot;2024-09&quot;,2,10.75],[&quot;2024-10&quot;,2,11.6],[&quot;2024-11&quot;,2,10.64],[&quot;2024-12&quot;,2,10.82],[&quot;2025-01&quot;,2,10.29],[&quot;2025-02&quot;,2,11.37],[&quot;2025-03&quot;,2,11.08],[&quot;2025-04&quot;,2,10.33],[&quot;2025-05&quot;,2,9.94],[&quot;2025-06&quot;,2,10.68],[&quot;2025-07&quot;,2,9.8],[&quot;2025-08&quot;,2,9.18],[&quot;2025-09&quot;,2,8.8],[&quot;2025-10&quot;,3,8.84],[&quot;2025-11&quot;,3,8.95],[&quot;2025-12&quot;,3,8.95],[&quot;2026-01&quot;,4,8.67],[&quot;2026-02&quot;,3,8.55],[&quot;2026-03&quot;,3,8.18],[&quot;2026-04&quot;,3,8.03],[&quot;2026-05&quot;,4,7.92],[&quot;2026-06&quot;,3,8.03],[&quot;2026-07&quot;,3,9.12],[&quot;2026-08&quot;,3,8.62],[&quot;2026-09&quot;,3,8.67],[&quot;2026-10&quot;,3,8.87],[&quot;2026-11&quot;,4,8.35],[&quot;2026-12&quot;,4,8.04]]" data-geo="{&quot;l&quot;:34,&quot;r&quot;:812,&quot;t&quot;:14,&quot;b&quot;:216,&quot;s&quot;:24017,&quot;e&quot;:24323,&quot;a&quot;:10}">
+    
+<line x1="143.3" y1="14.0" x2="143.3" y2="216.0" class="rank-grid"/>
+<text x="143.3" y="232" class="rank-axis-label" text-anchor="middle">2005</text>
+
+<line x1="295.9" y1="14.0" x2="295.9" y2="216.0" class="rank-grid"/>
+<text x="295.9" y="232" class="rank-axis-label" text-anchor="middle">2010</text>
+
+<line x1="448.4" y1="14.0" x2="448.4" y2="216.0" class="rank-grid"/>
+<text x="448.4" y="232" class="rank-axis-label" text-anchor="middle">2015</text>
+
+<line x1="601.0" y1="14.0" x2="601.0" y2="216.0" class="rank-grid"/>
+<text x="601.0" y="232" class="rank-axis-label" text-anchor="middle">2020</text>
+
+<line x1="753.5" y1="14.0" x2="753.5" y2="216.0" class="rank-grid"/>
+<text x="753.5" y="232" class="rank-axis-label" text-anchor="middle">2025</text>
+
+<line x1="34.0" y1="14.0" x2="812.0" y2="14.0" class="rank-grid"/>
+<text x="28.0" y="17.5" class="rank-axis-label" text-anchor="end">1</text>
+
+<line x1="34.0" y1="103.8" x2="812.0" y2="103.8" class="rank-grid"/>
+<text x="28.0" y="107.27777777777777" class="rank-axis-label" text-anchor="end">5</text>
+
+<line x1="34.0" y1="216.0" x2="812.0" y2="216.0" class="rank-grid"/>
+<text x="28.0" y="219.5" class="rank-axis-label" text-anchor="end">10</text>
+<path d="M34.0,216.0 L34.0,58.9 L36.5,58.9 L39.1,58.9 L41.6,58.9 L44.2,58.9 L46.7,58.9 L49.3,58.9 L51.8,58.9 L54.3,58.9 L56.9,58.9 L59.4,58.9 L62.0,58.9 L64.5,58.9 L67.1,58.9 L69.6,58.9 L72.1,58.9 L74.7,58.9 L77.2,58.9 L79.8,58.9 L82.3,58.9 L84.8,58.9 L87.4,58.9 L89.9,58.9 L92.5,58.9 L95.0,58.9 L97.6,58.9 L100.1,58.9 L102.6,58.9 L105.2,58.9 L107.7,58.9 L110.3,58.9 L112.8,58.9 L115.4,58.9 L117.9,58.9 L120.4,58.9 L123.0,58.9 L125.5,58.9 L128.1,58.9 L130.6,58.9 L133.2,58.9 L135.7,58.9 L138.2,58.9 L140.8,58.9 L143.3,58.9 L145.9,58.9 L148.4,81.3 L151.0,81.3 L153.5,81.3 L156.0,58.9 L158.6,58.9 L161.1,58.9 L163.7,58.9 L171.3,58.9 L173.8,58.9 L176.4,58.9 L178.9,58.9 L181.5,58.9 L184.0,58.9 L186.5,58.9 L189.1,81.3 L191.6,58.9 L194.2,58.9 L196.7,58.9 L199.3,58.9 L201.8,58.9 L204.3,58.9 L206.9,58.9 L209.4,58.9 L212.0,58.9 L214.5,58.9 L217.1,58.9 L219.6,58.9 L222.1,58.9 L224.7,81.3 L227.2,58.9 L229.8,58.9 L232.3,81.3 L234.9,81.3 L237.4,81.3 L247.6,58.9 L250.1,58.9 L252.7,58.9 L255.2,58.9 L257.7,58.9 L260.3,58.9 L262.8,58.9 L265.4,58.9 L267.9,58.9 L270.5,58.9 L273.0,58.9 L275.5,58.9 L278.1,58.9 L280.6,58.9 L283.2,58.9 L285.7,81.3 L288.2,81.3 L290.8,81.3 L293.3,81.3 L295.9,81.3 L298.4,81.3 L301.0,81.3 L303.5,58.9 L306.0,58.9 L311.1,58.9 L316.2,58.9 L318.8,58.9 L321.3,58.9 L323.8,58.9 L326.4,58.9 L328.9,58.9 L331.5,58.9 L334.0,58.9 L336.6,58.9 L339.1,58.9 L341.6,58.9 L344.2,58.9 L346.7,58.9 L349.3,58.9 L351.8,58.9 L354.4,58.9 L356.9,81.3 L359.4,81.3 L362.0,81.3 L364.5,58.9 L367.1,58.9 L369.6,58.9 L372.2,81.3 L374.7,81.3 L377.2,81.3 L379.8,81.3 L382.3,81.3 L384.9,81.3 L387.4,81.3 L389.9,81.3 L392.5,81.3 L395.0,58.9 L397.6,81.3 L400.1,81.3 L402.7,81.3 L405.2,58.9 L407.7,58.9 L410.3,81.3 L412.8,81.3 L415.4,81.3 L417.9,81.3 L420.5,81.3 L423.0,81.3 L425.5,81.3 L428.1,81.3 L430.6,81.3 L433.2,81.3 L435.7,81.3 L438.3,81.3 L440.8,81.3 L443.3,81.3 L445.9,81.3 L448.4,81.3 L451.0,58.9 L453.5,81.3 L456.1,58.9 L458.6,58.9 L461.1,58.9 L463.7,58.9 L466.2,58.9 L468.8,58.9 L471.3,58.9 L473.8,58.9 L476.4,58.9 L478.9,58.9 L481.5,58.9 L484.0,58.9 L486.6,58.9 L489.1,58.9 L491.6,58.9 L494.2,58.9 L496.7,58.9 L499.3,58.9 L501.8,58.9 L504.4,58.9 L506.9,58.9 L509.4,58.9 L512.0,58.9 L514.5,58.9 L517.1,58.9 L519.6,58.9 L522.2,58.9 L524.7,58.9 L527.2,58.9 L529.8,58.9 L532.3,58.9 L534.9,58.9 L537.4,58.9 L540.0,58.9 L542.5,58.9 L545.0,58.9 L547.6,58.9 L550.1,58.9 L552.7,58.9 L555.2,58.9 L557.8,58.9 L560.3,81.3 L562.8,58.9 L565.4,58.9 L567.9,81.3 L570.5,81.3 L573.0,81.3 L575.5,81.3 L578.1,58.9 L580.6,58.9 L583.2,81.3 L585.7,81.3 L588.3,81.3 L590.8,81.3 L593.3,81.3 L595.9,81.3 L598.4,81.3 L601.0,81.3 L603.5,81.3 L606.1,81.3 L608.6,81.3 L611.1,81.3 L613.7,81.3 L616.2,81.3 L618.8,81.3 L621.3,81.3 L623.9,81.3 L626.4,81.3 L628.9,81.3 L631.5,81.3 L634.0,81.3 L636.6,81.3 L639.1,81.3 L641.7,81.3 L644.2,81.3 L646.7,81.3 L649.3,81.3 L651.8,81.3 L654.4,81.3 L656.9,81.3 L659.5,81.3 L662.0,81.3 L664.5,81.3 L667.1,81.3 L669.6,81.3 L672.2,81.3 L674.7,81.3 L677.2,81.3 L679.8,81.3 L682.3,81.3 L684.9,81.3 L687.4,81.3 L690.0,58.9 L695.0,58.9 L697.6,81.3 L700.1,81.3 L702.7,81.3 L705.2,58.9 L707.8,58.9 L710.3,58.9 L712.8,58.9 L715.4,58.9 L717.9,58.9 L720.5,58.9 L723.0,58.9 L725.6,58.9 L728.1,58.9 L730.6,58.9 L733.2,58.9 L735.7,36.4 L738.3,36.4 L740.8,36.4 L743.4,36.4 L745.9,36.4 L748.4,36.4 L751.0,36.4 L753.5,36.4 L756.1,36.4 L758.6,36.4 L761.2,36.4 L763.7,36.4 L766.2,36.4 L768.8,36.4 L771.3,36.4 L773.9,36.4 L776.4,58.9 L778.9,58.9 L781.5,58.9 L784.0,81.3 L786.6,58.9 L789.1,58.9 L791.7,58.9 L794.2,81.3 L796.7,58.9 L799.3,58.9 L801.8,58.9 L804.4,58.9 L806.9,58.9 L809.5,81.3 L812.0,81.3 L812.0,216.0 Z" class="rank-area"/>
+<path d="M34.0,58.9 L36.5,58.9 L39.1,58.9 L41.6,58.9 L44.2,58.9 L46.7,58.9 L49.3,58.9 L51.8,58.9 L54.3,58.9 L56.9,58.9 L59.4,58.9 L62.0,58.9 L64.5,58.9 L67.1,58.9 L69.6,58.9 L72.1,58.9 L74.7,58.9 L77.2,58.9 L79.8,58.9 L82.3,58.9 L84.8,58.9 L87.4,58.9 L89.9,58.9 L92.5,58.9 L95.0,58.9 L97.6,58.9 L100.1,58.9 L102.6,58.9 L105.2,58.9 L107.7,58.9 L110.3,58.9 L112.8,58.9 L115.4,58.9 L117.9,58.9 L120.4,58.9 L123.0,58.9 L125.5,58.9 L128.1,58.9 L130.6,58.9 L133.2,58.9 L135.7,58.9 L138.2,58.9 L140.8,58.9 L143.3,58.9 L145.9,58.9 L148.4,81.3 L151.0,81.3 L153.5,81.3 L156.0,58.9 L158.6,58.9 L161.1,58.9 L163.7,58.9 L171.3,58.9 L173.8,58.9 L176.4,58.9 L178.9,58.9 L181.5,58.9 L184.0,58.9 L186.5,58.9 L189.1,81.3 L191.6,58.9 L194.2,58.9 L196.7,58.9 L199.3,58.9 L201.8,58.9 L204.3,58.9 L206.9,58.9 L209.4,58.9 L212.0,58.9 L214.5,58.9 L217.1,58.9 L219.6,58.9 L222.1,58.9 L224.7,81.3 L227.2,58.9 L229.8,58.9 L232.3,81.3 L234.9,81.3 L237.4,81.3 L247.6,58.9 L250.1,58.9 L252.7,58.9 L255.2,58.9 L257.7,58.9 L260.3,58.9 L262.8,58.9 L265.4,58.9 L267.9,58.9 L270.5,58.9 L273.0,58.9 L275.5,58.9 L278.1,58.9 L280.6,58.9 L283.2,58.9 L285.7,81.3 L288.2,81.3 L290.8,81.3 L293.3,81.3 L295.9,81.3 L298.4,81.3 L301.0,81.3 L303.5,58.9 L306.0,58.9 L311.1,58.9 L316.2,58.9 L318.8,58.9 L321.3,58.9 L323.8,58.9 L326.4,58.9 L328.9,58.9 L331.5,58.9 L334.0,58.9 L336.6,58.9 L339.1,58.9 L341.6,58.9 L344.2,58.9 L346.7,58.9 L349.3,58.9 L351.8,58.9 L354.4,58.9 L356.9,81.3 L359.4,81.3 L362.0,81.3 L364.5,58.9 L367.1,58.9 L369.6,58.9 L372.2,81.3 L374.7,81.3 L377.2,81.3 L379.8,81.3 L382.3,81.3 L384.9,81.3 L387.4,81.3 L389.9,81.3 L392.5,81.3 L395.0,58.9 L397.6,81.3 L400.1,81.3 L402.7,81.3 L405.2,58.9 L407.7,58.9 L410.3,81.3 L412.8,81.3 L415.4,81.3 L417.9,81.3 L420.5,81.3 L423.0,81.3 L425.5,81.3 L428.1,81.3 L430.6,81.3 L433.2,81.3 L435.7,81.3 L438.3,81.3 L440.8,81.3 L443.3,81.3 L445.9,81.3 L448.4,81.3 L451.0,58.9 L453.5,81.3 L456.1,58.9 L458.6,58.9 L461.1,58.9 L463.7,58.9 L466.2,58.9 L468.8,58.9 L471.3,58.9 L473.8,58.9 L476.4,58.9 L478.9,58.9 L481.5,58.9 L484.0,58.9 L486.6,58.9 L489.1,58.9 L491.6,58.9 L494.2,58.9 L496.7,58.9 L499.3,58.9 L501.8,58.9 L504.4,58.9 L506.9,58.9 L509.4,58.9 L512.0,58.9 L514.5,58.9 L517.1,58.9 L519.6,58.9 L522.2,58.9 L524.7,58.9 L527.2,58.9 L529.8,58.9 L532.3,58.9 L534.9,58.9 L537.4,58.9 L540.0,58.9 L542.5,58.9 L545.0,58.9 L547.6,58.9 L550.1,58.9 L552.7,58.9 L555.2,58.9 L557.8,58.9 L560.3,81.3 L562.8,58.9 L565.4,58.9 L567.9,81.3 L570.5,81.3 L573.0,81.3 L575.5,81.3 L578.1,58.9 L580.6,58.9 L583.2,81.3 L585.7,81.3 L588.3,81.3 L590.8,81.3 L593.3,81.3 L595.9,81.3 L598.4,81.3 L601.0,81.3 L603.5,81.3 L606.1,81.3 L608.6,81.3 L611.1,81.3 L613.7,81.3 L616.2,81.3 L618.8,81.3 L621.3,81.3 L623.9,81.3 L626.4,81.3 L628.9,81.3 L631.5,81.3 L634.0,81.3 L636.6,81.3 L639.1,81.3 L641.7,81.3 L644.2,81.3 L646.7,81.3 L649.3,81.3 L651.8,81.3 L654.4,81.3 L656.9,81.3 L659.5,81.3 L662.0,81.3 L664.5,81.3 L667.1,81.3 L669.6,81.3 L672.2,81.3 L674.7,81.3 L677.2,81.3 L679.8,81.3 L682.3,81.3 L684.9,81.3 L687.4,81.3 L690.0,58.9 L695.0,58.9 L697.6,81.3 L700.1,81.3 L702.7,81.3 L705.2,58.9 L707.8,58.9 L710.3,58.9 L712.8,58.9 L715.4,58.9 L717.9,58.9 L720.5,58.9 L723.0,58.9 L725.6,58.9 L728.1,58.9 L730.6,58.9 L733.2,58.9 L735.7,36.4 L738.3,36.4 L740.8,36.4 L743.4,36.4 L745.9,36.4 L748.4,36.4 L751.0,36.4 L753.5,36.4 L756.1,36.4 L758.6,36.4 L761.2,36.4 L763.7,36.4 L766.2,36.4 L768.8,36.4 L771.3,36.4 L773.9,36.4 L776.4,58.9 L778.9,58.9 L781.5,58.9 L784.0,81.3 L786.6,58.9 L789.1,58.9 L791.7,58.9 L794.2,81.3 L796.7,58.9 L799.3,58.9 L801.8,58.9 L804.4,58.9 L806.9,58.9 L809.5,81.3 L812.0,81.3" class="rank-line"/>
+<circle cx="812.0" cy="81.3" r="3.5" class="rank-enddot"/>
+<text x="812.0" y="72.3" class="rank-now" text-anchor="end">#4 · 8.04%</text>
+    </svg>
+  </section>
   
 
   <section class="releases">
+    <h2 class="topic-nav-title">版本发布</h2>
     
     <article class="release" id="vC++23" style="--lang-color: #00599c">
       <span class="release-dot"></span>
@@ -164,7 +243,7 @@
         <header>
           <h2>C++23</h2>
           <span class="release-tag">std::expected</span>
-          <time>2024-10</time>
+          <time datetime="2024-10">2024-10</time>
         </header>
         <p class="summary">标准库持续现代化，语言小步快跑。</p>
         
@@ -189,7 +268,7 @@
         <header>
           <h2>C++20</h2>
           <span class="release-tag">Concepts</span>
-          <time>2020-12</time>
+          <time datetime="2020-12">2020-12</time>
         </header>
         <p class="summary">「四大件」齐至，四十年最大变革。</p>
         
@@ -216,7 +295,7 @@
         <header>
           <h2>C++17</h2>
           <span class="release-tag">结构化绑定</span>
-          <time>2017-12</time>
+          <time datetime="2017-12">2017-12</time>
         </header>
         <p class="summary">实用主义更新，日常开发体验大增。</p>
         
@@ -243,7 +322,7 @@
         <header>
           <h2>C++14</h2>
           <span class="release-tag">泛型 lambda</span>
-          <time>2014-12</time>
+          <time datetime="2014-12">2014-12</time>
         </header>
         <p class="summary">C++11 的打磨与补全，三年准时跟进。</p>
         
@@ -268,7 +347,7 @@
         <header>
           <h2>C++11</h2>
           <span class="release-tag">现代 C++</span>
-          <time>2011-09</time>
+          <time datetime="2011-09">2011-09</time>
         </header>
         <p class="summary">从 C++0x 到 C++11：现代 C++ 的分水岭。</p>
         
@@ -295,7 +374,7 @@
         <header>
           <h2>C++03</h2>
           
-          <time>2003-10</time>
+          <time datetime="2003-10">2003-10</time>
         </header>
         <p class="summary">技术勘误小版本，TR1 扩展同期孕育。</p>
         
@@ -316,7 +395,7 @@
         <header>
           <h2>C++98</h2>
           <span class="release-tag">STL</span>
-          <time>1998-09</time>
+          <time datetime="1998-09">1998-09</time>
         </header>
         <p class="summary">首个 ISO 标准，STL 入编，语言大一统。</p>
         
@@ -341,7 +420,7 @@
         <header>
           <h2>Cfront 时代</h2>
           <span class="release-tag">面向对象</span>
-          <time>1985-10</time>
+          <time datetime="1985-10">1985-10</time>
         </header>
         <p class="summary">首个商用编译器 Cfront 发布，「带类的 C」成为一门语言。</p>
         
@@ -364,12 +443,13 @@
 
 
   <footer class="footer">
-  <p>数据手工整理，如需纠错或补充语言欢迎修改数据文件。 · <a href="https://pl-tl.com">pl-tl.com</a></p>
+  <p>需纠错或补充 · <a href="https://github.com/keelii/pl-tl/issues">Github</a></p>
 </footer>
 
-  <script src="/js/theme.js?v=f45802d9" defer></script>
+  <script src="/js/theme.js?v=ba68b373" defer></script>
   
 <script src="/js/detail.js?v=6854bf03" defer></script>
+<script src="/js/rank-chart.js?v=b7b8a501" defer></script>
 
 </body>
 </html>

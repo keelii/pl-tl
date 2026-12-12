@@ -7,7 +7,7 @@
   "born": 2012,
   "ext": ["jl"],
   "website": "https://julialang.org",
-  "governance": "Governance: an MIT-originated community led by JuliaLabs, with RFCs discussed openly on GitHub. Release process: after the long 0.x exploration, 1.0 froze the language API; since then semantic versioning (the 1.x compatibility promise), with 1.6 and 1.10 as long-term support releases.",
+  "governance": "an MIT-originated community led by JuliaLabs, with RFCs discussed openly on GitHub. Release process: after the long 0.x exploration, 1.0 froze the language API; since then semantic versioning (the 1.x compatibility promise), with 1.6 and 1.10 as long-term support releases.",
   "description": "A dynamic language born for scientific computing: multiple dispatch as its central abstraction, combined with LLVM just-in-time compilation approaching C's performance, aiming to end the two-language problem of \"prototype in Python, rewrite in C++ for production\". Its package ecosystem is active in differential equations, optimization, machine learning, and more, and it is widely used for data analysis, numerical simulation, and high-performance computing.",
   "releases": [
     {

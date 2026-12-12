@@ -1,15 +1,15 @@
 {
   "id": "macros",
-  "name": "宏与元编程",
-  "nameEn": "Macros & Metaprogramming",
+  "name": "宏",
+  "nameEn": "Macros",
   "summary": "宏在编译期生成与变换代码：普通函数变换值，宏变换程序本身。从 C 预处理的文本替换，到 Lisp 系的 quote/unquote，再到 Rust 的模式宏与 Swift 的 attached macro，表达力与卫生性逐级演进。",
   "aliases": [
     "宏",
     "macro",
     "macros",
+    "defmacro",
     "元编程",
-    "metaprogramming",
-    "defmacro"
+    "metaprogramming"
   ],
   "code": {
     "clojure": {

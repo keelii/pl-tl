@@ -11,10 +11,13 @@
   "born": 2012,
   "ext": ["ts","tsx"],
   "website": "https://www.typescriptlang.org",
-  "governance": "治理：微软主导，无正式标准组织；语言演进在 GitHub 上以提案 issue 与 PR 公开讨论，且以跟进 ECMAScript 与 C# 既有惯例为设计基准。发布机制：约每季一版（5.x 线）；2025 年起 6.x 为 JS 实现过渡线、7.x 为 Go 原生实现版本线。",
+  "governance": "微软主导，无正式标准组织；语言演进在 GitHub 上以提案 issue 与 PR 公开讨论，且以跟进 ECMAScript 与 C# 既有惯例为设计基准。发布机制：约每季一版（5.x 线）；2025 年起 6.x 为 JS 实现过渡线、7.x 为 Go 原生实现版本线。",
   "description": "JavaScript 的类型化超集，编译为纯 JavaScript 执行，由 C# 与 Turbo Pascal 之父 Anders Hejlsberg 主导设计。以渐进式静态类型帮助大型项目在开发期捕获错误，同时完整跟随 ECMAScript 标准演进；如今已是大型 Web 前端与 Node.js 工程的事实标准。",
   "origins": [
     {"date":"2010","text":"Anders Hejlsberg 的团队在微软内部启动这个「给 JavaScript 加类型」的项目，内部打磨近两年后于 2012 年公开。"}
+  ],
+  "events": [
+    {"date":"2015-04-29","type":"software","title":"VS Code 发布","text":"微软在 Build 大会发布 VS Code——编辑器本体以 TypeScript 写就，它后来成为最流行的开发工具之一，也是 TypeScript 最佳的活广告。"}
   ],
   "releases": [
     {

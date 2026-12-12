@@ -55,16 +55,15 @@
 
       // 仅当进入默认语言页（无 URL 前缀）而 cookie 偏好其它语言时跳转；
       // 显式访问带前缀的 locale（如分享链接）视为明确意图，不强制跳转。
-      // 默认语言 = 首页对应路径为 "/" 的那个 locale
+      // 当前页是否默认语言由 SSG 以 data-default 标注（首页与子页通用，勿用
+      // value==="/" 推断——它只在首页成立，子页会误判默认语言导致强跳）
       var pref = getCookie(LOCALE_KEY);
       var current = localeSel.selectedOptions[0].dataset.locale;
-      var rootOpt = Array.prototype.find.call(localeSel.options, function (o) { return o.value === '/'; });
-      var defaultLocale = rootOpt ? rootOpt.dataset.locale : current;
-      if (pref && current === defaultLocale && pref !== current) {
+      if (pref && localeSel.dataset.default && pref !== current) {
         var target = Array.prototype.find.call(localeSel.options, function (o) {
           return o.dataset.locale === pref;
         });
-        if (target && target.value && target.value !== '/') {
+        if (target && target.value) {
           location.replace(target.value + location.search + location.hash);
         }
       }

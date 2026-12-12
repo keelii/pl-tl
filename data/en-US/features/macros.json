@@ -1,15 +1,15 @@
 {
   "id": "macros",
-  "name": "Macros & Metaprogramming",
+  "name": "Macros",
   "nameEn": "",
   "summary": "Macros generate and transform code at compile time: ordinary functions transform values, macros transform the program itself. From text substitution in the C preprocessor, to quote/unquote in the Lisp family, to Rust's pattern macros and Swift's attached macros — expressiveness and hygiene advance step by step.",
   "aliases": [
     "宏",
     "macro",
     "macros",
+    "defmacro",
     "元编程",
-    "metaprogramming",
-    "defmacro"
+    "metaprogramming"
   ],
   "code": {
     "clojure": {

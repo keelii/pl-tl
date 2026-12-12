@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rust 版本发布时间线 · PL-TL</title>
-  <meta name="description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <meta name="description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、19 个特性主题。">
   <link rel="canonical" href="https://pl-tl.com/language/rust">
   
   <link rel="alternate" hreflang="en-US" href="https://pl-tl.com/en-US/language/rust">
@@ -15,11 +15,11 @@
   <meta property="og:site_name" content="PL-TL">
   <meta property="og:type" content="website">
   <meta property="og:title" content="PL-TL · 编程语言时间线">
-  <meta property="og:description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <meta property="og:description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、19 个特性主题。">
   <meta property="og:url" content="https://pl-tl.com/language/rust">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=58f87aec">
-  <link rel="stylesheet" href="/css/style.css?v=72ffcf6e">
+  <link rel="stylesheet" href="/css/style.css?v=7f602227">
   
 </head>
 <body>
@@ -40,7 +40,7 @@
       </span>
     </a>
     <div class="topbar-actions">
-      <select id="locale-switcher" class="select" aria-label="界面语言">
+      <select id="locale-switcher" class="select" aria-label="界面语言" data-default="1">
         
         <option value="&#x2f;en-US&#x2f;language&#x2f;rust" data-locale="en-US">English</option>
         
@@ -114,27 +114,14 @@
     <h1 class="name"><span class="lang-dot"></span>Rust</h1>
     <div class="lang-meta">
       <span>创造者：Graydon Hoare (Mozilla)</span>
-      <span>诞生：2010.0</span>
       <span>扩展名：.rs </span>
       <a href="https:&#x2f;&#x2f;www.rust-lang.org" target="_blank" rel="noopener">官网 ↗</a>
     </div>
     <p class="lang-desc">以「内存安全、零开销抽象、无畏并发」为信条的系统编程语言。所有权与借用检查器在编译期消除数据竞争与悬垂指针，同时保持与 C&#x2f;C++ 相当的性能，连续多年成为 Stack Overflow 调查中最受喜爱的语言。</p>
-    <p class="lang-governance">治理：RFC 流程（GitHub 公开评审）+ 核心团队&#x2f;lang&#x2f;libs 团队分层治理，非营利 Rust 基金会持有商标与资金。发布机制：每 6 周一版，每 3 年一个 Edition（2015&#x2f;2018&#x2f;2021&#x2f;2024）兼容跃迁。</p>
   </div>
 
   
-  <div class="origin-card" style="--lang-color: #dea584">
-    <h2 class="topic-nav-title">起源 ✦</h2>
-    
-    <p class="origin-item"><span class="origin-date">2006</span>Graydon Hoare 作为个人项目开始设计 Rust，动机是忍受不了软件因内存错误而腐坏。</p>
-    
-    <p class="origin-item"><span class="origin-date">2009</span>Mozilla 开始赞助 Rust 的开发，项目从个人爱好走向组织支持。</p>
-    
-  </div>
-  
-
-  
-  <div class="topic-nav" id="topic-nav" style="--lang-color: #dea584">
+  <nav class="topic-nav" id="topic-nav" style="--lang-color: #dea584">
     <h2 class="topic-nav-title">特性</h2>
     
     <a class="topic-chip" href="../features/adt?lang=rust" title="枚举与代数数据类型（ADT）用「和类型」精确建模互斥的取值：每个变体可携带不同的数据，配合模式匹配实现穷尽分支。C 时代的整型枚举是其最朴素的形态，Swift&#x2f;Rust&#x2f;Haskell 的 enum&#x2f;data 则是完整体。">枚举与代数数据类型</a>
@@ -145,7 +132,7 @@
     
     <a class="topic-chip" href="../features/generics?lang=rust" title="泛型让类型成为参数：容器与算法一次定义、按类型安全地复用。C++ 模板在编译期单态化，JVM&#x2f;C# 在运行时具化并保留类型信息，Go&#x2f;Rust&#x2f;Swift 用约束描述类型需要的能力——同一目标，多种取舍。">泛型</a>
     
-    <a class="topic-chip" href="../features/macros?lang=rust" title="宏在编译期生成与变换代码：普通函数变换值，宏变换程序本身。从 C 预处理的文本替换，到 Lisp 系的 quote&#x2f;unquote，再到 Rust 的模式宏与 Swift 的 attached macro，表达力与卫生性逐级演进。">宏与元编程</a>
+    <a class="topic-chip" href="../features/macros?lang=rust" title="宏在编译期生成与变换代码：普通函数变换值，宏变换程序本身。从 C 预处理的文本替换，到 Lisp 系的 quote&#x2f;unquote，再到 Rust 的模式宏与 Swift 的 attached macro，表达力与卫生性逐级演进。">宏</a>
     
     <a class="topic-chip" href="../features/null-safety?lang=rust" title="空安全用类型系统回答「这个值可能不存在吗」：可能缺失的值必须显式建模（Optional&#x2f;?&#x2f;Maybe），访问前必须处理。从 Tony Hoare 自嘲的「十亿美元错误」出发，各语言交出了可选类型、可空引用标注与安全访问运算符等不同答卷。">空安全</a>
     
@@ -157,10 +144,115 @@
     
     <a class="topic-chip" href="../features/type-inference?lang=rust" title="类型推断让编译器从上下文推导类型：少写类型标注，保留静态检查。Haskell 的 Hindley-Milner 是完全推断的理论标杆；C++&#x2f;Java&#x2f;C# 以局部推断的克制形态落地；Go&#x2f;Rust&#x2f;Swift&#x2f;Kotlin 则把推断作为默认体验。">类型推断</a>
     
-  </div>
+  </nav>
+  
+
+  
+  <section class="governance-card" style="--lang-color: #dea584">
+    <h2 class="topic-nav-title">治理</h2>
+    <p class="governance-item">RFC 流程（GitHub 公开评审）+ 核心团队&#x2f;lang&#x2f;libs 团队分层治理，非营利 Rust 基金会持有商标与资金。发布机制：每 6 周一版，每 3 年一个 Edition（2015&#x2f;2018&#x2f;2021&#x2f;2024）兼容跃迁。</p>
+  </section>
+  
+
+  
+  
+  <section class="event-card" style="--lang-color: #dea584">
+    <h2 class="topic-nav-title">历史事件</h2>
+    <ul class="event-list">
+    
+    <li class="event-item">
+      <span class="event-date">2006-01</span>
+      <div>
+        
+        <span class="event-origin" aria-hidden="true">✦</span>
+        
+        <span class="event-text">Graydon Hoare 作为个人项目开始设计 Rust，动机是忍受不了软件因内存错误而腐坏。</span></li>
+      </div>
+    
+    <li class="event-item">
+      <span class="event-date">2009-01</span>
+      <div>
+        
+        <span class="event-origin" aria-hidden="true">✦</span>
+        
+        <span class="event-text">Mozilla 开始赞助 Rust 的开发，项目从个人爱好走向组织支持。</span></li>
+      </div>
+    
+    <li class="event-item" id="e2021-02-08">
+      <span class="event-date">2021-02</span>
+      <div>
+        
+        <strong class="event-title">Rust Foundation 成立</strong>
+        
+        <span class="event-text">2020 年 Mozilla 大裁员几乎波及全部 Rust 团队，次年 AWS、谷歌、微软、Mozilla、华为联合成立 Rust Foundation——治理与商标独立于单一公司，语言得以长存。</span></li>
+      </div>
+    
+    <li class="event-item" id="e2022-12-11">
+      <span class="event-date">2022-12</span>
+      <div>
+        
+        <strong class="event-title">合入 Linux 内核</strong>
+        
+        <span class="event-text">Linux 6.1 正式合入 Rust 基础支持——内核这块 C 垄断了四十年的领地首次迎来第二门语言，Rust「安全系统语言」的立身之战拿下决定性阵地。</span></li>
+      </div>
+    
+    </ul>
+  </section>
+  
+
+  
+  <section class="rank-card" style="--lang-color: #dea584">
+    <h2 class="topic-nav-title">TIOBE 排名变化</h2>
+    <svg class="rank-chart" role="img" aria-label="TIOBE 编程语言排名随时间变化折线图" viewBox="0 0 820 240" preserveAspectRatio="xMidYMid meet" style="width:100%; height:auto; display:block" data-series="[[&quot;2011-05&quot;,26,0.01],[&quot;2011-06&quot;,26,0.01],[&quot;2011-07&quot;,26,0.01],[&quot;2011-08&quot;,26,0.01],[&quot;2011-09&quot;,26,0.01],[&quot;2011-10&quot;,27,0.01],[&quot;2011-11&quot;,27,0.01],[&quot;2011-12&quot;,27,0.01],[&quot;2012-01&quot;,27,0.01],[&quot;2012-02&quot;,27,0.02],[&quot;2012-03&quot;,27,0],[&quot;2012-04&quot;,27,0],[&quot;2012-05&quot;,27,0.01],[&quot;2012-06&quot;,27,0.01],[&quot;2012-07&quot;,27,0],[&quot;2012-08&quot;,27,0],[&quot;2012-09&quot;,27,0],[&quot;2012-10&quot;,27,0],[&quot;2012-11&quot;,27,0],[&quot;2012-12&quot;,27,0],[&quot;2013-01&quot;,27,0.01],[&quot;2013-02&quot;,27,0],[&quot;2013-03&quot;,27,0],[&quot;2013-04&quot;,27,0.01],[&quot;2013-05&quot;,27,0.02],[&quot;2013-06&quot;,27,0.02],[&quot;2013-07&quot;,27,0.05],[&quot;2013-08&quot;,27,0.04],[&quot;2013-09&quot;,27,0.03],[&quot;2013-10&quot;,27,0.03],[&quot;2013-11&quot;,27,0.03],[&quot;2013-12&quot;,28,0.01],[&quot;2014-01&quot;,28,0.02],[&quot;2014-02&quot;,27,0.03],[&quot;2014-03&quot;,28,0.02],[&quot;2014-04&quot;,26,0.04],[&quot;2014-05&quot;,27,0.03],[&quot;2014-06&quot;,27,0.06],[&quot;2014-07&quot;,28,0.05],[&quot;2014-08&quot;,29,0.05],[&quot;2014-09&quot;,29,0.05],[&quot;2014-10&quot;,29,0.05],[&quot;2014-11&quot;,29,0.06],[&quot;2014-12&quot;,29,0.11],[&quot;2015-01&quot;,30,0.04],[&quot;2015-02&quot;,29,0.05],[&quot;2015-03&quot;,29,0.05],[&quot;2015-04&quot;,29,0.07],[&quot;2015-05&quot;,28,0.09],[&quot;2015-06&quot;,28,0.14],[&quot;2015-07&quot;,28,0.12],[&quot;2015-08&quot;,28,0.14],[&quot;2015-09&quot;,29,0.2],[&quot;2015-10&quot;,28,0.2],[&quot;2015-11&quot;,29,0.19],[&quot;2015-12&quot;,28,0.22],[&quot;2016-01&quot;,28,0.19],[&quot;2016-02&quot;,29,0.2],[&quot;2016-03&quot;,28,0.21],[&quot;2016-04&quot;,29,0.19],[&quot;2016-05&quot;,29,0.23],[&quot;2016-06&quot;,28,0.26],[&quot;2016-07&quot;,28,0.24],[&quot;2016-08&quot;,29,0.25],[&quot;2016-09&quot;,29,0.26],[&quot;2016-10&quot;,29,0.3],[&quot;2016-11&quot;,29,0.29],[&quot;2016-12&quot;,29,0.32],[&quot;2017-01&quot;,29,0.31],[&quot;2017-02&quot;,29,0.36],[&quot;2017-03&quot;,29,0.38],[&quot;2017-04&quot;,29,0.37],[&quot;2017-05&quot;,28,0.41],[&quot;2017-06&quot;,28,0.48],[&quot;2017-07&quot;,28,0.46],[&quot;2017-08&quot;,31,0.36],[&quot;2017-09&quot;,29,0.42],[&quot;2017-10&quot;,30,0.41],[&quot;2017-11&quot;,27,0.7],[&quot;2017-12&quot;,28,0.53],[&quot;2018-01&quot;,30,0.23],[&quot;2018-02&quot;,29,0.2],[&quot;2018-03&quot;,32,0.12],[&quot;2018-04&quot;,31,0.13],[&quot;2018-05&quot;,31,0.21],[&quot;2018-06&quot;,30,0.26],[&quot;2018-07&quot;,28,0.27],[&quot;2018-08&quot;,27,0.27],[&quot;2018-09&quot;,26,0.4],[&quot;2018-10&quot;,28,0.28],[&quot;2018-11&quot;,29,0.25],[&quot;2018-12&quot;,29,0.3],[&quot;2019-01&quot;,28,0.36],[&quot;2019-02&quot;,30,0.23],[&quot;2019-03&quot;,29,0.31],[&quot;2019-04&quot;,29,0.34],[&quot;2019-05&quot;,29,0.34],[&quot;2019-06&quot;,29,0.26],[&quot;2019-07&quot;,28,0.34],[&quot;2019-08&quot;,23,0.45],[&quot;2019-09&quot;,26,0.36],[&quot;2019-10&quot;,28,0.36],[&quot;2019-11&quot;,23,0.51],[&quot;2019-12&quot;,27,0.37],[&quot;2020-01&quot;,25,0.39],[&quot;2020-02&quot;,25,0.35],[&quot;2020-03&quot;,25,0.37],[&quot;2020-04&quot;,24,0.52],[&quot;2020-05&quot;,21,0.7],[&quot;2020-06&quot;,20,0.64],[&quot;2020-07&quot;,18,0.7],[&quot;2020-08&quot;,20,0.74],[&quot;2020-09&quot;,18,0.92],[&quot;2020-10&quot;,24,0.68],[&quot;2020-11&quot;,24,0.58],[&quot;2020-12&quot;,20,0.78],[&quot;2021-01&quot;,25,0.61],[&quot;2021-02&quot;,28,0.49],[&quot;2021-03&quot;,25,0.55],[&quot;2021-04&quot;,27,0.49],[&quot;2021-05&quot;,23,0.66],[&quot;2021-06&quot;,28,0.47],[&quot;2021-07&quot;,25,0.49],[&quot;2021-08&quot;,23,0.56],[&quot;2021-09&quot;,24,0.57],[&quot;2021-10&quot;,24,0.53],[&quot;2021-11&quot;,27,0.54],[&quot;2021-12&quot;,25,0.45],[&quot;2022-01&quot;,24,0.5],[&quot;2022-02&quot;,23,0.54],[&quot;2022-03&quot;,25,0.51],[&quot;2022-04&quot;,26,0.44],[&quot;2022-05&quot;,26,0.39],[&quot;2022-06&quot;,25,0.52],[&quot;2022-07&quot;,26,0.42],[&quot;2022-08&quot;,22,0.57],[&quot;2022-09&quot;,24,0.51],[&quot;2022-10&quot;,20,0.7],[&quot;2022-11&quot;,20,0.75],[&quot;2022-12&quot;,18,0.61],[&quot;2023-02&quot;,20,0.7],[&quot;2023-03&quot;,19,0.73],[&quot;2023-04&quot;,19,0.63],[&quot;2023-05&quot;,17,0.82],[&quot;2023-06&quot;,20,0.91],[&quot;2023-07&quot;,17,0.89],[&quot;2023-08&quot;,19,0.89],[&quot;2023-09&quot;,18,0.97],[&quot;2023-10&quot;,20,0.91],[&quot;2023-11&quot;,20,0.91],[&quot;2023-12&quot;,18,0.8],[&quot;2024-01&quot;,19,0.79],[&quot;2024-02&quot;,18,1.05],[&quot;2024-03&quot;,17,1.03],[&quot;2024-04&quot;,19,1.03],[&quot;2024-05&quot;,17,0.93],[&quot;2024-06&quot;,16,1.17],[&quot;2024-07&quot;,13,1.18],[&quot;2024-08&quot;,16,1.28],[&quot;2024-09&quot;,14,1.32],[&quot;2024-10&quot;,13,1.45],[&quot;2024-11&quot;,14,1.17],[&quot;2024-12&quot;,14,1.29],[&quot;2025-01&quot;,14,1.16],[&quot;2025-02&quot;,13,1.47],[&quot;2025-03&quot;,14,1.23],[&quot;2025-04&quot;,18,0.96],[&quot;2025-05&quot;,19,0.94],[&quot;2025-06&quot;,18,0.97],[&quot;2025-07&quot;,18,1.01],[&quot;2025-08&quot;,18,1.13],[&quot;2025-09&quot;,18,1.01],[&quot;2025-10&quot;,16,1.19],[&quot;2025-11&quot;,14,1.39],[&quot;2025-12&quot;,17,1.3],[&quot;2026-01&quot;,13,1.51],[&quot;2026-02&quot;,14,1.32],[&quot;2026-03&quot;,14,1.31],[&quot;2026-04&quot;,16,1.09],[&quot;2026-05&quot;,15,1.14],[&quot;2026-06&quot;,12,1.26],[&quot;2026-07&quot;,10,1.34],[&quot;2026-08&quot;,10,1.45],[&quot;2026-09&quot;,10,1.34],[&quot;2026-10&quot;,10,1.44],[&quot;2026-11&quot;,11,1.63],[&quot;2026-12&quot;,9,1.69]]" data-geo="{&quot;l&quot;:34,&quot;r&quot;:812,&quot;t&quot;:14,&quot;b&quot;:216,&quot;s&quot;:24017,&quot;e&quot;:24323,&quot;a&quot;:35}">
+    
+<line x1="143.3" y1="14.0" x2="143.3" y2="216.0" class="rank-grid"/>
+<text x="143.3" y="232" class="rank-axis-label" text-anchor="middle">2005</text>
+
+<line x1="295.9" y1="14.0" x2="295.9" y2="216.0" class="rank-grid"/>
+<text x="295.9" y="232" class="rank-axis-label" text-anchor="middle">2010</text>
+
+<line x1="448.4" y1="14.0" x2="448.4" y2="216.0" class="rank-grid"/>
+<text x="448.4" y="232" class="rank-axis-label" text-anchor="middle">2015</text>
+
+<line x1="601.0" y1="14.0" x2="601.0" y2="216.0" class="rank-grid"/>
+<text x="601.0" y="232" class="rank-axis-label" text-anchor="middle">2020</text>
+
+<line x1="753.5" y1="14.0" x2="753.5" y2="216.0" class="rank-grid"/>
+<text x="753.5" y="232" class="rank-axis-label" text-anchor="middle">2025</text>
+
+<line x1="34.0" y1="14.0" x2="812.0" y2="14.0" class="rank-grid"/>
+<text x="28.0" y="17.5" class="rank-axis-label" text-anchor="end">1</text>
+
+<line x1="34.0" y1="37.8" x2="812.0" y2="37.8" class="rank-grid"/>
+<text x="28.0" y="41.26470588235294" class="rank-axis-label" text-anchor="end">5</text>
+
+<line x1="34.0" y1="67.5" x2="812.0" y2="67.5" class="rank-grid"/>
+<text x="28.0" y="70.97058823529412" class="rank-axis-label" text-anchor="end">10</text>
+
+<line x1="34.0" y1="97.2" x2="812.0" y2="97.2" class="rank-grid"/>
+<text x="28.0" y="100.67647058823529" class="rank-axis-label" text-anchor="end">15</text>
+
+<line x1="34.0" y1="126.9" x2="812.0" y2="126.9" class="rank-grid"/>
+<text x="28.0" y="130.38235294117646" class="rank-axis-label" text-anchor="end">20</text>
+
+<line x1="34.0" y1="156.6" x2="812.0" y2="156.6" class="rank-grid"/>
+<text x="28.0" y="160.08823529411765" class="rank-axis-label" text-anchor="end">25</text>
+
+<line x1="34.0" y1="186.3" x2="812.0" y2="186.3" class="rank-grid"/>
+<text x="28.0" y="189.7941176470588" class="rank-axis-label" text-anchor="end">30</text>
+
+<line x1="34.0" y1="216.0" x2="812.0" y2="216.0" class="rank-grid"/>
+<text x="28.0" y="219.5" class="rank-axis-label" text-anchor="end">35</text>
+<path d="M34.0,216.0 L336.6,162.5 L339.1,162.5 L341.6,162.5 L344.2,162.5 L346.7,162.5 L349.3,168.5 L351.8,168.5 L354.4,168.5 L356.9,168.5 L359.4,168.5 L362.0,168.5 L364.5,168.5 L367.1,168.5 L369.6,168.5 L372.2,168.5 L374.7,168.5 L377.2,168.5 L379.8,168.5 L382.3,168.5 L384.9,168.5 L387.4,168.5 L389.9,168.5 L392.5,168.5 L395.0,168.5 L397.6,168.5 L400.1,168.5 L402.7,168.5 L405.2,168.5 L407.7,168.5 L410.3,168.5 L412.8,168.5 L415.4,174.4 L417.9,174.4 L420.5,168.5 L423.0,174.4 L425.5,162.5 L428.1,168.5 L430.6,168.5 L433.2,174.4 L435.7,180.4 L438.3,180.4 L440.8,180.4 L443.3,180.4 L445.9,180.4 L448.4,186.3 L451.0,180.4 L453.5,180.4 L456.1,180.4 L458.6,174.4 L461.1,174.4 L463.7,174.4 L466.2,174.4 L468.8,180.4 L471.3,174.4 L473.8,180.4 L476.4,174.4 L478.9,174.4 L481.5,180.4 L484.0,174.4 L486.6,180.4 L489.1,180.4 L491.6,174.4 L494.2,174.4 L496.7,180.4 L499.3,180.4 L501.8,180.4 L504.4,180.4 L506.9,180.4 L509.4,180.4 L512.0,180.4 L514.5,180.4 L517.1,180.4 L519.6,174.4 L522.2,174.4 L524.7,174.4 L527.2,192.2 L529.8,180.4 L532.3,186.3 L534.9,168.5 L537.4,174.4 L540.0,186.3 L542.5,180.4 L545.0,198.2 L547.6,192.2 L550.1,192.2 L552.7,186.3 L555.2,174.4 L557.8,168.5 L560.3,162.5 L562.8,174.4 L565.4,180.4 L567.9,180.4 L570.5,174.4 L573.0,186.3 L575.5,180.4 L578.1,180.4 L580.6,180.4 L583.2,180.4 L585.7,174.4 L588.3,144.7 L590.8,162.5 L593.3,174.4 L595.9,144.7 L598.4,168.5 L601.0,156.6 L603.5,156.6 L606.1,156.6 L608.6,150.6 L611.1,132.8 L613.7,126.9 L616.2,115.0 L618.8,126.9 L621.3,115.0 L623.9,150.6 L626.4,150.6 L628.9,126.9 L631.5,156.6 L634.0,174.4 L636.6,156.6 L639.1,168.5 L641.7,144.7 L644.2,174.4 L646.7,156.6 L649.3,144.7 L651.8,150.6 L654.4,150.6 L656.9,168.5 L659.5,156.6 L662.0,150.6 L664.5,144.7 L667.1,156.6 L669.6,162.5 L672.2,162.5 L674.7,156.6 L677.2,162.5 L679.8,138.8 L682.3,150.6 L684.9,126.9 L687.4,126.9 L690.0,115.0 L695.0,126.9 L697.6,120.9 L700.1,120.9 L702.7,109.1 L705.2,126.9 L707.8,109.1 L710.3,120.9 L712.8,115.0 L715.4,126.9 L717.9,126.9 L720.5,115.0 L723.0,120.9 L725.6,115.0 L728.1,109.1 L730.6,120.9 L733.2,109.1 L735.7,103.1 L738.3,85.3 L740.8,103.1 L743.4,91.2 L745.9,85.3 L748.4,91.2 L751.0,91.2 L753.5,91.2 L756.1,85.3 L758.6,91.2 L761.2,115.0 L763.7,120.9 L766.2,115.0 L768.8,115.0 L771.3,115.0 L773.9,115.0 L776.4,103.1 L778.9,91.2 L781.5,109.1 L784.0,85.3 L786.6,91.2 L789.1,91.2 L791.7,103.1 L794.2,97.2 L796.7,79.4 L799.3,67.5 L801.8,67.5 L804.4,67.5 L806.9,67.5 L809.5,73.4 L812.0,61.5 L812.0,216.0 Z" class="rank-area"/>
+<path d="M336.6,162.5 L339.1,162.5 L341.6,162.5 L344.2,162.5 L346.7,162.5 L349.3,168.5 L351.8,168.5 L354.4,168.5 L356.9,168.5 L359.4,168.5 L362.0,168.5 L364.5,168.5 L367.1,168.5 L369.6,168.5 L372.2,168.5 L374.7,168.5 L377.2,168.5 L379.8,168.5 L382.3,168.5 L384.9,168.5 L387.4,168.5 L389.9,168.5 L392.5,168.5 L395.0,168.5 L397.6,168.5 L400.1,168.5 L402.7,168.5 L405.2,168.5 L407.7,168.5 L410.3,168.5 L412.8,168.5 L415.4,174.4 L417.9,174.4 L420.5,168.5 L423.0,174.4 L425.5,162.5 L428.1,168.5 L430.6,168.5 L433.2,174.4 L435.7,180.4 L438.3,180.4 L440.8,180.4 L443.3,180.4 L445.9,180.4 L448.4,186.3 L451.0,180.4 L453.5,180.4 L456.1,180.4 L458.6,174.4 L461.1,174.4 L463.7,174.4 L466.2,174.4 L468.8,180.4 L471.3,174.4 L473.8,180.4 L476.4,174.4 L478.9,174.4 L481.5,180.4 L484.0,174.4 L486.6,180.4 L489.1,180.4 L491.6,174.4 L494.2,174.4 L496.7,180.4 L499.3,180.4 L501.8,180.4 L504.4,180.4 L506.9,180.4 L509.4,180.4 L512.0,180.4 L514.5,180.4 L517.1,180.4 L519.6,174.4 L522.2,174.4 L524.7,174.4 L527.2,192.2 L529.8,180.4 L532.3,186.3 L534.9,168.5 L537.4,174.4 L540.0,186.3 L542.5,180.4 L545.0,198.2 L547.6,192.2 L550.1,192.2 L552.7,186.3 L555.2,174.4 L557.8,168.5 L560.3,162.5 L562.8,174.4 L565.4,180.4 L567.9,180.4 L570.5,174.4 L573.0,186.3 L575.5,180.4 L578.1,180.4 L580.6,180.4 L583.2,180.4 L585.7,174.4 L588.3,144.7 L590.8,162.5 L593.3,174.4 L595.9,144.7 L598.4,168.5 L601.0,156.6 L603.5,156.6 L606.1,156.6 L608.6,150.6 L611.1,132.8 L613.7,126.9 L616.2,115.0 L618.8,126.9 L621.3,115.0 L623.9,150.6 L626.4,150.6 L628.9,126.9 L631.5,156.6 L634.0,174.4 L636.6,156.6 L639.1,168.5 L641.7,144.7 L644.2,174.4 L646.7,156.6 L649.3,144.7 L651.8,150.6 L654.4,150.6 L656.9,168.5 L659.5,156.6 L662.0,150.6 L664.5,144.7 L667.1,156.6 L669.6,162.5 L672.2,162.5 L674.7,156.6 L677.2,162.5 L679.8,138.8 L682.3,150.6 L684.9,126.9 L687.4,126.9 L690.0,115.0 L695.0,126.9 L697.6,120.9 L700.1,120.9 L702.7,109.1 L705.2,126.9 L707.8,109.1 L710.3,120.9 L712.8,115.0 L715.4,126.9 L717.9,126.9 L720.5,115.0 L723.0,120.9 L725.6,115.0 L728.1,109.1 L730.6,120.9 L733.2,109.1 L735.7,103.1 L738.3,85.3 L740.8,103.1 L743.4,91.2 L745.9,85.3 L748.4,91.2 L751.0,91.2 L753.5,91.2 L756.1,85.3 L758.6,91.2 L761.2,115.0 L763.7,120.9 L766.2,115.0 L768.8,115.0 L771.3,115.0 L773.9,115.0 L776.4,103.1 L778.9,91.2 L781.5,109.1 L784.0,85.3 L786.6,91.2 L789.1,91.2 L791.7,103.1 L794.2,97.2 L796.7,79.4 L799.3,67.5 L801.8,67.5 L804.4,67.5 L806.9,67.5 L809.5,73.4 L812.0,61.5" class="rank-line"/>
+<circle cx="812.0" cy="61.5" r="3.5" class="rank-enddot"/>
+<text x="812.0" y="52.5" class="rank-now" text-anchor="end">#9 · 1.69%</text>
+    </svg>
+  </section>
   
 
   <section class="releases">
+    <h2 class="topic-nav-title">版本发布</h2>
     
     <article class="release" id="v1.100" style="--lang-color: #dea584">
       <span class="release-dot"></span>
@@ -168,7 +260,7 @@
         <header>
           <h2>1.100</h2>
           <span class="release-tag">never type</span>
-          <time>2026-11-12</time>
+          <time datetime="2026-11-12">2026-11</time>
         </header>
         <p class="summary">never 类型 ! 十年后稳定，Allocator API 核心落地。</p>
         
@@ -191,7 +283,7 @@
         <header>
           <h2>1.85</h2>
           <span class="release-tag">Edition 2024</span>
-          <time>2025-02-20</time>
+          <time datetime="2025-02-20">2025-02</time>
         </header>
         <p class="summary">Rust 2024 edition 发布，异步闭包落地。</p>
         
@@ -214,7 +306,7 @@
         <header>
           <h2>1.75</h2>
           <span class="release-tag">async trait</span>
-          <time>2023-12-28</time>
+          <time datetime="2023-12-28">2023-12</time>
         </header>
         <p class="summary">trait 中的异步函数稳定，异步抽象的最后一块拼图。</p>
         
@@ -233,7 +325,7 @@
         <header>
           <h2>1.65</h2>
           <span class="release-tag">GATs</span>
-          <time>2022-11-03</time>
+          <time datetime="2022-11-03">2022-11</time>
         </header>
         <p class="summary">let-else 与泛型关联类型双双稳定。</p>
         
@@ -254,7 +346,7 @@
         <header>
           <h2>1.58</h2>
           <span class="release-tag">格式化捕获</span>
-          <time>2022-01-13</time>
+          <time datetime="2022-01-13">2022-01</time>
         </header>
         <p class="summary">格式化字符串按名捕获，日常人体工学显著提升。</p>
         
@@ -273,7 +365,7 @@
         <header>
           <h2>1.56</h2>
           <span class="release-tag">Edition 2021</span>
-          <time>2021-10-21</time>
+          <time datetime="2021-10-21">2021-10</time>
         </header>
         <p class="summary">Rust 2021 edition：数组迭代、闭包捕获与统一前缀。</p>
         
@@ -296,7 +388,7 @@
         <header>
           <h2>1.39</h2>
           <span class="release-tag">async</span>
-          <time>2019-11-07</time>
+          <time datetime="2019-11-07">2019-11</time>
         </header>
         <p class="summary">async&#x2f;await 稳定，异步 Rust 生态爆发。</p>
         
@@ -315,7 +407,7 @@
         <header>
           <h2>1.31</h2>
           <span class="release-tag">Edition 2018</span>
-          <time>2018-12-06</time>
+          <time datetime="2018-12-06">2018-12</time>
         </header>
         <p class="summary">Rust 2018 edition 发布，模块系统重做。</p>
         
@@ -338,7 +430,7 @@
         <header>
           <h2>1.26</h2>
           <span class="release-tag">impl Trait</span>
-          <time>2018-05-10</time>
+          <time datetime="2018-05-10">2018-05</time>
         </header>
         <p class="summary">impl Trait 与一揽子人体工学改进。</p>
         
@@ -361,7 +453,7 @@
         <header>
           <h2>1.0</h2>
           <span class="release-tag">所有权</span>
-          <time>2015-05-15</time>
+          <time datetime="2015-05-15">2015-05</time>
         </header>
         <p class="summary">首个稳定版：语言、标准库与生态的稳定性承诺同时生效。</p>
         
@@ -384,12 +476,13 @@
 
 
   <footer class="footer">
-  <p>数据手工整理，如需纠错或补充语言欢迎修改数据文件。 · <a href="https://pl-tl.com">pl-tl.com</a></p>
+  <p>需纠错或补充 · <a href="https://github.com/keelii/pl-tl/issues">Github</a></p>
 </footer>
 
-  <script src="/js/theme.js?v=f45802d9" defer></script>
+  <script src="/js/theme.js?v=ba68b373" defer></script>
   
 <script src="/js/detail.js?v=6854bf03" defer></script>
+<script src="/js/rank-chart.js?v=b7b8a501" defer></script>
 
 </body>
 </html>

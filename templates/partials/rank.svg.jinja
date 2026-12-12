@@ -1,0 +1,17 @@
+{# 语言详情页 TIOBE 排名图 SVG：Go（tiobeScene）只准备场景数据与坐标，本模板负责标记输出（读 page.tiobe）；
+   rank-chart.js 加载后读取 data-series/data-geo 做悬停十字线与 tooltip #}
+{#- x 轴：整 5 年刻度 + 网格 -#}
+{% for t in page.tiobe.ticks %}
+<line x1="{{ t.x | round(1) }}" y1="{{ page.tiobe.plotTop }}" x2="{{ t.x | round(1) }}" y2="{{ page.tiobe.plotBottom }}" class="rank-grid"/>
+<text x="{{ t.x | round(1) }}" y="{{ page.tiobe.h - 8 }}" class="rank-axis-label" text-anchor="middle">{{ t.label }}</text>
+{% endfor %}
+{#- y 轴：排名刻度（1 在顶部，越小越好） -#}
+{% for yt in page.tiobe.yticks %}
+<line x1="{{ page.tiobe.plotLeft }}" y1="{{ yt.y | round(1) }}" x2="{{ page.tiobe.plotRight }}" y2="{{ yt.y | round(1) }}" class="rank-grid"/>
+<text x="{{ page.tiobe.plotLeft - 6 }}" y="{{ yt.y + 3.5 | round(1) }}" class="rank-axis-label" text-anchor="end">{{ yt.label }}</text>
+{% endfor %}
+{#- 排名折线 + 面积 + 末端当前排名标注 -#}
+<path d="{{ page.tiobe.area }}" class="rank-area"/>
+<path d="{{ page.tiobe.line }}" class="rank-line"/>
+<circle cx="{{ page.tiobe.lastX | round(1) }}" cy="{{ page.tiobe.lastY | round(1) }}" r="3.5" class="rank-enddot"/>
+<text x="{{ page.tiobe.lastX | round(1) }}" y="{{ page.tiobe.lastLabelY | round(1) }}" class="rank-now" text-anchor="end">{{ page.tiobe.endLabel }}</text>

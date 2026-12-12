@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>R 版本发布时间线 · PL-TL</title>
-  <meta name="description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <meta name="description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、19 个特性主题。">
   <link rel="canonical" href="https://pl-tl.com/language/r">
   
   <link rel="alternate" hreflang="en-US" href="https://pl-tl.com/en-US/language/r">
@@ -15,11 +15,11 @@
   <meta property="og:site_name" content="PL-TL">
   <meta property="og:type" content="website">
   <meta property="og:title" content="PL-TL · 编程语言时间线">
-  <meta property="og:description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <meta property="og:description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、19 个特性主题。">
   <meta property="og:url" content="https://pl-tl.com/language/r">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=58f87aec">
-  <link rel="stylesheet" href="/css/style.css?v=72ffcf6e">
+  <link rel="stylesheet" href="/css/style.css?v=7f602227">
   
 </head>
 <body>
@@ -40,7 +40,7 @@
       </span>
     </a>
     <div class="topbar-actions">
-      <select id="locale-switcher" class="select" aria-label="界面语言">
+      <select id="locale-switcher" class="select" aria-label="界面语言" data-default="1">
         
         <option value="&#x2f;en-US&#x2f;language&#x2f;r" data-locale="en-US">English</option>
         
@@ -114,25 +114,14 @@
     <h1 class="name"><span class="lang-dot"></span>R</h1>
     <div class="lang-meta">
       <span>创造者：Ross Ihaka, Robert Gentleman</span>
-      <span>诞生：1993.0</span>
       <span>扩展名：.r </span>
       <a href="https:&#x2f;&#x2f;www.r-project.org" target="_blank" rel="noopener">官网 ↗</a>
     </div>
     <p class="lang-desc">面向统计计算与图形绘制的自由开源语言，S 语言的 GNU 实现。向量优先的语义、公式建模的接口与 CRAN 上两万多个统计软件包使其统治学术统计与数据科学领域，ggplot2 与 tidyverse 更是定义了现代数据可视化的语法范式。</p>
-    <p class="lang-governance">治理：R Core Team（约 20 人的委员会）维护，变更经 R-devel 邮件列表与 Bugzilla。发布机制：每年 4 月左右一个 x.0 版本，奇数版本为开发线、偶数为稳定线。</p>
   </div>
 
   
-  <div class="origin-card" style="--lang-color: #276dc3">
-    <h2 class="topic-nav-title">起源 ✦</h2>
-    
-    <p class="origin-item"><span class="origin-date">1993</span>Ross Ihaka 与 Robert Gentleman 在奥克兰大学开始实现这门 S 语言的 GNU 方言，R 之名来自两人名字的首字母。</p>
-    
-  </div>
-  
-
-  
-  <div class="topic-nav" id="topic-nav" style="--lang-color: #276dc3">
+  <nav class="topic-nav" id="topic-nav" style="--lang-color: #276dc3">
     <h2 class="topic-nav-title">特性</h2>
     
     <a class="topic-chip" href="../features/array-programming?lang=r" title="以整个数组&#x2f;向量为操作单位，循环隐含在运算符里——APL 一脉的思想。R 与 Julia 的科学计算底色：向量化表达贴近数学记法，也便于底层优化。">数组编程</a>
@@ -141,10 +130,82 @@
     
     <a class="topic-chip" href="../features/multiple-dispatch?lang=r" title="方法按全部参数的运行时类型组合选择，而非仅由接收者单方面决定。Julia 的核心设计：函数不属于任何类，行为由参数组合决定——科学计算库因此可以自由重载内置运算。">多重派发</a>
     
-  </div>
+  </nav>
+  
+
+  
+  <section class="governance-card" style="--lang-color: #276dc3">
+    <h2 class="topic-nav-title">治理</h2>
+    <p class="governance-item">R Core Team（约 20 人的委员会）维护，变更经 R-devel 邮件列表与 Bugzilla。发布机制：每年 4 月左右一个 x.0 版本，奇数版本为开发线、偶数为稳定线。</p>
+  </section>
+  
+
+  
+  
+  <section class="event-card" style="--lang-color: #276dc3">
+    <h2 class="topic-nav-title">历史事件</h2>
+    <ul class="event-list">
+    
+    <li class="event-item">
+      <span class="event-date">1993-01</span>
+      <div>
+        
+        <span class="event-origin" aria-hidden="true">✦</span>
+        
+        <span class="event-text">Ross Ihaka 与 Robert Gentleman 在奥克兰大学开始实现这门 S 语言的 GNU 方言，R 之名来自两人名字的首字母。</span></li>
+      </div>
+    
+    </ul>
+  </section>
+  
+
+  
+  <section class="rank-card" style="--lang-color: #276dc3">
+    <h2 class="topic-nav-title">TIOBE 排名变化</h2>
+    <svg class="rank-chart" role="img" aria-label="TIOBE 编程语言排名随时间变化折线图" viewBox="0 0 820 240" preserveAspectRatio="xMidYMid meet" style="width:100%; height:auto; display:block" data-series="[[&quot;2007-05&quot;,21,0.06],[&quot;2007-06&quot;,20,0.07],[&quot;2007-07&quot;,20,0.07],[&quot;2007-08&quot;,20,0.06],[&quot;2007-09&quot;,20,0.07],[&quot;2007-10&quot;,20,0.07],[&quot;2007-11&quot;,20,0.09],[&quot;2007-12&quot;,20,0.09],[&quot;2008-01&quot;,21,0.04],[&quot;2008-02&quot;,21,0.06],[&quot;2008-06&quot;,21,0.09],[&quot;2008-07&quot;,21,0.08],[&quot;2008-08&quot;,21,0.06],[&quot;2008-09&quot;,21,0.07],[&quot;2008-10&quot;,21,0.07],[&quot;2008-11&quot;,21,0.08],[&quot;2008-12&quot;,21,0.07],[&quot;2009-01&quot;,22,0.07],[&quot;2009-02&quot;,22,0.08],[&quot;2009-03&quot;,22,0.08],[&quot;2009-04&quot;,22,0.09],[&quot;2009-05&quot;,22,0.1],[&quot;2009-06&quot;,22,0.1],[&quot;2009-07&quot;,22,0.1],[&quot;2009-08&quot;,22,0.11],[&quot;2009-09&quot;,22,0.09],[&quot;2009-10&quot;,22,0.1],[&quot;2009-11&quot;,22,0.1],[&quot;2009-12&quot;,22,0.11],[&quot;2010-01&quot;,23,0.1],[&quot;2010-02&quot;,23,0.14],[&quot;2010-03&quot;,23,0.15],[&quot;2010-04&quot;,23,0.14],[&quot;2010-05&quot;,23,0.2],[&quot;2010-07&quot;,23,0.18],[&quot;2010-09&quot;,22,0.33],[&quot;2010-10&quot;,20,0.36],[&quot;2010-11&quot;,20,0.36],[&quot;2010-12&quot;,18,0.54],[&quot;2011-01&quot;,19,0.54],[&quot;2011-02&quot;,18,0.56],[&quot;2011-03&quot;,18,0.49],[&quot;2011-04&quot;,20,0.42],[&quot;2011-05&quot;,22,0.43],[&quot;2011-06&quot;,22,0.37],[&quot;2011-07&quot;,21,0.36],[&quot;2011-08&quot;,20,0.4],[&quot;2011-09&quot;,19,0.39],[&quot;2011-10&quot;,20,0.42],[&quot;2011-11&quot;,21,0.5],[&quot;2011-12&quot;,18,0.52],[&quot;2012-01&quot;,15,0.6],[&quot;2012-02&quot;,16,0.62],[&quot;2012-03&quot;,17,0.5],[&quot;2012-04&quot;,22,0.38],[&quot;2012-05&quot;,21,0.38],[&quot;2012-06&quot;,21,0.44],[&quot;2012-07&quot;,20,0.44],[&quot;2012-08&quot;,20,0.43],[&quot;2012-09&quot;,19,0.44],[&quot;2012-10&quot;,21,0.42],[&quot;2012-11&quot;,21,0.42],[&quot;2012-12&quot;,20,0.45],[&quot;2013-01&quot;,21,0.44],[&quot;2013-02&quot;,20,0.46],[&quot;2013-03&quot;,19,0.53],[&quot;2013-04&quot;,20,0.48],[&quot;2013-05&quot;,19,0.54],[&quot;2013-06&quot;,19,0.48],[&quot;2013-07&quot;,19,0.51],[&quot;2013-08&quot;,22,0.39],[&quot;2013-09&quot;,15,0.65],[&quot;2013-10&quot;,18,0.55],[&quot;2013-11&quot;,21,0.41],[&quot;2013-12&quot;,22,0.25],[&quot;2014-01&quot;,22,0.25],[&quot;2014-02&quot;,23,0.25],[&quot;2014-03&quot;,23,0.23],[&quot;2014-04&quot;,23,0.26],[&quot;2014-05&quot;,21,0.38],[&quot;2014-06&quot;,16,0.67],[&quot;2014-07&quot;,18,0.41],[&quot;2014-08&quot;,20,0.52],[&quot;2014-09&quot;,18,0.8],[&quot;2014-10&quot;,14,1.52],[&quot;2014-11&quot;,12,1.55],[&quot;2014-12&quot;,12,1.63],[&quot;2015-01&quot;,17,1.04],[&quot;2015-02&quot;,16,0.96],[&quot;2015-03&quot;,17,0.95],[&quot;2015-04&quot;,17,1.03],[&quot;2015-05&quot;,12,1.44],[&quot;2015-06&quot;,13,1.52],[&quot;2015-07&quot;,15,1.23],[&quot;2015-08&quot;,18,1.01],[&quot;2015-09&quot;,18,1.04],[&quot;2015-10&quot;,18,0.99],[&quot;2015-11&quot;,18,1.01],[&quot;2015-12&quot;,17,1.12],[&quot;2016-01&quot;,18,1.05],[&quot;2016-02&quot;,16,1.19],[&quot;2016-03&quot;,16,1.29],[&quot;2016-04&quot;,18,1.27],[&quot;2016-05&quot;,16,1.33],[&quot;2016-06&quot;,16,1.54],[&quot;2016-07&quot;,17,1.51],[&quot;2016-08&quot;,17,1.61],[&quot;2016-09&quot;,18,1.68],[&quot;2016-10&quot;,18,1.74],[&quot;2016-11&quot;,19,1.72],[&quot;2016-12&quot;,17,1.83],[&quot;2017-01&quot;,16,1.79],[&quot;2017-02&quot;,15,1.92],[&quot;2017-03&quot;,14,2.02],[&quot;2017-04&quot;,15,2.14],[&quot;2017-05&quot;,14,2.19],[&quot;2017-06&quot;,14,2.15],[&quot;2017-07&quot;,15,2.11],[&quot;2017-08&quot;,15,1.77],[&quot;2017-09&quot;,11,1.82],[&quot;2017-10&quot;,15,1.68],[&quot;2017-11&quot;,11,1.6],[&quot;2017-12&quot;,8,1.91],[&quot;2018-01&quot;,8,2.55],[&quot;2018-02&quot;,13,2.09],[&quot;2018-03&quot;,20,1.13],[&quot;2018-04&quot;,12,1.81],[&quot;2018-05&quot;,10,1.18],[&quot;2018-06&quot;,10,1.45],[&quot;2018-07&quot;,13,1.15],[&quot;2018-08&quot;,18,0.96],[&quot;2018-09&quot;,18,1.02],[&quot;2018-10&quot;,14,1.21],[&quot;2018-11&quot;,14,1.41],[&quot;2018-12&quot;,16,1.11],[&quot;2019-01&quot;,12,1.33],[&quot;2019-02&quot;,15,1.04],[&quot;2019-03&quot;,14,1.28],[&quot;2019-04&quot;,16,1.18],[&quot;2019-05&quot;,21,0.95],[&quot;2019-06&quot;,21,0.91],[&quot;2019-07&quot;,20,0.84],[&quot;2019-08&quot;,20,0.82],[&quot;2019-09&quot;,19,1.05],[&quot;2019-10&quot;,15,1.26],[&quot;2019-11&quot;,16,0.98],[&quot;2019-12&quot;,16,0.99],[&quot;2020-01&quot;,17,0.81],[&quot;2020-02&quot;,13,1.01],[&quot;2020-03&quot;,11,1.26],[&quot;2020-04&quot;,10,1.54],[&quot;2020-05&quot;,10,1.85],[&quot;2020-06&quot;,9,2.19],[&quot;2020-07&quot;,8,2.41],[&quot;2020-08&quot;,8,2.79],[&quot;2020-09&quot;,9,2.37],[&quot;2020-10&quot;,9,1.99],[&quot;2020-11&quot;,9,1.64],[&quot;2020-12&quot;,9,1.6],[&quot;2021-01&quot;,9,1.9],[&quot;2021-02&quot;,11,1.56],[&quot;2021-03&quot;,13,1.25],[&quot;2021-04&quot;,16,1.12],[&quot;2021-05&quot;,13,1.38],[&quot;2021-06&quot;,14,1.2],[&quot;2021-07&quot;,12,1.33],[&quot;2021-08&quot;,14,1.05],[&quot;2021-09&quot;,18,0.98],[&quot;2021-10&quot;,13,1.2],[&quot;2021-11&quot;,15,1.28],[&quot;2021-12&quot;,11,1.58],[&quot;2022-01&quot;,12,1.25],[&quot;2022-02&quot;,13,1.11],[&quot;2022-03&quot;,11,1.37],[&quot;2022-04&quot;,11,1.55],[&quot;2022-05&quot;,13,1.22],[&quot;2022-06&quot;,16,0.98],[&quot;2022-07&quot;,18,0.76],[&quot;2022-08&quot;,16,0.9],[&quot;2022-09&quot;,18,0.95],[&quot;2022-10&quot;,12,1.22],[&quot;2022-11&quot;,12,1.14],[&quot;2022-12&quot;,13,1.04],[&quot;2023-02&quot;,12,1.08],[&quot;2023-03&quot;,16,0.93],[&quot;2023-04&quot;,16,0.76],[&quot;2023-05&quot;,16,0.82],[&quot;2023-06&quot;,17,0.94],[&quot;2023-07&quot;,19,0.87],[&quot;2023-08&quot;,16,0.92],[&quot;2023-09&quot;,17,0.97],[&quot;2023-10&quot;,17,0.96],[&quot;2023-11&quot;,19,0.93],[&quot;2023-12&quot;,20,0.72],[&quot;2024-01&quot;,21,0.74],[&quot;2024-02&quot;,20,0.99],[&quot;2024-03&quot;,21,0.81],[&quot;2024-04&quot;,20,0.84],[&quot;2024-05&quot;,23,0.75],[&quot;2024-06&quot;,20,0.96],[&quot;2024-07&quot;,22,0.83],[&quot;2024-08&quot;,19,1.11],[&quot;2024-09&quot;,15,1.2],[&quot;2024-10&quot;,17,1.09],[&quot;2024-11&quot;,18,1.02],[&quot;2024-12&quot;,16,1.05],[&quot;2025-01&quot;,18,1],[&quot;2025-02&quot;,15,1.06],[&quot;2025-03&quot;,16,0.94],[&quot;2025-04&quot;,14,1.19],[&quot;2025-05&quot;,12,1.46],[&quot;2025-06&quot;,14,1.39],[&quot;2025-07&quot;,15,1.25],[&quot;2025-08&quot;,14,1.37],[&quot;2025-09&quot;,13,1.43],[&quot;2025-10&quot;,13,1.52],[&quot;2025-11&quot;,12,1.67],[&quot;2025-12&quot;,10,1.96],[&quot;2026-01&quot;,10,1.82],[&quot;2026-02&quot;,8,2.19],[&quot;2026-03&quot;,9,1.88],[&quot;2026-04&quot;,9,1.62],[&quot;2026-05&quot;,8,1.77],[&quot;2026-06&quot;,9,1.69],[&quot;2026-07&quot;,9,1.69],[&quot;2026-08&quot;,9,1.56],[&quot;2026-09&quot;,9,1.69],[&quot;2026-10&quot;,8,2.06],[&quot;2026-11&quot;,7,2.27],[&quot;2026-12&quot;,7,2.08]]" data-geo="{&quot;l&quot;:34,&quot;r&quot;:812,&quot;t&quot;:14,&quot;b&quot;:216,&quot;s&quot;:24017,&quot;e&quot;:24323,&quot;a&quot;:25}">
+    
+<line x1="143.3" y1="14.0" x2="143.3" y2="216.0" class="rank-grid"/>
+<text x="143.3" y="232" class="rank-axis-label" text-anchor="middle">2005</text>
+
+<line x1="295.9" y1="14.0" x2="295.9" y2="216.0" class="rank-grid"/>
+<text x="295.9" y="232" class="rank-axis-label" text-anchor="middle">2010</text>
+
+<line x1="448.4" y1="14.0" x2="448.4" y2="216.0" class="rank-grid"/>
+<text x="448.4" y="232" class="rank-axis-label" text-anchor="middle">2015</text>
+
+<line x1="601.0" y1="14.0" x2="601.0" y2="216.0" class="rank-grid"/>
+<text x="601.0" y="232" class="rank-axis-label" text-anchor="middle">2020</text>
+
+<line x1="753.5" y1="14.0" x2="753.5" y2="216.0" class="rank-grid"/>
+<text x="753.5" y="232" class="rank-axis-label" text-anchor="middle">2025</text>
+
+<line x1="34.0" y1="14.0" x2="812.0" y2="14.0" class="rank-grid"/>
+<text x="28.0" y="17.5" class="rank-axis-label" text-anchor="end">1</text>
+
+<line x1="34.0" y1="47.7" x2="812.0" y2="47.7" class="rank-grid"/>
+<text x="28.0" y="51.166666666666664" class="rank-axis-label" text-anchor="end">5</text>
+
+<line x1="34.0" y1="89.8" x2="812.0" y2="89.8" class="rank-grid"/>
+<text x="28.0" y="93.25" class="rank-axis-label" text-anchor="end">10</text>
+
+<line x1="34.0" y1="131.8" x2="812.0" y2="131.8" class="rank-grid"/>
+<text x="28.0" y="135.33333333333334" class="rank-axis-label" text-anchor="end">15</text>
+
+<line x1="34.0" y1="173.9" x2="812.0" y2="173.9" class="rank-grid"/>
+<text x="28.0" y="177.41666666666666" class="rank-axis-label" text-anchor="end">20</text>
+
+<line x1="34.0" y1="216.0" x2="812.0" y2="216.0" class="rank-grid"/>
+<text x="28.0" y="219.5" class="rank-axis-label" text-anchor="end">25</text>
+<path d="M34.0,216.0 L214.5,182.3 L217.1,173.9 L219.6,173.9 L222.1,173.9 L224.7,173.9 L227.2,173.9 L229.8,173.9 L232.3,173.9 L234.9,182.3 L237.4,182.3 L247.6,182.3 L250.1,182.3 L252.7,182.3 L255.2,182.3 L257.7,182.3 L260.3,182.3 L262.8,182.3 L265.4,190.8 L267.9,190.8 L270.5,190.8 L273.0,190.8 L275.5,190.8 L278.1,190.8 L280.6,190.8 L283.2,190.8 L285.7,190.8 L288.2,190.8 L290.8,190.8 L293.3,190.8 L295.9,199.2 L298.4,199.2 L301.0,199.2 L303.5,199.2 L306.0,199.2 L311.1,199.2 L316.2,190.8 L318.8,173.9 L321.3,173.9 L323.8,157.1 L326.4,165.5 L328.9,157.1 L331.5,157.1 L334.0,173.9 L336.6,190.8 L339.1,190.8 L341.6,182.3 L344.2,173.9 L346.7,165.5 L349.3,173.9 L351.8,182.3 L354.4,157.1 L356.9,131.8 L359.4,140.2 L362.0,148.7 L364.5,190.8 L367.1,182.3 L369.6,182.3 L372.2,173.9 L374.7,173.9 L377.2,165.5 L379.8,182.3 L382.3,182.3 L384.9,173.9 L387.4,182.3 L389.9,173.9 L392.5,165.5 L395.0,173.9 L397.6,165.5 L400.1,165.5 L402.7,165.5 L405.2,190.8 L407.7,131.8 L410.3,157.1 L412.8,182.3 L415.4,190.8 L417.9,190.8 L420.5,199.2 L423.0,199.2 L425.5,199.2 L428.1,182.3 L430.6,140.2 L433.2,157.1 L435.7,173.9 L438.3,157.1 L440.8,123.4 L443.3,106.6 L445.9,106.6 L448.4,148.7 L451.0,140.2 L453.5,148.7 L456.1,148.7 L458.6,106.6 L461.1,115.0 L463.7,131.8 L466.2,157.1 L468.8,157.1 L471.3,157.1 L473.8,157.1 L476.4,148.7 L478.9,157.1 L481.5,140.2 L484.0,140.2 L486.6,157.1 L489.1,140.2 L491.6,140.2 L494.2,148.7 L496.7,148.7 L499.3,157.1 L501.8,157.1 L504.4,165.5 L506.9,148.7 L509.4,140.2 L512.0,131.8 L514.5,123.4 L517.1,131.8 L519.6,123.4 L522.2,123.4 L524.7,131.8 L527.2,131.8 L529.8,98.2 L532.3,131.8 L534.9,98.2 L537.4,72.9 L540.0,72.9 L542.5,115.0 L545.0,173.9 L547.6,106.6 L550.1,89.8 L552.7,89.8 L555.2,115.0 L557.8,157.1 L560.3,157.1 L562.8,123.4 L565.4,123.4 L567.9,140.2 L570.5,106.6 L573.0,131.8 L575.5,123.4 L578.1,140.2 L580.6,182.3 L583.2,182.3 L585.7,173.9 L588.3,173.9 L590.8,165.5 L593.3,131.8 L595.9,140.2 L598.4,140.2 L601.0,148.7 L603.5,115.0 L606.1,98.2 L608.6,89.8 L611.1,89.8 L613.7,81.3 L616.2,72.9 L618.8,72.9 L621.3,81.3 L623.9,81.3 L626.4,81.3 L628.9,81.3 L631.5,81.3 L634.0,98.2 L636.6,115.0 L639.1,140.2 L641.7,115.0 L644.2,123.4 L646.7,106.6 L649.3,123.4 L651.8,157.1 L654.4,115.0 L656.9,131.8 L659.5,98.2 L662.0,106.6 L664.5,115.0 L667.1,98.2 L669.6,98.2 L672.2,115.0 L674.7,140.2 L677.2,157.1 L679.8,140.2 L682.3,157.1 L684.9,106.6 L687.4,106.6 L690.0,115.0 L695.0,106.6 L697.6,140.2 L700.1,140.2 L702.7,140.2 L705.2,148.7 L707.8,165.5 L710.3,140.2 L712.8,148.7 L715.4,148.7 L717.9,165.5 L720.5,173.9 L723.0,182.3 L725.6,173.9 L728.1,182.3 L730.6,173.9 L733.2,199.2 L735.7,173.9 L738.3,190.8 L740.8,165.5 L743.4,131.8 L745.9,148.7 L748.4,157.1 L751.0,140.2 L753.5,157.1 L756.1,131.8 L758.6,140.2 L761.2,123.4 L763.7,106.6 L766.2,123.4 L768.8,131.8 L771.3,123.4 L773.9,115.0 L776.4,115.0 L778.9,106.6 L781.5,89.8 L784.0,89.8 L786.6,72.9 L789.1,81.3 L791.7,81.3 L794.2,72.9 L796.7,81.3 L799.3,81.3 L801.8,81.3 L804.4,81.3 L806.9,72.9 L809.5,64.5 L812.0,64.5 L812.0,216.0 Z" class="rank-area"/>
+<path d="M214.5,182.3 L217.1,173.9 L219.6,173.9 L222.1,173.9 L224.7,173.9 L227.2,173.9 L229.8,173.9 L232.3,173.9 L234.9,182.3 L237.4,182.3 L247.6,182.3 L250.1,182.3 L252.7,182.3 L255.2,182.3 L257.7,182.3 L260.3,182.3 L262.8,182.3 L265.4,190.8 L267.9,190.8 L270.5,190.8 L273.0,190.8 L275.5,190.8 L278.1,190.8 L280.6,190.8 L283.2,190.8 L285.7,190.8 L288.2,190.8 L290.8,190.8 L293.3,190.8 L295.9,199.2 L298.4,199.2 L301.0,199.2 L303.5,199.2 L306.0,199.2 L311.1,199.2 L316.2,190.8 L318.8,173.9 L321.3,173.9 L323.8,157.1 L326.4,165.5 L328.9,157.1 L331.5,157.1 L334.0,173.9 L336.6,190.8 L339.1,190.8 L341.6,182.3 L344.2,173.9 L346.7,165.5 L349.3,173.9 L351.8,182.3 L354.4,157.1 L356.9,131.8 L359.4,140.2 L362.0,148.7 L364.5,190.8 L367.1,182.3 L369.6,182.3 L372.2,173.9 L374.7,173.9 L377.2,165.5 L379.8,182.3 L382.3,182.3 L384.9,173.9 L387.4,182.3 L389.9,173.9 L392.5,165.5 L395.0,173.9 L397.6,165.5 L400.1,165.5 L402.7,165.5 L405.2,190.8 L407.7,131.8 L410.3,157.1 L412.8,182.3 L415.4,190.8 L417.9,190.8 L420.5,199.2 L423.0,199.2 L425.5,199.2 L428.1,182.3 L430.6,140.2 L433.2,157.1 L435.7,173.9 L438.3,157.1 L440.8,123.4 L443.3,106.6 L445.9,106.6 L448.4,148.7 L451.0,140.2 L453.5,148.7 L456.1,148.7 L458.6,106.6 L461.1,115.0 L463.7,131.8 L466.2,157.1 L468.8,157.1 L471.3,157.1 L473.8,157.1 L476.4,148.7 L478.9,157.1 L481.5,140.2 L484.0,140.2 L486.6,157.1 L489.1,140.2 L491.6,140.2 L494.2,148.7 L496.7,148.7 L499.3,157.1 L501.8,157.1 L504.4,165.5 L506.9,148.7 L509.4,140.2 L512.0,131.8 L514.5,123.4 L517.1,131.8 L519.6,123.4 L522.2,123.4 L524.7,131.8 L527.2,131.8 L529.8,98.2 L532.3,131.8 L534.9,98.2 L537.4,72.9 L540.0,72.9 L542.5,115.0 L545.0,173.9 L547.6,106.6 L550.1,89.8 L552.7,89.8 L555.2,115.0 L557.8,157.1 L560.3,157.1 L562.8,123.4 L565.4,123.4 L567.9,140.2 L570.5,106.6 L573.0,131.8 L575.5,123.4 L578.1,140.2 L580.6,182.3 L583.2,182.3 L585.7,173.9 L588.3,173.9 L590.8,165.5 L593.3,131.8 L595.9,140.2 L598.4,140.2 L601.0,148.7 L603.5,115.0 L606.1,98.2 L608.6,89.8 L611.1,89.8 L613.7,81.3 L616.2,72.9 L618.8,72.9 L621.3,81.3 L623.9,81.3 L626.4,81.3 L628.9,81.3 L631.5,81.3 L634.0,98.2 L636.6,115.0 L639.1,140.2 L641.7,115.0 L644.2,123.4 L646.7,106.6 L649.3,123.4 L651.8,157.1 L654.4,115.0 L656.9,131.8 L659.5,98.2 L662.0,106.6 L664.5,115.0 L667.1,98.2 L669.6,98.2 L672.2,115.0 L674.7,140.2 L677.2,157.1 L679.8,140.2 L682.3,157.1 L684.9,106.6 L687.4,106.6 L690.0,115.0 L695.0,106.6 L697.6,140.2 L700.1,140.2 L702.7,140.2 L705.2,148.7 L707.8,165.5 L710.3,140.2 L712.8,148.7 L715.4,148.7 L717.9,165.5 L720.5,173.9 L723.0,182.3 L725.6,173.9 L728.1,182.3 L730.6,173.9 L733.2,199.2 L735.7,173.9 L738.3,190.8 L740.8,165.5 L743.4,131.8 L745.9,148.7 L748.4,157.1 L751.0,140.2 L753.5,157.1 L756.1,131.8 L758.6,140.2 L761.2,123.4 L763.7,106.6 L766.2,123.4 L768.8,131.8 L771.3,123.4 L773.9,115.0 L776.4,115.0 L778.9,106.6 L781.5,89.8 L784.0,89.8 L786.6,72.9 L789.1,81.3 L791.7,81.3 L794.2,72.9 L796.7,81.3 L799.3,81.3 L801.8,81.3 L804.4,81.3 L806.9,72.9 L809.5,64.5 L812.0,64.5" class="rank-line"/>
+<circle cx="812.0" cy="64.5" r="3.5" class="rank-enddot"/>
+<text x="812.0" y="55.5" class="rank-now" text-anchor="end">#7 · 2.08%</text>
+    </svg>
+  </section>
   
 
   <section class="releases">
+    <h2 class="topic-nav-title">版本发布</h2>
     
     <article class="release" id="v4.6" style="--lang-color: #276dc3">
       <span class="release-dot"></span>
@@ -152,7 +213,7 @@
         <header>
           <h2>4.6</h2>
           <span class="release-tag">年度版</span>
-          <time>2026-10-29</time>
+          <time datetime="2026-10-29">2026-10</time>
         </header>
         <p class="summary">R 4.6 Diversified Portfolio：年度常规版本。</p>
         
@@ -171,7 +232,7 @@
         <header>
           <h2>4.5</h2>
           
-          <time>2025-04</time>
+          <time datetime="2025-04">2025-04</time>
         </header>
         <p class="summary">延续编码与平台统一路线。</p>
         
@@ -192,7 +253,7 @@
         <header>
           <h2>4.4</h2>
           
-          <time>2024-04</time>
+          <time datetime="2024-04">2024-04</time>
         </header>
         <p class="summary">一致性与清理的稳健版本。</p>
         
@@ -213,7 +274,7 @@
         <header>
           <h2>4.3</h2>
           <span class="release-tag">Unicode</span>
-          <time>2023-04</time>
+          <time datetime="2023-04">2023-04</time>
         </header>
         <p class="summary">文本与语言语义的持续收紧。</p>
         
@@ -234,7 +295,7 @@
         <header>
           <h2>4.2</h2>
           <span class="release-tag">平台现代化</span>
-          <time>2022-04</time>
+          <time datetime="2022-04">2022-04</time>
         </header>
         <p class="summary">平台现代化的关键一跃。</p>
         
@@ -257,7 +318,7 @@
         <header>
           <h2>4.1</h2>
           <span class="release-tag">原生管道</span>
-          <time>2021-05</time>
+          <time datetime="2021-05">2021-05</time>
         </header>
         <p class="summary">base R 迎来管道与匿名函数。</p>
         
@@ -278,7 +339,7 @@
         <header>
           <h2>4.0</h2>
           <span class="release-tag">stringsAsFactors</span>
-          <time>2020-04</time>
+          <time datetime="2020-04">2020-04</time>
         </header>
         <p class="summary">标志性默认行为的翻转。</p>
         
@@ -299,7 +360,7 @@
         <header>
           <h2>3.5</h2>
           <span class="release-tag">ALTREP</span>
-          <time>2018-04</time>
+          <time datetime="2018-04">2018-04</time>
         </header>
         <p class="summary">ALTREP：向量表示的抽象革命。</p>
         
@@ -320,7 +381,7 @@
         <header>
           <h2>3.0</h2>
           <span class="release-tag">长向量</span>
-          <time>2013-04</time>
+          <time datetime="2013-04">2013-04</time>
         </header>
         <p class="summary">面向大数据时代的版本跨越。</p>
         
@@ -341,7 +402,7 @@
         <header>
           <h2>2.0</h2>
           <span class="release-tag">惰性加载</span>
-          <time>2004-10</time>
+          <time datetime="2004-10">2004-10</time>
         </header>
         <p class="summary">性能基础与包生态的规模扩张。</p>
         
@@ -362,7 +423,7 @@
         <header>
           <h2>1.0</h2>
           <span class="release-tag">首个稳定版</span>
-          <time>2000-02-29</time>
+          <time datetime="2000-02-29">2000-02</time>
         </header>
         <p class="summary">闰日发布的首个正式稳定版。</p>
         
@@ -385,12 +446,13 @@
 
 
   <footer class="footer">
-  <p>数据手工整理，如需纠错或补充语言欢迎修改数据文件。 · <a href="https://pl-tl.com">pl-tl.com</a></p>
+  <p>需纠错或补充 · <a href="https://github.com/keelii/pl-tl/issues">Github</a></p>
 </footer>
 
-  <script src="/js/theme.js?v=f45802d9" defer></script>
+  <script src="/js/theme.js?v=ba68b373" defer></script>
   
 <script src="/js/detail.js?v=6854bf03" defer></script>
+<script src="/js/rank-chart.js?v=b7b8a501" defer></script>
 
 </body>
 </html>

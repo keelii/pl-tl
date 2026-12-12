@@ -19,7 +19,7 @@
   <meta property="og:url" content="https://pl-tl.com/en-US/language/haskell">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=58f87aec">
-  <link rel="stylesheet" href="/css/style.css?v=72ffcf6e">
+  <link rel="stylesheet" href="/css/style.css?v=7f602227">
   
 </head>
 <body>
@@ -114,25 +114,14 @@
     <h1 class="name"><span class="lang-dot"></span>Haskell</h1>
     <div class="lang-meta">
       <span>Creator：Haskell Committee</span>
-      <span>Born：1990.0</span>
       <span>Extensions：.hs </span>
       <a href="https:&#x2f;&#x2f;www.haskell.org" target="_blank" rel="noopener">Website ↗</a>
     </div>
     <p class="lang-desc">The academic flagship of pure functional programming, lazy evaluation, and strong static typing. Core abstractions like type classes and monads profoundly shaped the design of modern languages such as Rust, Swift, and Scala 3; it sees serious production use everywhere from compilers and formal verification to finance.</p>
-    <p class="lang-governance">Governance: the Haskell Committee produced the official standards (Haskell 98&#x2f;2010), but the de facto standard has long been the GHC compiler and its extension ecosystem; a GHC steering committee manages its evolution. Releases: GHC ships roughly one major version per year, with language extensions introduced one by one through proposals (-X switches).</p>
   </div>
 
   
-  <div class="origin-card" style="--lang-color: #5e5086">
-    <h2 class="topic-nav-title">Origin ✦</h2>
-    
-    <p class="origin-item"><span class="origin-date">1987-09</span>At the Portland conference on Functional Programming Languages and Computer Architecture (FPCA &#x27;87), attendees decided to form a committee that would unify the era&#x27;s fragmented lazy functional languages into a single open standard.</p>
-    
-  </div>
-  
-
-  
-  <div class="topic-nav" id="topic-nav" style="--lang-color: #5e5086">
+  <nav class="topic-nav" id="topic-nav" style="--lang-color: #5e5086">
     <h2 class="topic-nav-title">Features</h2>
     
     <a class="topic-chip" href="../features/adt?lang=haskell" title="Enums and algebraic data types (ADTs) model mutually exclusive values precisely with sum types: each variant can carry different data, and pattern matching enables exhaustive branching. C-era integer enums are the plainest form; Swift&#x2f;Rust&#x2f;Haskell enums and data declarations are the full form.">Enums &amp; Algebraic Data Types</a>
@@ -143,7 +132,7 @@
     
     <a class="topic-chip" href="../features/lazy-eval?lang=haskell" title="Values are computed only when actually used: definition doesn&#x27;t evaluate, taking a value does. Haskell makes laziness the default semantics, while Clojure&#x2f;Elixir&#x2f;Scala offer on-demand computation as lazy sequences and Streams.">Lazy Evaluation</a>
     
-    <a class="topic-chip" href="../features/macros?lang=haskell" title="Macros generate and transform code at compile time: ordinary functions transform values, macros transform the program itself. From text substitution in the C preprocessor, to quote&#x2f;unquote in the Lisp family, to Rust&#x27;s pattern macros and Swift&#x27;s attached macros — expressiveness and hygiene advance step by step.">Macros &amp; Metaprogramming</a>
+    <a class="topic-chip" href="../features/macros?lang=haskell" title="Macros generate and transform code at compile time: ordinary functions transform values, macros transform the program itself. From text substitution in the C preprocessor, to quote&#x2f;unquote in the Lisp family, to Rust&#x27;s pattern macros and Swift&#x27;s attached macros — expressiveness and hygiene advance step by step.">Macros</a>
     
     <a class="topic-chip" href="../features/null-safety?lang=haskell" title="Null safety uses the type system to answer &#x27;might this value be absent?&#x27;: possibly missing values must be modeled explicitly (Optional&#x2f;?&#x2f;Maybe) and handled before use. Starting from Tony Hoare&#x27;s self-mocking &#x27;billion-dollar mistake&#x27;, languages have produced different answers — option types, nullable reference annotations, and safe-access operators.">Null Safety</a>
     
@@ -155,10 +144,39 @@
     
     <a class="topic-chip" href="../features/type-inference?lang=haskell" title="Type inference lets the compiler derive types from context: fewer type annotations while keeping static checking. Haskell&#x27;s Hindley-Milner is the theoretical benchmark of complete inference; C++&#x2f;Java&#x2f;C# adopted it in a restrained, local form; Go&#x2f;Rust&#x2f;Swift&#x2f;Kotlin make inference the default experience.">Type Inference</a>
     
-  </div>
+  </nav>
+  
+
+  
+  <section class="governance-card" style="--lang-color: #5e5086">
+    <h2 class="topic-nav-title">Governance</h2>
+    <p class="governance-item">the Haskell Committee produced the official standards (Haskell 98&#x2f;2010), but the de facto standard has long been the GHC compiler and its extension ecosystem; a GHC steering committee manages its evolution. Releases: GHC ships roughly one major version per year, with language extensions introduced one by one through proposals (-X switches).</p>
+  </section>
+  
+
+  
+  
+  <section class="event-card" style="--lang-color: #5e5086">
+    <h2 class="topic-nav-title">Historic Events</h2>
+    <ul class="event-list">
+    
+    <li class="event-item">
+      <span class="event-date">1987-09</span>
+      <div>
+        
+        <span class="event-origin" aria-hidden="true">✦</span>
+        
+        <span class="event-text">At the Portland conference on Functional Programming Languages and Computer Architecture (FPCA &#x27;87), attendees decided to form a committee that would unify the era&#x27;s fragmented lazy functional languages into a single open standard.</span></li>
+      </div>
+    
+    </ul>
+  </section>
+  
+
   
 
   <section class="releases">
+    <h2 class="topic-nav-title">Releases</h2>
     
     <article class="release" id="vGHC 9.6" style="--lang-color: #5e5086">
       <span class="release-dot"></span>
@@ -166,7 +184,7 @@
         <header>
           <h2>GHC 9.6</h2>
           <span class="release-tag">Windows I&#x2f;O</span>
-          <time>2023-03</time>
+          <time datetime="2023-03">2023-03</time>
         </header>
         <p class="summary">A cornerstone release for platform engineering and ecosystem stability.</p>
         
@@ -187,7 +205,7 @@
         <header>
           <h2>GHC 9.2</h2>
           <span class="release-tag">Record dot syntax</span>
-          <time>2021-10</time>
+          <time datetime="2021-10">2021-10</time>
         </header>
         <p class="summary">Modern syntax for the records system finally arrives.</p>
         
@@ -208,7 +226,7 @@
         <header>
           <h2>GHC 9.0</h2>
           <span class="release-tag">Linear types</span>
-          <time>2021-02</time>
+          <time datetime="2021-02">2021-02</time>
         </header>
         <p class="summary">Linear types land in a mainstream implementation.</p>
         
@@ -231,7 +249,7 @@
         <header>
           <h2>GHC 8.0</h2>
           <span class="release-tag">Type applications</span>
-          <time>2016-05</time>
+          <time datetime="2016-05">2016-05</time>
         </header>
         <p class="summary">Dual breakthroughs in the type system and strict semantics.</p>
         
@@ -254,7 +272,7 @@
         <header>
           <h2>GHC 7.8</h2>
           <span class="release-tag">Closed type families</span>
-          <time>2014-04</time>
+          <time datetime="2014-04">2014-04</time>
         </header>
         <p class="summary">A key release for type-level programming and safe deriving.</p>
         
@@ -275,7 +293,7 @@
         <header>
           <h2>Haskell 2010</h2>
           <span class="release-tag">FFI</span>
-          <time>2010-07</time>
+          <time datetime="2010-07">2010-07</time>
         </header>
         <p class="summary">The standard&#x27;s final revision: embracing reality.</p>
         
@@ -296,7 +314,7 @@
         <header>
           <h2>Haskell 98</h2>
           <span class="release-tag">Stable standard</span>
-          <time>1999-02</time>
+          <time datetime="1999-02">1999-02</time>
         </header>
         <p class="summary">Minimalism finalized: the stable baseline for nearly fifteen years.</p>
         
@@ -317,7 +335,7 @@
         <header>
           <h2>Haskell 1.3</h2>
           <span class="release-tag">Monadic I&#x2f;O</span>
-          <time>1996-05</time>
+          <time datetime="1996-05">1996-05</time>
         </header>
         <p class="summary">A revolution in the I&#x2f;O model: monads arrive.</p>
         
@@ -340,7 +358,7 @@
         <header>
           <h2>Haskell 1.0</h2>
           <span class="release-tag">Type classes</span>
-          <time>1990-04</time>
+          <time datetime="1990-04">1990-04</time>
         </header>
         <p class="summary">The committee&#x27;s first open standard, ending the chaos of lazy functional languages.</p>
         
@@ -363,12 +381,13 @@
 
 
   <footer class="footer">
-  <p>Data is hand-curated. Contributions welcome. · <a href="https://pl-tl.com">pl-tl.com</a></p>
+  <p>Contributions · <a href="https://github.com/keelii/pl-tl/issues">Github</a></p>
 </footer>
 
-  <script src="/js/theme.js?v=f45802d9" defer></script>
+  <script src="/js/theme.js?v=ba68b373" defer></script>
   
 <script src="/js/detail.js?v=6854bf03" defer></script>
+
 
 </body>
 </html>

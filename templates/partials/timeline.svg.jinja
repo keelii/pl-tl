@@ -27,5 +27,10 @@
 {% for o in lane.origins %}
 <path d="{{ o.path }}" class="person-mark origin-mark" fill="{{ lang.color }}" stroke="var(--card)" stroke-width="1" data-odate="{{ o.date }}" data-otext="{{ o.text }}"><title>{{ lang.name }} ✦ {{ o.text }}</title></path>
 {% endfor %}
+{#- 历史事件 ▲ / 标志性软件 ■（泳道线下方，与创始人 ◇ 异形共层）；真实 <a> 包裹可直达详情页锚点（无 JS 也可跳），data-* 供 JS tooltip；标题短标签（简单介绍），放不下时省略 -#}
+{% for e in lane.events %}
+<a href="language/{{ lang.id }}#e{{ e.date }}"><path d="{{ e.path }}" class="person-mark event-mark{% if e.type == 'software' %} software-mark{% endif %}" fill="var(--card)" stroke="{{ lang.color }}" stroke-width="1.8" data-edate="{{ e.date }}" data-etitle="{{ e.title }}" data-etext="{{ e.text }}" data-etype="{{ e.type }}"><title>{{ lang.name }} {% if e.type == 'software' %}■{% else %}▲{% endif %} {{ e.title }}</title></path></a>
+{% if e.showLabel %}<text x="{{ e.x }}" y="{{ e.labelY }}" class="event-label" text-anchor="middle">{{ e.title }}</text>{% endif %}
+{% endfor %}
 </g>
 {% endfor %}

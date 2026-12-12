@@ -19,7 +19,7 @@
   <meta property="og:url" content="https://pl-tl.com/en-US/language/go">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=58f87aec">
-  <link rel="stylesheet" href="/css/style.css?v=72ffcf6e">
+  <link rel="stylesheet" href="/css/style.css?v=7f602227">
   
 </head>
 <body>
@@ -113,26 +113,15 @@
   <div class="lang-header" style="--lang-color: #00add8">
     <h1 class="name"><span class="lang-dot"></span>Go</h1>
     <div class="lang-meta">
-      <span>Creator：Robert Griesemer, Rob Pike, Ken Thompson (Google)（1943-02-04–）</span>
-      <span>Born：2009.0</span>
+      <span>Creator：Robert Griesemer, Rob Pike, Ken Thompson (Google)</span>
       <span>Extensions：.go </span>
       <a href="https:&#x2f;&#x2f;go.dev" target="_blank" rel="noopener">Website ↗</a>
     </div>
     <p class="lang-desc">A concurrency-first systems language from Google, built around &quot;less is more&quot;. Language-level goroutines and channels make writing concurrent services remarkably natural, with fast compilation, simple deployment, and an integrated toolchain. Through projects like Docker and Kubernetes, it became the de facto standard for cloud computing and infrastructure.</p>
-    <p class="lang-governance">Governance: led by Google; proposals go through GitHub issues (design docs) and team review, with an internal Google team plus community contributions. Release cadence: minor releases every 6 weeks since 1.0; since 2022, two feature releases per year, in February and August (the twice-yearly cadence began with generics in 1.18).</p>
   </div>
 
   
-  <div class="origin-card" style="--lang-color: #00add8">
-    <h2 class="topic-nav-title">Origin ✦</h2>
-    
-    <p class="origin-item"><span class="origin-date">2007-09</span>While waiting out a long C++ build at Google, Griesemer, Pike, and Thompson sketched the idea for a new language on a whiteboard; it was then started as a project under Google&#x27;s 20% time.</p>
-    
-  </div>
-  
-
-  
-  <div class="topic-nav" id="topic-nav" style="--lang-color: #00add8">
+  <nav class="topic-nav" id="topic-nav" style="--lang-color: #00add8">
     <h2 class="topic-nav-title">Features</h2>
     
     <a class="topic-chip" href="../features/closure?lang=go" title="A closure is a function value that captures variables from its lexical environment: passed around as a first-class citizen, it can still refer to the scope where it was defined. It is a fundamental building block for callbacks, deferred computation, and functional style — and a recurring theme across language evolution.">Closures</a>
@@ -141,14 +130,109 @@
     
     <a class="topic-chip" href="../features/generics?lang=go" title="Generics make types themselves parameters: containers and algorithms are defined once and reused type-safely. C++ templates monomorphize at compile time, JVM&#x2f;C# generics are reified at runtime with type information preserved, and Go&#x2f;Rust&#x2f;Swift use constraints to describe what a type must provide — one goal, many trade-offs.">Generics</a>
     
+    <a class="topic-chip" href="../features/reflection?lang=go" title="Treating the program itself as data at runtime: inspecting types and methods, intercepting unknown messages, assembling behavior on the fly. Ordinary APIs operate on values; reflection operates on the shape of the program. From Java&#x27;s industrialized reflection and the dynamic languages&#x27; method_missing&#x2f;__call&#x2f;Proxy, to Go leaning on it for all of encoding&#x2f;json — while Rust and Zig deliberately ship no runtime reflection, trading that flexibility for compile-time safety.">Reflection &amp; Runtime Metaprogramming</a>
+    
     <a class="topic-chip" href="../features/traits?lang=go" title="Polymorphism through type contracts without inheritance: callers depend only on what a type can do, not what it is. The shapes vary — Go&#x2f;Java interfaces, Rust&#x2f;Swift traits and protocols, Haskell type classes, PHP traits (a code-reuse variant) — with Haskell&#x27;s type classes the common conceptual ancestor.">Type Abstraction &amp; Polymorphism</a>
     
     <a class="topic-chip" href="../features/type-inference?lang=go" title="Type inference lets the compiler derive types from context: fewer type annotations while keeping static checking. Haskell&#x27;s Hindley-Milner is the theoretical benchmark of complete inference; C++&#x2f;Java&#x2f;C# adopted it in a restrained, local form; Go&#x2f;Rust&#x2f;Swift&#x2f;Kotlin make inference the default experience.">Type Inference</a>
     
-  </div>
+  </nav>
+  
+
+  
+  <section class="governance-card" style="--lang-color: #00add8">
+    <h2 class="topic-nav-title">Governance</h2>
+    <p class="governance-item">led by Google; proposals go through GitHub issues (design docs) and team review, with an internal Google team plus community contributions. Release cadence: minor releases every 6 weeks since 1.0; since 2022, two feature releases per year, in February and August (the twice-yearly cadence began with generics in 1.18).</p>
+  </section>
+  
+
+  
+  
+  <section class="event-card" style="--lang-color: #00add8">
+    <h2 class="topic-nav-title">Historic Events</h2>
+    <ul class="event-list">
+    
+    <li class="event-item">
+      <span class="event-date">2007-09</span>
+      <div>
+        
+        <span class="event-origin" aria-hidden="true">✦</span>
+        
+        <span class="event-text">While waiting out a long C++ build at Google, Griesemer, Pike, and Thompson sketched the idea for a new language on a whiteboard; it was then started as a project under Google&#x27;s 20% time.</span></li>
+      </div>
+    
+    <li class="event-item" id="e2013-03-20">
+      <span class="event-date">2013-03</span>
+      <div>
+        
+        <strong class="event-title">Docker Open-Sourced</strong>
+        
+        <span class="event-text">dotCloud open-sourced its container tooling as Docker — written in Go, it ignited the container revolution and made Go synonymous with cloud computing.</span></li>
+      </div>
+    
+    <li class="event-item" id="e2014-06-25">
+      <span class="event-date">2014-06</span>
+      <div>
+        
+        <strong class="event-title">Kubernetes Announced</strong>
+        
+        <span class="event-text">Google announced Kubernetes at I&#x2f;O — a container orchestration platform born from its internal Borg system, written in Go. It became the operating system of cloud-native computing and crowned Go as the language of infrastructure.</span></li>
+      </div>
+    
+    </ul>
+  </section>
+  
+
+  
+  <section class="rank-card" style="--lang-color: #00add8">
+    <h2 class="topic-nav-title">TIOBE Ranking</h2>
+    <svg class="rank-chart" role="img" aria-label="Line chart of the language&#x27;s TIOBE ranking over time" viewBox="0 0 820 240" preserveAspectRatio="xMidYMid meet" style="width:100%; height:auto; display:block" data-series="[[&quot;2010-01&quot;,12,1.25],[&quot;2010-02&quot;,11,1.78],[&quot;2010-03&quot;,12,0.92],[&quot;2010-04&quot;,12,0.71],[&quot;2010-05&quot;,13,0.64],[&quot;2010-07&quot;,14,0.6],[&quot;2010-09&quot;,13,0.73],[&quot;2010-10&quot;,14,0.63],[&quot;2010-11&quot;,17,0.55],[&quot;2010-12&quot;,16,0.59],[&quot;2011-01&quot;,17,0.59],[&quot;2011-02&quot;,14,0.71],[&quot;2011-03&quot;,13,0.96],[&quot;2011-04&quot;,16,0.56],[&quot;2011-05&quot;,18,0.49],[&quot;2011-06&quot;,20,0.42],[&quot;2011-07&quot;,20,0.37],[&quot;2011-08&quot;,17,0.48],[&quot;2011-09&quot;,21,0.36],[&quot;2011-10&quot;,22,0.37],[&quot;2011-11&quot;,23,0.36],[&quot;2011-12&quot;,22,0.39],[&quot;2012-01&quot;,20,0.47],[&quot;2012-02&quot;,25,0.28],[&quot;2012-03&quot;,25,0.09],[&quot;2012-04&quot;,25,0.1],[&quot;2012-05&quot;,25,0.1],[&quot;2012-06&quot;,25,0.11],[&quot;2012-07&quot;,25,0.11],[&quot;2012-08&quot;,25,0.12],[&quot;2012-09&quot;,25,0.11],[&quot;2012-10&quot;,26,0.11],[&quot;2012-11&quot;,25,0.11],[&quot;2012-12&quot;,25,0.11],[&quot;2013-01&quot;,25,0.12],[&quot;2013-02&quot;,25,0.11],[&quot;2013-03&quot;,24,0.12],[&quot;2013-04&quot;,25,0.11],[&quot;2013-05&quot;,25,0.11],[&quot;2013-06&quot;,25,0.11],[&quot;2013-07&quot;,24,0.22],[&quot;2013-08&quot;,18,0.51],[&quot;2013-09&quot;,25,0.22],[&quot;2013-10&quot;,25,0.19],[&quot;2013-11&quot;,25,0.21],[&quot;2013-12&quot;,21,0.26],[&quot;2014-01&quot;,20,0.32],[&quot;2014-02&quot;,20,0.32],[&quot;2014-03&quot;,20,0.29],[&quot;2014-04&quot;,20,0.32],[&quot;2014-05&quot;,19,0.42],[&quot;2014-06&quot;,18,0.42],[&quot;2014-07&quot;,19,0.4],[&quot;2014-08&quot;,24,0.37],[&quot;2014-09&quot;,23,0.4],[&quot;2014-10&quot;,24,0.33],[&quot;2014-11&quot;,26,0.33],[&quot;2014-12&quot;,28,0.26],[&quot;2015-01&quot;,28,0.1],[&quot;2015-02&quot;,27,0.3],[&quot;2015-03&quot;,27,0.26],[&quot;2015-04&quot;,26,0.3],[&quot;2015-05&quot;,30,0.03],[&quot;2015-06&quot;,29,0.06],[&quot;2015-07&quot;,29,0.06],[&quot;2015-08&quot;,29,0.08],[&quot;2015-09&quot;,28,0.25],[&quot;2015-10&quot;,29,0.14],[&quot;2015-11&quot;,28,0.2],[&quot;2015-12&quot;,29,0.19],[&quot;2016-01&quot;,29,0.16],[&quot;2016-02&quot;,28,0.29],[&quot;2016-03&quot;,29,0.2],[&quot;2016-04&quot;,28,0.24],[&quot;2016-05&quot;,28,0.25],[&quot;2016-06&quot;,29,0.21],[&quot;2016-07&quot;,29,0.16],[&quot;2016-08&quot;,20,1.27],[&quot;2016-09&quot;,19,1.62],[&quot;2016-10&quot;,16,1.81],[&quot;2016-11&quot;,13,2],[&quot;2016-12&quot;,16,1.94],[&quot;2017-01&quot;,13,2.33],[&quot;2017-02&quot;,14,2.1],[&quot;2017-03&quot;,17,1.98],[&quot;2017-04&quot;,18,1.97],[&quot;2017-05&quot;,16,2.08],[&quot;2017-06&quot;,15,2.04],[&quot;2017-07&quot;,10,2.36],[&quot;2017-08&quot;,16,1.65],[&quot;2017-09&quot;,17,1.57],[&quot;2017-10&quot;,20,1.36],[&quot;2017-11&quot;,14,1.57],[&quot;2017-12&quot;,17,1.39],[&quot;2018-01&quot;,19,1.57],[&quot;2018-02&quot;,18,1.42],[&quot;2018-03&quot;,17,1.44],[&quot;2018-04&quot;,19,1.18],[&quot;2018-05&quot;,14,0.97],[&quot;2018-06&quot;,18,0.88],[&quot;2018-07&quot;,18,0.97],[&quot;2018-08&quot;,17,1],[&quot;2018-09&quot;,16,1.08],[&quot;2018-10&quot;,12,1.25],[&quot;2018-11&quot;,10,1.5],[&quot;2018-12&quot;,15,1.19],[&quot;2019-01&quot;,16,1.12],[&quot;2019-02&quot;,18,0.96],[&quot;2019-03&quot;,18,1.02],[&quot;2019-04&quot;,18,1.01],[&quot;2019-05&quot;,19,1.11],[&quot;2019-06&quot;,15,1.26],[&quot;2019-07&quot;,16,1.02],[&quot;2019-08&quot;,17,0.97],[&quot;2019-09&quot;,14,1.22],[&quot;2019-10&quot;,17,1.1],[&quot;2019-11&quot;,19,0.85],[&quot;2019-12&quot;,15,1],[&quot;2020-01&quot;,14,0.9],[&quot;2020-02&quot;,11,1.13],[&quot;2020-03&quot;,10,1.28],[&quot;2020-04&quot;,12,1.36],[&quot;2020-05&quot;,12,1.27],[&quot;2020-06&quot;,12,1.02],[&quot;2020-07&quot;,12,1.21],[&quot;2020-08&quot;,11,1.43],[&quot;2020-09&quot;,11,1.46],[&quot;2020-10&quot;,13,1.16],[&quot;2020-11&quot;,13,1.36],[&quot;2020-12&quot;,16,1.14],[&quot;2021-01&quot;,14,1.41],[&quot;2021-02&quot;,13,1.28],[&quot;2021-03&quot;,11,1.31],[&quot;2021-04&quot;,14,1.22],[&quot;2021-05&quot;,16,1.22],[&quot;2021-06&quot;,20,0.95],[&quot;2021-07&quot;,13,1.17],[&quot;2021-08&quot;,18,0.9],[&quot;2021-09&quot;,14,1.13],[&quot;2021-10&quot;,12,1.28],[&quot;2021-11&quot;,18,1.21],[&quot;2021-12&quot;,19,0.95],[&quot;2022-01&quot;,13,1.04],[&quot;2022-02&quot;,11,1.23],[&quot;2022-03&quot;,13,0.98],[&quot;2022-04&quot;,13,1.09],[&quot;2022-05&quot;,14,1.11],[&quot;2022-06&quot;,14,1.02],[&quot;2022-07&quot;,12,1.14],[&quot;2022-08&quot;,15,0.96],[&quot;2022-09&quot;,12,1.16],[&quot;2022-10&quot;,11,1.27],[&quot;2022-11&quot;,11,1.15],[&quot;2022-12&quot;,12,1.14],[&quot;2023-02&quot;,11,1.11],[&quot;2023-03&quot;,10,1.24],[&quot;2023-04&quot;,10,1.28],[&quot;2023-05&quot;,12,0.99],[&quot;2023-06&quot;,14,1],[&quot;2023-07&quot;,12,1.07],[&quot;2023-08&quot;,12,1.16],[&quot;2023-09&quot;,12,1.19],[&quot;2023-10&quot;,11,1.37],[&quot;2023-11&quot;,13,1.19],[&quot;2023-12&quot;,13,1.03],[&quot;2024-01&quot;,11,1.38],[&quot;2024-02&quot;,8,1.73],[&quot;2024-03&quot;,8,1.56],[&quot;2024-04&quot;,7,1.85],[&quot;2024-05&quot;,8,1.6],[&quot;2024-06&quot;,7,1.93],[&quot;2024-07&quot;,7,2.19],[&quot;2024-08&quot;,9,2.03],[&quot;2024-09&quot;,8,2.35],[&quot;2024-10&quot;,8,2.02],[&quot;2024-11&quot;,7,2.35],[&quot;2024-12&quot;,7,2.17],[&quot;2025-01&quot;,7,2.61],[&quot;2025-02&quot;,8,2.26],[&quot;2025-03&quot;,7,2.78],[&quot;2025-04&quot;,7,3.02],[&quot;2025-05&quot;,7,2.7],[&quot;2025-06&quot;,7,2.28],[&quot;2025-07&quot;,7,2.04],[&quot;2025-08&quot;,8,2.11],[&quot;2025-09&quot;,8,2.32],[&quot;2025-10&quot;,8,1.92],[&quot;2025-11&quot;,11,1.72],[&quot;2025-12&quot;,15,1.37],[&quot;2026-01&quot;,16,1.24],[&quot;2026-02&quot;,16,1.23],[&quot;2026-03&quot;,15,1.29],[&quot;2026-04&quot;,15,1.09],[&quot;2026-05&quot;,16,1.12],[&quot;2026-06&quot;,13,1.2],[&quot;2026-07&quot;,13,1.17],[&quot;2026-08&quot;,14,1.07],[&quot;2026-09&quot;,12,1.1],[&quot;2026-10&quot;,11,1.39],[&quot;2026-11&quot;,10,1.69],[&quot;2026-12&quot;,13,1.4]]" data-geo="{&quot;l&quot;:34,&quot;r&quot;:812,&quot;t&quot;:14,&quot;b&quot;:216,&quot;s&quot;:24017,&quot;e&quot;:24323,&quot;a&quot;:30}">
+    
+<line x1="143.3" y1="14.0" x2="143.3" y2="216.0" class="rank-grid"/>
+<text x="143.3" y="232" class="rank-axis-label" text-anchor="middle">2005</text>
+
+<line x1="295.9" y1="14.0" x2="295.9" y2="216.0" class="rank-grid"/>
+<text x="295.9" y="232" class="rank-axis-label" text-anchor="middle">2010</text>
+
+<line x1="448.4" y1="14.0" x2="448.4" y2="216.0" class="rank-grid"/>
+<text x="448.4" y="232" class="rank-axis-label" text-anchor="middle">2015</text>
+
+<line x1="601.0" y1="14.0" x2="601.0" y2="216.0" class="rank-grid"/>
+<text x="601.0" y="232" class="rank-axis-label" text-anchor="middle">2020</text>
+
+<line x1="753.5" y1="14.0" x2="753.5" y2="216.0" class="rank-grid"/>
+<text x="753.5" y="232" class="rank-axis-label" text-anchor="middle">2025</text>
+
+<line x1="34.0" y1="14.0" x2="812.0" y2="14.0" class="rank-grid"/>
+<text x="28.0" y="17.5" class="rank-axis-label" text-anchor="end">1</text>
+
+<line x1="34.0" y1="41.9" x2="812.0" y2="41.9" class="rank-grid"/>
+<text x="28.0" y="45.36206896551724" class="rank-axis-label" text-anchor="end">5</text>
+
+<line x1="34.0" y1="76.7" x2="812.0" y2="76.7" class="rank-grid"/>
+<text x="28.0" y="80.1896551724138" class="rank-axis-label" text-anchor="end">10</text>
+
+<line x1="34.0" y1="111.5" x2="812.0" y2="111.5" class="rank-grid"/>
+<text x="28.0" y="115.01724137931035" class="rank-axis-label" text-anchor="end">15</text>
+
+<line x1="34.0" y1="146.3" x2="812.0" y2="146.3" class="rank-grid"/>
+<text x="28.0" y="149.8448275862069" class="rank-axis-label" text-anchor="end">20</text>
+
+<line x1="34.0" y1="181.2" x2="812.0" y2="181.2" class="rank-grid"/>
+<text x="28.0" y="184.67241379310346" class="rank-axis-label" text-anchor="end">25</text>
+
+<line x1="34.0" y1="216.0" x2="812.0" y2="216.0" class="rank-grid"/>
+<text x="28.0" y="219.5" class="rank-axis-label" text-anchor="end">30</text>
+<path d="M34.0,216.0 L295.9,90.6 L298.4,83.7 L301.0,90.6 L303.5,90.6 L306.0,97.6 L311.1,104.6 L316.2,97.6 L318.8,104.6 L321.3,125.4 L323.8,118.5 L326.4,125.4 L328.9,104.6 L331.5,97.6 L334.0,118.5 L336.6,132.4 L339.1,146.3 L341.6,146.3 L344.2,125.4 L346.7,153.3 L349.3,160.3 L351.8,167.2 L354.4,160.3 L356.9,146.3 L359.4,181.2 L362.0,181.2 L364.5,181.2 L367.1,181.2 L369.6,181.2 L372.2,181.2 L374.7,181.2 L377.2,181.2 L379.8,188.1 L382.3,181.2 L384.9,181.2 L387.4,181.2 L389.9,181.2 L392.5,174.2 L395.0,181.2 L397.6,181.2 L400.1,181.2 L402.7,174.2 L405.2,132.4 L407.7,181.2 L410.3,181.2 L412.8,181.2 L415.4,153.3 L417.9,146.3 L420.5,146.3 L423.0,146.3 L425.5,146.3 L428.1,139.4 L430.6,132.4 L433.2,139.4 L435.7,174.2 L438.3,167.2 L440.8,174.2 L443.3,188.1 L445.9,202.1 L448.4,202.1 L451.0,195.1 L453.5,195.1 L456.1,188.1 L458.6,216.0 L461.1,209.0 L463.7,209.0 L466.2,209.0 L468.8,202.1 L471.3,209.0 L473.8,202.1 L476.4,209.0 L478.9,209.0 L481.5,202.1 L484.0,209.0 L486.6,202.1 L489.1,202.1 L491.6,209.0 L494.2,209.0 L496.7,146.3 L499.3,139.4 L501.8,118.5 L504.4,97.6 L506.9,118.5 L509.4,97.6 L512.0,104.6 L514.5,125.4 L517.1,132.4 L519.6,118.5 L522.2,111.5 L524.7,76.7 L527.2,118.5 L529.8,125.4 L532.3,146.3 L534.9,104.6 L537.4,125.4 L540.0,139.4 L542.5,132.4 L545.0,125.4 L547.6,139.4 L550.1,104.6 L552.7,132.4 L555.2,132.4 L557.8,125.4 L560.3,118.5 L562.8,90.6 L565.4,76.7 L567.9,111.5 L570.5,118.5 L573.0,132.4 L575.5,132.4 L578.1,132.4 L580.6,139.4 L583.2,111.5 L585.7,118.5 L588.3,125.4 L590.8,104.6 L593.3,125.4 L595.9,139.4 L598.4,111.5 L601.0,104.6 L603.5,83.7 L606.1,76.7 L608.6,90.6 L611.1,90.6 L613.7,90.6 L616.2,90.6 L618.8,83.7 L621.3,83.7 L623.9,97.6 L626.4,97.6 L628.9,118.5 L631.5,104.6 L634.0,97.6 L636.6,83.7 L639.1,104.6 L641.7,118.5 L644.2,146.3 L646.7,97.6 L649.3,132.4 L651.8,104.6 L654.4,90.6 L656.9,132.4 L659.5,139.4 L662.0,97.6 L664.5,83.7 L667.1,97.6 L669.6,97.6 L672.2,104.6 L674.7,104.6 L677.2,90.6 L679.8,111.5 L682.3,90.6 L684.9,83.7 L687.4,83.7 L690.0,90.6 L695.0,83.7 L697.6,76.7 L700.1,76.7 L702.7,90.6 L705.2,104.6 L707.8,90.6 L710.3,90.6 L712.8,90.6 L715.4,83.7 L717.9,97.6 L720.5,97.6 L723.0,83.7 L725.6,62.8 L728.1,62.8 L730.6,55.8 L733.2,62.8 L735.7,55.8 L738.3,55.8 L740.8,69.7 L743.4,62.8 L745.9,62.8 L748.4,55.8 L751.0,55.8 L753.5,55.8 L756.1,62.8 L758.6,55.8 L761.2,55.8 L763.7,55.8 L766.2,55.8 L768.8,55.8 L771.3,62.8 L773.9,62.8 L776.4,62.8 L778.9,83.7 L781.5,111.5 L784.0,118.5 L786.6,118.5 L789.1,111.5 L791.7,111.5 L794.2,118.5 L796.7,97.6 L799.3,97.6 L801.8,104.6 L804.4,90.6 L806.9,83.7 L809.5,76.7 L812.0,97.6 L812.0,216.0 Z" class="rank-area"/>
+<path d="M295.9,90.6 L298.4,83.7 L301.0,90.6 L303.5,90.6 L306.0,97.6 L311.1,104.6 L316.2,97.6 L318.8,104.6 L321.3,125.4 L323.8,118.5 L326.4,125.4 L328.9,104.6 L331.5,97.6 L334.0,118.5 L336.6,132.4 L339.1,146.3 L341.6,146.3 L344.2,125.4 L346.7,153.3 L349.3,160.3 L351.8,167.2 L354.4,160.3 L356.9,146.3 L359.4,181.2 L362.0,181.2 L364.5,181.2 L367.1,181.2 L369.6,181.2 L372.2,181.2 L374.7,181.2 L377.2,181.2 L379.8,188.1 L382.3,181.2 L384.9,181.2 L387.4,181.2 L389.9,181.2 L392.5,174.2 L395.0,181.2 L397.6,181.2 L400.1,181.2 L402.7,174.2 L405.2,132.4 L407.7,181.2 L410.3,181.2 L412.8,181.2 L415.4,153.3 L417.9,146.3 L420.5,146.3 L423.0,146.3 L425.5,146.3 L428.1,139.4 L430.6,132.4 L433.2,139.4 L435.7,174.2 L438.3,167.2 L440.8,174.2 L443.3,188.1 L445.9,202.1 L448.4,202.1 L451.0,195.1 L453.5,195.1 L456.1,188.1 L458.6,216.0 L461.1,209.0 L463.7,209.0 L466.2,209.0 L468.8,202.1 L471.3,209.0 L473.8,202.1 L476.4,209.0 L478.9,209.0 L481.5,202.1 L484.0,209.0 L486.6,202.1 L489.1,202.1 L491.6,209.0 L494.2,209.0 L496.7,146.3 L499.3,139.4 L501.8,118.5 L504.4,97.6 L506.9,118.5 L509.4,97.6 L512.0,104.6 L514.5,125.4 L517.1,132.4 L519.6,118.5 L522.2,111.5 L524.7,76.7 L527.2,118.5 L529.8,125.4 L532.3,146.3 L534.9,104.6 L537.4,125.4 L540.0,139.4 L542.5,132.4 L545.0,125.4 L547.6,139.4 L550.1,104.6 L552.7,132.4 L555.2,132.4 L557.8,125.4 L560.3,118.5 L562.8,90.6 L565.4,76.7 L567.9,111.5 L570.5,118.5 L573.0,132.4 L575.5,132.4 L578.1,132.4 L580.6,139.4 L583.2,111.5 L585.7,118.5 L588.3,125.4 L590.8,104.6 L593.3,125.4 L595.9,139.4 L598.4,111.5 L601.0,104.6 L603.5,83.7 L606.1,76.7 L608.6,90.6 L611.1,90.6 L613.7,90.6 L616.2,90.6 L618.8,83.7 L621.3,83.7 L623.9,97.6 L626.4,97.6 L628.9,118.5 L631.5,104.6 L634.0,97.6 L636.6,83.7 L639.1,104.6 L641.7,118.5 L644.2,146.3 L646.7,97.6 L649.3,132.4 L651.8,104.6 L654.4,90.6 L656.9,132.4 L659.5,139.4 L662.0,97.6 L664.5,83.7 L667.1,97.6 L669.6,97.6 L672.2,104.6 L674.7,104.6 L677.2,90.6 L679.8,111.5 L682.3,90.6 L684.9,83.7 L687.4,83.7 L690.0,90.6 L695.0,83.7 L697.6,76.7 L700.1,76.7 L702.7,90.6 L705.2,104.6 L707.8,90.6 L710.3,90.6 L712.8,90.6 L715.4,83.7 L717.9,97.6 L720.5,97.6 L723.0,83.7 L725.6,62.8 L728.1,62.8 L730.6,55.8 L733.2,62.8 L735.7,55.8 L738.3,55.8 L740.8,69.7 L743.4,62.8 L745.9,62.8 L748.4,55.8 L751.0,55.8 L753.5,55.8 L756.1,62.8 L758.6,55.8 L761.2,55.8 L763.7,55.8 L766.2,55.8 L768.8,55.8 L771.3,62.8 L773.9,62.8 L776.4,62.8 L778.9,83.7 L781.5,111.5 L784.0,118.5 L786.6,118.5 L789.1,111.5 L791.7,111.5 L794.2,118.5 L796.7,97.6 L799.3,97.6 L801.8,104.6 L804.4,90.6 L806.9,83.7 L809.5,76.7 L812.0,97.6" class="rank-line"/>
+<circle cx="812.0" cy="97.6" r="3.5" class="rank-enddot"/>
+<text x="812.0" y="88.6" class="rank-now" text-anchor="end">#13 · 1.40%</text>
+    </svg>
+  </section>
   
 
   <section class="releases">
+    <h2 class="topic-nav-title">Releases</h2>
     
     <article class="release" id="v1.27" style="--lang-color: #00add8">
       <span class="release-dot"></span>
@@ -156,7 +240,7 @@
         <header>
           <h2>1.27</h2>
           <span class="release-tag">generic methods</span>
-          <time>2026-08-19</time>
+          <time datetime="2026-08-19">2026-08</time>
         </header>
         <p class="summary">Generic methods landed, and encoding&#x2f;json&#x2f;v2 went stable.</p>
         
@@ -179,7 +263,7 @@
         <header>
           <h2>1.26</h2>
           <span class="release-tag">Green Tea</span>
-          <time>2026-02-10</time>
+          <time datetime="2026-02-10">2026-02</time>
         </header>
         <p class="summary">Green Tea GC enabled by default, plus new(expression) and self-referential generics.</p>
         
@@ -202,7 +286,7 @@
         <header>
           <h2>1.25</h2>
           <span class="release-tag">container-aware</span>
-          <time>2025-08-12</time>
+          <time datetime="2025-08-12">2025-08</time>
         </header>
         <p class="summary">Container awareness and the Green Tea GC experiment.</p>
         
@@ -227,7 +311,7 @@
         <header>
           <h2>1.24</h2>
           <span class="release-tag">Swiss Tables</span>
-          <time>2025-02-11</time>
+          <time datetime="2025-02-11">2025-02</time>
         </header>
         <p class="summary">Generic aliases and Swiss Tables — the runtime gets a new core.</p>
         
@@ -250,7 +334,7 @@
         <header>
           <h2>1.23</h2>
           <span class="release-tag">iterator functions</span>
-          <time>2024-08-13</time>
+          <time datetime="2024-08-13">2024-08</time>
         </header>
         <p class="summary">Custom iterators — for-range fully generalized.</p>
         
@@ -273,7 +357,7 @@
         <header>
           <h2>1.22</h2>
           <span class="release-tag">loop variables</span>
-          <time>2024-02-06</time>
+          <time datetime="2024-02-06">2024-02</time>
         </header>
         <p class="summary">Loop variable scoping fixed — the final chapter of a long-standing gotcha.</p>
         
@@ -298,7 +382,7 @@
         <header>
           <h2>1.21</h2>
           <span class="release-tag">PGO</span>
-          <time>2023-08-08</time>
+          <time datetime="2023-08-08">2023-08</time>
         </header>
         <p class="summary">More built-in functions and PGO — a shift into deep performance work.</p>
         
@@ -323,7 +407,7 @@
         <header>
           <h2>1.18</h2>
           <span class="release-tag">generics</span>
-          <time>2022-03-15</time>
+          <time datetime="2022-03-15">2022-03</time>
         </header>
         <p class="summary">Generics finally arrived, closing a decade-long open question.</p>
         
@@ -346,7 +430,7 @@
         <header>
           <h2>1.13</h2>
           <span class="release-tag">error wrapping</span>
-          <time>2019-09</time>
+          <time datetime="2019-09">2019-09</time>
         </header>
         <p class="summary">Error wrapping landed and the package management infrastructure took shape.</p>
         
@@ -367,7 +451,7 @@
         <header>
           <h2>1.11</h2>
           <span class="release-tag">Go Modules</span>
-          <time>2018-08</time>
+          <time datetime="2018-08">2018-08</time>
         </header>
         <p class="summary">Go Modules arrived, and the GOPATH era ended.</p>
         
@@ -388,7 +472,7 @@
         <header>
           <h2>1.5</h2>
           <span class="release-tag">self-hosted</span>
-          <time>2015-08</time>
+          <time datetime="2015-08">2015-08</time>
         </header>
         <p class="summary">The compiler and runtime became self-hosted, and the GC went concurrent.</p>
         
@@ -411,7 +495,7 @@
         <header>
           <h2>1.0</h2>
           <span class="release-tag">goroutine</span>
-          <time>2012-03-28</time>
+          <time datetime="2012-03-28">2012-03</time>
         </header>
         <p class="summary">First stable release, establishing the compatibility promise.</p>
         
@@ -434,12 +518,13 @@
 
 
   <footer class="footer">
-  <p>Data is hand-curated. Contributions welcome. · <a href="https://pl-tl.com">pl-tl.com</a></p>
+  <p>Contributions · <a href="https://github.com/keelii/pl-tl/issues">Github</a></p>
 </footer>
 
-  <script src="/js/theme.js?v=f45802d9" defer></script>
+  <script src="/js/theme.js?v=ba68b373" defer></script>
   
 <script src="/js/detail.js?v=6854bf03" defer></script>
+<script src="/js/rank-chart.js?v=b7b8a501" defer></script>
 
 </body>
 </html>

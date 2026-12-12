@@ -13,7 +13,7 @@
     "hs"
   ],
   "website": "https://www.haskell.org",
-  "governance": "Governance: the Haskell Committee produced the official standards (Haskell 98/2010), but the de facto standard has long been the GHC compiler and its extension ecosystem; a GHC steering committee manages its evolution. Releases: GHC ships roughly one major version per year, with language extensions introduced one by one through proposals (-X switches).",
+  "governance": "the Haskell Committee produced the official standards (Haskell 98/2010), but the de facto standard has long been the GHC compiler and its extension ecosystem; a GHC steering committee manages its evolution. Releases: GHC ships roughly one major version per year, with language extensions introduced one by one through proposals (-X switches).",
   "description": "The academic flagship of pure functional programming, lazy evaluation, and strong static typing. Core abstractions like type classes and monads profoundly shaped the design of modern languages such as Rust, Swift, and Scala 3; it sees serious production use everywhere from compilers and formal verification to finance.",
   "origins": [
     {

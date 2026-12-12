@@ -19,7 +19,7 @@
   <meta property="og:url" content="https://pl-tl.com/en-US/language/clojure">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=58f87aec">
-  <link rel="stylesheet" href="/css/style.css?v=72ffcf6e">
+  <link rel="stylesheet" href="/css/style.css?v=7f602227">
   
 </head>
 <body>
@@ -114,32 +114,21 @@
     <h1 class="name"><span class="lang-dot"></span>Clojure</h1>
     <div class="lang-meta">
       <span>Creator：Rich Hickey</span>
-      <span>Born：2007.0</span>
       <span>Extensions：.clj .cljc .edn </span>
       <a href="https:&#x2f;&#x2f;clojure.org" target="_blank" rel="noopener">Website ↗</a>
     </div>
     <p class="lang-desc">A modern Lisp dialect running on the JVM, known for functional programming, immutable data, and the philosophy that simple beats complex. Structural-sharing persistent data structures, the homoiconicity of Lisp macros, and seamless Java interoperability earned it wide adoption in data processing and large systems (Nubank, Netflix, and others).</p>
-    <p class="lang-governance">Governance: personally led by Rich Hickey (Cognitect); language changes are discussed on Clojure&#x27;s JIRA&#x2f;GitHub, with Rich holding final say over design philosophy. Releases: no fixed cadence, few but polished features, breaking changes are rare.</p>
   </div>
 
   
-  <div class="origin-card" style="--lang-color: #5881d8">
-    <h2 class="topic-nav-title">Origin ✦</h2>
-    
-    <p class="origin-item"><span class="origin-date">2005</span>Rich Hickey spent about two years designing this Lisp dialect on his own before releasing it publicly in 2007 — the audio&#x2f;video processing code he wrote along the way nurtured it.</p>
-    
-  </div>
-  
-
-  
-  <div class="topic-nav" id="topic-nav" style="--lang-color: #5881d8">
+  <nav class="topic-nav" id="topic-nav" style="--lang-color: #5881d8">
     <h2 class="topic-nav-title">Features</h2>
     
     <a class="topic-chip" href="../features/closure?lang=clojure" title="A closure is a function value that captures variables from its lexical environment: passed around as a first-class citizen, it can still refer to the scope where it was defined. It is a fundamental building block for callbacks, deferred computation, and functional style — and a recurring theme across language evolution.">Closures</a>
     
     <a class="topic-chip" href="../features/lazy-eval?lang=clojure" title="Values are computed only when actually used: definition doesn&#x27;t evaluate, taking a value does. Haskell makes laziness the default semantics, while Clojure&#x2f;Elixir&#x2f;Scala offer on-demand computation as lazy sequences and Streams.">Lazy Evaluation</a>
     
-    <a class="topic-chip" href="../features/macros?lang=clojure" title="Macros generate and transform code at compile time: ordinary functions transform values, macros transform the program itself. From text substitution in the C preprocessor, to quote&#x2f;unquote in the Lisp family, to Rust&#x27;s pattern macros and Swift&#x27;s attached macros — expressiveness and hygiene advance step by step.">Macros &amp; Metaprogramming</a>
+    <a class="topic-chip" href="../features/macros?lang=clojure" title="Macros generate and transform code at compile time: ordinary functions transform values, macros transform the program itself. From text substitution in the C preprocessor, to quote&#x2f;unquote in the Lisp family, to Rust&#x27;s pattern macros and Swift&#x27;s attached macros — expressiveness and hygiene advance step by step.">Macros</a>
     
     <a class="topic-chip" href="../features/multiple-dispatch?lang=clojure" title="Methods are selected by the runtime types of all arguments combined, not by the receiver alone. Julia&#x27;s core design: functions belong to no class, and behavior is determined by argument combinations — which lets scientific computing libraries freely overload built-in operators.">Multiple Dispatch</a>
     
@@ -147,10 +136,39 @@
     
     <a class="topic-chip" href="../features/traits?lang=clojure" title="Polymorphism through type contracts without inheritance: callers depend only on what a type can do, not what it is. The shapes vary — Go&#x2f;Java interfaces, Rust&#x2f;Swift traits and protocols, Haskell type classes, PHP traits (a code-reuse variant) — with Haskell&#x27;s type classes the common conceptual ancestor.">Type Abstraction &amp; Polymorphism</a>
     
-  </div>
+  </nav>
+  
+
+  
+  <section class="governance-card" style="--lang-color: #5881d8">
+    <h2 class="topic-nav-title">Governance</h2>
+    <p class="governance-item">personally led by Rich Hickey (Cognitect); language changes are discussed on Clojure&#x27;s JIRA&#x2f;GitHub, with Rich holding final say over design philosophy. Releases: no fixed cadence, few but polished features, breaking changes are rare.</p>
+  </section>
+  
+
+  
+  
+  <section class="event-card" style="--lang-color: #5881d8">
+    <h2 class="topic-nav-title">Historic Events</h2>
+    <ul class="event-list">
+    
+    <li class="event-item">
+      <span class="event-date">2005-01</span>
+      <div>
+        
+        <span class="event-origin" aria-hidden="true">✦</span>
+        
+        <span class="event-text">Rich Hickey spent about two years designing this Lisp dialect on his own before releasing it publicly in 2007 — the audio&#x2f;video processing code he wrote along the way nurtured it.</span></li>
+      </div>
+    
+    </ul>
+  </section>
+  
+
   
 
   <section class="releases">
+    <h2 class="topic-nav-title">Releases</h2>
     
     <article class="release" id="v1.12" style="--lang-color: #5881d8">
       <span class="release-dot"></span>
@@ -158,7 +176,7 @@
         <header>
           <h2>1.12</h2>
           <span class="release-tag">Java interop</span>
-          <time>2024-09</time>
+          <time datetime="2024-09">2024-09</time>
         </header>
         <p class="summary">Java interoperability evolves again.</p>
         
@@ -179,7 +197,7 @@
         <header>
           <h2>1.11</h2>
           <span class="release-tag">clojure.math</span>
-          <time>2022-03</time>
+          <time datetime="2022-03">2022-03</time>
         </header>
         <p class="summary">A pragmatic expansion of the standard library.</p>
         
@@ -202,7 +220,7 @@
         <header>
           <h2>1.10</h2>
           <span class="release-tag">Error messages</span>
-          <time>2019-06</time>
+          <time datetime="2019-06">2019-06</time>
         </header>
         <p class="summary">A complete overhaul of the error experience.</p>
         
@@ -223,7 +241,7 @@
         <header>
           <h2>1.9</h2>
           <span class="release-tag">spec</span>
-          <time>2017-12</time>
+          <time datetime="2017-12">2017-12</time>
         </header>
         <p class="summary">clojure.spec: data specifications as first-class citizens.</p>
         
@@ -246,7 +264,7 @@
         <header>
           <h2>1.8</h2>
           <span class="release-tag">Direct linking</span>
-          <time>2016-01</time>
+          <time datetime="2016-01">2016-01</time>
         </header>
         <p class="summary">A release for performance and operations.</p>
         
@@ -269,7 +287,7 @@
         <header>
           <h2>1.7</h2>
           <span class="release-tag">transducers</span>
-          <time>2015-06</time>
+          <time datetime="2015-06">2015-06</time>
         </header>
         <p class="summary">Transducers arrive, decoupling transformation from context.</p>
         
@@ -292,7 +310,7 @@
         <header>
           <h2>1.5</h2>
           <span class="release-tag">Reducers</span>
-          <time>2013-01</time>
+          <time datetime="2013-01">2013-01</time>
         </header>
         <p class="summary">Reducers and threading macros: functional data processing takes shape.</p>
         
@@ -315,7 +333,7 @@
         <header>
           <h2>1.3</h2>
           <span class="release-tag">ex-info</span>
-          <time>2011-09</time>
+          <time datetime="2011-09">2011-09</time>
         </header>
         <p class="summary">Exceptions and arithmetic semantics brought to order.</p>
         
@@ -336,7 +354,7 @@
         <header>
           <h2>1.2</h2>
           <span class="release-tag">Protocols</span>
-          <time>2010-08</time>
+          <time datetime="2010-08">2010-08</time>
         </header>
         <p class="summary">Protocols and types: a high-performance polymorphism mechanism arrives.</p>
         
@@ -359,7 +377,7 @@
         <header>
           <h2>1.0</h2>
           <span class="release-tag">Persistent data structures</span>
-          <time>2009-05</time>
+          <time datetime="2009-05">2009-05</time>
         </header>
         <p class="summary">The first official stable release, with the language&#x27;s core model complete.</p>
         
@@ -384,12 +402,13 @@
 
 
   <footer class="footer">
-  <p>Data is hand-curated. Contributions welcome. · <a href="https://pl-tl.com">pl-tl.com</a></p>
+  <p>Contributions · <a href="https://github.com/keelii/pl-tl/issues">Github</a></p>
 </footer>
 
-  <script src="/js/theme.js?v=f45802d9" defer></script>
+  <script src="/js/theme.js?v=ba68b373" defer></script>
   
 <script src="/js/detail.js?v=6854bf03" defer></script>
+
 
 </body>
 </html>

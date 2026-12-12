@@ -7,10 +7,13 @@
   "born": 2014,
   "ext": ["swift"],
   "website": "https://www.swift.org",
-  "governance": "治理：苹果发起并开源，Swift Evolution（SE 提案，GitHub 公开评审）驱动演进，苹果主导实现。发布机制：与 WWDC 节奏对齐的年度版本（6.0 起与 Xcode 同步）。",
+  "governance": "苹果发起并开源，Swift Evolution（SE 提案，GitHub 公开评审）驱动演进，苹果主导实现。发布机制：与 WWDC 节奏对齐的年度版本（6.0 起与 Xcode 同步）。",
   "description": "Apple 推出的现代系统语言，由 LLVM 之父 Chris Lattner 发起。以安全、表达力与性能并重为理念，凭借 Optional、值类型与自动引用计数消除整类错误，是 Apple 全平台应用与服务端开发的新基石，开源后亦向 Linux 等平台扩展。",
   "origins": [
     {"date":"2010","text":"LLVM 之父 Chris Lattner 在苹果内部启动 Swift 设计，先以个人项目孵化近四年才公开。"}
+  ],
+  "events": [
+    {"date":"2015-12-03","title":"开源并登陆 Linux","text":"苹果将 Swift 开源并发布 Linux 移植，语言从苹果私产变为社区项目，服务端 Swift 与跨平台工具链自此起步。"}
   ],
   "releases": [
     {

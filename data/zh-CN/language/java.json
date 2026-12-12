@@ -11,10 +11,18 @@
   "born": 1995,
   "ext": ["java"],
   "website": "https://www.java.com",
-  "governance": "治理：JCP（Java Community Process）下的 JSR/JEP 流程，OpenJDK 社区开发、Oracle 主导。发布机制：2017 年起每半年一版（3 月/9 月），每 6 版一个 LTS（11、17、21、25）。",
+  "governance": "JCP（Java Community Process）下的 JSR/JEP 流程，OpenJDK 社区开发、Oracle 主导。发布机制：2017 年起每半年一版（3 月/9 月），每 6 版一个 LTS（11、17、21、25）。",
   "description": "一门以「一次编写、到处运行」为纲领的通用托管语言。凭借 JVM 字节码与自动垃圾回收实现跨平台，语言本身稳健克制、向后兼容至上。长期统治企业后端服务、大数据与 Android 开发等领域。",
   "origins": [
     {"date":"1991-06","text":"Sun 启动 Green Project：Gosling、Sheridan、Naughton 为机顶盒等嵌入式设备开发新语言，最初以窗外橡树命名为 Oak。"}
+  ],
+  "events": [
+    {"date":"2001-01","type":"software","title":"IntelliJ IDEA 发布","text":"JetBrains 发布 IntelliJ IDEA——用 Java 写就的 Java IDE，其平台后来孵化了 Android Studio 与 PyCharm，证明了 Java 桌面应用生态的成熟。"},
+    {"date":"2006-11-13","title":"Java 以 GPL 开源","text":"Sun 在 JavaOne 宣布 Java 以 GPL 开源，OpenJDK 由此诞生。此后所有主流发行版——包括 Oracle 自己的 JDK——都建立在 OpenJDK 之上，Java 从一家公司的资产变成全行业的公共底座。"},
+    {"date":"2009-05-17","type":"software","title":"Minecraft 公测","text":"Markus Persson 发布 Minecraft 经典版——一款 Java 写就的沙盒游戏，后成为史上最畅销的游戏，让「Java 桌面程序」进入亿万人视野。"},
+    {"date":"2010-01-27","title":"Oracle 收购 Sun","text":"Oracle 以 74 亿美元完成对 Sun 的收购，Java 的商标与版权随之易主。授权政策转向收紧、与 Google 对簿公堂接踵而至，Java 步入「后 Sun 时代」。"},
+    {"date":"2010-02-08","type":"software","title":"Elasticsearch 开源","text":"Shay Banon 开源 Elasticsearch——基于 Lucene 的分布式搜索引擎，用 Java 写就，是 Java 生态在搜索与可观测性领域的代表作。"},
+    {"date":"2010-08","title":"Oracle 起诉 Google","text":"Oracle 就 Android 使用 Java API 起诉 Google，缠斗十年零八个月后，美国最高法院于 2021 年 4 月终审裁定 Google 构成合理使用——为所有编程语言的 API 版权边界立下判例。"}
   ],
   "releases": [
     {

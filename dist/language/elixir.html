@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Elixir 版本发布时间线 · PL-TL</title>
-  <meta name="description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <meta name="description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、19 个特性主题。">
   <link rel="canonical" href="https://pl-tl.com/language/elixir">
   
   <link rel="alternate" hreflang="en-US" href="https://pl-tl.com/en-US/language/elixir">
@@ -15,11 +15,11 @@
   <meta property="og:site_name" content="PL-TL">
   <meta property="og:type" content="website">
   <meta property="og:title" content="PL-TL · 编程语言时间线">
-  <meta property="og:description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、18 个特性主题。">
+  <meta property="og:description" content="编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、19 个特性主题。">
   <meta property="og:url" content="https://pl-tl.com/language/elixir">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=58f87aec">
-  <link rel="stylesheet" href="/css/style.css?v=72ffcf6e">
+  <link rel="stylesheet" href="/css/style.css?v=7f602227">
   
 </head>
 <body>
@@ -40,7 +40,7 @@
       </span>
     </a>
     <div class="topbar-actions">
-      <select id="locale-switcher" class="select" aria-label="界面语言">
+      <select id="locale-switcher" class="select" aria-label="界面语言" data-default="1">
         
         <option value="&#x2f;en-US&#x2f;language&#x2f;elixir" data-locale="en-US">English</option>
         
@@ -114,25 +114,14 @@
     <h1 class="name"><span class="lang-dot"></span>Elixir</h1>
     <div class="lang-meta">
       <span>创造者：José Valim</span>
-      <span>诞生：2011.0</span>
       <span>扩展名：.ex .exs </span>
       <a href="https:&#x2f;&#x2f;elixir-lang.org" target="_blank" rel="noopener">官网 ↗</a>
     </div>
     <p class="lang-desc">构建于 Erlang 虚拟机（BEAM）之上的动态函数式语言，用 Ruby 般亲和的语法封装 Erlang 的并发与容错能力。不可变数据、Actor 模型与监督树使其成为高并发 Web 与实时系统的利器，Phoenix、LiveView 与 Nx&#x2f;机器学习生态让它持续保持活力。</p>
-    <p class="lang-governance">治理：José Valim 与核心团队主导，提案经 GitHub PR 与邮件列表讨论。发布机制：约每季一个次要版本，破坏性变更极少，与 Erlang&#x2f;OTP 版本兼容矩阵清晰。</p>
   </div>
 
   
-  <div class="origin-card" style="--lang-color: #6e4a7e">
-    <h2 class="topic-nav-title">起源 ✦</h2>
-    
-    <p class="origin-item"><span class="origin-date">2011</span>Rails 核心团队的 José Valim 在探索 Ruby 并发瓶颈时，决定为 Erlang VM 打造一门更现代的语言。</p>
-    
-  </div>
-  
-
-  
-  <div class="topic-nav" id="topic-nav" style="--lang-color: #6e4a7e">
+  <nav class="topic-nav" id="topic-nav" style="--lang-color: #6e4a7e">
     <h2 class="topic-nav-title">特性</h2>
     
     <a class="topic-chip" href="../features/actor?lang=elixir" title="并发的基本单位是 Actor：拥有私有状态的轻量进程，彼此只通过异步消息通信，不共享内存。这是 BEAM&#x2f;Erlang 一脉语言容错并发的根基，Ruby 3 也以 Ractor 引入了类似模型。">Actor 模型</a>
@@ -141,16 +130,47 @@
     
     <a class="topic-chip" href="../features/lazy-eval?lang=elixir" title="值只有在真正被用到时才计算：定义不求值，取值才触发。Haskell 把惰性作为默认语义，Clojure&#x2f;Elixir&#x2f;Scala 则以惰性序列&#x2f;Stream 的形式提供按需计算。">惰性求值</a>
     
-    <a class="topic-chip" href="../features/macros?lang=elixir" title="宏在编译期生成与变换代码：普通函数变换值，宏变换程序本身。从 C 预处理的文本替换，到 Lisp 系的 quote&#x2f;unquote，再到 Rust 的模式宏与 Swift 的 attached macro，表达力与卫生性逐级演进。">宏与元编程</a>
+    <a class="topic-chip" href="../features/macros?lang=elixir" title="宏在编译期生成与变换代码：普通函数变换值，宏变换程序本身。从 C 预处理的文本替换，到 Lisp 系的 quote&#x2f;unquote，再到 Rust 的模式宏与 Swift 的 attached macro，表达力与卫生性逐级演进。">宏</a>
     
     <a class="topic-chip" href="../features/pattern-matching?lang=elixir" title="模式匹配按数据的结构进行分支与解构，而非一连串 if-else：检查形状的同时取出组成部分。它是函数式语言的核心机制，近十年陆续进入主流语言。">模式匹配</a>
     
+    <a class="topic-chip" href="../features/reflection?lang=elixir" title="运行时把程序本身当作数据：检视类型与方法、拦截未知消息、动态拼装行为。普通 API 操作值，反射操作程序的形状。从 Java 的反射工业化、动态语言的 method_missing&#x2f;__call&#x2f;Proxy，到 Go 靠它撑起 encoding&#x2f;json——Rust、Zig 则刻意不设运行时反射，用编译期安全换取这份灵活的放弃。">反射与运行时元编程</a>
+    
     <a class="topic-chip" href="../features/traits?lang=elixir" title="以类型契约实现无继承的多态：调用方只依赖「能做什么」而非「是什么」。形态各异——Go&#x2f;Java 的 interface、Rust&#x2f;Swift 的 trait&#x2f;protocol、Haskell 的 type class、PHP 的 trait（代码复用变体）——Haskell 类型类是概念上的共同鼻祖。">类型抽象与多态</a>
     
-  </div>
+  </nav>
+  
+
+  
+  <section class="governance-card" style="--lang-color: #6e4a7e">
+    <h2 class="topic-nav-title">治理</h2>
+    <p class="governance-item">José Valim 与核心团队主导，提案经 GitHub PR 与邮件列表讨论。发布机制：约每季一个次要版本，破坏性变更极少，与 Erlang&#x2f;OTP 版本兼容矩阵清晰。</p>
+  </section>
+  
+
+  
+  
+  <section class="event-card" style="--lang-color: #6e4a7e">
+    <h2 class="topic-nav-title">历史事件</h2>
+    <ul class="event-list">
+    
+    <li class="event-item">
+      <span class="event-date">2011-01</span>
+      <div>
+        
+        <span class="event-origin" aria-hidden="true">✦</span>
+        
+        <span class="event-text">Rails 核心团队的 José Valim 在探索 Ruby 并发瓶颈时，决定为 Erlang VM 打造一门更现代的语言。</span></li>
+      </div>
+    
+    </ul>
+  </section>
+  
+
   
 
   <section class="releases">
+    <h2 class="topic-nav-title">版本发布</h2>
     
     <article class="release" id="v1.20" style="--lang-color: #6e4a7e">
       <span class="release-dot"></span>
@@ -158,7 +178,7 @@
         <header>
           <h2>1.20</h2>
           <span class="release-tag">渐进类型</span>
-          <time>2026-06-03</time>
+          <time datetime="2026-06-03">2026-06</time>
         </header>
         <p class="summary">渐进类型系统全面应用：所有程序默认接受类型检查。</p>
         
@@ -177,7 +197,7 @@
         <header>
           <h2>1.18</h2>
           <span class="release-tag">自定义类型</span>
-          <time>2025-01</time>
+          <time datetime="2025-01">2025-01</time>
         </header>
         <p class="summary">类型系统第二阶段：用户定义类型。</p>
         
@@ -198,7 +218,7 @@
         <header>
           <h2>1.17</h2>
           <span class="release-tag">集合论类型</span>
-          <time>2024-06</time>
+          <time datetime="2024-06">2024-06</time>
         </header>
         <p class="summary">类型系统第一阶段正式亮相。</p>
         
@@ -219,7 +239,7 @@
         <header>
           <h2>1.16</h2>
           
-          <time>2023-12</time>
+          <time datetime="2023-12">2023-12</time>
         </header>
         <p class="summary">为类型系统铺路的稳健版本。</p>
         
@@ -240,7 +260,7 @@
         <header>
           <h2>1.15</h2>
           
-          <time>2023-06</time>
+          <time datetime="2023-06">2023-06</time>
         </header>
         <p class="summary">跟进 OTP 26，编译体验优化。</p>
         
@@ -261,7 +281,7 @@
         <header>
           <h2>1.14</h2>
           
-          <time>2022-09</time>
+          <time datetime="2022-09">2022-09</time>
         </header>
         <p class="summary">编译诊断与测试体验并进。</p>
         
@@ -282,7 +302,7 @@
         <header>
           <h2>1.13</h2>
           <span class="release-tag">dbg</span>
-          <time>2021-12</time>
+          <time datetime="2021-12">2021-12</time>
         </header>
         <p class="summary">调试体验的标志性改进。</p>
         
@@ -303,7 +323,7 @@
         <header>
           <h2>1.12</h2>
           
-          <time>2021-05</time>
+          <time datetime="2021-05">2021-05</time>
         </header>
         <p class="summary">语言细节与数据结构表达力增强。</p>
         
@@ -324,7 +344,7 @@
         <header>
           <h2>1.9</h2>
           <span class="release-tag">mix release</span>
-          <time>2019-06</time>
+          <time datetime="2019-06">2019-06</time>
         </header>
         <p class="summary">发布流程并入语言核心。</p>
         
@@ -345,7 +365,7 @@
         <header>
           <h2>1.5</h2>
           <span class="release-tag">IEx 增强</span>
-          <time>2017-07</time>
+          <time datetime="2017-07">2017-07</time>
         </header>
         <p class="summary">开发者体验的大版本。</p>
         
@@ -366,7 +386,7 @@
         <header>
           <h2>1.3</h2>
           <span class="release-tag">时间类型</span>
-          <time>2016-06</time>
+          <time datetime="2016-06">2016-06</time>
         </header>
         <p class="summary">时间类型进入标准库。</p>
         
@@ -389,7 +409,7 @@
         <header>
           <h2>1.2</h2>
           <span class="release-tag">with</span>
-          <time>2016-01</time>
+          <time datetime="2016-01">2016-01</time>
         </header>
         <p class="summary">语言人体工学的第一轮打磨。</p>
         
@@ -410,7 +430,7 @@
         <header>
           <h2>1.0</h2>
           <span class="release-tag">管道操作符</span>
-          <time>2014-09</time>
+          <time datetime="2014-09">2014-09</time>
         </header>
         <p class="summary">首个稳定版：语言与生态同时成形。</p>
         
@@ -437,12 +457,13 @@
 
 
   <footer class="footer">
-  <p>数据手工整理，如需纠错或补充语言欢迎修改数据文件。 · <a href="https://pl-tl.com">pl-tl.com</a></p>
+  <p>需纠错或补充 · <a href="https://github.com/keelii/pl-tl/issues">Github</a></p>
 </footer>
 
-  <script src="/js/theme.js?v=f45802d9" defer></script>
+  <script src="/js/theme.js?v=ba68b373" defer></script>
   
 <script src="/js/detail.js?v=6854bf03" defer></script>
+
 
 </body>
 </html>
