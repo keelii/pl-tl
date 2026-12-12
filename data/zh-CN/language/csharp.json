@@ -11,7 +11,7 @@
   "born": 2000,
   "ext": ["cs"],
   "website": "https://dotnet.microsoft.com/languages/csharp",
-  "governance": "微软主导设计与实现（Roslyn 编译器开源），无独立标准组织（ECMA-334 早期标准已停止演进）。发布机制：2020 年起随 .NET 每年 11 月年度发布（.NET 5→C# 9 起），语言提案在 dotnet/csharplang 仓库公开。",
+  "governance": "C# 早年经 ECMA-334 与 ISO/IEC 23270 标准化，但已停止演进；现行规范由微软主导维护（Roslyn 编译器开源，提案在 dotnet/csharplang 仓库公开）。发布机制：2020 年起随 .NET 每年 11 月年度发布（.NET 5→C# 9 起）。",
   "description": "运行于 .NET 之上的强类型托管语言，由 Turbo Pascal 与 Delphi 之父 Anders Hejlsberg 主导设计。兼具面向对象与函数式风格，从 LINQ 到 async/await 持续引领语言设计风潮，是企业后端、桌面应用与游戏开发（Unity）的主力语言。",
   "origins": [
     {"date":"1999","text":"微软内部代号 Cool 的项目开始成形——Anders Hejlsberg 的团队为 .NET 平台打造这门新语言，2000 年更名为 C#。"}

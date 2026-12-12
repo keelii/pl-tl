@@ -7,7 +7,7 @@
   "born": 2011,
   "ext": ["ex","exs"],
   "website": "https://elixir-lang.org",
-  "governance": "led by José Valim and the core team, with proposals discussed via GitHub PRs and the mailing list. Releases: roughly one minor version per quarter, breaking changes are rare, and the Erlang/OTP compatibility matrix is clear.",
+  "governance": "Elixir has no formal standard; language evolution is led by José Valim and the core team, with proposals discussed via GitHub PRs and the mailing list. Releases: roughly one minor version per quarter, breaking changes are rare, and the Erlang/OTP compatibility matrix is clear.",
   "description": "A dynamic functional language built on the Erlang virtual machine (BEAM), wrapping Erlang's concurrency and fault tolerance in Ruby-friendly syntax. Immutable data, the Actor model, and supervision trees make it a formidable tool for highly concurrent web and real-time systems, while Phoenix, LiveView, and the Nx/machine-learning ecosystem keep it thriving.",
   "origins": [
     {"date":"2011","text":"While exploring Ruby's concurrency limits, Rails core team member José Valim decided to build a more modern language for the Erlang VM."}

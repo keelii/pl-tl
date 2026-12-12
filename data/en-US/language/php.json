@@ -11,7 +11,7 @@
   "born": 1995,
   "ext": ["php"],
   "website": "https://www.php.net",
-  "governance": "an RFC process — discussion on the internals mailing list and RFC voting (requiring a 2/3 majority to pass), with the PHP Group collaborating with the foundation. Release process: one feature release per year (November/December), with maintenance releases in even-numbered months.",
+  "governance": "PHP has no formal standard; language changes are decided by RFC voting on the internals mailing list (requiring a 2/3 majority), with the PHP Group collaborating with the foundation. Release process: one feature release per year (November/December), with maintenance releases in even-numbered months.",
   "description": "A server-side scripting language born for the Web: it embeds into HTML, deploys simply, and is extremely quick to pick up. It evolved from a personal-homepage tool into a language with a JIT and a modern type system, and applications like WordPress have kept it powering most of the websites on the Internet for the long run.",
   "origins": [
     {"date":"1994","text":"Rasmus Lerdorf wrote a set of CGI tools for his personal home page — the precursor of PHP (Personal Home Page Tools)."}

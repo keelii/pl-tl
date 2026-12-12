@@ -13,7 +13,7 @@
     "r"
   ],
   "website": "https://www.r-project.org",
-  "governance": "maintained by the R Core Team (a committee of about 20), with changes going through the R-devel mailing list and Bugzilla. Release process: an x.0 release around April each year; odd-numbered minor versions are the development line, even-numbered ones the stable line.",
+  "governance": "R has no formal standard; the language is developed and maintained by the R Core Team (a committee of about 20), with changes going through the R-devel mailing list and Bugzilla. Release process: an x.0 release around April each year; odd-numbered minor versions are the development line, even-numbered ones the stable line.",
   "description": "A free, open-source language for statistical computing and graphics, and a GNU implementation of the S language. Vector-first semantics, a formula-based modeling interface, and more than twenty thousand statistical packages on CRAN give it dominance in academic statistics and data science; ggplot2 and the tidyverse went further and defined the grammar of modern data visualization.",
   "origins": [
     {

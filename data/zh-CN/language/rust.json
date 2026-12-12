@@ -7,7 +7,7 @@
   "born": 2010,
   "ext": ["rs"],
   "website": "https://www.rust-lang.org",
-  "governance": "RFC 流程（GitHub 公开评审）+ 核心团队/lang/libs 团队分层治理，非营利 Rust 基金会持有商标与资金。发布机制：每 6 周一版，每 3 年一个 Edition（2015/2018/2021/2024）兼容跃迁。",
+  "governance": "Rust 无正式标准，RFC 流程（GitHub 公开评审）与核心团队/lang/libs 分层治理决定语言演进，非营利 Rust 基金会持有商标与资金。发布机制：每 6 周一版，每 3 年一个 Edition（2015/2018/2021/2024）兼容跃迁。",
   "description": "以「内存安全、零开销抽象、无畏并发」为信条的系统编程语言。所有权与借用检查器在编译期消除数据竞争与悬垂指针，同时保持与 C/C++ 相当的性能，连续多年成为 Stack Overflow 调查中最受喜爱的语言。",
   "origins": [
     {"date":"2006","text":"Graydon Hoare 作为个人项目开始设计 Rust，动机是忍受不了软件因内存错误而腐坏。"},

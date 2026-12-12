@@ -11,7 +11,7 @@
   "born": 1984,
   "ext": ["m","mm"],
   "website": "https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/",
-  "governance": "exclusively driven by Apple, with no open standardization process (the earlier eras of Brad Cox's Stepstone and NeXT are long over). Releases: fully tied to Apple platforms and the Xcode toolchain, updated annually with the macOS/iOS SDKs; after 2014 the focus of evolution shifted to Swift.",
+  "governance": "Objective-C has no open standardization process; the language specification is exclusively controlled by Apple (the earlier Stepstone and NeXT-era processes are long over). Releases: fully tied to Apple platforms and the Xcode toolchain, updated annually with the macOS/iOS SDKs; after 2014 the focus of evolution shifted to Swift.",
   "description": "An object-oriented extension of C grafted with Smalltalk-style messaging, marked by @interface/@implementation declarations and bracketed message syntax. Its design philosophy: add the thinnest possible object layer to C — fully C-compatible, with dynamic dispatch delegated to the runtime. Evolved in a straight line from NeXTSTEP into Cocoa, long the primary native language of macOS and iOS development, and a deep influence on Swift's design.",
   "origins": [
     {"date":"1981","text":"At ITT, Brad Cox began researching whether Smalltalk's objects and messaging could be grafted onto C — that research became Objective-C."}
@@ -63,7 +63,7 @@
       ]
     },
     {
-      "version": "Objective-C 2.0",
+      "version": "2.0",
       "date": "2007-10-26",
       "tag": "@property",
       "summary": "Shipped with Mac OS X 10.5 Leopard, Objective-C 2.0 was the language's biggest update in over twenty years.",
@@ -96,7 +96,7 @@
       ]
     },
     {
-      "version": "Modern Objective-C",
+      "version": "Modern Syntax",
       "date": "2012-07",
       "tag": "Literals",
       "summary": "The syntax modernization introduced at WWDC 2012 landed with Xcode 4.4, consigning verbose idioms to history.",

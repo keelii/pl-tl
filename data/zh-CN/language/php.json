@@ -11,7 +11,7 @@
   "born": 1995,
   "ext": ["php"],
   "website": "https://www.php.net",
-  "governance": "RFC 流程——internals 邮件列表讨论、RFC 投票（多数 2/3 通过），PHP Group 与基金会协作。发布机制：每年一个特性版（11 月/12 月），偶数月发布维护版。",
+  "governance": "PHP 无正式标准，语言变更由 internals 邮件列表 RFC 投票决定（多数 2/3 通过），PHP Group 与基金会协作维护。发布机制：每年一个特性版（11 月/12 月），偶数月发布维护版。",
   "description": "为 Web 而生的服务器端脚本语言，可以嵌入 HTML，部署简单、上手极快。从个人主页工具进化为拥有 JIT 与现代类型系统的语言，WordPress 等应用让它长期支撑着互联网上大多数网站。",
   "origins": [
     {"date":"1994","text":"Rasmus Lerdorf 为自己的个人主页写了一套 CGI 工具集，即 PHP 的前身（Personal Home Page Tools）。"}

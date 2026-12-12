@@ -7,7 +7,7 @@
   "born": 2014,
   "ext": ["swift"],
   "website": "https://www.swift.org",
-  "governance": "originated and open-sourced by Apple; evolution is driven by Swift Evolution (SE proposals, public review on GitHub), with Apple leading the implementation. Release cadence: annual releases aligned with WWDC (in sync with Xcode from 6.0 on).",
+  "governance": "Swift is an open-source project initiated by Apple, with no formal standards body; evolution is driven by Swift Evolution (SE proposals, public review on GitHub), with Apple leading the implementation. Release cadence: annual releases aligned with WWDC (in sync with Xcode from 6.0 on).",
   "description": "A modern systems language from Apple, started by Chris Lattner, the father of LLVM. Balancing safety, expressiveness, and performance, it eliminates whole classes of bugs with Optionals, value types, and automatic reference counting. It is the new foundation for app and server-side development across all Apple platforms, and after being open-sourced it expanded to Linux and other platforms.",
   "origins": [
     {"date":"2010","text":"Chris Lattner, the father of LLVM, started designing Swift inside Apple, incubating it as a personal project for nearly four years before it was revealed publicly."}

@@ -21,7 +21,7 @@
     "h"
   ],
   "website": "https://www.open-std.org/jtc1/sc22/wg14/",
-  "governance": "the ISO/IEC JTC1/SC22/WG14 committee maintains the C standard (ISO/IEC 9899). Release process: no fixed cadence — C89/C99/C11/C17/C23 arrived roughly a decade apart, driven by committee proposals and national-body votes.",
+  "governance": "The C standard (ISO/IEC 9899) is developed and maintained by the ISO/IEC JTC1/SC22/WG14 committee; proposals enter the standard through national-body votes. Release process: no fixed cadence — C89/C99/C11/C17/C23 arrived roughly a decade apart.",
   "description": "A systems programming language born at Bell Labs in 1972 to rewrite UNIX. Compact syntax that stays close to the hardware while remaining portable, built on the creed of \"trust the programmer.\" It is the foundation of operating systems, embedded systems, and nearly every modern language runtime.",
   "origins": [
     {
@@ -38,7 +38,7 @@
     {
       "date": "1991-09-17",
       "type": "software",
-      "title": "Linux 0.01 Released",
+      "title": "Linux Released",
       "text": "Linus Torvalds released the first version of the Linux kernel — a Unix-like kernel written in C. It grew from a hobby project into the foundation of nearly all modern infrastructure: the ultimate proof that C still rules systems programming."
     },
     {

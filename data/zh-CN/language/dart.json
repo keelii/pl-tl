@@ -7,11 +7,11 @@
   "born": 2011,
   "ext": ["dart"],
   "website": "https://dart.dev",
-  "governance": "Google 主导，语言变更经 GitHub 提案与 DEP（Dart Enhancement Process）评审。发布机制：与 Flutter 稳定版同轨发布（季度节奏），3.0 起主版本号随语言级破坏性变更。",
+  "governance": "Dart 早年经 ECMA-408 标准化，现行语言规范由 Google 制定与维护，变更经 GitHub 提案与 DEP（Dart Enhancement Process）评审。发布机制：与 Flutter 稳定版同轨（季度节奏），3.0 起主版本号随语言级破坏性变更。",
   "description": "Google 推出的客户端优先语言，拥有健全的类型系统与可预测的高性能。它是 Flutter 框架的官方语言，也是 Fuchsia 系统的基石；一套代码可编译到移动端、桌面、WebAssembly 与后端，以流畅 UI 与高效开发为核心目标。",
   "events": [
     {"date":"2015-03","title":"Chrome 放弃内置 Dart VM","text":"谷歌宣布不把 Dart VM 集成进 Chrome，Dart 直取 Web 的战略受挫、生态跌入低谷——语言自此转向「编译到 JavaScript」路线，并把命运押注于移动端。"},
-    {"date":"2018-12-04","title":"Flutter 1.0 发布","text":"Flutter 1.0 在 Flutter Live 大会发布，Dart 以跨端 UI 引擎语言的身份起死回生，成为移动开发的主流选择——一门语言的命运被完全改写。"}
+    {"date":"2018-12-04","title":"Flutter 发布","text":"Flutter 1.0 在 Flutter Live 大会发布，Dart 以跨端 UI 引擎语言的身份起死回生，成为移动开发的主流选择——一门语言的命运被完全改写。"}
   ],
   "releases": [
     {

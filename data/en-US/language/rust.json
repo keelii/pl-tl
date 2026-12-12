@@ -7,7 +7,7 @@
   "born": 2010,
   "ext": ["rs"],
   "website": "https://www.rust-lang.org",
-  "governance": "an RFC process (public review on GitHub) plus layered core/lang/libs team governance, with the nonprofit Rust Foundation holding the trademarks and funding. Release cadence: a release every 6 weeks, and an Edition (2015/2018/2021/2024) every 3 years as a compatibility transition.",
+  "governance": "Rust has no formal standard; language evolution is decided through an RFC process (public review on GitHub) and layered core/lang/libs team governance, with the nonprofit Rust Foundation holding the trademarks and funding. Release cadence: a release every 6 weeks, and an Edition (2015/2018/2021/2024) every 3 years for compatible transitions.",
   "description": "A systems programming language founded on the creed of memory safety, zero-cost abstractions, and fearless concurrency. Ownership and the borrow checker eliminate data races and dangling pointers at compile time while keeping performance on par with C/C++, and it has been Stack Overflow's most loved language in surveys for years running.",
   "origins": [
     {"date":"2006","text":"Graydon Hoare began designing Rust as a personal project, motivated by the frustration of watching software rot from memory errors."},

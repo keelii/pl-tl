@@ -11,7 +11,7 @@
   "born": 2012,
   "ext": ["ts","tsx"],
   "website": "https://www.typescriptlang.org",
-  "governance": "Microsoft-led, with no formal standards body; language evolution is discussed openly on GitHub via proposal issues and PRs, with design anchored to following ECMAScript and established C# conventions. Release process: roughly quarterly (the 5.x line); from 2025, the 6.x line is the transition line for the JS implementation and the 7.x line is the native Go implementation.",
+  "governance": "TypeScript has no formal standard (the specification document is no longer updated; the compiler's behavior is the spec); the Microsoft team discusses evolution openly on GitHub via proposal issues and PRs, with design anchored to following ECMAScript and established C# conventions. Release process: roughly quarterly (the 5.x line); from 2025, 6.x as the JS-implementation transition line and 7.x the Go-native line.",
   "description": "A typed superset of JavaScript that compiles to plain JavaScript, designed under the leadership of Anders Hejlsberg — the father of C# and Turbo Pascal. Gradual static typing helps large projects catch errors during development while fully tracking the ECMAScript standard; today it is the de facto standard for large web front ends and Node.js engineering.",
   "origins": [
     {"date":"2010","text":"Anders Hejlsberg's team started this \"add types to JavaScript\" project inside Microsoft; after nearly two years of internal polishing it went public in 2012."}

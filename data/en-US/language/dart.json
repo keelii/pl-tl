@@ -7,11 +7,11 @@
   "born": 2011,
   "ext": ["dart"],
   "website": "https://dart.dev",
-  "governance": "led by Google; language changes go through GitHub proposals and DEP (Dart Enhancement Process) review. Release cadence: released in step with Flutter stable versions (quarterly rhythm), with major version numbers from 3.0 tracking language-level breaking changes.",
+  "governance": "Dart was standardized early on as ECMA-408; the current language specification is developed and maintained by Google, with changes going through GitHub proposals and DEP (Dart Enhancement Process) review. Release cadence: in step with Flutter stable releases (quarterly), with major version numbers from 3.0 tracking language-level breaking changes.",
   "description": "A client-optimized language from Google with a sound type system and predictable high performance. It is the official language of the Flutter framework and the cornerstone of the Fuchsia OS; one codebase compiles to mobile, desktop, WebAssembly, and the backend, with fluid UI and productive development as its core goals.",
   "events": [
     {"date":"2015-03","title":"Chrome Drops the Built-in Dart VM","text":"Google announced that the Dart VM would not ship in Chrome. Dart's strategy to own the web stalled and its ecosystem went into decline, pushing the language toward compiling to JavaScript — and toward betting its future on mobile."},
-    {"date":"2018-12-04","title":"Flutter 1.0 Released","text":"Flutter 1.0 debuted at the Flutter Live event, reviving Dart as the language of a cross-platform UI toolkit and carrying it into the mobile mainstream — a language's fortunes completely rewritten."}
+    {"date":"2018-12-04","title":"Flutter Released","text":"Flutter 1.0 debuted at the Flutter Live event, reviving Dart as the language of a cross-platform UI toolkit and carrying it into the mobile mainstream — a language's fortunes completely rewritten."}
   ],
   "releases": [
     {

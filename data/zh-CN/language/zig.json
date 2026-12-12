@@ -7,10 +7,10 @@
   "born": 2016,
   "ext": ["zig"],
   "website": "https://ziglang.org",
-  "governance": "Andrew Kelley 创立、Zig 软件基金会（ZSF）持有，提案经 GitHub issue 与核心团队评审，0.x 阶段随时可有破坏性变更。发布机制：2024 年起转向时间驱动（0.12→0.13 仅隔两月，目标约每 4 个月一版）。",
+  "governance": "Zig 尚无完整语言规范（正式 spec 仍在编写），由创立者 Andrew Kelley 与 Zig 软件基金会（ZSF）主导，提案经 GitHub issue 与核心团队评审，0.x 阶段随时可有破坏性变更。发布机制：2024 年起转向时间驱动（0.12→0.13 仅隔两月，目标约每 4 个月一版）。",
   "description": "定位「更好的 C」的系统语言：手动内存管理与显式分配器、无隐式控制流、以 comptime 编译期求值取代宏系统，交叉编译开箱即用。坚持在 0.x 阶段以激进的破坏性变更换取长期正确性，自举编译器、包管理器与全新 I/O 接口已相继落地。适合系统编程、CLI 工具与替代 C/C++ 的场景，至今未发布 1.0。",
   "events": [
-    {"date":"2023-09-03","type":"software","title":"Bun 1.0 发布","text":"Jarred Sumner 的 Bun 1.0 发布——以 Zig 写就的 JavaScript 运行时与打包器，主打数倍于 Node 的性能，是 Zig 工程能力最出圈的展示。"}
+    {"date":"2023-09-03","type":"software","title":"Bun 发布","text":"Jarred Sumner 的 Bun 1.0 发布——以 Zig 写就的 JavaScript 运行时与打包器，主打数倍于 Node 的性能，是 Zig 工程能力最出圈的展示。"}
   ],
   "releases": [
     {

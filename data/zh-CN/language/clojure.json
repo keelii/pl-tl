@@ -15,7 +15,7 @@
     "edn"
   ],
   "website": "https://clojure.org",
-  "governance": "Rich Hickey（Cognitect）个人主导，语言变更经 Clojure JIRA/GitHub 讨论，Rich 对设计哲学有最终裁决。发布机制：不定版本节奏，功能极少而精，破坏性变更罕见。",
+  "governance": "Clojure 无正式标准，语言演进由 Rich Hickey（Cognitect）个人主导裁决，变更经 Clojure JIRA/GitHub 讨论。发布机制：不定版本节奏，功能极少而精，破坏性变更罕见。",
   "description": "运行于 JVM 之上的现代 Lisp 方言，以函数式编程、不可变数据与「简单胜于复杂」的哲学著称。结构共享的持久数据结构、 Lisp 宏带来的同像性以及与 Java 的无缝互操作，使其在数据处理与大型系统（Nubank、Netflix 等）中被广泛采用。",
   "origins": [
     {

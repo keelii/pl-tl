@@ -7,10 +7,10 @@
   "born": 2016,
   "ext": ["zig"],
   "website": "https://ziglang.org",
-  "governance": "founded by Andrew Kelley and owned by the Zig Software Foundation (ZSF); proposals go through GitHub issues and core-team review, and anything can break during 0.x. Releases: time-driven since 2024 (0.12 → 0.13 was just two months apart, targeting roughly every 4 months).",
+  "governance": "Zig has no complete language specification yet (a formal spec is still being written); it is led by founder Andrew Kelley and the Zig Software Foundation (ZSF), with proposals going through GitHub issues and core-team review, and anything can break during 0.x. Releases: time-driven since 2024 (0.12 → 0.13 was just two months apart, targeting roughly one release every 4 months).",
   "description": "A systems language positioned as 'a better C': manual memory management with explicit allocators, no hidden control flow, and comptime compile-time evaluation instead of a macro system, with cross-compilation out of the box. It trades aggressive breaking changes during 0.x for long-term correctness; the self-hosted compiler, package manager, and a brand-new I/O interface have landed in turn. Suited to systems programming, CLI tools, and replacing C/C++ — and still without a 1.0.",
   "events": [
-    {"date":"2023-09-03","type":"software","title":"Bun 1.0 Released","text":"Jarred Sumner released Bun 1.0 — a JavaScript runtime and bundler written in Zig, touting several times Node's performance and putting Zig on the map."}
+    {"date":"2023-09-03","type":"software","title":"Bun Released","text":"Jarred Sumner released Bun 1.0 — a JavaScript runtime and bundler written in Zig, touting several times Node's performance and putting Zig on the map."}
   ],
   "releases": [
     {

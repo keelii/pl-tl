@@ -11,7 +11,7 @@
   "born": 1985,
   "ext": ["cpp","cc","hpp"],
   "website": "https://isocpp.org",
-  "governance": "ISO/IEC JTC1/SC22/WG21 委员会维护 C++ 标准（ISO/IEC 14882），提案经论文、工作组评审、全体投票进入标准。发布机制：C++11 之后定为每 3 年一版火车（14/17/20/23/26）。",
+  "governance": "C++ 标准（ISO/IEC 14882）由 ISO/IEC JTC1/SC22/WG21 委员会制定与维护，提案经论文、工作组评审、全体投票进入标准。发布机制：C++11 之后定为每 3 年一版火车（14/17/20/23/26）。",
   "description": "以「零开销抽象」为信条的多范式系统语言，由 Bjarne Stroustrup 自 1979 年的「带类的 C」演进而来。既提供面向对象、泛型与模板元编程的强大表达力，又不放弃 C 级别的性能控制，广泛用于游戏引擎、浏览器、数据库与高频交易等性能敏感领域。",
   "origins": [
     {"date":"1979","text":"Bjarne Stroustrup 在贝尔实验室开始「带类的 C」（C with Classes）——他在剑桥的博士研究延续成了 C++ 的起点。"}

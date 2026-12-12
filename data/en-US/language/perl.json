@@ -20,7 +20,7 @@
     "pm"
   ],
   "website": "https://www.perl.org",
-  "governance": "community governance via the Perl 5 Porters (p5p) mailing list, led over the years by successive pumpkings such as Ricardo Signes. Release process: one maintenance release per year (the 5.x series), with new features enabled progressively behind feature flags.",
+  "governance": "Perl has no formal standard; the language is developed and maintained by the p5p (Perl 5 Porters) mailing-list community, led over the years by successive pumpkings such as Ricardo Signes. Release process: one maintenance release per year (the 5.x series), with new features enabled progressively behind feature switches.",
   "description": "A general-purpose scripting language created by Larry Wall for text processing and system administration, known for its built-in regular expressions and the \"there's more than one way to do it\" (TMTOWTDI) philosophy, and nicknamed the \"Swiss Army knife\". Once the absolute mainstay of CGI-era Web development and Unix system administration, its massive CPAN module ecosystem has had lasting influence; in recent years it has moved toward modern Perl with features like subroutine signatures and built-in class syntax.",
   "origins": [
     {

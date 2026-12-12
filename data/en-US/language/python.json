@@ -11,14 +11,14 @@
   "born": 1991,
   "ext": ["py"],
   "website": "https://www.python.org",
-  "governance": "the PEP (Python Enhancement Proposal) process defines language evolution — PEP 8 sets code style, PEP 1 sets process, PEP 20 the Zen; after Guido stepped down as BDFL (PEP 13), a 5-member steering council took the helm. Releases: one feature release every October (PEP 602), maintained by the CPython team and the PSF.",
+  "governance": "Python has no independent standards body; the PEP (Python Enhancement Proposal) process is the de facto specification process — PEP 1 sets process, PEP 8 style, PEP 20 the Zen. After Guido stepped down as BDFL (PEP 13), a 5-member steering council took the helm. Releases: one feature release each October (PEP 602), maintained by the CPython team and the PSF.",
   "description": "A general-purpose scripting language that emphasizes readability and developer productivity. With a huge standard library and rich ecosystems in scientific computing, data science, web development, and automation, it has become one of the most popular programming languages today.",
   "origins": [
     {"date":"1989-12","text":"Over Christmas break at CWI, Guido van Rossum started writing the Python interpreter as a side project — he later called it 'a hobby programming project'."}
   ],
   "events": [
     {"date":"2005-07","type":"software","title":"Django Open-Sourced","text":"Two programmers at the Lawrence Journal-World open-sourced their newsroom CMS framework as Django. Its batteries-included philosophy made Python a mainstay of web development."},
-    {"date":"2006-10-25","type":"software","title":"NumPy 1.0 Released","text":"Travis Oliphant released NumPy 1.0, unifying Numeric and numarray. Python + NumPy became the de facto standard for scientific computing — the first brick in Python's road to data science."},
+    {"date":"2006-10-25","type":"software","title":"NumPy Released","text":"Travis Oliphant released NumPy 1.0, unifying Numeric and numarray. Python + NumPy became the de facto standard for scientific computing — the first brick in Python's road to data science."},
     {"date":"2008","type":"software","title":"pandas Begins","text":"Wes McKinney started pandas at AQR, giving Python the missing dataframe piece. Python went on to conquer data science, with pandas as its most important weapon."},
     {"date":"2018-07-12","title":"Guido Steps Down as BDFL","text":"After the heated debate over PEP 572 (the walrus operator), Guido van Rossum permanently stepped down as Python's Benevolent Dictator For Life, and Python moved to a steering council — a historic shift in how the language is governed."},
     {"date":"2020-01-01","title":"Python 2 Reaches End of Life","text":"After repeated extensions, Python 2.7 reached end of life, closing twenty years of the Python 2/3 era. Few language-version retirements have ever become a global engineering event."}

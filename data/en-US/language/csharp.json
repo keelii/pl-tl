@@ -11,7 +11,7 @@
   "born": 2000,
   "ext": ["cs"],
   "website": "https://dotnet.microsoft.com/languages/csharp",
-  "governance": "Microsoft leads design and implementation (the Roslyn compiler is open source); there is no independent standards body (the early ECMA-334 standard is no longer evolving). Release process: since 2020 an annual November release alongside .NET (from .NET 5 → C# 9), with language proposals open in the dotnet/csharplang repo.",
+  "governance": "C# was standardized early on as ECMA-334 and ISO/IEC 23270, but that line is no longer evolving; the current specification is developed and maintained by Microsoft (the Roslyn compiler is open source, with proposals public in the dotnet/csharplang repo). Release process: an annual November release alongside .NET since 2020 (from .NET 5/C# 9).",
   "description": "A strongly typed managed language running on .NET, designed under the leadership of Anders Hejlsberg — the father of Turbo Pascal and Delphi. Blending object-oriented and functional styles, it has kept leading language-design trends from LINQ to async/await, and is a mainstay of enterprise backends, desktop apps, and game development (Unity).",
   "origins": [
     {"date":"1999","text":"Microsoft's internal project codenamed \"Cool\" took shape — Anders Hejlsberg's team built this new language for the .NET platform, renamed C# in 2000."}
