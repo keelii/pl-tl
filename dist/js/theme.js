@@ -53,13 +53,20 @@
         location.href = localeSel.value;
       });
 
-      // 首次进入默认语言（无前缀）而 cookie 偏好其它语言 → 跳转对应页面
+      // 仅当进入默认语言页（无 URL 前缀）而 cookie 偏好其它语言时跳转；
+      // 显式访问带前缀的 locale（如分享链接）视为明确意图，不强制跳转。
+      // 默认语言 = 首页对应路径为 "/" 的那个 locale
       var pref = getCookie(LOCALE_KEY);
-      if (pref && pref !== localeSel.selectedOptions[0].dataset.locale) {
+      var current = localeSel.selectedOptions[0].dataset.locale;
+      var rootOpt = Array.prototype.find.call(localeSel.options, function (o) { return o.value === '/'; });
+      var defaultLocale = rootOpt ? rootOpt.dataset.locale : current;
+      if (pref && current === defaultLocale && pref !== current) {
         var target = Array.prototype.find.call(localeSel.options, function (o) {
           return o.dataset.locale === pref;
         });
-        if (target && target.value && target.value !== '/') location.replace(target.value);
+        if (target && target.value && target.value !== '/') {
+          location.replace(target.value + location.search + location.hash);
+        }
       }
     }
   });

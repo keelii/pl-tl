@@ -1,10 +1,11 @@
 // pl-tl 是 PL-TL 站点的静态站点生成器（Go + MiniJinja-Go，单文件实现）。
 //
 //	pl-tl build [--root DIR] [--output DIR] [--base-url URL]
-//	pl-tl serve [--root DIR] [--dir DIR] [--addr HOST:PORT]
+//	pl-tl serve [--root DIR] [--addr HOST:PORT]
 //	pl-tl version | help
 //
 // --root 指向 PL-TL 项目根目录（含 data/、pages/、templates/、static/），
+// serve 为实时渲染预览（每个请求按当前磁盘状态渲染，无需先 build），
 // 默认当前工作目录；从 cmd/pl-tl/ 运行源码时传 --root ../..。
 package main
 
@@ -576,6 +577,16 @@ func build(cfg *Config) (int, error) {
 	}
 	ok = true
 	return total, nil
+}
+
+// defaultRule 返回默认语言（无 URL 前缀）的规则。
+func defaultRule(rules []rule) rule {
+	for _, r := range rules {
+		if r.prefix == "" {
+			return r
+		}
+	}
+	return rules[len(rules)-1]
 }
 
 // alternatesFor 一条页面在各语言的 URL（hreflang 用）。
@@ -1284,35 +1295,84 @@ func swapDir(tmpDir, outputDir string) error {
 
 // ========================== 预览 ============================
 
-// serve 启动静态文件预览并阻塞。
-func serve(dir, addr string) error {
-	if _, err := os.Stat(dir); err != nil {
-		return fmt.Errorf("dist 不存在（先运行 build）: %w", err)
-	}
+// serve 启动动态预览并阻塞：每个请求实时渲染（改数据/模板即时生效，无需先 build）。
+func serve(cfg *Config, addr string) error {
 	ln, err := net.Listen("tcp", addr)
 	if err != nil {
 		return err
 	}
-	fmt.Printf("预览: http://%s/（%s，Ctrl+C 停止）\n", ln.Addr(), dir)
+	fmt.Printf("动态预览: http://%s/（实时渲染，Ctrl+C 停止）\n", ln.Addr())
+
+	// 每个请求重新加载：数据/模板/页面发现全部按当前磁盘状态渲染
+	handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		rules, err := resolveRules(cfg)
+		if err != nil {
+			http.Error(w, err.Error(), 500)
+			return
+		}
+		// locale = URL 前缀对应的规则；默认语言（无前缀）规则兜底
+		rl := defaultRule(rules)
+		clean := "/" + strings.Trim(r.URL.Path, "/")
+		for _, cand := range rules {
+			if cand.prefix == "" {
+				continue
+			}
+			if clean == cand.prefix {
+				clean = "/"
+			} else if strings.HasPrefix(clean, cand.prefix+"/") {
+				clean = strings.TrimPrefix(clean, cand.prefix)
+			} else {
+				continue
+			}
+			rl = cand
+			break
+		}
+		// 页面匹配口径：目录型 pagePath 带尾斜杠（/language/），URL 两种写法都接受
+		cleanDir := clean + "/"
+
+		// 静态资源（css/js/images）优先按文件直出
+		if _, err := os.Stat(filepath.Join(cfg.path("static"), strings.TrimPrefix(r.URL.Path, "/"))); err == nil && !strings.HasSuffix(r.URL.Path, "/") && filepath.Ext(r.URL.Path) != "" {
+			http.ServeFile(w, r, filepath.Join(cfg.path("static"), strings.TrimPrefix(r.URL.Path, "/")))
+			return
+		}
+
+		// 页面：发现全部模板 → 当前 locale 展开动态段 → 匹配 URL
+		pages, err := discoverPages(cfg.path("pages"))
+		if err != nil {
+			http.Error(w, err.Error(), 500)
+			return
+		}
+		st, err := loadLocale(cfg.path("data", rl.locale))
+		if err != nil {
+			http.Error(w, err.Error(), 500)
+			return
+		}
+		eng, err := newEngine(cfg.Root, st.ui())
+		if err != nil {
+			http.Error(w, err.Error(), 500)
+			return
+		}
+		expanded := expandPages(pages, st)
+		for _, p := range expanded {
+			if p.pagePath == clean || p.pagePath == cleanDir {
+				html, err := eng.render(p.template, assembleContext(cfg, rl, p, st, rules, expanded))
+				if err != nil {
+					http.Error(w, fmt.Sprintf("render %s: %v", p.pagePath, err), 500)
+					return
+				}
+				w.Header().Set("Content-Type", "text/html; charset=utf-8")
+				w.Write([]byte(html))
+				return
+			}
+		}
+		http.NotFound(w, r)
+	})
+
 	srv := &http.Server{
-		// 干净 URL 回退：/foo → foo.html，与 GitHub Pages 等静态托管一致
-		Handler:           cleanURLHandler(http.Dir(dir)),
+		Handler:           handler,
 		ReadHeaderTimeout: 10 * time.Second,
 	}
 	return srv.Serve(ln)
-}
-
-// cleanURLHandler 静态服务包装：路径未命中且无扩展名时尝试 {path}.html。
-func cleanURLHandler(root http.FileSystem) http.Handler {
-	fileServer := http.FileServer(root)
-	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if !strings.HasSuffix(r.URL.Path, "/") && filepath.Ext(r.URL.Path) == "" {
-			if _, err := root.Open(r.URL.Path + ".html"); err == nil {
-				r.URL.Path += ".html"
-			}
-		}
-		fileServer.ServeHTTP(w, r)
-	})
 }
 
 // ============================ CLI ============================
@@ -1385,7 +1445,6 @@ func cmdBuild(args []string) error {
 func cmdServe(args []string) error {
 	fs := flag.NewFlagSet("serve", flag.ContinueOnError)
 	root := fs.String("root", ".", "项目根目录")
-	dir := fs.String("dir", "", "预览目录（默认 {root}/dist）")
 	addr := fs.String("addr", "127.0.0.1:8080", "监听地址")
 	if err := fs.Parse(args); err != nil {
 		return err
@@ -1395,11 +1454,11 @@ func cmdServe(args []string) error {
 	if err != nil {
 		return err
 	}
-	serveDir := *dir
-	if serveDir == "" {
-		serveDir = filepath.Join(rootAbs, "dist")
+	cfg, err := loadConfig(rootAbs)
+	if err != nil {
+		return err
 	}
-	return serve(serveDir, *addr)
+	return serve(cfg, *addr)
 }
 
 func usage() {
@@ -1407,7 +1466,7 @@ func usage() {
 
 用法:
   pl-tl build [--root DIR] [--output DIR] [--base-url URL]
-  pl-tl serve [--root DIR] [--dir DIR] [--addr HOST:PORT]
+  pl-tl serve [--root DIR] [--addr HOST:PORT]
   pl-tl version
   pl-tl help
 
@@ -1415,7 +1474,6 @@ func usage() {
   --root      PL-TL 项目根目录（含 data/ pages/ templates/ static/），默认当前目录
   --output    构建输出目录，默认 {root}/dist
   --base-url  站点绝对地址（覆盖 site.json），如 https://pl-tl.com
-  --dir       serve 的预览目录，默认 {root}/dist
   --addr      serve 监听地址，默认 127.0.0.1:8080
 
 示例（从 cmd/pl-tl/ 目录运行源码）:
