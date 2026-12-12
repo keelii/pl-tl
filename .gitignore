@@ -35,3 +35,6 @@ bak/
 _dist-bin/
 bin/
 cmd/pl-tl/pl-tl
+
+# SSG 站点产物（本地构建，不入库；部署走 wrangler）
+dist/

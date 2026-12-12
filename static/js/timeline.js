@@ -485,23 +485,34 @@
   /* ---------- 画布交互：拖拽平移（双轴） + 双指缩放 ----------
      单指/鼠标左键拖动 = 平移（x 平移时间窗，y 平移泳道）；
      双指 = 缩放（围绕双指中点）兼纵向平移。监听挂 window 级保证拖出画布仍有效；
-     点击与拖拽靠 dragMovedPx < CLICK_SLOP 区分，不影响圆点/语言名的 click。 */
+     点击与拖拽靠 dragMovedPx < CLICK_SLOP 区分，不影响圆点/语言名的 click。
+     双指入局要求两指间距 ≥ MIN_PINCH_DIST：先后落指或掌缘误触（间距过近）不判为
+     pinch——否则 d0 极小，双指分开时缩放倍率暴涨，单指拖动会被误体验成突然 zoom。 */
+  var MIN_PINCH_DIST = 24;
   svg.addEventListener('pointerdown', function (e) {
     if (e.button !== 0) return;
     e.preventDefault();
     pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
     var ids = Object.keys(pointers);
-    if (ids.length === 2) {
-      // 进入双指缩放：取消拖拽，本次手势内禁止点击（抬指后 dragMovedPx 复位）
-      drag = null;
-      dragMovedPx = CLICK_SLOP * 10;
+    if (ids.length === 2 && !pinch) {
       var a = pointers[ids[0]], b = pointers[ids[1]];
-      pinch = {
-        d0: Math.max(Math.hypot(a.x - b.x, a.y - b.y), 1),
-        midX0: (a.x + b.x) / 2, midY0: (a.y + b.y) / 2,
-        start: view.start, end: view.end, yPan: yPan
-      };
-      svg.classList.add('dragging');
+      var d0 = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d0 >= MIN_PINCH_DIST) {
+        // 进入双指缩放：取消拖拽，本次手势内禁止点击（抬指后 dragMovedPx 复位）
+        drag = null;
+        dragMovedPx = CLICK_SLOP * 10;
+        pinch = {
+          d0: d0,
+          midX0: (a.x + b.x) / 2, midY0: (a.y + b.y) / 2,
+          start: view.start, end: view.end, yPan: yPan
+        };
+        svg.classList.add('dragging');
+      } else {
+        // 间距过近（先后落指/掌缘）：不算 pinch，也不继续拖拽——本次手势静默，
+        // 待其中一指抬起后由剩余手指重新接管拖动
+        drag = null;
+        dragMovedPx = CLICK_SLOP * 10;
+      }
       return;
     }
     if (ids.length > 2) return;
@@ -551,8 +562,15 @@
 
   function onPointerEnd(e) {
     delete pointers[e.pointerId];
-    if (Object.keys(pointers).length < 2) pinch = null;
-    if (Object.keys(pointers).length === 0) {
+    var ids = Object.keys(pointers);
+    if (ids.length < 2) pinch = null;
+    if (ids.length === 1) {
+      // 双指中抬掉一指：剩余手指接管拖拽（从中点续起），单指 pan 无缝衔接
+      var p = pointers[ids[0]];
+      drag = { x: p.x, y: p.y, start: view.start, end: view.end, yPan: yPan };
+      return;
+    }
+    if (ids.length === 0) {
       drag = null;
       svg.classList.remove('dragging');
     }

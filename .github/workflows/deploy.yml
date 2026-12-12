@@ -1,0 +1,36 @@
+# 推送 main 即构建并部署到 Cloudflare Workers。
+# 前置（一次性）：仓库 Settings → Secrets and variables → Actions 添加
+#   CLOUDFLARE_API_TOKEN   Workers Scripts:Edit 权限的 API Token（dash → My Profile → API Tokens）
+#   CLOUDFLARE_ACCOUNT_ID  账户 ID（dash 首页右侧）
+# dist/ 不入库——CI 里由源码现构建。
+
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}   # 支持手动触发
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: cmd/pl-tl/go.mod
+
+      - name: Build site
+        run: make
+
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
