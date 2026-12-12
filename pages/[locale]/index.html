@@ -37,7 +37,9 @@
   data-ui-origin="{{ "origin" | t }}"
   data-ui-nodata="{{ "noTimelineData" | t }}"
   data-ui-server-hint="{{ "localServerHint" | t }}">
-  <svg id="timeline" role="img" aria-label="{{ "timelineAria" | t }}" viewBox="0 0 {{ page.scene.width }} {{ page.scene.height }}" preserveAspectRatio="xMidYMin meet" style="width:100%; height:auto; display:block">{{ page.scene.inner | safe }}</svg>
+  <svg id="timeline" role="img" aria-label="{{ "timelineAria" | t }}" viewBox="0 0 {{ page.scene.width }} {{ page.scene.height }}" preserveAspectRatio="xMidYMin meet" style="width:100%; height:auto; display:block">
+  {% include "partials/timeline.svg.jinja" %}
+</svg>
   <div class="tooltip" id="tooltip"></div>
 </main>
 
