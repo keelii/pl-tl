@@ -193,10 +193,11 @@
         dot.addEventListener('pointerenter', function (ev) { showTip(lang, rel, ev.target); });
         dot.addEventListener('pointerleave', function () { if (!tooltip.contains(document.activeElement)) hideTip(); });
         // 桌面：hover 已可预览 tooltip，点击直达详情；触屏：点击先展示 tooltip，链接再跳转
-        dot.addEventListener('click', function () {
+        // （stopPropagation：阻止冒泡到 document 的「点空白关闭」——否则 tooltip 同一帧内被关掉，触屏永远点不到链接）
+        dot.addEventListener('click', function (e) {
           if (dragMovedPx >= CLICK_SLOP) return;
           if (CAN_HOVER) go(lang.id, 'v' + rel.version);
-          else showTip(lang, rel, dot);
+          else { e.stopPropagation(); showTip(lang, rel, dot); }
         });
         dot.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(lang.id, 'v' + rel.version); }
@@ -347,8 +348,9 @@
       positionTip(ev.target);
     });
     node.addEventListener('pointerleave', function () { if (!tooltip.contains(document.activeElement)) hideTip(); });
-    node.addEventListener('click', function () {
+    node.addEventListener('click', function (e) {
       if (dragMovedPx >= CLICK_SLOP) return;
+      e.stopPropagation();   // 阻止冒泡到 document 的「点空白关闭」，触屏上 tooltip 需驻留
       tooltip.innerHTML =
         '<strong>' + esc(lang.name) + ' · ' + esc(UI.uiOrigin) + ' ✦</strong>' +
         '<span class="tooltip-date">' + esc(origin.date) + '</span>' +
@@ -398,9 +400,10 @@
     });
     node.addEventListener('pointerleave', function () { if (!tooltip.contains(document.activeElement)) hideTip(); });
     // 桌面：hover 已可预览 tooltip，点击直达详情锚点；触屏：点击先展示 tooltip，链接再跳转
-    node.addEventListener('click', function () {
+    node.addEventListener('click', function (e) {
       if (dragMovedPx >= CLICK_SLOP) return;
       if (CAN_HOVER) { go(lang.id, 'e' + ev.date); return; }
+      e.stopPropagation();   // 阻止冒泡到 document 的「点空白关闭」，触屏上 tooltip 需驻留
       fillTip();
       activeLink = link;
       tooltip.classList.add('show');
@@ -428,8 +431,10 @@
     }, parent);
     node.addEventListener('pointerenter', function (ev) { showPersonTip(lang, person, kind, ev.target); });
     node.addEventListener('pointerleave', function () { if (!tooltip.contains(document.activeElement)) hideTip(); });
-    node.addEventListener('click', function () {
-      if (dragMovedPx < CLICK_SLOP) showPersonTip(lang, person, kind, node);
+    node.addEventListener('click', function (e) {
+      if (dragMovedPx >= CLICK_SLOP) return;
+      e.stopPropagation();   // 阻止冒泡到 document 的「点空白关闭」，触屏上 tooltip 需驻留
+      showPersonTip(lang, person, kind, node);
     });
   }
 
