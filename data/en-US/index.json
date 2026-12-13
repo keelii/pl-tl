@@ -37,7 +37,7 @@
     "firstSupport": "first supported",
     "footerNote": "Contributions",
     "featuresTitle": "Feature Comparison",
-    "featuresIntro": "Compare language features side by side: when and how the same feature landed in different languages.",
+    "featuresIntro": "The concrete capabilities a language provides: syntax and mechanisms introduced in a specific release, usable directly in code — generics, closures, pattern matching, garbage collection. Which languages support them, since which version, and how they are written.",
     "conceptsTitle": "Programming Concepts",
     "conceptsIntro": "The design ideas behind languages: why a concept emerged, how it evolved, and how different languages implement and trade it off.",
     "allConcepts": "All concepts",

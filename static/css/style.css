@@ -146,7 +146,7 @@ button:hover { border-color: var(--accent); color: var(--accent); }
 
 .topbar-actions { display: flex; align-items: center; gap: 10px; }
 
-/* 板块导航：紧随 logo，弱化为次级链接（视觉层级低于 logo，高于右侧控件） */
+/* 板块导航：紧随 logo，弱化为次级链接（视觉层级低于 logo，高于右侧控件）；选中态同 chips 约定（前景色 + 加重） */
 .topbar-nav { display: flex; align-items: center; gap: 14px; margin-right: auto; }
 .topbar-nav a {
   font-size: var(--fs-md);
@@ -154,6 +154,7 @@ button:hover { border-color: var(--accent); color: var(--accent); }
   transition: color .12s ease;
 }
 .topbar-nav a:hover { color: var(--accent); text-decoration: none; }
+.topbar-nav a.active { color: var(--fg); font-weight: 600; }
 
 /* 站点语言切换：默认放宽（容纳 "English ▾" + 自绘箭头）；编程语言切换器按内容自适应 */
 #locale-switcher { min-width: 9.5rem; }
@@ -570,16 +571,18 @@ pre.code code {
 .concept-stage-body h3 { margin: 0 0 4px; font-size: var(--fs-md); font-weight: 600; }
 .concept-stage-body p { margin: 0; color: var(--fg-muted); font-size: var(--fs-md); line-height: 1.7; }
 
-/* 实现：设计学派卡片 */
+/* 实现：设计学派卡片（flex 列 + 文本区伸展——卡片等高、语言链接统一沉底） */
 .concept-approaches { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 12px; }
 .concept-approach {
+  display: flex;
+  flex-direction: column;
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   background: var(--card);
 }
 .concept-approach h3 { margin: 0 0 6px; font-size: var(--fs-md); font-weight: 600; }
-.concept-approach p { margin: 0; color: var(--fg-muted); font-size: var(--fs-sm); line-height: 1.7; }
+.concept-approach p { margin: 0; color: var(--fg-muted); font-size: var(--fs-sm); line-height: 1.7; flex: 1; }
 .concept-approach-langs { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 10px; }
 .concept-lang {
   display: inline-flex;

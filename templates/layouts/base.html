@@ -39,10 +39,10 @@
       </span>
     </a>
     <nav class="topbar-nav" aria-label="Sections">
-      <a href="{{ navBase | safe }}/">{{ "navHome" | t }}</a>
-      <a href="{{ navBase | safe }}/language/">{{ "navLanguages" | t }}</a>
-      <a href="{{ navBase | safe }}/features/">{{ "navFeatures" | t }}</a>
-      <a href="{{ navBase | safe }}/concepts/">{{ "navConcepts" | t }}</a>
+      <a href="{{ navBase | safe }}/"{% if page.path == "/" %} class="active" aria-current="page"{% endif %}>{{ "navHome" | t }}</a>
+      <a href="{{ navBase | safe }}/language/"{% if page.path[:10] == "/language/" %} class="active" aria-current="page"{% endif %}>{{ "navLanguages" | t }}</a>
+      <a href="{{ navBase | safe }}/concepts/"{% if page.path[:10] == "/concepts/" %} class="active" aria-current="page"{% endif %}>{{ "navConcepts" | t }}</a>
+      <a href="{{ navBase | safe }}/features/"{% if page.path[:10] == "/features/" %} class="active" aria-current="page"{% endif %}>{{ "navFeatures" | t }}</a>
     </nav>
     <div class="topbar-actions">
       <select id="locale-switcher" class="select" aria-label="{{ "siteLanguage" | t }}"{% if isDefaultLocale %} data-default="1"{% endif %}>
