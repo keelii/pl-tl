@@ -1,0 +1,76 @@
+{
+  "id": "aop",
+  "name": "面向切面编程",
+  "nameEn": "Aspect-Oriented Programming",
+  "summary": "面向切面编程（AOP）把横切关注点——日志、事务、权限、缓存——从业务逻辑中抽离，按「在哪些点、织入什么」的约定统一处理。继承与组合都难以干净地表达「每个方法前后都要做 X」这类需求，AOP 是对这类横切结构的正面回答。",
+  "origin": "OO 分解对某些关注点天然失效：日志、事务、安全检查散布在几乎所有模块里，写进每个函数则污染业务代码，抽成显式调用则调用点必须逐个记得。Xerox PARC 的 Gregor Kiczales 团队把这类「横切」结构本身当作研究对象，1997 年在 ECOOP 论文中提出 AOP 一词；2001 年 AspectJ 1.0 给出 pointcut（切点）/advice（通知）/weaving（织入）的完整术语体系。此后 AOP 没有以「独立语言」的形态成功，却以动态代理、装饰器、宏的形态渗进了几乎所有主流生态。",
+  "evolution": [
+    {
+      "year": "1997",
+      "title": "概念提出",
+      "text": "Kiczales 团队在 ECOOP 论文《Aspect-Oriented Programming》中命名问题：横切关注点需要一等公民的表达方式。"
+    },
+    {
+      "year": "2001",
+      "title": "AspectJ 立下范式",
+      "text": "AspectJ 1.0 用 pointcut/advice/weaving 三件套给出 AOP 的参照实现：编译期织入 Java 字节码。"
+    },
+    {
+      "year": "2004",
+      "title": "动态代理的工业化",
+      "text": "Spring AOP 用运行时动态代理替代字节码织入，AOP 以「无侵入框架能力」的形态进入企业开发主流；同年 Python 2.4 落地装饰器语法。"
+    },
+    {
+      "year": "2013",
+      "title": "语言内建回归",
+      "text": "Ruby 2.0 的 Module#prepend、Elixir 的 use 宏——横切能力从框架机制变回语言机制，不再需要专门的织入器。"
+    },
+    {
+      "year": "2023",
+      "title": "装饰器标准化",
+      "text": "TypeScript 5.0 装饰器落地（JavaScript 装饰器提案同期处于 Stage 3）——AOP 思想以装饰器语法成为主流语言的常备件。"
+    }
+  ],
+  "approaches": [
+    {
+      "name": "字节码织入（compile/load-time weaving）",
+      "langs": ["java"],
+      "text": "AspectJ 在编译期或类加载期改写字节码：能力最强（可拦字段访问、构造器），调试与构建复杂度也最高。"
+    },
+    {
+      "name": "动态代理",
+      "langs": ["java", "csharp"],
+      "text": "Spring AOP 与 .NET 的 DispatchProxy 在运行时生成代理对象：只能拦接口方法/虚方法，但零构建侵入，是工业界最常见形态。"
+    },
+    {
+      "name": "装饰器语法",
+      "langs": ["python", "typescript"],
+      "text": "语言内建的显式横切点标注：Python @decorator、TypeScript 5.0 装饰器。织入点可见、可发现，代价是必须逐个标注。"
+    },
+    {
+      "name": "方法包装与前置",
+      "langs": ["ruby"],
+      "text": "alias_method、Module#prepend、method_missing 组合出的包装能力：Ruby 社区经典 AOP 手法，Rails 的诸多「魔法」基于此。"
+    },
+    {
+      "name": "宏织入",
+      "langs": ["elixir", "clojure", "rust"],
+      "text": "编译期宏注入代码：Elixir 的 use、Clojure 的宏、Rust 过程宏（如 tracing 的 #[instrument]）——织入时机最早、类型检查最全。"
+    }
+  ],
+  "tradeoffs": [
+    {
+      "title": "隐式织入 vs 显式标注",
+      "text": "切面代码不出现在调用点——横切逻辑一处集中，但「这个调用实际执行了什么」不再能从源码直接看出，调试与审计断链。这是 AOP 未成为默认范式的核心原因：显式标注（装饰器）牺牲一点简洁换回可发现性。"
+    },
+    {
+      "title": "织入时机",
+      "text": "编译期织入（AspectJ/宏）零运行时开销、可覆盖一切连接点，但构建链复杂；运行时代理灵活透明，但只能覆盖子类型边界内的调用，且每次调用多一层间接。"
+    },
+    {
+      "title": "AOP vs 中间件/管道",
+      "text": "Web 框架的 middleware、拦截器链、函数组合（compose）能覆盖大部分横切需求且完全显式——AOP 的生存空间被压缩到「方法粒度、无侵入、声明式」这三个都要的场合。"
+    }
+  ],
+  "relatedFeatures": ["macros", "reflection"]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "error-handling",
+  "name": "错误处理",
+  "nameEn": "Error Handling",
+  "summary": "失败是程序的常态：网络会断、文件会缺、输入会错。错误处理回答三个问题——失败如何表达（异常对象还是错误值）、如何传播（自动栈展开还是显式传递）、何时处理（集中还是就地）。异常、显式错误值、panic 三条路线的分野，几乎决定了一门语言的日常手感。",
+  "origin": "异常的思想可追溯到 1960 年代 PL/I 的 ON 条件与 Lisp 的条件系统，但真正定型是 1990 年代：C++ 引入 exception 后随即发现 RAII 是异常安全的基石，Java 则把失败写进类型签名（checked exception）。这条路线的争议从未停息——下一代语言集体转向：Go 用 error 值 + panic 双轨，Rust 用 Result 与 ? 运算符，Zig 用错误联合类型。争论的核心始终是同一件事：失败应该对调用者多可见，传播应该多自动。",
+  "evolution": [
+    {
+      "year": "1968",
+      "title": "错误码时代",
+      "text": "C 时代只有返回码与全局 errno：失败靠约定传播，被无视是常态——异常机制的原始动机。"
+    },
+    {
+      "year": "1990",
+      "title": "C++ 异常与异常安全",
+      "text": "C++ 引入 exception，随即暴露异常安全的深坑：栈展开路径上资源必须不被泄漏，RAII 由此成为 C++ 的地基。"
+    },
+    {
+      "year": "1995",
+      "title": "Java checked exception",
+      "text": "失败进类型签名，编译器强制处理或声明传播——理论最完备，实践争议也最大，成为语言设计史上罕见的被广泛拒绝的「正确」机制。"
+    },
+    {
+      "year": "2009",
+      "title": "Go 的双轨制",
+      "text": "error 是普通值、panic 是程序缺陷信号：显式 if err != nil 引发一代人的信仰之争，但把「预期失败」与「bug」划清界限的思路被广泛接受。"
+    },
+    {
+      "year": "2015",
+      "title": "显式错误进类型系统",
+      "text": "Rust 的 Result<T, E> 与 Zig 的错误联合类型把失败表达为类型的一部分；? 运算符（2016）让传播不再啰嗦——显式与简洁第一次兼得。"
+    }
+  ],
+  "approaches": [
+    {
+      "name": "checked 异常",
+      "langs": ["java"],
+      "text": "编译器强制签名声明与处理：失败不可能被静默忽略。代价是与函数式风格、接口演进激烈冲突——至今只有 Java 认真走过这条路。"
+    },
+    {
+      "name": "unchecked 异常",
+      "langs": ["java", "csharp", "python", "ruby", "javascript", "php", "kotlin", "scala", "dart"],
+      "text": "失败即控制流：抛出与捕获不进签名、不强制处理，happy path 干净；代价是「这个调用会失败吗」从签名上看不出来。"
+    },
+    {
+      "name": "显式错误值",
+      "langs": ["go", "rust", "zig"],
+      "text": "error/Result 是普通值，签名可见、传播显式（if err、?、try）：调用点啰嗦但零意外，失败路径与成功路径在代码里同样清楚。"
+    },
+    {
+      "name": "签名标注的异常传播",
+      "langs": ["swift"],
+      "text": "throws 标注签名、try 标注调用点，但错误类型不检查——介于 checked 与 unchecked 之间的第三条路。"
+    },
+    {
+      "name": "纯类型系统承载失败",
+      "langs": ["haskell"],
+      "text": "Maybe/Either 把失败表达为普通值构造器，传播由 Monad 组合子承载——错误处理退化为纯函数组合。"
+    },
+    {
+      "name": "保护调用边界",
+      "langs": ["lua", "perl", "r"],
+      "text": "pcall/eval 把异常捕获为显式返回值：动态语言里「在边界处兜住失败」的实用主义形态。"
+    }
+  ],
+  "tradeoffs": [
+    {
+      "title": "异常 vs 错误值",
+      "text": "异常让 happy path 干净、传播零成本，但失败对签名不可见、控制流隐式；错误值让失败可见、传播显式，但每个调用点都要面对。这不是对错问题，是把失败当「意外」还是「结果」的世界观差异。"
+    },
+    {
+      "title": "强制处理 vs 信任程序员",
+      "text": "checked 异常的失败经验证明强制处理会造成签名污染与空 catch 泛滥；Go/Rust 的显式样板又被批评把真正的意外淹没。两者都在向中间演化：Java 放松、Rust 用 ? 压缩样板。"
+    },
+    {
+      "title": "可恢复失败 vs 程序缺陷",
+      "text": "现代共识是把两者分开：预期失败（文件不存在）显式处理，程序缺陷（索引越界）快速失败。Go 的 error/panic、Rust 的 Result/panic!、Java 的 Exception/Error 是同一划分的三种实现。"
+    }
+  ],
+  "relatedFeatures": []
+}

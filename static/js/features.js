@@ -21,7 +21,6 @@
 
     var emptyEl = document.getElementById('feature-empty');
     var cards = Array.prototype.slice.call(cardsEl.querySelectorAll('.topic-card'));
-    var groups = Array.prototype.slice.call(cardsEl.querySelectorAll('.topic-group'));
 
     function filter() {
       var term = (searchEl.value || '').trim().toLowerCase();
@@ -30,10 +29,6 @@
         var hit = !term || card.textContent.toLowerCase().indexOf(term) >= 0;
         card.hidden = !hit;
         if (hit) shown++;
-      });
-      // 分组视图：组内无可见卡片时整组隐藏
-      groups.forEach(function (group) {
-        group.hidden = !group.querySelector('.topic-card:not([hidden])');
       });
       if (emptyEl) emptyEl.hidden = shown > 0;
     }

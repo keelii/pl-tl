@@ -16,42 +16,14 @@
       <h1>{{ "featuresTitle" | t }}</h1>
       <p class="muted">{{ "featuresIntro" | t }}</p>
     </div>
-    <div id="topic-cards">
-      {% for cid in ui.conceptOrder %}
-      {% set concept = data.concepts[cid] %}
-      {% if concept and (page.topicCards | selectattr("concept", "equalto", cid) | list | length) > 0 %}
-      <section class="topic-group">
-        <h2 class="topic-group-head">
-          {{ concept.name }}{% if concept.nameEn %}<span class="en">{{ concept.nameEn }}</span>{% endif %}
-          <a href="../concepts/{{ cid }}">↗ {{ "conceptLinkLabel" | t }}</a>
-        </h2>
-        <div class="topic-cards">
-          {% for c in page.topicCards if c.concept == cid %}
-          <div class="topic-card">
-            <h2><a href="{{ c.href | safe }}">{{ c.name }}</a>{% if c.nameEn %}<span class="en">{{ c.nameEn }}</span>{% endif %}</h2>
-            <p>{{ c.summary }}</p>
-            <span class="count">{{ c.count }} {{ "statsSuffix" | t }}</span>
-          </div>
-          {% endfor %}
-        </div>
-      </section>
-      {% endif %}
+    <div class="topic-cards" id="topic-cards">
+      {% for c in page.topicCards %}
+      <div class="topic-card">
+        <h2><a href="{{ c.href | safe }}">{{ c.name }}</a>{% if c.nameEn %}<span class="en">{{ c.nameEn }}</span>{% endif %}</h2>
+        <p>{{ c.summary }}</p>
+        <span class="count">{{ c.count }} {{ "statsSuffix" | t }}</span>
+      </div>
       {% endfor %}
-      {% set ungrouped = page.topicCards | selectattr("concept", "none") | list %}
-      {% if ungrouped | length > 0 %}
-      <section class="topic-group">
-        <h2 class="topic-group-head">{{ "conceptOther" | t }}</h2>
-        <div class="topic-cards">
-          {% for c in ungrouped %}
-          <div class="topic-card">
-            <h2><a href="{{ c.href | safe }}">{{ c.name }}</a>{% if c.nameEn %}<span class="en">{{ c.nameEn }}</span>{% endif %}</h2>
-            <p>{{ c.summary }}</p>
-            <span class="count">{{ c.count }} {{ "statsSuffix" | t }}</span>
-          </div>
-          {% endfor %}
-        </div>
-      </section>
-      {% endif %}
     </div>
     <p class="empty-note" id="feature-empty" hidden>{{ "noMatchFeature" | t }}</p>
   </section>

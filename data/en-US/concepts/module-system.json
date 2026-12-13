@@ -1,0 +1,76 @@
+{
+  "id": "module-system",
+  "name": "Module System",
+  "nameEn": "",
+  "summary": "A module system answers how a program is cut into nameable units: which internal symbols are visible outside, how units reference each other, and whether references resolve at compile time or run time. The layering of namespaces and packages, the treatment of circular dependencies, and the choice between explicit exports and implicit globals — these decide whether a hundred-thousand-line project can still be understood.",
+  "origin": "The original motivations were name collisions and compilation unit splitting: Wirth's Modula-2 (1978) put \"module\" in the name — explicit import/export plus independent per-unit compilation checks, solving Pascal's program-splitting problem head-on; ML's functors went further and put modules into the type system. On the engineering side, C's include is mere text pasting — true module semantics (visibility control, explicit dependency graphs) only reached mainstream languages with Java's packages and JavaScript's ES2015 modules. The newest lesson came from dependency management: Cargo and Go modules proved it is part of language design, not an external tool.",
+  "evolution": [
+    {
+      "year": "1978",
+      "title": "Modula-2 names the module",
+      "text": "Explicit import/export and independent unit compilation — the module was born as a first-class program structure."
+    },
+    {
+      "year": "1984",
+      "title": "ML functors",
+      "text": "Modules entered the type system: parameterized modules with type checking — a theoretical high-water mark still unmatched today."
+    },
+    {
+      "year": "1995",
+      "title": "Java packages and the ecosystem split",
+      "text": "Namespaces plus class loaders formed the language-level module; dependency management was left to Maven (2004) and the surrounding ecosystem — the \"language owns naming, ecosystem owns dependencies\" layering took shape."
+    },
+    {
+      "year": "2015",
+      "title": "ES2015 modules",
+      "text": "JavaScript took twenty years to get from global variables to import/export: explicit dependency graphs replaced implicit globals, and static analyzability became a hard requirement of module design."
+    },
+    {
+      "year": "2018",
+      "title": "Dependency management enters the language",
+      "text": "Cargo (with Rust 1.0, 2015) and Go modules (2018) brought version resolution and reproducible builds into the language workflow — a lesson forced by the ecosystem fragmentation suffered by the Python and JS communities."
+    }
+  ],
+  "approaches": [
+    {
+      "name": "Explicit exports + namespaces",
+      "langs": ["java", "csharp", "rust", "swift", "kotlin", "scala", "dart", "elixir"],
+      "text": "pub/use/export control visibility with statically resolvable qualified paths; the best determinism for refactoring and tooling."
+    },
+    {
+      "name": "File-as-module",
+      "langs": ["python", "ruby", "javascript", "typescript", "lua", "perl"],
+      "text": "Modules mirror the file system: import paths are file paths, cognitive load is minimal, and the directory structure becomes the namespace directly."
+    },
+    {
+      "name": "Declaration/implementation split",
+      "langs": ["c", "cpp", "objectivec"],
+      "text": ".h declarations separated from .c implementations via textual inclusion: time-tested with mature toolchains, but \"the module boundary is by convention, not by language\" — neither visibility nor the dependency graph is compiler-guaranteed."
+    },
+    {
+      "name": "Case as visibility",
+      "langs": ["go"],
+      "text": "Uppercase exports, lowercase stays private: visibility control with zero syntax cost — maximally concise, with only a single granularity on offer."
+    },
+    {
+      "name": "Weak core modules + ecosystem completion",
+      "langs": ["php", "r"],
+      "text": "The language core provides only namespace mechanisms; package management and loading are carried by Composer/CRAN ecosystem conventions."
+    }
+  ],
+  "tradeoffs": [
+    {
+      "title": "Circular dependencies",
+      "text": "Rust and Go forbid cycles at the module level (compiler errors), forcing clear layering; dynamic languages tolerate cycles, and circular imports are the most common source of architectural rot in large projects. The difference reflects distinct assumptions about \"what a program should look like\"."
+    },
+    {
+      "title": "Explicit declaration vs convention lookup",
+      "text": "Explicit imports keep the dependency graph statically queryable and toolchain-analyzable; convention-based lookup (paths, naming rules) is cheaper to write, but the blast radius of renames and refactors is maintained by human memory."
+    },
+    {
+      "title": "Built into the language vs external tooling",
+      "text": "The cost of package management as an external tool is ecosystem fragmentation (both Python and JS paid in decade-long wars); Cargo and Go modules proved that version resolution and reproducible builds deserve a place in the language workflow — late built-in beats never, early beats late."
+    }
+  ],
+  "relatedFeatures": []
+}

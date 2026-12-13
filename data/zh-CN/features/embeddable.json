@@ -8,6 +8,7 @@
     "embeddable",
     "嵌入式脚本"
   ],
+  "concept": "compilation",
   "code": {
     "lua": {
       "since": "5.0",

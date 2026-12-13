@@ -2,7 +2,7 @@
   "site": {
     "title": "PL-TL · Programming Language Timeline",
     "subtitle": "Programming Language Timeline",
-    "description": "Programming language release timeline, feature comparison and concept deep dives: 24 languages, 290+ milestone releases, 19 feature topics and 7 concept topics."
+    "description": "Programming language release timeline, feature comparison and concept deep dives: 24 languages, 290+ milestone releases, 20 feature topics and 11 concept topics."
   },
   "ui": {
     "navHome": "Overview",
@@ -48,8 +48,6 @@
     "conceptTradeoffsTitle": "Trade-offs & Reflections",
     "conceptRelatedTitle": "Related features",
     "featureUnit": "related features",
-    "conceptOther": "More features",
-    "conceptLinkLabel": "View concept",
     "belongsToConcept": "Concept",
     "topicCompareSuffix": " · Cross-language comparison",
     "releaseTimeline": "Release Timeline",
@@ -86,10 +84,14 @@
     "conceptOrder": [
       "type-system",
       "polymorphism",
+      "error-handling",
       "memory-management",
       "functional-programming",
       "object-oriented-programming",
+      "aop",
       "concurrency-model",
+      "compilation",
+      "module-system",
       "metaprogramming"
     ]
   }

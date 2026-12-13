@@ -2,7 +2,7 @@
   "site": {
     "title": "PL-TL · 编程语言时间线",
     "subtitle": "编程语言时间线",
-    "description": "编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、19 个特性主题与 7 个概念主题。"
+    "description": "编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、20 个特性主题与 11 个概念主题。"
   },
   "ui": {
     "navHome": "总览",
@@ -48,8 +48,6 @@
     "conceptTradeoffsTitle": "取舍与思考",
     "conceptRelatedTitle": "相关特性",
     "featureUnit": "个相关特性",
-    "conceptOther": "其他特性",
-    "conceptLinkLabel": "查看概念",
     "belongsToConcept": "所属概念",
     "topicCompareSuffix": "跨语言对比",
     "releaseTimeline": "版本发布时间线",
@@ -86,10 +84,14 @@
     "conceptOrder": [
       "type-system",
       "polymorphism",
+      "error-handling",
       "memory-management",
       "functional-programming",
       "object-oriented-programming",
+      "aop",
       "concurrency-model",
+      "compilation",
+      "module-system",
       "metaprogramming"
     ]
   }

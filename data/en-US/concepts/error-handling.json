@@ -1,0 +1,81 @@
+{
+  "id": "error-handling",
+  "name": "Error Handling",
+  "nameEn": "",
+  "summary": "Failure is the norm of programs: networks drop, files go missing, input turns out wrong. Error handling answers three questions — how failure is expressed (exception objects or error values), how it propagates (automatic stack unwinding or explicit passing), and where it gets handled (centralized or in place). The divide between exceptions, explicit error values and panics largely determines what day-to-day code in a language feels like.",
+  "origin": "The idea traces back to PL/I's ON conditions and Lisp condition systems in the 1960s, but it took shape in the 1990s: C++ adopted exceptions and immediately discovered that RAII is the bedrock of exception safety, while Java wrote failure into type signatures (checked exceptions). The controversy never stopped — the next generation of languages turned away collectively: Go with error values plus panic, Rust with Result and the ? operator, Zig with error unions. The debate has always been about the same thing: how visible failure should be to the caller, and how automatic its propagation.",
+  "evolution": [
+    {
+      "year": "1968",
+      "title": "The error-code era",
+      "text": "The C world had only return codes and the global errno: failure propagated by convention and was routinely ignored — the original motivation for exceptions."
+    },
+    {
+      "year": "1990",
+      "title": "C++ exceptions and exception safety",
+      "text": "C++ adopted exceptions and immediately exposed the deep pit of exception safety: resources must not leak along unwinding paths, which made RAII the foundation of modern C++."
+    },
+    {
+      "year": "1995",
+      "title": "Java's checked exceptions",
+      "text": "Failure entered type signatures with compiler-enforced handling or declaration — theoretically the most complete design, and in practice the most disputed: a rare \"correct\" mechanism widely rejected by the rest of the industry."
+    },
+    {
+      "year": "2009",
+      "title": "Go's dual track",
+      "text": "error as an ordinary value, panic as a defect signal: the explicit if err != nil ignited a generational debate, but the underlying idea — separating expected failure from bugs — was widely accepted."
+    },
+    {
+      "year": "2015",
+      "title": "Explicit errors in the type system",
+      "text": "Rust's Result<T, E> and Zig's error unions made failure part of the type; the ? operator (2016) removed the propagation boilerplate — explicitness and brevity finally combined."
+    }
+  ],
+  "approaches": [
+    {
+      "name": "Checked exceptions",
+      "langs": ["java"],
+      "text": "The compiler enforces signature declaration and handling: failure cannot be silently ignored. The cost is fierce friction with functional style and interface evolution — only Java ever seriously took this path."
+    },
+    {
+      "name": "Unchecked exceptions",
+      "langs": ["java", "csharp", "python", "ruby", "javascript", "php", "kotlin", "scala", "dart"],
+      "text": "Failure as control flow: throw and catch stay out of signatures, handling is optional, the happy path stays clean — at the cost of \"can this call fail?\" being invisible in the signature."
+    },
+    {
+      "name": "Explicit error values",
+      "langs": ["go", "rust", "zig"],
+      "text": "error/Result as ordinary values, visible in signatures, propagated explicitly (if err, ?, try): call sites are wordier but surprise-free, and the failure path is as clear as the success path."
+    },
+    {
+      "name": "Annotated exception propagation",
+      "langs": ["swift"],
+      "text": "throws marks signatures and try marks call sites, but error types are not checked — a third way between checked and unchecked."
+    },
+    {
+      "name": "Failure in the pure type system",
+      "langs": ["haskell"],
+      "text": "Maybe/Either express failure as ordinary value constructors, and propagation is carried by monadic combinators — error handling dissolves into pure function composition."
+    },
+    {
+      "name": "Protected call boundaries",
+      "langs": ["lua", "perl", "r"],
+      "text": "pcall/eval turn catching into an explicit return value: the pragmatic form of \"catch failure at the boundary\" in dynamic languages."
+    }
+  ],
+  "tradeoffs": [
+    {
+      "title": "Exceptions vs error values",
+      "text": "Exceptions keep the happy path clean and propagation free, but failure is invisible in signatures and control flow is implicit; error values make failure visible and propagation explicit, but every call site faces it. This is not right versus wrong — it is a worldview difference over whether failure is an \"accident\" or a \"result\"."
+    },
+    {
+      "title": "Enforced handling vs trusting the programmer",
+      "text": "The checked-exception experience proved that enforced handling breeds signature pollution and empty catch blocks; Go/Rust's explicit boilerplate is criticized for drowning genuine surprises. Both sides are converging: Java relaxing, Rust compressing boilerplate with ?."
+    },
+    {
+      "title": "Recoverable failure vs program defect",
+      "text": "The modern consensus separates the two: expected failures (a missing file) get explicit handling, program defects (an out-of-bounds index) fail fast. Go's error/panic, Rust's Result/panic!, and Java's Exception/Error are three implementations of the same partition."
+    }
+  ],
+  "relatedFeatures": []
+}

@@ -1,0 +1,81 @@
+{
+  "id": "compilation",
+  "name": "编译与执行",
+  "nameEn": "Compilation & Execution",
+  "summary": "同一份源代码可以走三条完全不同的落地路径：预先编译（AOT）成机器码、编译到字节码由虚拟机 JIT 执行、或直接解释执行。启动延迟、峰值性能、可移植性、部署形态四条轴相互牵制——C/C++/Rust/Zig 的 AOT、Java/C# 的 VM、Python/Ruby 的解释器，是三条路线各自的成熟形态。",
+  "origin": "最早的编译自动化是 Grace Hopper 1952 年的 A-0——把符号程序转成机器指令；FORTRAN（1957）随后证明优化编译可以生成与手写汇编抗衡的代码，AOT 路线自此确立。另一条路诞生于可移植性的需要：UCSD Pascal 与 Smalltalk-80 把「编译到虚拟机字节码」带入工程实践，Java（1995）让它成为企业计算的默认形态，其后源自 Self 研究的 HotSpot 把 JIT 推向成熟。WebAssembly（2017）则开始把「虚拟机」本身标准化。",
+  "evolution": [
+    {
+      "year": "1952",
+      "title": "编译自动化的起点",
+      "text": "Grace Hopper 的 A-0 把符号转指令的劳动自动化；1957 年 FORTRAN 证明优化编译可达手写汇编的性能，AOT 路线确立。"
+    },
+    {
+      "year": "1970s",
+      "title": "字节码虚拟机",
+      "text": "UCSD Pascal 的 p-code 与 Smalltalk-80 的字节码：编译到中间码 + 解释执行，用一层间接换取可移植性。"
+    },
+    {
+      "year": "1995",
+      "title": "Java 与 VM 时代",
+      "text": "「一次编译、到处运行」让字节码 + 虚拟机成为企业默认；其后 HotSpot（源自 Self 的 JIT 研究）把 JIT 分层优化推向成熟。"
+    },
+    {
+      "year": "2008",
+      "title": "动态语言的 JIT",
+      "text": "V8 用 JIT 把 JavaScript 性能抬升一个数量级，浏览器成为最大的运行时分发平台；此后 LuaJIT、PyPy 沿同路演进。"
+    },
+    {
+      "year": "2015",
+      "title": "无 VM 的新系统语言",
+      "text": "Rust（LLVM AOT）与 Go（AOT + 极快编译）代表回归 AOT 的现代路线：启动即满速、部署自含。"
+    },
+    {
+      "year": "2017",
+      "title": "WASM 与形态融合",
+      "text": "WebAssembly 把「编译到标准化虚拟机」从各语言私有方案变为开放目标；AOT/JIT 的边界随场景切换（如分层 JIT）日益模糊。"
+    }
+  ],
+  "approaches": [
+    {
+      "name": "AOT 到本机码",
+      "langs": ["c", "cpp", "rust", "zig", "go"],
+      "text": "启动快、性能可预期、部署自含（单二进制）；代价是平台矩阵的构建成本与跨平台发布的工程负担。"
+    },
+    {
+      "name": "VM 字节码 + JIT",
+      "langs": ["java", "csharp", "javascript", "julia", "dart"],
+      "text": "分层优化（解释 → 快速编译 → 深度优化），峰值性能逼近 AOT 且保留运行时适应性；代价是热身延迟与内存占用。"
+    },
+    {
+      "name": "解释器（无 JIT）",
+      "langs": ["python", "ruby", "php", "perl", "lua", "r"],
+      "text": "实现简单、启动快、天然可嵌入；性能靠 C 扩展弥补——「慢语言 + 快库」的实用组合。"
+    },
+    {
+      "name": "编译到既有 VM",
+      "langs": ["elixir", "clojure", "scala", "kotlin", "typescript"],
+      "text": "借船出海：编译到 BEAM/JVM/JS，复用宿主平台的运行时、生态与部署设施。"
+    },
+    {
+      "name": "双模式",
+      "langs": ["dart"],
+      "text": "开发期 JIT（热重载）+ 发布期 AOT：按场景切换执行形态，兼得迭代速度与发布性能。"
+    }
+  ],
+  "tradeoffs": [
+    {
+      "title": "启动 vs 峰值",
+      "text": "JIT 需要热身才能满速，AOT 即时满速——Serverless 与 CLI 场景推动了 AOT 回潮（如 Native Image、提前编译的 .NET），VM 阵营以分层编译与 AOT 模式应对。"
+    },
+    {
+      "title": "可移植性 vs 平台贴近",
+      "text": "字节码一次编译到处运行，抽象掉平台差异；AOT 贴近平台（ABI、指令集扩展、链接器细节）能榨取极限性能，但平台矩阵成本由项目自己承担。"
+    },
+    {
+      "title": "编译速度 vs 优化深度",
+      "text": "Go/Swift 把「编译快」当设计目标（增量编译、简化优化），C++/Rust 选择深度优化与全程序分析——开发节拍的差异直接影响团队工作流。"
+    }
+  ],
+  "relatedFeatures": ["jit", "embeddable"]
+}
