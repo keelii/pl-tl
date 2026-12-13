@@ -1,0 +1,100 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}{{ page.topic.name }}{% if page.topic.nameEn %}（{{ page.topic.nameEn }}）{% endif %}{{ "conceptSuffix" | t }} · PL-TL{% endblock %}
+
+{% block header_actions %}
+<div class="topbar-actions">
+  <input id="topic-search" class="search topic-search" type="search" placeholder="{{ "searchPlaceholder" | t }}" autocomplete="off" spellcheck="false">
+  <button id="theme-toggle" class="icon-btn" type="button" aria-label="{{ "themeToggle" | t }}">🌙</button>
+</div>
+{% endblock %}
+
+{% block content %}
+<main class="page">
+  <section id="topic-view">
+    <a class="back" href="{{ "./" }}">{{ "allConcepts" | t }}</a>
+    <h1 class="topic-title" id="topic-title">{{ page.topic.name }}{% if page.topic.nameEn %}<span class="en">{{ page.topic.nameEn }}</span>{% endif %}</h1>
+    <p class="topic-summary" id="topic-summary">{{ page.topic.summary }}</p>
+
+    {% if page.topic.origin %}
+    <section class="concept-section">
+      <h2 class="topic-nav-title">{{ "conceptOriginTitle" | t }}</h2>
+      <p class="concept-prose">{{ page.topic.origin }}</p>
+    </section>
+    {% endif %}
+
+    {% if page.topic.evolution %}
+    <section class="concept-section">
+      <h2 class="topic-nav-title">{{ "conceptEvolutionTitle" | t }}</h2>
+      <ol class="concept-evolution">
+        {% for e in page.topic.evolution %}
+        <li class="concept-stage">
+          <span class="concept-stage-year">{{ e.year }}</span>
+          <div class="concept-stage-body">
+            <h3>{{ e.title }}</h3>
+            <p>{{ e.text }}</p>
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% endif %}
+
+    {% if page.topic.approaches %}
+    <section class="concept-section">
+      <h2 class="topic-nav-title">{{ "conceptApproachesTitle" | t }}</h2>
+      <div class="concept-approaches">
+        {% for a in page.topic.approaches %}
+        <article class="concept-approach">
+          <h3>{{ a.name }}</h3>
+          <p>{{ a.text }}</p>
+          {% if a.langs %}
+          <p class="concept-approach-langs">
+            {% for l in a.langs %}
+            {% if data.language[l] %}
+            <a class="concept-lang" href="../language/{{ l }}" style="--lang-color: {{ data.language[l].color }}">
+              <span class="lang-dot"></span>{{ data.language[l].name }}
+            </a>
+            {% endif %}
+            {% endfor %}
+          </p>
+          {% endif %}
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if page.topic.tradeoffs %}
+    <section class="concept-section">
+      <h2 class="topic-nav-title">{{ "conceptTradeoffsTitle" | t }}</h2>
+      <ul class="concept-tradeoffs">
+        {% for t in page.topic.tradeoffs %}
+        <li class="concept-tradeoff">
+          <h3>{{ t.title }}</h3>
+          <p>{{ t.text }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if page.topic.relatedFeatures %}
+    <nav class="topic-nav concept-related" aria-label="{{ "conceptRelatedTitle" | t }}">
+      <h2 class="topic-nav-title">{{ "conceptRelatedTitle" | t }}</h2>
+      {% for f in page.topic.relatedFeatures %}
+      {% set feature = data.features[f] %}
+      {% if feature %}
+      <a class="topic-chip" href="../features/{{ f }}" title="{{ feature.summary }}">{{ feature.name }}</a>
+      {% endif %}
+      {% endfor %}
+    </nav>
+    {% endif %}
+  </section>
+</main>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ "js/features.js" | asset_url }}" defer></script>
+{% endblock %}

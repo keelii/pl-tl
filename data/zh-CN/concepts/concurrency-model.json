@@ -1,0 +1,86 @@
+{
+  "id": "concurrency-model",
+  "name": "并发模型",
+  "nameEn": "Concurrency Model",
+  "summary": "并发模型回答一个问题：当多个任务同时进行时，它们如何通信、如何共享状态、由谁调度。信号量、CSP、Actor、async/await 是同一问题的不同答案——选择哪种模型，几乎决定了一门语言的并发编程体验。",
+  "origin": "并发最初是操作系统的问题：Dijkstra 在 1965 年提出信号量与互斥，把「多个进程安全共享资源」归结为一对 P/V 原语。语言层面，Hewitt 1973 年的 Actor 模型与 Hoare 1978 年的 CSP（通信顺序进程）给出了两条「以通信代替共享」的路径——前者以状态隔离的轻量进程与异步消息为核心，后者以同步通道为核心。此后四十多年的语言并发设计，大多是对这两条路径与共享内存路线的排列组合。",
+  "evolution": [
+    {
+      "year": "1965",
+      "title": "信号量与互斥",
+      "text": "Dijkstra 提出信号量，共享内存加锁从此成为并发的默认形态——高效，但正确性极难推理。"
+    },
+    {
+      "year": "1973",
+      "title": "Actor 模型",
+      "text": "Hewitt 提出 Actor：一切皆 Actor，状态私有，只通过异步消息通信。隔离换容错，是后来 Erlang/Elixir 的思想源头。"
+    },
+    {
+      "year": "1978",
+      "title": "CSP",
+      "text": "Hoare 的通信顺序进程把同步通道作为一等公民。四十年后 Go 的 goroutine 与 channel 直接继承于此。"
+    },
+    {
+      "year": "1986",
+      "title": "工业级 Actor",
+      "text": "Erlang 在爱立信诞生，把 Actor 风格的轻量进程做进电信级系统：监督树与 let-it-crash 容错成为卖点。"
+    },
+    {
+      "year": "1995",
+      "title": "线程进入主流",
+      "text": "Java 把线程与 synchronized 写进语言与标准库，共享内存并发从操作系统下沉为普通程序员的日常。"
+    },
+    {
+      "year": "2012",
+      "title": "async/await 语法化",
+      "text": "C# 5.0 把异步回调改写为顺序风格；此后 ES2017、Python 3.5、Rust、Swift 等相继采纳，async/await 成为异步编程的事实标准语法。"
+    },
+    {
+      "year": "2015",
+      "title": "类型保证线程安全",
+      "text": "Rust 1.0 以 Send/Sync 标记与所有权在编译期排除数据竞争，共享内存路线第一次得到静态安全保证。"
+    }
+  ],
+  "approaches": [
+    {
+      "name": "共享内存 + 锁",
+      "langs": ["java", "cpp", "c"],
+      "text": "线程共享地址空间，用锁与原子操作协调。性能上限最高，心智负担也最重，死锁与竞态伴随始终。"
+    },
+    {
+      "name": "CSP 通道",
+      "langs": ["go"],
+      "text": "「不要通过共享内存来通信，而要通过通信来共享内存」：goroutine 轻量到可以随手开，channel 同步传递数据与所有权。"
+    },
+    {
+      "name": "Actor 进程",
+      "langs": ["elixir"],
+      "text": "彼此隔离的轻量进程与异步信箱，错误隔离、监督树、热更新是一等设计。"
+    },
+    {
+      "name": "事件循环 + 协作调度",
+      "langs": ["javascript", "lua"],
+      "text": "单线程事件循环加异步 I/O：没有数据竞争，回调、Promise 与协程负责组织流程。"
+    },
+    {
+      "name": "async/await 协程",
+      "langs": ["python", "csharp", "rust", "swift", "kotlin", "dart", "typescript", "javascript", "scala"],
+      "text": "协程配语法糖，把异步代码写成顺序风格；挂起点显式可见，调度交给运行时。"
+    }
+  ],
+  "tradeoffs": [
+    {
+      "title": "共享内存 vs 消息传递",
+      "text": "共享内存零拷贝、性能上限高，但锁的正确性极难论证；消息传递以拷贝换隔离，竞态消失，但吞吐与延迟受通道调度制约。"
+    },
+    {
+      "title": "抢占式 vs 协作式",
+      "text": "抢占式调度公平、任何代码都能被打断，代价是并发风险出现在任意位置；协作式只在已知让出点切换，推理简单，可一旦有人不让出，同伴就会被饿死。"
+    },
+    {
+      "title": "有栈 vs 无栈协程",
+      "text": "有栈协程能在任意嵌套深度挂起，但每个协程都要预留栈空间；无栈协程（async/await）编译为状态机、内存极省，代价是「函数颜色」沿着调用链传染签名。"
+    }
+  ],
+  "relatedFeatures": ["async", "coroutines", "actor", "single-thread"]
+}

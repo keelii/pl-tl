@@ -1,0 +1,95 @@
+{
+  "id": "gc",
+  "name": "Garbage Collection",
+  "nameEn": "",
+  "summary": "Garbage collection (GC) has the runtime automatically trace reachable objects and reclaim unreachable memory: programmers only allocate, never hand-write deallocation. From Lisp's mark-sweep to generational, concurrent and incremental collectors, the through-line of GC evolution has been shorter pauses. The memory safety and developer efficiency it buys is one of the foundations of the industrial success of Java, Go, C# and their peers.",
+  "aliases": [
+    "垃圾回收",
+    "垃圾回收器",
+    "garbage collection",
+    "garbage collector",
+    "gc",
+    "automatic memory management",
+    "自动内存管理"
+  ],
+  "concept": "memory-management",
+  "code": {
+    "java": {
+      "since": "1.0",
+      "date": "1996-01-23",
+      "lines": [
+        "// Automatic memory management: GC only reclaims unreachable objects",
+        "List<int[]> churn = new ArrayList<>();",
+        "for (int i = 0; i < 1_000_000; i++) {",
+        "    churn.add(new int[100]);  // no free needed, GC has it covered",
+        "}",
+        "System.gc();  // a hint only, the JVM may ignore it"
+      ]
+    },
+    "go": {
+      "since": "1.0",
+      "date": "2012-03-28",
+      "lines": [
+        "// Concurrent mark-sweep: sub-10ms pauses since Go 1.5",
+        "func churn() {",
+        "    for range 1_000_000 {",
+        "        _ = make([]byte, 100)  // no free needed, GC reclaims",
+        "    }",
+        "    runtime.GC()  // explicitly trigger one collection cycle"
+      ]
+    },
+    "csharp": {
+      "since": "1.0",
+      "date": "2002-02-13",
+      "lines": [
+        "// Generational collection: short-lived objects die fast in Gen0",
+        "for (int i = 0; i < 1_000_000; i++) {",
+        "    _ = new byte[100];  // no delete needed",
+        "}",
+        "GC.Collect();  // usually not recommended to call manually"
+      ]
+    },
+    "python": {
+      "since": "2.0",
+      "date": "2000-10-16",
+      "lines": [
+        "import gc",
+        "# Reference counting first; the cycle-detecting GC (2.0) handles loops",
+        "a, b = [], []",
+        "a.append(b); b.append(a)  # reference cycle",
+        "del a, b",
+        "gc.collect()  # the GC collects the cycle despite live counts"
+      ]
+    },
+    "ruby": {
+      "since": "1.0",
+      "date": "1996-12-25",
+      "lines": [
+        "# Mark-sweep at birth, generational since 2.1, incremental since 2.2",
+        "1_000_000.times { Array.new(100) }",
+        "GC.start  # manually trigger one collection"
+      ]
+    },
+    "javascript": {
+      "since": "ES1",
+      "date": "1997-06",
+      "lines": [
+        "// Unreachable references get collected; no explicit GC API",
+        "let hold = new Array(100).fill(0);",
+        "hold = null;  // drop the reference, let the engine collect",
+        "// Engines (V8 et al.) do their own generational & incremental marking"
+      ]
+    },
+    "lua": {
+      "since": "5.0",
+      "date": "2003-04",
+      "lines": [
+        "-- Incremental GC since 5.0, generational (interchangeable) since 5.4",
+        "local t = {}",
+        "for i = 1, 1e6 do t[i] = { i } end",
+        "t = nil",
+        "collectgarbage()  -- manually trigger a cycle"
+      ]
+    }
+  }
+}

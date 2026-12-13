@@ -700,6 +700,14 @@ func assembleContext(cfg *Config, r rule, p page, st *store, rules []rule, pages
 				pageCtx["topicEntries"] = topicEntries(topic, langs)
 			}
 		}
+	case p.pagePath == "/concepts/":
+		// 概念索引页：卡片由模板经 data.concepts + ui.conceptOrder 自取（无 Go 计算）
+	case strings.HasPrefix(p.pagePath, "/concepts/"):
+		// 概念详情页：data/{locale}/concepts/{id}.json（纯策展内容，无跨语言匹配）
+		topic, _ := st.get("concepts/" + pathID(p.pagePath)).(map[string]any)
+		if topic != nil {
+			pageCtx["topic"] = topic
+		}
 	}
 
 	return map[string]any{
@@ -1272,6 +1280,7 @@ func topicCard(topic map[string]any, count int) map[string]any {
 		"name":    topic["name"],
 		"nameEn":  topic["nameEn"],
 		"summary": topic["summary"],
+		"concept": topic["concept"],
 		"count":   count,
 		"href":    topic["id"],
 	}

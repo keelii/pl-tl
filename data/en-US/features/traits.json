@@ -17,6 +17,7 @@
     "协议类型",
     "defprotocol"
   ],
+  "concept": "polymorphism",
   "code": {
     "haskell": {
       "since": "1.0",

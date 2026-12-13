@@ -343,6 +343,35 @@ func TestDiscoverLocaleDir(t *testing.T) {
 	}
 }
 
+// 概念详情页：page.topic 取 data/{locale}/concepts/{id}.json；索引页无 Go 计算数据。
+func TestAssembleContextConcepts(t *testing.T) {
+	cfg := &Config{BaseURL: "https://example.com", DefaultLocale: "zh-CN"}
+	r := rule{locale: "zh-CN", defualt: true}
+	rules := []rule{r}
+	st := &store{data: map[string]any{
+		"index": map[string]any{"site": map[string]any{"title": "PL-TL"}},
+		"concepts/type-system": map[string]any{"id": "type-system", "name": "类型系统"},
+	}}
+
+	// 详情页：page.topic 注入 concepts/{id}
+	ctx := assembleContext(cfg, r, page{template: "pages/[locale]/concepts/[filename].html", pagePath: "/concepts/type-system"}, st, rules, nil)
+	topic, _ := ctx["page"].(map[string]any)["topic"].(map[string]any)
+	if topic == nil || topic["name"] != "类型系统" {
+		t.Fatalf("概念详情页应注入 page.topic: %v", topic)
+	}
+
+	// 索引页：无 Go 计算数据（模板经 data.concepts 自取）
+	ctxIdx := assembleContext(cfg, r, page{template: "pages/[locale]/concepts/index.html", pagePath: "/concepts/"}, st, rules, nil)
+	if _, exists := ctxIdx["page"].(map[string]any)["topic"]; exists {
+		t.Fatal("概念索引页不应有 page.topic")
+	}
+	// data 树含 concepts（模板自取路径）
+	tree := ctx["data"].(map[string]any)
+	if cs, ok := tree["concepts"].(map[string]any); !ok || cs["type-system"] == nil {
+		t.Fatalf("data.concepts.type-system 应存在: %v", tree)
+	}
+}
+
 // TIOBE 排名图场景：几何正确性与缺数据回退。
 func TestTiobeScene(t *testing.T) {
 	shared := map[string]any{

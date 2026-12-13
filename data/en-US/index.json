@@ -2,10 +2,13 @@
   "site": {
     "title": "PL-TL · Programming Language Timeline",
     "subtitle": "Programming Language Timeline",
-    "description": "Programming language release timeline and feature comparison."
+    "description": "Programming language release timeline, feature comparison and concept deep dives: 24 languages, 290+ milestone releases, 19 feature topics and 7 concept topics."
   },
   "ui": {
     "navHome": "Overview",
+    "navLanguages": "Languages",
+    "navFeatures": "Features",
+    "navConcepts": "Concepts",
     "searchPlaceholder": "Search languages / extensions…",
     "themeToggle": "Toggle dark mode",
     "statsSuffix": "languages",
@@ -35,6 +38,19 @@
     "footerNote": "Contributions",
     "featuresTitle": "Feature Comparison",
     "featuresIntro": "Compare language features side by side: when and how the same feature landed in different languages.",
+    "conceptsTitle": "Programming Concepts",
+    "conceptsIntro": "The design ideas behind languages: why a concept emerged, how it evolved, and how different languages implement and trade it off.",
+    "allConcepts": "All concepts",
+    "conceptSuffix": " · Concept deep dive",
+    "conceptOriginTitle": "Origin",
+    "conceptEvolutionTitle": "Evolution",
+    "conceptApproachesTitle": "How languages implement it",
+    "conceptTradeoffsTitle": "Trade-offs & Reflections",
+    "conceptRelatedTitle": "Related features",
+    "featureUnit": "related features",
+    "conceptOther": "More features",
+    "conceptLinkLabel": "View concept",
+    "belongsToConcept": "Concept",
     "topicCompareSuffix": " · Cross-language comparison",
     "releaseTimeline": "Release Timeline",
     "releasesTitle": "Releases",
@@ -66,6 +82,15 @@
       "Systems",
       "Functional",
       "Object-oriented"
+    ],
+    "conceptOrder": [
+      "type-system",
+      "polymorphism",
+      "memory-management",
+      "functional-programming",
+      "object-oriented-programming",
+      "concurrency-model",
+      "metaprogramming"
     ]
   }
 }

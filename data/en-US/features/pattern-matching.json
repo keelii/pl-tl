@@ -9,6 +9,7 @@
     "pattern matching",
     "解构"
   ],
+  "concept": "type-system",
   "code": {
     "haskell": {
       "since": "1.0",

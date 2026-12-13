@@ -9,6 +9,7 @@
     "惰性枚举",
     "lazy evaluation"
   ],
+  "concept": "functional-programming",
   "code": {
     "haskell": {
       "since": "1.0",

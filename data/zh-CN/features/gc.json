@@ -1,0 +1,95 @@
+{
+  "id": "gc",
+  "name": "垃圾回收",
+  "nameEn": "Garbage Collection",
+  "summary": "垃圾回收（GC）让运行时自动追踪可达对象、回收不可达的内存，程序员只管分配、不再手写释放。从 Lisp 的标记-清除到分代、并发、增量收集器，GC 的演化主线是缩短停顿；它换来的内存安全与开发效率，是 Java、Go、C# 等语言工业化成功的地基之一。",
+  "aliases": [
+    "垃圾回收",
+    "垃圾回收器",
+    "garbage collection",
+    "garbage collector",
+    "gc",
+    "automatic memory management",
+    "自动内存管理"
+  ],
+  "concept": "memory-management",
+  "code": {
+    "java": {
+      "since": "1.0",
+      "date": "1996-01-23",
+      "lines": [
+        "// 自动内存管理：GC 只回收不可达对象",
+        "List<int[]> churn = new ArrayList<>();",
+        "for (int i = 0; i < 1_000_000; i++) {",
+        "    churn.add(new int[100]);  // 无需 free，GC 兜底",
+        "}",
+        "System.gc();  // 仅是建议，JVM 可忽略"
+      ]
+    },
+    "go": {
+      "since": "1.0",
+      "date": "2012-03-28",
+      "lines": [
+        "// 并发标记清除：1.5 起停顿 < 10ms 量级",
+        "func churn() {",
+        "    for range 1_000_000 {",
+        "        _ = make([]byte, 100)  // 无需释放，GC 回收",
+        "    }",
+        "    runtime.GC()  // 主动触发一次回收"
+      ]
+    },
+    "csharp": {
+      "since": "1.0",
+      "date": "2002-02-13",
+      "lines": [
+        "// 分代回收：短命对象在 Gen0 快速清理",
+        "for (int i = 0; i < 1_000_000; i++) {",
+        "    _ = new byte[100];  // 无需 delete",
+        "}",
+        "GC.Collect();  // 通常不建议手动调用"
+      ]
+    },
+    "python": {
+      "since": "2.0",
+      "date": "2000-10-16",
+      "lines": [
+        "import gc",
+        "# 引用计数为主，循环引用靠 2.0 引入的循环检测 GC",
+        "a, b = [], []",
+        "a.append(b); b.append(a)  # 循环引用",
+        "del a, b",
+        "gc.collect()  # 引用计数归零前，GC 也能回收循环"
+      ]
+    },
+    "ruby": {
+      "since": "1.0",
+      "date": "1996-12-25",
+      "lines": [
+        "# 标记-清除起家，2.1 起分代，2.2 起增量式",
+        "1_000_000.times { Array.new(100) }",
+        "GC.start  # 手动触发一次回收"
+      ]
+    },
+    "javascript": {
+      "since": "ES1",
+      "date": "1997-06",
+      "lines": [
+        "// 引用不可达即回收，无显式 GC API",
+        "let hold = new Array(100).fill(0);",
+        "hold = null;  // 解除引用，留给引擎回收",
+        "// 各引擎（V8 等）自行分代与增量标记"
+      ]
+    },
+    "lua": {
+      "since": "5.0",
+      "date": "2003-04",
+      "lines": [
+        "-- 5.0 增量 GC，5.4 分代（可互换）",
+        "local t = {}",
+        "for i = 1, 1e6 do t[i] = { i } end",
+        "t = nil",
+        "collectgarbage()  -- 手动触发一轮回收"
+      ]
+    }
+  }
+}

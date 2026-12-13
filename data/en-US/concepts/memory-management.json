@@ -1,0 +1,81 @@
+{
+  "id": "memory-management",
+  "name": "Memory Management",
+  "nameEn": "",
+  "summary": "Memory management answers one question: when is a block allocated, who owns it, and when is it returned. Manual management leaves the decisions to the programmer; automatic management (GC or ownership systems) hands them to the language runtime — performance, safety and cognitive load trade off across the three approaches, the oldest and most persistent weighing in language design.",
+  "origin": "Manual malloc/free was the first answer: memory is the programmer's duty, pointers are supreme power, and dangling pointers and leaks are lifelong enemies. Lisp gave the other answer as early as 1959 — garbage collection, with which McCarthy took \"when does a value die\" out of the programmer's hands. The six decades since have two main threads: making GC faster and cheaper (generational, concurrent, incremental), and letting static systems approach GC-free safety (Rust's ownership and borrow checking). Reference counting is the most underrated middle ground — Swift, Objective-C and Python all use it.",
+  "evolution": [
+    {
+      "year": "1959",
+      "title": "GC is born",
+      "text": "McCarthy designed garbage collection for Lisp: programmers only allocate, the runtime traces reachability and reclaims the unreachable — \"how long a value lives\" decided by the system for the first time."
+    },
+    {
+      "year": "1970",
+      "title": "Pointers as power",
+      "text": "C established manual management as the mainstream: malloc/free and pointer arithmetic gave systems programming total control, at the price of memory errors becoming the most persistent source of bugs."
+    },
+    {
+      "year": "1983",
+      "title": "Reference counting enters engineering",
+      "text": "Objective-C and later Python and Swift popularized reference counting: deterministic reclamation and simple implementation, with cycle breaking left to extra mechanisms."
+    },
+    {
+      "year": "1984",
+      "title": "The generational hypothesis",
+      "text": "\"Most objects die young\" — generational collectors slashed the pauses of Java/C# style GC, turning GC from an academic scheme into an industrial standard."
+    },
+    {
+      "year": "2015",
+      "title": "Safety without GC",
+      "text": "Rust 1.0 used ownership, borrowing and lifetimes to rule out dangling pointers and double frees at compile time — static proof replacing runtime tracing, the first memory safety without GC at scale."
+    },
+    {
+      "year": "2020",
+      "title": "Zig's third way",
+      "text": "Zig kept manual management but rebuilt the safety model: explicit allocators throughout the standard library and defer guaranteeing release, making \"who allocates, who frees\" visible at signature-level clarity."
+    }
+  ],
+  "approaches": [
+    {
+      "name": "Tracing garbage collection",
+      "langs": ["java", "csharp", "go", "clojure", "javascript", "ruby", "elixir", "haskell", "scala", "dart"],
+      "text": "The runtime traces reachable objects from a root set and reclaims the rest. Throughput and pauses are the core metrics: generational, concurrent and incremental designs each pick their trade-off."
+    },
+    {
+      "name": "Reference counting (RC)",
+      "langs": ["python", "swift", "objectivec", "php", "perl", "r"],
+      "text": "Each object remembers how many references point at it; zero means reclaim. Deterministic, no global pauses — at the cost of constant counter updates and the cycle problem."
+    },
+    {
+      "name": "Manual management",
+      "langs": ["c", "cpp", "zig", "rust"],
+      "text": "Allocation and release are explicit code: C/C++ rely on conventions and discipline, Zig tightens it with defer and allocator parameters, and Rust's unsafe blocks and C++ RAII fence off the manual regions."
+    },
+    {
+      "name": "Ownership systems",
+      "langs": ["rust"],
+      "text": "Every value has exactly one owner, moves transfer ownership, and the borrow checker rules out dangling references and data races at compile time — GC's safety with manual management's zero overhead."
+    },
+    {
+      "name": "RAII and scope binding",
+      "langs": ["cpp", "rust", "zig"],
+      "text": "Resource lifetimes bound to objects or scopes: construction acquires, destruction releases. GC languages express the same discipline with try-with-resources / with / defer."
+    }
+  ],
+  "tradeoffs": [
+    {
+      "title": "GC vs manual",
+      "text": "GC eliminates whole classes of memory bugs, at the cost of pauses, memory amplification and runtime complexity; manual management offers deterministic performance and precise memory, at the cost of errors turning directly into security holes. The question is not \"which is faster\" but the choice between latency determinism and development determinism."
+    },
+    {
+      "title": "Tracing vs reference counting",
+      "text": "Tracing GC handles cycles cleanly but needs global pauses (or concurrent complexity); reference counting frees promptly and interoperates well with C, but cycles need weak references and the update overhead is everywhere."
+    },
+    {
+      "title": "Runtime safety vs compile-time safety",
+      "text": "GC's guarantee is granted at run time, friendly at language boundaries and frictionless with FFI; the ownership system's guarantee is at compile time, with zero runtime cost but a steep learning curve and occasional wrestling with the borrow checker."
+    }
+  ],
+  "relatedFeatures": ["gc"]
+}

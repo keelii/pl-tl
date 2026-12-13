@@ -1,0 +1,81 @@
+{
+  "id": "metaprogramming",
+  "name": "元编程",
+  "nameEn": "Metaprogramming",
+  "summary": "元编程让程序把程序本身当作操作对象：在编译期展开代码的宏、在运行期检视结构的反射、以及运行期直接生成执行的 eval——语言用什么样的时机和边界提供这种能力，决定了它能长出什么样的生态。",
+  "origin": "Lisp 1958 年就把代码和数据统一在 S-表达式里：程序即列表，列表即程序，`eval` 是第一代运行时元编程。宏随之成为 Lisp 的命脉——不是文本替换，而是「作用于语法树、产出语法树」的编译期函数。C 的预处理器把宏降维成文本替换，Java 把反射做成运行时检视类结构的工业标准。此后两条路线不断加深：编译期（C++ 模板图灵完备、Rust 过程宏）与运行期（JavaScript 的 Proxy、Ruby 的 method_missing）。元编程是语言能力的放大器——框架用它吃掉样板代码，代价是「看到的代码」不再是「运行的代码」。",
+  "evolution": [
+    {
+      "year": "1958",
+      "title": "Lisp：代码即数据",
+      "text": "S-表达式统一代码与数据，eval 成为第一个运行时元编程原语；quote 与宏让「写生成代码的代码」成为 Lisp 的日常。"
+    },
+    {
+      "year": "1973",
+      "title": "C 预处理器",
+      "text": "#define 与条件编译把宏限定为文本替换：能力有限但足够便宜，成为后来一切「宏就是文本替换」误解的源头。"
+    },
+    {
+      "year": "1991",
+      "title": "模板的意外图灵完备",
+      "text": "C++ 模板被证明图灵完备，编译期计算与 CRTP 等惯用法涌现——类型系统本身成了元编程介质。"
+    },
+    {
+      "year": "1995",
+      "title": "反射的工业化",
+      "text": "Java 反射 + 注解让运行时检视成为企业框架的地基：序列化、依赖注入、ORM 全靠它吃掉样板代码。"
+    },
+    {
+      "year": "2005",
+      "title": "Ruby on Rails 与 DSL",
+      "text": "Ruby 用 method_missing、define_method 与块把动态元编程推向顶峰，Rails 证明「框架即语言」的威力，也留下「魔法不可调试」的教训。"
+    },
+    {
+      "year": "2015",
+      "title": "卫生的编译期宏",
+      "text": "Rust 过程宏、Swift 5 的结果生成器、Julia 的卫生宏：把宏从「约定上小心」变成「结构上安全」，编译期生成代码带着类型检查回归主流。"
+    }
+  ],
+  "approaches": [
+    {
+      "name": "编译期宏（语法树级）",
+      "langs": ["rust", "julia", "haskell", "elixir", "clojure", "c"],
+      "text": "宏作用于语法树而非文本：Lisp 系（Clojure/Elixir）的 defmacro、Julia 的卫生宏、Rust 的过程宏都在展开后再过类型检查。"
+    },
+    {
+      "name": "运行时反射",
+      "langs": ["java", "csharp", "kotlin", "swift", "dart", "php", "python", "ruby", "javascript", "typescript", "scala", "perl", "r"],
+      "text": "运行期检视类型结构与注解：序列化、ORM、依赖注入的基础设施。动态语言天然全量反射，静态语言在「语言边界上开窗」。"
+    },
+    {
+      "name": "运行时生成与修改",
+      "langs": ["javascript", "python", "ruby", "clojure", "perl", "php", "lua"],
+      "text": "eval、动态定义方法、代理对象（Proxy）、猴子补丁：最强的灵活性，最难追踪的执行路径，安全边界最脆。"
+    },
+    {
+      "name": "模板与泛型",
+      "langs": ["cpp", "rust", "haskell", "scala"],
+      "text": "C++ 模板的编译期计算与特化是元编程在类型系统里的形态；trait 与 type class 的派生（derive）让样板代码自动生成成为语言的一等服务。"
+    },
+    {
+      "name": "编译期反射（静态派生）",
+      "langs": ["rust", "haskell", "swift"],
+      "text": "派生宏（#[derive]、deriving）与 Swift 的 Mirror：把反射从运行时挪到编译期，保留「检视结构」的便利、去掉运行时开销。"
+    }
+  ],
+  "tradeoffs": [
+    {
+      "title": "能力 vs 可读性",
+      "text": "元编程吃掉的每一行样板代码都以「间接性」为代价：调用点看不到的代码、错误信息里的展开残留、IDE 跳转的断链。「显式优于隐式」是对魔法过度的永恒纠偏。"
+    },
+    {
+      "title": "编译期 vs 运行期",
+      "text": "编译期宏（展开后过类型检查）错误更早暴露、产物更可预测；运行时反射/eval 灵活到可以在执行中改变行为，但性能开销与安全暴露面都更大。"
+    },
+    {
+      "title": "卫生 vs 自由",
+      "text": "卫生宏防止变量捕获等意外交织，但约束了展开的写法；非卫生宏（C 预处理器、部分动态手法）完全自由，代价是撞上作用域与求值顺序的暗礁时无保护。"
+    }
+  ],
+  "relatedFeatures": ["reflection", "macros"]
+}

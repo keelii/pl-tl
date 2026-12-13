@@ -1,0 +1,81 @@
+{
+  "id": "metaprogramming",
+  "name": "Metaprogramming",
+  "nameEn": "",
+  "summary": "Metaprogramming lets a program treat programs themselves as the object of manipulation: macros expanding code at compile time, reflection inspecting structure at run time, and eval generating execution on the fly. When and within what boundaries a language offers this power determines what kind of ecosystem it can grow.",
+  "origin": "Lisp unified code and data in S-expressions from 1958 onward: programs are lists, lists are programs, and eval was the first runtime metaprogramming primitive. Macros became Lisp's lifeblood — not text substitution but compile-time functions from syntax tree to syntax tree. The C preprocessor demoted macros to text replacement; Java industrialized reflection as the runtime inspection of class structure. Since then the two routes kept deepening: compile-time (C++ templates turning out to be Turing-complete, Rust proc macros) and run-time (JavaScript's Proxy, Ruby's method_missing). Metaprogramming is an amplifier of language power — frameworks use it to absorb boilerplate, at the cost that \"the code you read\" is no longer \"the code that runs\".",
+  "evolution": [
+    {
+      "year": "1958",
+      "title": "Lisp: code as data",
+      "text": "S-expressions unified code and data; eval became the first runtime metaprogramming primitive, and quote plus macros made \"writing code that writes code\" an everyday Lisp activity."
+    },
+    {
+      "year": "1973",
+      "title": "The C preprocessor",
+      "text": "#define and conditional compilation confined macros to text replacement: limited but cheap — and the origin of the lasting misconception that \"macros are text substitution\"."
+    },
+    {
+      "year": "1991",
+      "title": "Templates, accidentally Turing-complete",
+      "text": "C++ templates proved Turing-complete; compile-time computation and idioms like CRTP emerged — the type system itself became a metaprogramming medium."
+    },
+    {
+      "year": "1995",
+      "title": "Reflection industrialized",
+      "text": "Java reflection plus annotations made runtime inspection the foundation of enterprise frameworks: serialization, dependency injection and ORM all used it to absorb boilerplate."
+    },
+    {
+      "year": "2005",
+      "title": "Ruby on Rails and DSLs",
+      "text": "Ruby pushed dynamic metaprogramming to its peak with method_missing, define_method and blocks. Rails proved the power of \"framework as language\" — and left the lesson of \"magic that cannot be debugged\"."
+    },
+    {
+      "year": "2015",
+      "title": "Hygienic compile-time macros",
+      "text": "Rust proc macros, Swift 5 result builders, Julia's hygienic macros: macros moved from \"careful by convention\" to \"safe by construction\", as type-checked compile-time code generation returned to the mainstream."
+    }
+  ],
+  "approaches": [
+    {
+      "name": "Compile-time macros (syntax-tree level)",
+      "langs": ["rust", "julia", "haskell", "elixir", "clojure", "c"],
+      "text": "Macros act on syntax trees rather than text: defmacro in the Lisp family (Clojure, Elixir), Julia's hygienic macros, and Rust's proc macros all expand before the type checker runs."
+    },
+    {
+      "name": "Runtime reflection",
+      "langs": ["java", "csharp", "kotlin", "swift", "dart", "php", "python", "ruby", "javascript", "typescript", "scala", "perl", "r"],
+      "text": "Inspecting type structure and annotations at run time: the infrastructure of serialization, ORM and dependency injection. Dynamic languages reflect on everything natively; static languages open a window at the boundary."
+    },
+    {
+      "name": "Runtime generation and modification",
+      "langs": ["javascript", "python", "ruby", "clojure", "perl", "php", "lua"],
+      "text": "eval, dynamically defined methods, proxy objects (Proxy), monkey patching: the greatest flexibility, the hardest-to-trace execution paths, the most fragile security boundary."
+    },
+    {
+      "name": "Templates and generics",
+      "langs": ["cpp", "rust", "haskell", "scala"],
+      "text": "C++ template computation and specialization are metaprogramming living inside the type system; trait and type class derivation makes boilerplate generation a first-class service of the language."
+    },
+    {
+      "name": "Compile-time reflection (static derivation)",
+      "langs": ["rust", "haskell", "swift"],
+      "text": "Derive macros (#[derive], deriving) and Swift's Mirror move reflection from run time to compile time, keeping the convenience of structural inspection without the runtime cost."
+    }
+  ],
+  "tradeoffs": [
+    {
+      "title": "Power vs readability",
+      "text": "Every line of boilerplate absorbed by metaprogramming is paid for in indirection: code invisible at the call site, expansion residue in error messages, broken IDE navigation. \"Explicit is better than implicit\" is the eternal correction to excessive magic."
+    },
+    {
+      "title": "Compile time vs run time",
+      "text": "Compile-time macros (type-checked after expansion) surface errors earlier and produce predictable artifacts; runtime reflection and eval are flexible enough to change behavior mid-execution, but carry performance overhead and a larger security surface."
+    },
+    {
+      "title": "Hygiene vs freedom",
+      "text": "Hygienic macros prevent accidental variable capture but constrain how expansion is written; unhygienic macros (the C preprocessor, some dynamic techniques) are completely free, with no protection when they hit the reefs of scope and evaluation order."
+    }
+  ],
+  "relatedFeatures": ["reflection", "macros"]
+}

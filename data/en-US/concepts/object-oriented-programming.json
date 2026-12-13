@@ -1,0 +1,76 @@
+{
+  "id": "object-oriented-programming",
+  "name": "Object-Oriented Programming",
+  "nameEn": "",
+  "summary": "Object orientation bundles state together with the behavior that operates on it, and organizes collaboration between program parts by message passing. Class inheritance and interface abstraction are its two chisels — one shapes \"what it is\", the other promises \"what it can do\". Simula created it, Smalltalk perfected its pure form, Java enthroned it in industry, and for the twenty years that followed \"object\" was nearly the default word for modeling software.",
+  "origin": "In 1967 Simula, simulating real worlds (ships entering harbors, pedestrians queuing), packaged \"a set of data plus a set of procedures\" into classes and objects; a decade later Smalltalk-80 pushed the idea to purity: everything is an object, every interaction is a message, even the if branch is a protocol between objects. Alan Kay later stressed that what he cared about was the messaging, not the classes. C++ and Java turned class inheritance into the main engine of code reuse, and \"is-a\" hierarchies ruled the vocabulary of software design through the 1990s — until the \"composition over inheritance\" reflection and looser composition mechanisms such as interfaces, mixins and traits gradually took over part of its duties.",
+  "evolution": [
+    {
+      "year": "1967",
+      "title": "Simula's classes",
+      "text": "class/object and inheritance, born from simulating real scenarios: data and procedures organized by \"things\" rather than \"steps\" for the first time."
+    },
+    {
+      "year": "1980",
+      "title": "Smalltalk-80",
+      "text": "Everything is an object, everything is a message: the pure form of object orientation, and the ancestor of Objective-C and message-style dynamic dispatch."
+    },
+    {
+      "year": "1983",
+      "title": "Industrialization via C++",
+      "text": "Simula's classes squeezed into C: object orientation ran in mainstream machines and mainstream engineering for the first time, at the price of inheritance entangled with memory detail."
+    },
+    {
+      "year": "1995",
+      "title": "Java's throne",
+      "text": "Single inheritance plus interfaces plus the JVM: object orientation became the standard modeling method of enterprise software, and \"everything is a class\" ruled software education for twenty years."
+    },
+    {
+      "year": "1999",
+      "title": "Design Patterns and doubts",
+      "text": "The GoF catalog cemented object orientation's engineering vocabulary; meanwhile \"composition over inheritance\" spread, and deep inheritance chains were recognized as a code smell."
+    },
+    {
+      "year": "2012",
+      "title": "De-inheritance",
+      "text": "Go has no inheritance and implicit interfaces; Rust has no classes, only traits; functional style resurged — objects remain, but \"class inheritance\" is no longer the only axis for organizing programs."
+    }
+  ],
+  "approaches": [
+    {
+      "name": "Class-based",
+      "langs": ["java", "csharp", "cpp", "php", "kotlin", "swift", "scala", "dart", "objectivec"],
+      "text": "Classes are types and templates: instantiation produces objects, inheritance builds is-a hierarchies. The engineering toolchain (IDE refactoring, documentation, patterns) is the most mature here."
+    },
+    {
+      "name": "Prototype-based",
+      "langs": ["javascript", "lua"],
+      "text": "No classes; objects clone objects directly: JavaScript's prototype chain (the class syntax is later sugar), Lua's metatable delegation. More flexible, harder to discipline."
+    },
+    {
+      "name": "Message passing",
+      "langs": ["objectivec", "ruby"],
+      "text": "A method call is a message, and the receiver decides at run time how to respond: Objective-C's runtime forwarding and Ruby's method_missing offer remarkably malleable dynamism."
+    },
+    {
+      "name": "Classless multiparadigm (lightweight objects)",
+      "langs": ["go", "rust", "typescript"],
+      "text": "Structs plus interfaces/traits plus composition replace inheritance chains: the object remains the unit of encapsulation, but polymorphism is carried by interfaces and generics."
+    }
+  ],
+  "tradeoffs": [
+    {
+      "title": "Inheritance vs composition",
+      "text": "Inheritance expresses \"is-a\" directly, but once a hierarchy is set it resists change and the fragile base class problem follows; composition is looser and freer but needs more delegation boilerplate. The GoF verdict: prefer composition, use inheritance sparingly."
+    },
+    {
+      "title": "Encapsulation vs flexibility",
+      "text": "Encapsulation hides internal state and constrains the paths of modification, making local reasoning possible; but excessive encapsulation (ten layers of interface for one layer of indirection) produces pass-through boilerplate. Anemic models and god classes are the two directions of excess."
+    },
+    {
+      "title": "Object graphs vs data flow",
+      "text": "Object orientation slices programs by \"things\", which suits modeling domain entities with stable identity; data processing pipelines and concurrent collaboration fit the functional style of slicing by \"transformations\". Most modern languages let both coexist, choosing the axis per problem."
+    }
+  ],
+  "relatedFeatures": ["traits", "multiple-dispatch", "operator-overloading", "closure"]
+}

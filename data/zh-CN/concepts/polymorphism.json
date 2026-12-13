@@ -1,0 +1,81 @@
+{
+  "id": "polymorphism",
+  "name": "多态",
+  "nameEn": "Polymorphism",
+  "summary": "多态让同一段代码操作不同类型的值：调用点写一次，实际执行的是哪个版本由类型系统或运行时决定。子类型多态、参数化多态、ad-hoc 多态是三条不同的路径，几乎每一门现代语言的「接口」「泛型」「重载」设计都是对它们的组合。",
+  "origin": "多态的原始形态是 1967 年 Simula 的类与虚方法：子类可以覆盖父类的方法，调用经虚表分发。Strachey 1967 年把它明确为概念，并区分出参数化多态与 ad-hoc 多态两条路线；前者由 ML 的类型参数与 Haskell 的类型类发扬光大，后者落在运算符重载与方法重载上。面向对象浪潮让「子类型 + 晚绑定」垄断了多态一词二十年，直到泛型与 trait 的普及才把另外两条路线带回主流视野。",
+  "evolution": [
+    {
+      "year": "1967",
+      "title": "Simula 的虚方法",
+      "text": "类与子类机制附带虚表分发：调用哪个方法由对象的实际类型决定，这是子类型多态的原型。"
+    },
+    {
+      "year": "1967",
+      "title": "Strachey 的区分",
+      "text": "Christopher Strachey 提出参数化多态与 ad-hoc 多态的概念区分，为后来的类型类、接口与重载划定了理论坐标。"
+    },
+    {
+      "year": "1978",
+      "title": "Hindley–Milner 泛型",
+      "text": "ML 让参数化多态成为类型系统的一等公民：一份代码天然适配全部类型，无需运行时开销。"
+    },
+    {
+      "year": "1990",
+      "title": "类型类",
+      "text": "Haskell 的 type class 把 ad-hoc 多态做成可扩展、可静态检查的机制，成为后来 Rust trait、Scala implicits 的思想源头。"
+    },
+    {
+      "year": "1995",
+      "title": "接口的胜利",
+      "text": "Java 以 interface 作为子类型多态的主流载体：契约与实现分离，依赖倒置成为工程常识。"
+    },
+    {
+      "year": "2015",
+      "title": "无继承的多态",
+      "text": "Rust trait、Go 隐式接口把「多态不必绑定类继承」推向主流：结构化实现 + 泛型约束，没有继承链也能表达开放的多态契约。"
+    }
+  ],
+  "approaches": [
+    {
+      "name": "子类型多态（继承 + 虚方法）",
+      "langs": ["java", "csharp", "cpp", "python", "ruby", "scala", "dart"],
+      "text": "is-a 关系 + 晚绑定分发。表达力强但继承链容易僵化，「组合优于继承」是对其代价的多年总结。"
+    },
+    {
+      "name": "接口 / 类型类（trait）",
+      "langs": ["rust", "go", "haskell", "swift", "kotlin", "scala", "typescript"],
+      "text": "契约与实现解耦：结构化或显式实现接口即可获得多态，类型类还能为外部类型补充实现（Rust 的孤儿规则、Haskell 的 instance）。"
+    },
+    {
+      "name": "参数化多态（泛型）",
+      "langs": ["cpp", "java", "csharp", "rust", "go", "haskell", "swift", "kotlin", "typescript", "scala", "dart"],
+      "text": "一份算法适配全部类型，配合约束（concept/bound）表达类型必须具备的能力。"
+    },
+    {
+      "name": "ad-hoc 多态（重载）",
+      "langs": ["cpp", "csharp", "scala", "haskell", "kotlin", "swift", "julia", "r"],
+      "text": "同名不同参：编译期按参数类型静态选择（重载），或类型类在编译期实例化。Julia 的多重派发则把选择推进到运行期全部参数。"
+    },
+    {
+      "name": "鸭子类型（动态派发）",
+      "langs": ["python", "ruby", "javascript", "lua", "perl"],
+      "text": "「会叫的就是鸭子」：不看声明看行为，多态由运行时方法查找天然达成，代价是错误推迟到运行期。"
+    }
+  ],
+  "tradeoffs": [
+    {
+      "title": "早绑定 vs 晚绑定",
+      "text": "静态分发（泛型单态化、内联）性能好且可内联优化，但每种类型膨胀一份代码；动态分发（虚表、方法查找）代码只有一份，但调用开销与优化屏障随之而来。"
+    },
+    {
+      "title": "名义契约 vs 结构行为",
+      "text": "接口显式声明意图、重构安全；鸭子类型零成本组合但契约隐式、错误后置。Go 的隐式接口与 Python 的协议（Protocol）在两个极端之间各自寻找平衡。"
+    },
+    {
+      "title": "单分派 vs 多分派",
+      "text": "绝大多数语言按接收者一个参数分派；Julia 与 CLOS 按全部参数分派，表达对称运算天然自然，代价是方法解析复杂度与编译器负担。"
+    }
+  ],
+  "relatedFeatures": ["traits", "multiple-dispatch", "operator-overloading", "generics", "adt", "pattern-matching"]
+}

@@ -11,6 +11,7 @@
     "generic",
     "templates"
   ],
+  "concept": "type-system",
   "code": {
     "cpp": {
       "since": "Cfront 3.0",

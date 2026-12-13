@@ -17,6 +17,7 @@
     "内部类",
     "inner class"
   ],
+  "concept": "functional-programming",
   "code": {
     "python": {
       "since": "2.2",

@@ -2,10 +2,13 @@
   "site": {
     "title": "PL-TL · 编程语言时间线",
     "subtitle": "编程语言时间线",
-    "description": "编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、19 个特性主题。"
+    "description": "编程语言版本发布时间线与特性对比：24 种语言、290+ 里程碑版本、19 个特性主题与 7 个概念主题。"
   },
   "ui": {
     "navHome": "总览",
+    "navLanguages": "语言",
+    "navFeatures": "特性",
+    "navConcepts": "概念",
     "searchPlaceholder": "搜索语言 / 扩展名…",
     "themeToggle": "切换深色模式",
     "statsSuffix": "种语言",
@@ -35,6 +38,19 @@
     "footerNote": "需纠错或补充",
     "featuresTitle": "特性对比",
     "featuresIntro": "按语言特性横向对比：同一特性在不同语言中的引入时间与写法。",
+    "conceptsTitle": "编程概念",
+    "conceptsIntro": "语言背后的设计思想：概念为什么出现、如何演化，不同语言如何实现与取舍。",
+    "allConcepts": "全部概念",
+    "conceptSuffix": "概念解读",
+    "conceptOriginTitle": "起源",
+    "conceptEvolutionTitle": "演化",
+    "conceptApproachesTitle": "不同语言的实现",
+    "conceptTradeoffsTitle": "取舍与思考",
+    "conceptRelatedTitle": "相关特性",
+    "featureUnit": "个相关特性",
+    "conceptOther": "其他特性",
+    "conceptLinkLabel": "查看概念",
+    "belongsToConcept": "所属概念",
     "topicCompareSuffix": "跨语言对比",
     "releaseTimeline": "版本发布时间线",
     "releasesTitle": "版本发布",
@@ -66,6 +82,15 @@
       "系统语言",
       "函数式",
       "面向对象"
+    ],
+    "conceptOrder": [
+      "type-system",
+      "polymorphism",
+      "memory-management",
+      "functional-programming",
+      "object-oriented-programming",
+      "concurrency-model",
+      "metaprogramming"
     ]
   }
 }

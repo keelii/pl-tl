@@ -11,6 +11,7 @@
     "元编程",
     "metaprogramming"
   ],
+  "concept": "metaprogramming",
   "code": {
     "clojure": {
       "since": "1.0",

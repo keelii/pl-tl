@@ -146,6 +146,15 @@ button:hover { border-color: var(--accent); color: var(--accent); }
 
 .topbar-actions { display: flex; align-items: center; gap: 10px; }
 
+/* 板块导航：紧随 logo，弱化为次级链接（视觉层级低于 logo，高于右侧控件） */
+.topbar-nav { display: flex; align-items: center; gap: 14px; margin-right: auto; }
+.topbar-nav a {
+  font-size: var(--fs-md);
+  color: var(--fg-muted);
+  transition: color .12s ease;
+}
+.topbar-nav a:hover { color: var(--accent); text-decoration: none; }
+
 /* 站点语言切换：默认放宽（容纳 "English ▾" + 自绘箭头）；编程语言切换器按内容自适应 */
 #locale-switcher { min-width: 9.5rem; }
 
@@ -432,6 +441,9 @@ body.timeline-canvas #timeline { touch-action: none; }
 .topic-title { margin: 14px 0 4px; font-size: var(--fs-h1); display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }.topic-title .en { font-size: var(--fs-body); color: var(--fg-faint); font-weight: 500; }
 .topic-summary { color: var(--fg-muted); line-height: 1.75; margin: 8px 0 4px; }
 .topic-count-line { color: var(--fg-faint); font-size: var(--fs-md); margin: 0 0 26px; }
+/* 特性详情页：所属概念回链 */
+.topic-concept-link { color: var(--accent); }
+.topic-concept-link:hover { text-decoration: none; }
 
 .topic-list { list-style: none; margin: 0; padding: 0; }
 .topic-entry { padding: 20px 0; border-top: 1px solid var(--line); }
@@ -538,6 +550,76 @@ pre.code code {
   color: var(--fg-faint);
 }
 
+/* ---------- 概念解读 ---------- */
+/* 区块节奏与语言/特性详情页统一规则一致（上边线 + 16px） */
+.concept-section { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.concept-prose { margin: 0; line-height: 1.8; color: var(--fg); }
+
+/* 演化：年份 + 阶段正文双栏（窄屏纵向堆叠，见响应式） */
+.concept-evolution { list-style: none; margin: 0; padding: 0; }
+.concept-stage { display: flex; gap: 16px; }
+.concept-stage + .concept-stage { margin-top: 14px; }
+.concept-stage-year {
+  flex: none;
+  width: 56px;
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  color: var(--fg-muted);
+  line-height: 1.9;
+}
+.concept-stage-body h3 { margin: 0 0 4px; font-size: var(--fs-md); font-weight: 600; }
+.concept-stage-body p { margin: 0; color: var(--fg-muted); font-size: var(--fs-md); line-height: 1.7; }
+
+/* 实现：设计学派卡片 */
+.concept-approaches { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 12px; }
+.concept-approach {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--card);
+}
+.concept-approach h3 { margin: 0 0 6px; font-size: var(--fs-md); font-weight: 600; }
+.concept-approach p { margin: 0; color: var(--fg-muted); font-size: var(--fs-sm); line-height: 1.7; }
+.concept-approach-langs { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 10px; }
+.concept-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-sm);
+  color: var(--fg);
+}
+.concept-lang:hover { color: var(--lang-color, var(--accent)); text-decoration: none; }
+.concept-lang .lang-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+/* 取舍：标题 + 正文列表 */
+.concept-tradeoffs { list-style: none; margin: 0; padding: 0; }
+.concept-tradeoff + .concept-tradeoff { margin-top: 14px; }
+.concept-tradeoff h3 { margin: 0 0 4px; font-size: var(--fs-md); font-weight: 600; }
+.concept-tradeoff p { margin: 0; color: var(--fg-muted); font-size: var(--fs-md); line-height: 1.7; }
+
+/* 特性索引：概念分组小节头 */
+.topic-group { margin-top: 26px; }
+.features-head + .topic-group, .topic-group:first-child { margin-top: 0; }
+.topic-group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--fg-muted);
+  letter-spacing: .5px;
+}
+.topic-group-head a {
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  color: var(--fg-faint);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: .23em;
+}
+.topic-group-head a:hover { color: var(--accent); text-decoration: none; }
+
 /* ---------- 页脚 ---------- */
 .footer {
   padding: 28px 20px 36px;
@@ -550,6 +632,7 @@ pre.code code {
 /* ---------- 响应式 ---------- */
 @media (max-width: 720px) {
   .logo-text em { display: none; }
+  .topbar-nav { display: none; }
   .topbar { padding: 10px 14px; gap: 12px; }
   .topbar .select { max-width: 120px; }
   #locale-switcher { min-width: 0; }
@@ -561,7 +644,10 @@ pre.code code {
   .page { padding: 20px 14px 70px; }
   .features-head h1, .topic-title { font-size: calc(var(--fs-h1) * .8); }
   .lang-header .name { font-size: calc(var(--fs-h1) * .9); }
-  .event-card, .topic-nav, .governance-card, .rank-card, .releases { margin-top: 28px; padding-top: 12px; }
+  .event-card, .topic-nav, .governance-card, .rank-card, .releases, .concept-section { margin-top: 28px; padding-top: 12px; }
+  .concept-stage { flex-direction: column; gap: 2px; }
+  .concept-stage-year { width: auto; line-height: 1.7; }
+  .concept-approaches { grid-template-columns: 1fr; }
   .release { padding-left: 32px; padding-bottom: 24px; }
   .release::before { left: 7px; }
   .release-dot { left: 0; }

@@ -21,6 +21,7 @@
   {% block head %}{% endblock %}
 </head>
 <body>
+  {% set navBase = "" if isDefaultLocale else "/" ~ page.locale %}
   <header class="topbar">
     <a class="logo" href="{{ "/" | asset_url }}" aria-label="{{ "navHome" | t }}">
       <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
@@ -37,6 +38,12 @@
         <em>{{ data.index.site.subtitle | default("Programming Language Timeline") }}</em>
       </span>
     </a>
+    <nav class="topbar-nav" aria-label="Sections">
+      <a href="{{ navBase | safe }}/">{{ "navHome" | t }}</a>
+      <a href="{{ navBase | safe }}/language/">{{ "navLanguages" | t }}</a>
+      <a href="{{ navBase | safe }}/features/">{{ "navFeatures" | t }}</a>
+      <a href="{{ navBase | safe }}/concepts/">{{ "navConcepts" | t }}</a>
+    </nav>
     <div class="topbar-actions">
       <select id="locale-switcher" class="select" aria-label="{{ "siteLanguage" | t }}"{% if isDefaultLocale %} data-default="1"{% endif %}>
         {% for alt in page.seo.alternates %}

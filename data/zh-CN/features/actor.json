@@ -9,6 +9,7 @@
     "ractor",
     "actor 模型"
   ],
+  "concept": "concurrency-model",
   "code": {
     "elixir": {
       "since": "1.0",

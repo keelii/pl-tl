@@ -1,0 +1,86 @@
+{
+  "id": "concurrency-model",
+  "name": "Concurrency Model",
+  "nameEn": "",
+  "summary": "A concurrency model answers one question: when several tasks are in progress at the same time, how do they communicate, how do they share state, and who schedules them. Semaphores, CSP, actors and async/await are different answers to the same question — and which model a language picks largely determines what concurrent programming in it feels like.",
+  "origin": "Concurrency was first an operating-systems problem: in 1965 Dijkstra proposed semaphores and mutual exclusion, reducing \"several processes safely sharing resources\" to a pair of P/V primitives. At the language level, Hewitt's actor model (1973) and Hoare's CSP, Communicating Sequential Processes (1978), opened two routes of \"communication instead of sharing\" — the former centered on isolated lightweight processes with asynchronous messages, the latter on synchronous channels. Most language concurrency design over the following four decades has been a recombination of those two routes and the shared-memory route.",
+  "evolution": [
+    {
+      "year": "1965",
+      "title": "Semaphores and mutual exclusion",
+      "text": "Dijkstra proposed semaphores. Shared memory plus locks became the default shape of concurrency — fast, but notoriously hard to reason about."
+    },
+    {
+      "year": "1973",
+      "title": "The actor model",
+      "text": "Hewitt proposed actors: everything is an actor, state is private, and all interaction happens through asynchronous messages. Isolation in exchange for fault tolerance — the intellectual ancestor of Erlang and Elixir."
+    },
+    {
+      "year": "1978",
+      "title": "CSP",
+      "text": "Hoare's Communicating Sequential Processes made synchronous channels first-class. Four decades later Go's goroutines and channels inherit directly from it."
+    },
+    {
+      "year": "1986",
+      "title": "Industrial actors",
+      "text": "Erlang was born at Ericsson, bringing actor-style lightweight processes into telecom systems: supervision trees and let-it-crash fault tolerance became the selling points."
+    },
+    {
+      "year": "1995",
+      "title": "Threads go mainstream",
+      "text": "Java put threads and synchronized into the language and standard library, moving shared-memory concurrency from the operating system down to everyday programmers."
+    },
+    {
+      "year": "2012",
+      "title": "async/await as syntax",
+      "text": "C# 5.0 rewrote asynchronous callbacks in sequential style. ES2017, Python 3.5, Rust and Swift followed, and async/await became the de facto standard syntax for asynchronous programming."
+    },
+    {
+      "year": "2015",
+      "title": "Thread safety proven by types",
+      "text": "Rust 1.0 used Send/Sync markers and ownership to rule out data races at compile time — the first static safety guarantee on the shared-memory route."
+    }
+  ],
+  "approaches": [
+    {
+      "name": "Shared memory + locks",
+      "langs": ["java", "cpp", "c"],
+      "text": "Threads share an address space, coordinated by locks and atomic operations. Highest performance ceiling and heaviest cognitive load, with deadlock and races as constant companions."
+    },
+    {
+      "name": "CSP channels",
+      "langs": ["go"],
+      "text": "\"Do not communicate by sharing memory; instead, share memory by communicating\": goroutines are cheap enough to spawn freely, and channels synchronize data — and ownership — by transfer."
+    },
+    {
+      "name": "Actor processes",
+      "langs": ["elixir"],
+      "text": "Isolated lightweight processes with asynchronous mailboxes. Error isolation, supervision trees and hot code reloading are first-class design elements."
+    },
+    {
+      "name": "Event loop + cooperative scheduling",
+      "langs": ["javascript", "lua"],
+      "text": "A single-threaded event loop with asynchronous I/O: no data races, while callbacks, promises and coroutines organize the flow."
+    },
+    {
+      "name": "async/await coroutines",
+      "langs": ["python", "csharp", "rust", "swift", "kotlin", "dart", "typescript", "javascript", "scala"],
+      "text": "Coroutines plus syntactic sugar turn asynchronous code into sequential style. Suspension points stay explicitly visible; scheduling is left to the runtime."
+    }
+  ],
+  "tradeoffs": [
+    {
+      "title": "Shared memory vs message passing",
+      "text": "Shared memory is zero-copy with a high performance ceiling, but the correctness of locking is extremely hard to argue; message passing trades copies for isolation — races disappear, but throughput and latency are bounded by channel scheduling."
+    },
+    {
+      "title": "Preemptive vs cooperative",
+      "text": "Preemptive scheduling is fair and can interrupt any code, at the price of concurrency risks appearing everywhere; cooperative switching happens only at known yield points and is easy to reason about, but one non-yielding task starves its peers."
+    },
+    {
+      "title": "Stackful vs stackless coroutines",
+      "text": "Stackful coroutines can suspend at any nesting depth but each one needs reserved stack space; stackless coroutines (async/await) compile to state machines with tiny memory footprints, at the cost of \"function color\" infecting signatures along the call chain."
+    }
+  ],
+  "relatedFeatures": ["async", "coroutines", "actor", "single-thread"]
+}

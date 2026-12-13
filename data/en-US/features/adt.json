@@ -10,6 +10,7 @@
     "代数数据",
     "union types"
   ],
+  "concept": "type-system",
   "code": {
     "c": {
       "since": "C89",

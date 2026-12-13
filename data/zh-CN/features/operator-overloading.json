@@ -8,6 +8,7 @@
     "操作符重载",
     "operator overloading"
   ],
+  "concept": "polymorphism",
   "code": {
     "cpp": {
       "since": "Cfront 时代",

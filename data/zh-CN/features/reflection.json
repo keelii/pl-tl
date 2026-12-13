@@ -12,6 +12,7 @@
     "decorator",
     "Proxy"
   ],
+  "concept": "metaprogramming",
   "code": {
     "perl": {
       "since": "5.0",

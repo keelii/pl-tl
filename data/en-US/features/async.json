@@ -9,6 +9,7 @@
     "async/await",
     "异步"
   ],
+  "concept": "concurrency-model",
   "code": {
     "csharp": {
       "since": "5.0",

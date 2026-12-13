@@ -9,6 +9,7 @@
     "var",
     "auto 与范围"
   ],
+  "concept": "type-system",
   "code": {
     "haskell": {
       "since": "1.0",

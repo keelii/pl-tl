@@ -15,7 +15,7 @@
     <a class="back" href="{{ "./" }}">{{ "allFeatures" | t }}</a>
     <h1 class="topic-title" id="topic-title">{{ page.topic.name }}{% if page.topic.nameEn %}<span class="en">{{ page.topic.nameEn }}</span>{% endif %}</h1>
     <p class="topic-summary" id="topic-summary">{{ page.topic.summary }}</p>
-    <p class="topic-count-line" id="topic-count">{{ page.topicEntries | length }} {{ "statsSuffix" | t }} · {{ "sortByIntro" | t }}</p>
+    <p class="topic-count-line" id="topic-count">{{ page.topicEntries | length }} {{ "statsSuffix" | t }} · {{ "sortByIntro" | t }}{% if page.topic.concept and data.concepts[page.topic.concept] %} · <a class="topic-concept-link" href="../concepts/{{ page.topic.concept }}">{{ "belongsToConcept" | t }}{{ "colon" | t }}{{ data.concepts[page.topic.concept].name }}</a>{% endif %}</p>
     <ol class="topic-list" id="topic-entries" data-current-lang="{{ "currentLang" | t }}"
      data-paren-l="{{ "parenL" | t }}" data-paren-r="{{ "parenR" | t }}" data-pinned="{{ "pinnedSuffix" | t }}">
       {% for e in page.topicEntries %}

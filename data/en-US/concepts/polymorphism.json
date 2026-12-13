@@ -1,0 +1,81 @@
+{
+  "id": "polymorphism",
+  "name": "Polymorphism",
+  "nameEn": "",
+  "summary": "Polymorphism lets the same code operate on values of different types: the call site is written once, and the type system or the runtime decides which implementation actually runs. Subtype polymorphism, parametric polymorphism and ad-hoc polymorphism are three distinct routes — and the \"interface\", \"generics\" and \"overloading\" designs of almost every modern language are combinations of them.",
+  "origin": "The original form was Simula's classes and virtual methods in 1967: a subclass could override a parent method, and calls were dispatched through a vtable. Strachey made the concept explicit the same year, distinguishing parametric polymorphism from ad-hoc polymorphism; the former was carried forward by ML's type parameters and Haskell's type classes, the latter landed in operator and method overloading. The object-oriented wave let \"subtyping plus late binding\" monopolize the word for two decades, until generics and traits brought the other routes back into mainstream view.",
+  "evolution": [
+    {
+      "year": "1967",
+      "title": "Simula's virtual methods",
+      "text": "Classes and subclasses came with vtable dispatch: which method runs is decided by the object's actual type — the prototype of subtype polymorphism."
+    },
+    {
+      "year": "1967",
+      "title": "Strachey's distinction",
+      "text": "Christopher Strachey separated parametric polymorphism from ad-hoc polymorphism, setting the theoretical coordinates for the later type classes, interfaces and overloading."
+    },
+    {
+      "year": "1978",
+      "title": "Hindley–Milner generics",
+      "text": "ML made parametric polymorphism a first-class citizen of the type system: one piece of code fits all types, with no runtime overhead."
+    },
+    {
+      "year": "1990",
+      "title": "Type classes",
+      "text": "Haskell's type classes turned ad-hoc polymorphism into an extensible, statically checked mechanism — the intellectual ancestor of Rust traits and Scala implicits."
+    },
+    {
+      "year": "1995",
+      "title": "The triumph of interfaces",
+      "text": "Java made the interface the mainstream vehicle of subtype polymorphism: contracts separated from implementations, and dependency inversion became engineering common sense."
+    },
+    {
+      "year": "2015",
+      "title": "Polymorphism without inheritance",
+      "text": "Rust traits and Go's implicit interfaces pushed \"polymorphism need not be tied to class inheritance\" into the mainstream: structural implementation plus generic constraints express open polymorphic contracts with no inheritance chain at all."
+    }
+  ],
+  "approaches": [
+    {
+      "name": "Subtype polymorphism (inheritance + virtual methods)",
+      "langs": ["java", "csharp", "cpp", "python", "ruby", "scala", "dart"],
+      "text": "is-a relationships plus late-bound dispatch. Expressive, but inheritance chains ossify easily — \"composition over inheritance\" is the accumulated lesson about its costs."
+    },
+    {
+      "name": "Interfaces / type classes (traits)",
+      "langs": ["rust", "go", "haskell", "swift", "kotlin", "scala", "typescript"],
+      "text": "Contracts decoupled from implementations: implementing an interface, structurally or explicitly, yields polymorphism; type classes can even retrofit implementations for foreign types (Rust's orphan rules, Haskell's instances)."
+    },
+    {
+      "name": "Parametric polymorphism (generics)",
+      "langs": ["cpp", "java", "csharp", "rust", "go", "haskell", "swift", "kotlin", "typescript", "scala", "dart"],
+      "text": "One algorithm fits every type, with constraints (concepts, bounds) expressing what the types must provide."
+    },
+    {
+      "name": "Ad-hoc polymorphism (overloading)",
+      "langs": ["cpp", "csharp", "scala", "haskell", "kotlin", "swift", "julia", "r"],
+      "text": "Same name, different parameters: the compiler picks statically by argument types, or type classes instantiate at compile time. Julia's multiple dispatch pushes the choice over all arguments to run time."
+    },
+    {
+      "name": "Duck typing (dynamic dispatch)",
+      "langs": ["python", "ruby", "javascript", "lua", "perl"],
+      "text": "\"If it quacks, it's a duck\": behavior, not declaration, decides. Polymorphism comes free with runtime method lookup, at the cost of errors surfacing only at run time."
+    }
+  ],
+  "tradeoffs": [
+    {
+      "title": "Early vs late binding",
+      "text": "Static dispatch (monomorphized generics, inlining) performs well and enables optimization, but every type bloats a copy of the code; dynamic dispatch (vtables, method lookup) keeps one copy but pays call overhead and blocks inlining."
+    },
+    {
+      "title": "Nominal contracts vs structural behavior",
+      "text": "Explicit interface declarations state intent and survive refactoring; duck typing composes at zero cost but keeps contracts implicit and errors late. Go's implicit interfaces and Python's Protocols each seek balance between the two extremes."
+    },
+    {
+      "title": "Single vs multiple dispatch",
+      "text": "Most languages dispatch on the receiver alone; Julia and CLOS dispatch on all arguments, which makes symmetric operations natural — at the cost of method resolution complexity and compiler burden."
+    }
+  ],
+  "relatedFeatures": ["traits", "multiple-dispatch", "operator-overloading", "generics", "adt", "pattern-matching"]
+}

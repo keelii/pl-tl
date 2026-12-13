@@ -16,6 +16,7 @@
     "nullish",
     "可选类型"
   ],
+  "concept": "type-system",
   "code": {
     "kotlin": {
       "since": "1.0",

@@ -1,0 +1,81 @@
+{
+  "id": "type-system",
+  "name": "Type System",
+  "nameEn": "",
+  "summary": "A type system assigns categories to the values and expressions of a program and checks, at compile time or run time, whether combining them is legal. It is both an error-catching tool and a vehicle for abstraction — from FORTRAN using types to decide memory layout, to Rust encoding ownership in types, the evolution of type systems runs through the entire history of programming languages.",
+  "origin": "The earliest motivations were pragmatic: FORTRAN (1957) distinguished INTEGER from REAL so the compiler could emit correct machine instructions and optimize register use; Lisp (1958) went the other way — values had types but variables did not, and checking was deferred to run time. Over the following six decades type systems kept expanding along two directions, catching errors earlier and expressing design intent more precisely: subtyping, parametric polymorphism, type inference, gradual typing. How a language treats types largely determines what kind of language it is.",
+  "evolution": [
+    {
+      "year": "1957",
+      "title": "Types as layout",
+      "text": "FORTRAN used types to decide memory representation and code generation. Type checking served the compiler's optimization, not the programmer's safety."
+    },
+    {
+      "year": "1967",
+      "title": "Classes and inheritance",
+      "text": "Simula 67 introduced classes and subclasses, extending types from data description to program organization — the embryo of object orientation embedded in the type system."
+    },
+    {
+      "year": "1978",
+      "title": "Types as theorems",
+      "text": "Hindley–Milner type inference let ML-family languages omit almost all annotations. The Curry–Howard correspondence revealed that \"well-typed programs do not go wrong\" can be a provable property, and type systems began merging with logic."
+    },
+    {
+      "year": "1990",
+      "title": "The static benchmark",
+      "text": "Haskell set the standard for purity plus strong static typing plus lazy evaluation; around the same time Java and C# established the mainstream industrial form of nominal subtyping with generics."
+    },
+    {
+      "year": "2012",
+      "title": "Gradual typing",
+      "text": "TypeScript layered optional structural typing over dynamically typed JavaScript. For the first time the border between static and dynamic could move file by file, function by function."
+    },
+    {
+      "year": "2015",
+      "title": "Types encoding semantics",
+      "text": "Rust used ownership and borrowing types to rule out data races at compile time, advancing from \"types describe what a program does\" to \"types prove what a program can never do\"."
+    }
+  ],
+  "approaches": [
+    {
+      "name": "Static, nominal",
+      "langs": ["java", "csharp", "swift", "kotlin", "rust", "dart"],
+      "text": "Type identity comes from declarations, and subtype relationships must be written explicitly. Clear contracts and excellent tooling, at the cost of heavier annotations and explicit conversions across type boundaries."
+    },
+    {
+      "name": "Static, structural",
+      "langs": ["go", "typescript"],
+      "text": "Shape matters, not names: satisfying the method set means implementing the interface. Flexible and decoupled — Go's implicit interfaces and TypeScript's structural compatibility both belong here."
+    },
+    {
+      "name": "The ML inference tradition",
+      "langs": ["haskell", "scala", "rust"],
+      "text": "Hindley–Milner style inference makes annotations almost unnecessary, and parametric polymorphism is a core language feature rather than an afterthought."
+    },
+    {
+      "name": "Dynamic typing",
+      "langs": ["python", "ruby", "javascript", "php", "perl", "lua", "clojure", "r"],
+      "text": "Values have types, variables do not; checking happens at run time. The default choice of scripting languages, trading safety for iteration speed and expressive freedom."
+    },
+    {
+      "name": "Gradual typing",
+      "langs": ["typescript", "python"],
+      "text": "Optional annotations layered over a dynamic language: unannotated code stays dynamic, annotated code gets checked. TypeScript was born this way, and Python's type hints follow the same idea."
+    }
+  ],
+  "tradeoffs": [
+    {
+      "title": "Static vs dynamic",
+      "text": "Static typing moves errors to compile time and gives completion, refactoring and documentation full type information; dynamic typing removes the annotation burden and favors exploratory programming and runtime flexibility. The two camps opposed each other for decades until gradual typing bridged them."
+    },
+    {
+      "title": "Nominal vs structural",
+      "text": "Nominal types make contracts explicit and refactoring safe, which suits large collaborative codebases; structural types spare interface synchronization and compose naturally. The stiffness of one and the implicit coupling of the other are each other's price."
+    },
+    {
+      "title": "Inference vs explicit",
+      "text": "Inference eliminates boilerplate, but error messages can grow obscure and public APIs stop being self-documenting; explicit annotations are living documentation whose cost rises with type complexity. Most modern languages settle on inference inside function bodies with explicit signatures at boundaries."
+    }
+  ],
+  "relatedFeatures": ["generics", "type-inference", "adt", "null-safety", "pattern-matching"]
+}

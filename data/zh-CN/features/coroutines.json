@@ -15,6 +15,7 @@
     "coroutines",
     "iterator"
   ],
+  "concept": "concurrency-model",
   "code": {
     "python": {
       "since": "2.2",

@@ -1,0 +1,76 @@
+{
+  "id": "functional-programming",
+  "name": "Functional Programming",
+  "nameEn": "",
+  "summary": "Functional programming treats computation as the evaluation of mathematical functions: programs are composed from immutable data and pure functions rather than built by mutating state step by step. The lambda calculus gave it its theoretical foundation, Lisp gave it its first implementation, and sixty years later \"functions as first-class citizens\" is nearly the default stance of every new language.",
+  "origin": "Church's lambda calculus (1936) provided the mathematical model for \"functions as data\"; in 1958 McCarthy turned it into the first implemented language with Lisp — though not without the impurity of mutable cons cells. The doctrine sharpened gradually afterwards: referential transparency (the same input always yields the same output) makes programs amenable to equational reasoning, and lazy evaluation lets data structures be infinite. For decades the paradigm served as a \"niche supplier of language features\" between academia and industry — garbage collection, closures, type inference and pattern matching all flowed from the functional camp into the mainstream.",
+  "evolution": [
+    {
+      "year": "1936",
+      "title": "The lambda calculus",
+      "text": "Church's lambda calculus gave functions a formal system, equivalent in power to the Turing machine — the mathematical foundation of functional programming."
+    },
+    {
+      "year": "1958",
+      "title": "Lisp",
+      "text": "McCarthy engineered the lambda calculus into Lisp: code as data (S-expressions), higher-order functions, recursion — functional programming became runnable."
+    },
+    {
+      "year": "1973",
+      "title": "Purity and laziness",
+      "text": "Turner's SASL and later Miranda introduced pure functions and lazy evaluation; lazy evaluation made \"infinite lists\" a natural material of program design."
+    },
+    {
+      "year": "1990",
+      "title": "Haskell consolidates",
+      "text": "Haskell integrated purity, laziness, type classes and monads into one lazy pure functional language, becoming the paradigm's reference point."
+    },
+    {
+      "year": "2004",
+      "title": "Into the mainstream",
+      "text": "C# 2.0 shipped generics and anonymous methods, Ruby's blocks spread widely; scripting and industrial languages began systematically absorbing closures and map/filter/reduce."
+    },
+    {
+      "year": "2014",
+      "title": "Revival in the multicore era",
+      "text": "Multicore hardware turned \"immutable, no shared state\" from theoretical advantage into engineering necessity; Swift, Kotlin and Rust all made first-class functions and immutability-first part of their initial designs."
+    }
+  ],
+  "approaches": [
+    {
+      "name": "Purely functional (immutable by default)",
+      "langs": ["haskell", "clojure", "elixir"],
+      "text": "Immutability is the default, not an option: Haskell isolates effects in the type system, Clojure's persistent data structures make \"modify\" mean \"produce new\", Elixir builds concurrency isolation on immutable processes."
+    },
+    {
+      "name": "Functional-first hybrids",
+      "langs": ["scala", "rust", "kotlin", "swift"],
+      "text": "The language encourages functional style (first-class functions, immutable bindings, pattern matching) while keeping mutation and imperative escape hatches for performance and low-level work."
+    },
+    {
+      "name": "Multi-paradigm scripting",
+      "langs": ["python", "javascript", "ruby", "r", "julia"],
+      "text": "Closures, higher-order functions and comprehensions are everyday tools, with map/filter/reduce and pipeline style in wide use; mutation stays open by default — functional is a chosen style."
+    },
+    {
+      "name": "The Lisp family",
+      "langs": ["clojure", "r"],
+      "text": "S-expressions and macros share one root: program as data, transformation as a first-class capability. R's vectorized functional style is the natural shape of data analysis."
+    }
+  ],
+  "tradeoffs": [
+    {
+      "title": "Mutable vs immutable",
+      "text": "Immutability makes concurrent reasoning simple (nothing changes it elsewhere), at the cost of allocation pressure from rebuilding structures — persistent data structures with structural sharing are the standard answer, but they are intricate to implement."
+    },
+    {
+      "title": "Purity vs effects",
+      "text": "Pure functions can be cached, parallelized and reasoned about equationally; real programs must interact with the world. Haskell marks effects explicitly with monads, making \"where the side effects are\" obvious — at the price of a steep conceptual climb for newcomers."
+    },
+    {
+      "title": "Declarative vs imperative",
+      "text": "map/filter says \"what\", a for loop says \"how\": the declarative form follows the structure of the problem and parallelizes easily; the imperative form follows the machine's execution model and matches performance intuition. Fluency in translating between the two is a modern engineer's basic skill."
+    }
+  ],
+  "relatedFeatures": ["closure", "lazy-eval", "pattern-matching", "adt", "coroutines"]
+}
