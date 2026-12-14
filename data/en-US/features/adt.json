@@ -2,7 +2,7 @@
   "id": "adt",
   "name": "Enums & Algebraic Data Types",
   "nameEn": "",
-  "summary": "Enums and algebraic data types (ADTs) model mutually exclusive values precisely with sum types: each variant can carry different data, and pattern matching enables exhaustive branching. C-era integer enums are the plainest form; Swift/Rust/Haskell enums and data declarations are the full form.",
+  "summary": "Sum types that model mutually exclusive values precisely: each variant carries its own data, and pattern matching branches exhaustively — the complete form of enum.",
   "aliases": [
     "枚举",
     "sealed",

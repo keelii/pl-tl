@@ -2,7 +2,7 @@
   "id": "type-system",
   "name": "Type System",
   "nameEn": "",
-  "summary": "A type system assigns categories to the values and expressions of a program and checks, at compile time or run time, whether combining them is legal. It is both an error-catching tool and a vehicle for abstraction — from FORTRAN using types to decide memory layout, to Rust encoding ownership in types, the evolution of type systems runs through the entire history of programming languages.",
+  "summary": "A type system assigns categories to values and expressions and checks whether combining them is legal — an error-catching tool and a vehicle for abstraction.",
   "origin": "The earliest motivations were pragmatic: FORTRAN (1957) distinguished INTEGER from REAL so the compiler could emit correct machine instructions and optimize register use; Lisp (1958) went the other way — values had types but variables did not, and checking was deferred to run time. Over the following six decades type systems kept expanding along two directions, catching errors earlier and expressing design intent more precisely: subtyping, parametric polymorphism, type inference, gradual typing. How a language treats types largely determines what kind of language it is.",
   "evolution": [
     {
@@ -39,27 +39,53 @@
   "approaches": [
     {
       "name": "Static, nominal",
-      "langs": ["java", "csharp", "swift", "kotlin", "rust", "dart"],
+      "langs": [
+        "java",
+        "csharp",
+        "swift",
+        "kotlin",
+        "rust",
+        "dart"
+      ],
       "text": "Type identity comes from declarations, and subtype relationships must be written explicitly. Clear contracts and excellent tooling, at the cost of heavier annotations and explicit conversions across type boundaries."
     },
     {
       "name": "Static, structural",
-      "langs": ["go", "typescript"],
+      "langs": [
+        "go",
+        "typescript"
+      ],
       "text": "Shape matters, not names: satisfying the method set means implementing the interface. Flexible and decoupled — Go's implicit interfaces and TypeScript's structural compatibility both belong here."
     },
     {
       "name": "The ML inference tradition",
-      "langs": ["haskell", "scala", "rust"],
+      "langs": [
+        "haskell",
+        "scala",
+        "rust"
+      ],
       "text": "Hindley–Milner style inference makes annotations almost unnecessary, and parametric polymorphism is a core language feature rather than an afterthought."
     },
     {
       "name": "Dynamic typing",
-      "langs": ["python", "ruby", "javascript", "php", "perl", "lua", "clojure", "r"],
+      "langs": [
+        "python",
+        "ruby",
+        "javascript",
+        "php",
+        "perl",
+        "lua",
+        "clojure",
+        "r"
+      ],
       "text": "Values have types, variables do not; checking happens at run time. The default choice of scripting languages, trading safety for iteration speed and expressive freedom."
     },
     {
       "name": "Gradual typing",
-      "langs": ["typescript", "python"],
+      "langs": [
+        "typescript",
+        "python"
+      ],
       "text": "Optional annotations layered over a dynamic language: unannotated code stays dynamic, annotated code gets checked. TypeScript was born this way, and Python's type hints follow the same idea."
     }
   ],
@@ -77,5 +103,11 @@
       "text": "Inference eliminates boilerplate, but error messages can grow obscure and public APIs stop being self-documenting; explicit annotations are living documentation whose cost rises with type complexity. Most modern languages settle on inference inside function bodies with explicit signatures at boundaries."
     }
   ],
-  "relatedFeatures": ["generics", "type-inference", "adt", "null-safety", "pattern-matching"]
+  "relatedFeatures": [
+    "generics",
+    "type-inference",
+    "adt",
+    "null-safety",
+    "pattern-matching"
+  ]
 }

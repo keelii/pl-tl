@@ -2,7 +2,7 @@
   "id": "type-system",
   "name": "类型系统",
   "nameEn": "Type System",
-  "summary": "类型系统为程序中的值与表达式赋予类别，并在编译期或运行期检查它们的组合是否合法。它既是排错的工具，也是抽象的载体——从 FORTRAN 用类型决定内存布局，到 Rust 用类型编码所有权，类型系统的演化贯穿了整部编程语言史。",
+  "summary": "类型系统为值与表达式赋予类别，并检查组合是否合法——既是排错工具，也是抽象载体。",
   "origin": "类型最早的动机是务实的：1957 年的 FORTRAN 用 INTEGER/REAL 区分数据，让编译器生成正确的机器指令并优化寄存器使用；1958 年的 Lisp 走向另一端——值有类型而变量没有，检查被推迟到运行期。此后六十年，类型系统在「提早发现错误」与「表达设计意图」两个方向上不断扩张：子类型、参数化多态、类型推断、渐进类型……一门语言如何对待类型，几乎决定了它是什么形态的语言。",
   "evolution": [
     {
@@ -39,27 +39,53 @@
   "approaches": [
     {
       "name": "静态·名义类型",
-      "langs": ["java", "csharp", "swift", "kotlin", "rust", "dart"],
+      "langs": [
+        "java",
+        "csharp",
+        "swift",
+        "kotlin",
+        "rust",
+        "dart"
+      ],
       "text": "类型身份由声明决定，子类型关系需显式写出。契约清晰、工具支持好，代价是注解较重、跨类型边界的组合需要显式转换。"
     },
     {
       "name": "静态·结构化类型",
-      "langs": ["go", "typescript"],
+      "langs": [
+        "go",
+        "typescript"
+      ],
       "text": "只看形状不看名字：满足方法集即算实现。灵活、解耦，Go 的隐式接口与 TypeScript 的结构化兼容都属此列。"
     },
     {
       "name": "ML 系推断传统",
-      "langs": ["haskell", "scala", "rust"],
+      "langs": [
+        "haskell",
+        "scala",
+        "rust"
+      ],
       "text": "Hindley–Milner 风格的推断让注解几乎可省略，参数化多态是语言核心而非事后补充。"
     },
     {
       "name": "动态类型",
-      "langs": ["python", "ruby", "javascript", "php", "perl", "lua", "clojure", "r"],
+      "langs": [
+        "python",
+        "ruby",
+        "javascript",
+        "php",
+        "perl",
+        "lua",
+        "clojure",
+        "r"
+      ],
       "text": "值有类型、变量无类型，检查发生在运行期。脚本语言的默认选择，用安全性换迭代速度与表达自由。"
     },
     {
       "name": "渐进类型",
-      "langs": ["typescript", "python"],
+      "langs": [
+        "typescript",
+        "python"
+      ],
       "text": "在动态语言之上叠加可选注解：不注解按动态处理，注解则做静态检查。TypeScript 由此而生，Python 的类型提示是同一思路。"
     }
   ],
@@ -77,5 +103,11 @@
       "text": "推断消除样板代码，但错误信息可能晦涩、API 边界不再自文档化；显式注解是活文档但成本随类型复杂度上升。多数现代语言选择「函数体内部推断、公开接口显式」的折中。"
     }
   ],
-  "relatedFeatures": ["generics", "type-inference", "adt", "null-safety", "pattern-matching"]
+  "relatedFeatures": [
+    "generics",
+    "type-inference",
+    "adt",
+    "null-safety",
+    "pattern-matching"
+  ]
 }

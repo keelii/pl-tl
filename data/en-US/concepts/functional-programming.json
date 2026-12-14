@@ -2,7 +2,7 @@
   "id": "functional-programming",
   "name": "Functional Programming",
   "nameEn": "",
-  "summary": "Functional programming treats computation as the evaluation of mathematical functions: programs are composed from immutable data and pure functions rather than built by mutating state step by step. The lambda calculus gave it its theoretical foundation, Lisp gave it its first implementation, and sixty years later \"functions as first-class citizens\" is nearly the default stance of every new language.",
+  "summary": "Treat computation as the evaluation of mathematical functions: compose programs from immutable data and pure functions instead of mutable state and side effects.",
   "origin": "Church's lambda calculus (1936) provided the mathematical model for \"functions as data\"; in 1958 McCarthy turned it into the first implemented language with Lisp — though not without the impurity of mutable cons cells. The doctrine sharpened gradually afterwards: referential transparency (the same input always yields the same output) makes programs amenable to equational reasoning, and lazy evaluation lets data structures be infinite. For decades the paradigm served as a \"niche supplier of language features\" between academia and industry — garbage collection, closures, type inference and pattern matching all flowed from the functional camp into the mainstream.",
   "evolution": [
     {
@@ -39,22 +39,40 @@
   "approaches": [
     {
       "name": "Purely functional (immutable by default)",
-      "langs": ["haskell", "clojure", "elixir"],
+      "langs": [
+        "haskell",
+        "clojure",
+        "elixir"
+      ],
       "text": "Immutability is the default, not an option: Haskell isolates effects in the type system, Clojure's persistent data structures make \"modify\" mean \"produce new\", Elixir builds concurrency isolation on immutable processes."
     },
     {
       "name": "Functional-first hybrids",
-      "langs": ["scala", "rust", "kotlin", "swift"],
+      "langs": [
+        "scala",
+        "rust",
+        "kotlin",
+        "swift"
+      ],
       "text": "The language encourages functional style (first-class functions, immutable bindings, pattern matching) while keeping mutation and imperative escape hatches for performance and low-level work."
     },
     {
       "name": "Multi-paradigm scripting",
-      "langs": ["python", "javascript", "ruby", "r", "julia"],
+      "langs": [
+        "python",
+        "javascript",
+        "ruby",
+        "r",
+        "julia"
+      ],
       "text": "Closures, higher-order functions and comprehensions are everyday tools, with map/filter/reduce and pipeline style in wide use; mutation stays open by default — functional is a chosen style."
     },
     {
       "name": "The Lisp family",
-      "langs": ["clojure", "r"],
+      "langs": [
+        "clojure",
+        "r"
+      ],
       "text": "S-expressions and macros share one root: program as data, transformation as a first-class capability. R's vectorized functional style is the natural shape of data analysis."
     }
   ],
@@ -72,5 +90,11 @@
       "text": "map/filter says \"what\", a for loop says \"how\": the declarative form follows the structure of the problem and parallelizes easily; the imperative form follows the machine's execution model and matches performance intuition. Fluency in translating between the two is a modern engineer's basic skill."
     }
   ],
-  "relatedFeatures": ["closure", "lazy-eval", "pattern-matching", "adt", "coroutines"]
+  "relatedFeatures": [
+    "closure",
+    "lazy-eval",
+    "pattern-matching",
+    "adt",
+    "coroutines"
+  ]
 }

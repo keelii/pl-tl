@@ -2,7 +2,7 @@
   "id": "compilation",
   "name": "Compilation & Execution",
   "nameEn": "",
-  "summary": "The same source code can take three entirely different paths to execution: ahead-of-time compilation (AOT) to machine code, compilation to bytecode executed by a JIT-capable virtual machine, or direct interpretation. Startup latency, peak performance, portability and deployment shape constrain each other — C/C++/Rust/Zig's AOT, Java/C#'s VMs and Python/Ruby's interpreters are the mature forms of the three routes.",
+  "summary": "Three paths from source to execution — AOT compilation, bytecode with JIT, direct interpretation — with startup, peak performance and portability pulling against one another.",
   "origin": "The first step of compilation automation was Grace Hopper's A-0 in 1952 — translating symbolic programs into machine instructions; FORTRAN (1957) then proved that optimizing compilers could emit code rivaling hand-written assembly, establishing the AOT route. The other route was born of portability: UCSD Pascal and Smalltalk-80 brought \"compile to virtual-machine bytecode\" into engineering practice, Java (1995) made it the default shape of enterprise computing, and HotSpot — descended from the Self line of JIT research — matured the just-in-time approach. WebAssembly (2017) began standardizing the \"virtual machine\" itself.",
   "evolution": [
     {
@@ -39,27 +39,54 @@
   "approaches": [
     {
       "name": "AOT to native code",
-      "langs": ["c", "cpp", "rust", "zig", "go"],
+      "langs": [
+        "c",
+        "cpp",
+        "rust",
+        "zig",
+        "go"
+      ],
       "text": "Fast startup, predictable performance, self-contained deployment (single binaries); the cost is the build burden of the platform matrix and cross-platform release engineering."
     },
     {
       "name": "VM bytecode + JIT",
-      "langs": ["java", "csharp", "javascript", "julia", "dart"],
+      "langs": [
+        "java",
+        "csharp",
+        "javascript",
+        "julia",
+        "dart"
+      ],
       "text": "Tiered optimization (interpreter → quick compile → deep optimization): peak performance approaching AOT while keeping runtime adaptivity, at the cost of warm-up latency and memory footprint."
     },
     {
       "name": "Interpreters (no JIT)",
-      "langs": ["python", "ruby", "php", "perl", "lua", "r"],
+      "langs": [
+        "python",
+        "ruby",
+        "php",
+        "perl",
+        "lua",
+        "r"
+      ],
       "text": "Simple to implement, fast to start, naturally embeddable; performance is rescued by C extensions — the pragmatic pairing of \"slow language, fast libraries\"."
     },
     {
       "name": "Compiling to existing VMs",
-      "langs": ["elixir", "clojure", "scala", "kotlin", "typescript"],
+      "langs": [
+        "elixir",
+        "clojure",
+        "scala",
+        "kotlin",
+        "typescript"
+      ],
       "text": "Hitching a ride: compile to BEAM/JVM/JS and reuse the host platform's runtime, ecosystem and deployment infrastructure."
     },
     {
       "name": "Dual mode",
-      "langs": ["dart"],
+      "langs": [
+        "dart"
+      ],
       "text": "JIT during development (hot reload) plus AOT for release: switching execution shape by scenario gains both iteration speed and shipped performance."
     }
   ],
@@ -77,5 +104,9 @@
       "text": "Go and Swift treat \"fast compiles\" as a design goal (incremental builds, simplified optimization), while C++/Rust choose deep optimization and whole-program analysis — the difference in development cadence directly shapes team workflows."
     }
   ],
-  "relatedFeatures": ["jit", "embeddable"]
+  "relatedFeatures": [
+    "jit",
+    "embeddable",
+    "ffi"
+  ]
 }

@@ -2,7 +2,7 @@
   "id": "reflection",
   "name": "反射与运行时元编程",
   "nameEn": "Reflection & Runtime Metaprogramming",
-  "summary": "运行时把程序本身当作数据：检视类型与方法、拦截未知消息、动态拼装行为。普通 API 操作值，反射操作程序的形状。从 Java 的反射工业化、动态语言的 method_missing/__call/Proxy，到 Go 靠它撑起 encoding/json——Rust、Zig 则刻意不设运行时反射，用编译期安全换取这份灵活的放弃。",
+  "summary": "运行时把程序本身当作数据：检视类型方法、拦截未知消息——普通 API 操作值，反射操作程序形状。",
   "aliases": [
     "反射",
     "reflection",

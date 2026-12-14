@@ -2,7 +2,7 @@
   "id": "multiple-dispatch",
   "name": "多重派发",
   "nameEn": "Multiple Dispatch",
-  "summary": "方法按全部参数的运行时类型组合选择，而非仅由接收者单方面决定。Julia 的核心设计：函数不属于任何类，行为由参数组合决定——科学计算库因此可以自由重载内置运算。",
+  "summary": "方法按全部参数的运行时类型选择，而非仅由接收者决定——Julia 的核心设计。",
   "aliases": [
     "多重派发",
     "multiple dispatch",

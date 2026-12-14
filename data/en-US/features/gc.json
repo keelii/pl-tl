@@ -2,7 +2,7 @@
   "id": "gc",
   "name": "Garbage Collection",
   "nameEn": "",
-  "summary": "Garbage collection (GC) has the runtime automatically trace reachable objects and reclaim unreachable memory: programmers only allocate, never hand-write deallocation. From Lisp's mark-sweep to generational, concurrent and incremental collectors, the through-line of GC evolution has been shorter pauses. The memory safety and developer efficiency it buys is one of the foundations of the industrial success of Java, Go, C# and their peers.",
+  "summary": "The runtime traces reachable objects and reclaims the rest — you only allocate, never free. From mark-sweep to generational and concurrent, the through-line is shorter pauses.",
   "aliases": [
     "垃圾回收",
     "垃圾回收器",

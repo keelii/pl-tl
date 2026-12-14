@@ -2,7 +2,7 @@
   "id": "async",
   "name": "Async / Await",
   "nameEn": "",
-  "summary": "async/await expresses asynchronous computation in synchronous style: the compiler turns functions into state machines, and each await is a suspension point. Pioneered by C# 5.0, it went on to sweep JavaScript, Python, Rust, Swift, Kotlin, and C++ over the following decade.",
+  "summary": "Asynchronous computation in sequential style: the compiler turns the function into a state machine, each await a suspension point — from C# 5.0 into the mainstream.",
   "aliases": [
     "async",
     "await",

@@ -2,7 +2,7 @@
   "id": "operator-overloading",
   "name": "运算符重载",
   "nameEn": "Operator Overloading",
-  "summary": "运算符重载让自定义类型复用中缀运算符的语法：+ - * / 对向量、矩阵、分数等类型获得自然的数学记法。各语言在「自由度 vs 可读性」上的取舍各不相同，Java/Dart 的克制与 Scala/Julia 的开放是两个极端。",
+  "summary": "让自定义类型复用中缀运算符：向量、矩阵获得自然的数学记法——自由与可读性的取舍各语言不同。",
   "aliases": [
     "运算符重载",
     "操作符重载",

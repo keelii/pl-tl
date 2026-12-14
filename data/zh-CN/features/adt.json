@@ -2,7 +2,7 @@
   "id": "adt",
   "name": "枚举与代数数据类型",
   "nameEn": "Enums & Algebraic Data Types",
-  "summary": "枚举与代数数据类型（ADT）用「和类型」精确建模互斥的取值：每个变体可携带不同的数据，配合模式匹配实现穷尽分支。C 时代的整型枚举是其最朴素的形态，Swift/Rust/Haskell 的 enum/data 则是完整体。",
+  "summary": "用「和类型」精确建模互斥取值：每个变体可携带不同数据，配合模式匹配穷尽分支——enum 的完整体。",
   "aliases": [
     "枚举",
     "sealed",

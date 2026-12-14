@@ -2,7 +2,7 @@
   "id": "jit",
   "name": "Just-In-Time Compilation",
   "nameEn": "",
-  "summary": "JIT compilation compiles hot code into machine code at runtime, combining interpreter startup speed with the peak performance of static compilation. Python 3.13, PHP 8, and Ruby YJIT adopted it in turn, while Java, JavaScript, Julia, and C# were born built on JIT.",
+  "summary": "Compiling hot code to machine code at run time: interpreter startup speed with static-compilation peak performance — what Java and JavaScript are built on.",
   "aliases": [
     "JIT",
     "即时编译"

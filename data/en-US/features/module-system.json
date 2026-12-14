@@ -1,0 +1,132 @@
+{
+  "id": "module-system",
+  "name": "Modules & Imports",
+  "nameEn": "",
+  "summary": "How code is split, named and reused: where names come from, how dependencies are declared, how boundaries are enforced — each language answers differently.",
+  "aliases": [
+    "模块",
+    "导入",
+    "包管理",
+    "module",
+    "modules",
+    "import",
+    "package",
+    "namespace",
+    "crate"
+  ],
+  "concept": "module-system",
+  "code": {
+    "python": {
+      "since": "1.0",
+      "date": "1991-02",
+      "lines": [
+        "import json",
+        "from mypkg import core   # package = directory + __init__.py"
+      ]
+    },
+    "javascript": {
+      "since": "ES2015",
+      "date": "2015-06",
+      "lines": [
+        "import { readFileSync } from 'node:fs';",
+        "export const parse = s => s.trim();",
+        "// static structure, deterministic loading — the end of the CommonJS wars"
+      ]
+    },
+    "go": {
+      "since": "1.11",
+      "date": "2018-08",
+      "lines": [
+        "// go.mod: module example.com/app (declares module path and versions)",
+        "import \"example.com/mypkg\""
+      ]
+    },
+    "rust": {
+      "since": "1.0",
+      "date": "2015-05-15",
+      "lines": [
+        "// Cargo.toml: [dependencies] serde = \"1\"",
+        "use serde::Serialize;",
+        "// a crate is the unit of compilation; workspaces organize many"
+      ]
+    },
+    "java": {
+      "since": "9",
+      "date": "2017-09-21",
+      "lines": [
+        "// module-info.java: JPMS promotes packages to named modules",
+        "module com.example.app {",
+        "    requires com.example.lib;",
+        "}"
+      ]
+    },
+    "cpp": {
+      "since": "C++20",
+      "date": "2020-12",
+      "lines": [
+        "import std;   // named modules finally replace #include's textual inclusion"
+      ]
+    },
+    "php": {
+      "since": "5.3",
+      "date": "2009-06-30",
+      "lines": [
+        "namespace App\\Core;",
+        "use App\\Util\\Str;   // namespaces in 5.3: the end of underscore prefixes"
+      ]
+    },
+    "perl": {
+      "since": "5.0",
+      "date": "1994-10-17",
+      "lines": [
+        "use List::Util qw(sum);   # use + CPAN: the foundation of ecosystem distribution"
+      ]
+    },
+    "ruby": {
+      "since": "1.0",
+      "date": "1996-12-25",
+      "lines": [
+        "require 'json'   # require loads, gems install — two separate things"
+      ]
+    },
+    "elixir": {
+      "since": "1.0",
+      "date": "2014-09",
+      "lines": [
+        "defmodule App.Core do",
+        "end",
+        "# Mix project layout, deps declare dependencies"
+      ]
+    },
+    "julia": {
+      "since": "0.1",
+      "date": "2012-02",
+      "lines": [
+        "using LinearAlgebra      # using brings names in",
+        "import JSON as J3        # import pins them precisely"
+      ]
+    },
+    "haskell": {
+      "since": "1.0",
+      "date": "1990-04",
+      "lines": [
+        "module App.Core (parse) where   -- the export list: a module's public face"
+      ]
+    },
+    "clojure": {
+      "since": "1.0",
+      "date": "2009-05",
+      "lines": [
+        "(ns app.core",
+        "  (:require [clojure.string :as str]))"
+      ]
+    },
+    "zig": {
+      "since": "0.1",
+      "date": "2016-02",
+      "lines": [
+        "const std = @import(\"std\");   // paths resolved at compile time, no global installs"
+      ]
+    }
+  }
+}

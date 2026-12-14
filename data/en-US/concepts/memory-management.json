@@ -2,7 +2,7 @@
   "id": "memory-management",
   "name": "Memory Management",
   "nameEn": "",
-  "summary": "Memory management answers one question: when is a block allocated, who owns it, and when is it returned. Manual management leaves the decisions to the programmer; automatic management (GC or ownership systems) hands them to the language runtime — performance, safety and cognitive load trade off across the three approaches, the oldest and most persistent weighing in language design.",
+  "summary": "When memory is allocated, who owns it, and when it is returned — manual management, garbage collection and ownership systems trade performance against safety.",
   "origin": "Manual malloc/free was the first answer: memory is the programmer's duty, pointers are supreme power, and dangling pointers and leaks are lifelong enemies. Lisp gave the other answer as early as 1959 — garbage collection, with which McCarthy took \"when does a value die\" out of the programmer's hands. The six decades since have two main threads: making GC faster and cheaper (generational, concurrent, incremental), and letting static systems approach GC-free safety (Rust's ownership and borrow checking). Reference counting is the most underrated middle ground — Swift, Objective-C and Python all use it.",
   "evolution": [
     {
@@ -39,27 +39,56 @@
   "approaches": [
     {
       "name": "Tracing garbage collection",
-      "langs": ["java", "csharp", "go", "clojure", "javascript", "ruby", "elixir", "haskell", "scala", "dart"],
+      "langs": [
+        "java",
+        "csharp",
+        "go",
+        "clojure",
+        "javascript",
+        "ruby",
+        "elixir",
+        "haskell",
+        "scala",
+        "dart"
+      ],
       "text": "The runtime traces reachable objects from a root set and reclaims the rest. Throughput and pauses are the core metrics: generational, concurrent and incremental designs each pick their trade-off."
     },
     {
       "name": "Reference counting (RC)",
-      "langs": ["python", "swift", "objectivec", "php", "perl", "r"],
+      "langs": [
+        "python",
+        "swift",
+        "objectivec",
+        "php",
+        "perl",
+        "r"
+      ],
       "text": "Each object remembers how many references point at it; zero means reclaim. Deterministic, no global pauses — at the cost of constant counter updates and the cycle problem."
     },
     {
       "name": "Manual management",
-      "langs": ["c", "cpp", "zig", "rust"],
+      "langs": [
+        "c",
+        "cpp",
+        "zig",
+        "rust"
+      ],
       "text": "Allocation and release are explicit code: C/C++ rely on conventions and discipline, Zig tightens it with defer and allocator parameters, and Rust's unsafe blocks and C++ RAII fence off the manual regions."
     },
     {
       "name": "Ownership systems",
-      "langs": ["rust"],
+      "langs": [
+        "rust"
+      ],
       "text": "Every value has exactly one owner, moves transfer ownership, and the borrow checker rules out dangling references and data races at compile time — GC's safety with manual management's zero overhead."
     },
     {
       "name": "RAII and scope binding",
-      "langs": ["cpp", "rust", "zig"],
+      "langs": [
+        "cpp",
+        "rust",
+        "zig"
+      ],
       "text": "Resource lifetimes bound to objects or scopes: construction acquires, destruction releases. GC languages express the same discipline with try-with-resources / with / defer."
     }
   ],
@@ -77,5 +106,7 @@
       "text": "GC's guarantee is granted at run time, friendly at language boundaries and frictionless with FFI; the ownership system's guarantee is at compile time, with zero runtime cost but a steep learning curve and occasional wrestling with the borrow checker."
     }
   ],
-  "relatedFeatures": ["gc"]
+  "relatedFeatures": [
+    "gc"
+  ]
 }

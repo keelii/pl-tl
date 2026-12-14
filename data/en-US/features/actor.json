@@ -2,7 +2,7 @@
   "id": "actor",
   "name": "Actor Model",
   "nameEn": "",
-  "summary": "The basic unit of concurrency is the Actor: a lightweight process with private state, communicating with others only through asynchronous messages and sharing no memory. This is the foundation of fault-tolerant concurrency in the BEAM/Erlang lineage, and Ruby 3 introduced a similar model with Ractor.",
+  "summary": "The actor as the unit of concurrency: lightweight processes with private state, communicating only through asynchronous messages — the fault-tolerant BEAM lineage.",
   "aliases": [
     "actor",
     "actors",

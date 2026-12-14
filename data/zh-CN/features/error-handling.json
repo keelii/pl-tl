@@ -1,0 +1,163 @@
+{
+  "id": "error-handling",
+  "name": "异常与错误值",
+  "nameEn": "Exceptions & Error Values",
+  "summary": "失败的两条表达路线：异常把失败抛成控制流、签名不可见；错误值把失败当普通值、签名可见。",
+  "aliases": [
+    "异常",
+    "错误处理",
+    "exception",
+    "exceptions",
+    "error handling",
+    "try catch",
+    "Result",
+    "Either",
+    "error value"
+  ],
+  "concept": "error-handling",
+  "code": {
+    "java": {
+      "since": "1.0",
+      "date": "1996-01-23",
+      "lines": [
+        "// checked 异常：编译器强制声明与处理",
+        "int parse(String s) throws NumberFormatException {",
+        "    return Integer.parseInt(s);",
+        "}",
+        "try { parse(\"x\"); } catch (NumberFormatException e) { log(e); }"
+      ]
+    },
+    "javascript": {
+      "since": "ES3",
+      "date": "1999-12",
+      "lines": [
+        "// unchecked：失败不进签名，控制流跳转",
+        "function parse(s) { if (!s) throw new Error('empty'); }",
+        "try { parse(''); } catch (e) { console.error(e.message); }"
+      ]
+    },
+    "python": {
+      "since": "1.0",
+      "date": "1991-02",
+      "lines": [
+        "# 异常即对象，EAFP 风格的地基",
+        "try:",
+        "    n = int('x')",
+        "except ValueError as e:",
+        "    print(e)"
+      ]
+    },
+    "go": {
+      "since": "1.0",
+      "date": "2012-03-28",
+      "lines": [
+        "// 错误是普通返回值：签名可见、传播显式",
+        "n, err := strconv.Atoi(\"x\")",
+        "if err != nil {",
+        "    return fmt.Errorf(\"parse: %w\", err)",
+        "}",
+        "_ = n"
+      ]
+    },
+    "rust": {
+      "since": "1.0",
+      "date": "2015-05-15",
+      "lines": [
+        "// Result<T, E>：失败进类型系统，? 传播",
+        "let n: i32 = \"x\".parse()?;",
+        "// 等价于 match + return Err(…) 的语法糖"
+      ]
+    },
+    "swift": {
+      "since": "2.0",
+      "date": "2015-09-21",
+      "lines": [
+        "// throws 标注签名、try 标注调用点，错误类型不检查",
+        "func parse(_ s: String) throws -> Int {",
+        "    guard let n = Int(s) else { throw ParseError.bad(s) }",
+        "    return n",
+        "}",
+        "let n = try parse(\"7\")"
+      ]
+    },
+    "zig": {
+      "since": "0.1",
+      "date": "2016-02",
+      "lines": [
+        "// 错误联合类型：error{…}!T，try/catch 双向操作",
+        "const n = try parseInt(\"x\");",
+        "const m = parseInt(\"x\") catch 0;  // catch 给默认值"
+      ]
+    },
+    "haskell": {
+      "since": "1.0",
+      "date": "1990-04",
+      "lines": [
+        "-- 失败是普通值：Either 不是控制流",
+        "parseInt \"x\" :: Either ParseError Int",
+        "either (const 0) id (parseInt \"7\")  -- 用组合子处理"
+      ]
+    },
+    "lua": {
+      "since": "5.0",
+      "date": "2003-04",
+      "lines": [
+        "-- pcall：把异常捕获为显式返回值",
+        "local ok, err = pcall(parse, \"x\")",
+        "if not ok then print(err) end"
+      ]
+    },
+    "csharp": {
+      "since": "1.0",
+      "date": "2002-02-13",
+      "lines": [
+        "// unchecked 异常 + 资源处理分离",
+        "try { var n = int.Parse(\"x\"); }",
+        "catch (FormatException e) { Log(e); }",
+        "using var f = File.OpenRead(path);  // 资源走 using，不走异常"
+      ]
+    },
+    "php": {
+      "since": "5.0",
+      "date": "2004-07-13",
+      "lines": [
+        "// PHP 5 才有异常——此前只有错误码与 die()",
+        "try { $n = parse($s); }",
+        "catch (InvalidArgumentException $e) { error_log($e); }"
+      ]
+    },
+    "cpp": {
+      "since": "C++98",
+      "date": "1998-09",
+      "lines": [
+        "// 异常安全（exception safety）由此成为 C++ 工程学",
+        "try { auto n = parse(s); }",
+        "catch (const std::invalid_argument& e) {",
+        "    std::cerr << e.what();",
+        "}"
+      ]
+    },
+    "ruby": {
+      "since": "1.0",
+      "date": "1996-12-25",
+      "lines": [
+        "# begin/rescue：动态语言的异常风格",
+        "begin",
+        "  n = parse(s)",
+        "rescue ArgumentError => e",
+        "  warn e.message",
+        "end"
+      ]
+    },
+    "dart": {
+      "since": "1.0",
+      "date": "2013-11",
+      "lines": [
+        "// on 细分类型 + finally",
+        "try { n = parse(s); }",
+        "on FormatException catch (e) { log(e); }",
+        "finally { done = true; }"
+      ]
+    }
+  }
+}

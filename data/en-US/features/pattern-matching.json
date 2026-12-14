@@ -2,7 +2,7 @@
   "id": "pattern-matching",
   "name": "Pattern Matching",
   "nameEn": "",
-  "summary": "Pattern matching branches on and destructures data by structure rather than through chains of if-else, checking the shape while extracting its parts. A core mechanism of functional languages, it has been steadily entering mainstream languages over the past decade.",
+  "summary": "Branching and destructuring by the shape of data rather than chains of if-else: check the form and extract the parts at once — functional at heart, now mainstream.",
   "aliases": [
     "模式匹配",
     "match",

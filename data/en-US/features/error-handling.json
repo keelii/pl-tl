@@ -1,0 +1,163 @@
+{
+  "id": "error-handling",
+  "name": "Exceptions & Error Values",
+  "nameEn": "",
+  "summary": "Two routes for expressing failure: exceptions throw it into control flow, invisible in signatures; error values make it an ordinary value, visible in signatures.",
+  "aliases": [
+    "异常",
+    "错误处理",
+    "exception",
+    "exceptions",
+    "error handling",
+    "try catch",
+    "Result",
+    "Either",
+    "error value"
+  ],
+  "concept": "error-handling",
+  "code": {
+    "java": {
+      "since": "1.0",
+      "date": "1996-01-23",
+      "lines": [
+        "// Checked exceptions: the compiler enforces declaration and handling",
+        "int parse(String s) throws NumberFormatException {",
+        "    return Integer.parseInt(s);",
+        "}",
+        "try { parse(\"x\"); } catch (NumberFormatException e) { log(e); }"
+      ]
+    },
+    "javascript": {
+      "since": "ES3",
+      "date": "1999-12",
+      "lines": [
+        "// Unchecked: failure is absent from the signature; control flow jumps",
+        "function parse(s) { if (!s) throw new Error('empty'); }",
+        "try { parse(''); } catch (e) { console.error(e.message); }"
+      ]
+    },
+    "python": {
+      "since": "1.0",
+      "date": "1991-02",
+      "lines": [
+        "# Exceptions as objects — the foundation of EAFP style",
+        "try:",
+        "    n = int('x')",
+        "except ValueError as e:",
+        "    print(e)"
+      ]
+    },
+    "go": {
+      "since": "1.0",
+      "date": "2012-03-28",
+      "lines": [
+        "// Errors are plain return values: visible in signatures, explicit to propagate",
+        "n, err := strconv.Atoi(\"x\")",
+        "if err != nil {",
+        "    return fmt.Errorf(\"parse: %w\", err)",
+        "}",
+        "_ = n"
+      ]
+    },
+    "rust": {
+      "since": "1.0",
+      "date": "2015-05-15",
+      "lines": [
+        "// Result<T, E>: failure enters the type system; ? propagates",
+        "let n: i32 = \"x\".parse()?;",
+        "// sugar for match + return Err(…)"
+      ]
+    },
+    "swift": {
+      "since": "2.0",
+      "date": "2015-09-21",
+      "lines": [
+        "// throws marks the signature, try marks the call site; error types unchecked",
+        "func parse(_ s: String) throws -> Int {",
+        "    guard let n = Int(s) else { throw ParseError.bad(s) }",
+        "    return n",
+        "}",
+        "let n = try parse(\"7\")"
+      ]
+    },
+    "zig": {
+      "since": "0.1",
+      "date": "2016-02",
+      "lines": [
+        "// Error unions: error{…}!T with try/catch on both sides",
+        "const n = try parseInt(\"x\");",
+        "const m = parseInt(\"x\") catch 0;  // catch supplies a default"
+      ]
+    },
+    "haskell": {
+      "since": "1.0",
+      "date": "1990-04",
+      "lines": [
+        "-- Failure is an ordinary value: Either is not control flow",
+        "parseInt \"x\" :: Either ParseError Int",
+        "either (const 0) id (parseInt \"7\")  -- handled with combinators"
+      ]
+    },
+    "lua": {
+      "since": "5.0",
+      "date": "2003-04",
+      "lines": [
+        "-- pcall: catches an exception as an explicit return value",
+        "local ok, err = pcall(parse, \"x\")",
+        "if not ok then print(err) end"
+      ]
+    },
+    "csharp": {
+      "since": "1.0",
+      "date": "2002-02-13",
+      "lines": [
+        "// Unchecked exceptions + resource handling kept separate",
+        "try { var n = int.Parse(\"x\"); }",
+        "catch (FormatException e) { Log(e); }",
+        "using var f = File.OpenRead(path);  // resources go through using, not exceptions"
+      ]
+    },
+    "php": {
+      "since": "5.0",
+      "date": "2004-07-13",
+      "lines": [
+        "// Exceptions arrived only in PHP 5 — before that, error codes and die()",
+        "try { $n = parse($s); }",
+        "catch (InvalidArgumentException $e) { error_log($e); }"
+      ]
+    },
+    "cpp": {
+      "since": "C++98",
+      "date": "1998-09",
+      "lines": [
+        "// Exception safety became a C++ engineering discipline",
+        "try { auto n = parse(s); }",
+        "catch (const std::invalid_argument& e) {",
+        "    std::cerr << e.what();",
+        "}"
+      ]
+    },
+    "ruby": {
+      "since": "1.0",
+      "date": "1996-12-25",
+      "lines": [
+        "# begin/rescue: the dynamic-language exception style",
+        "begin",
+        "  n = parse(s)",
+        "rescue ArgumentError => e",
+        "  warn e.message",
+        "end"
+      ]
+    },
+    "dart": {
+      "since": "1.0",
+      "date": "2013-11",
+      "lines": [
+        "// on narrows by type + finally",
+        "try { n = parse(s); }",
+        "on FormatException catch (e) { log(e); }",
+        "finally { done = true; }"
+      ]
+    }
+  }
+}

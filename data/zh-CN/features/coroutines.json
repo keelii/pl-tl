@@ -2,7 +2,7 @@
   "id": "coroutines",
   "name": "协程与生成器",
   "nameEn": "Coroutines & Generators",
-  "summary": "协程与生成器是可暂停/恢复的函数：yield 处交出控制权，下次进入时从暂停点继续。生成器产出惰性序列，协程支撑协作式并发；从 Lua 的 stackful 协程到 goroutine，各语言对「可暂停的执行体」给出了不同答案。",
+  "summary": "可暂停/恢复的函数：yield 交出控制权，下次从暂停点继续——生成器产惰性序列，协程撑协作并发。",
   "aliases": [
     "协程",
     "生成器",

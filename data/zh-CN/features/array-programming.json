@@ -2,7 +2,7 @@
   "id": "array-programming",
   "name": "数组编程",
   "nameEn": "Array Programming",
-  "summary": "以整个数组/向量为操作单位，循环隐含在运算符里——APL 一脉的思想。R 与 Julia 的科学计算底色：向量化表达贴近数学记法，也便于底层优化。",
+  "summary": "以整个数组为操作单位，循环隐含在运算符里——APL 一脉的思想，R 与 Julia 的科学计算底色。",
   "aliases": [
     "数组编程",
     "向量化",

@@ -2,7 +2,7 @@
   "id": "concurrency-model",
   "name": "Concurrency Model",
   "nameEn": "",
-  "summary": "A concurrency model answers one question: when several tasks are in progress at the same time, how do they communicate, how do they share state, and who schedules them. Semaphores, CSP, actors and async/await are different answers to the same question — and which model a language picks largely determines what concurrent programming in it feels like.",
+  "summary": "How concurrent tasks communicate, share state and are scheduled — semaphores, CSP, actors and async/await are different answers to one question.",
   "origin": "Concurrency was first an operating-systems problem: in 1965 Dijkstra proposed semaphores and mutual exclusion, reducing \"several processes safely sharing resources\" to a pair of P/V primitives. At the language level, Hewitt's actor model (1973) and Hoare's CSP, Communicating Sequential Processes (1978), opened two routes of \"communication instead of sharing\" — the former centered on isolated lightweight processes with asynchronous messages, the latter on synchronous channels. Most language concurrency design over the following four decades has been a recombination of those two routes and the shared-memory route.",
   "evolution": [
     {
@@ -44,27 +44,48 @@
   "approaches": [
     {
       "name": "Shared memory + locks",
-      "langs": ["java", "cpp", "c"],
+      "langs": [
+        "java",
+        "cpp",
+        "c"
+      ],
       "text": "Threads share an address space, coordinated by locks and atomic operations. Highest performance ceiling and heaviest cognitive load, with deadlock and races as constant companions."
     },
     {
       "name": "CSP channels",
-      "langs": ["go"],
+      "langs": [
+        "go"
+      ],
       "text": "\"Do not communicate by sharing memory; instead, share memory by communicating\": goroutines are cheap enough to spawn freely, and channels synchronize data — and ownership — by transfer."
     },
     {
       "name": "Actor processes",
-      "langs": ["elixir"],
+      "langs": [
+        "elixir"
+      ],
       "text": "Isolated lightweight processes with asynchronous mailboxes. Error isolation, supervision trees and hot code reloading are first-class design elements."
     },
     {
       "name": "Event loop + cooperative scheduling",
-      "langs": ["javascript", "lua"],
+      "langs": [
+        "javascript",
+        "lua"
+      ],
       "text": "A single-threaded event loop with asynchronous I/O: no data races, while callbacks, promises and coroutines organize the flow."
     },
     {
       "name": "async/await coroutines",
-      "langs": ["python", "csharp", "rust", "swift", "kotlin", "dart", "typescript", "javascript", "scala"],
+      "langs": [
+        "python",
+        "csharp",
+        "rust",
+        "swift",
+        "kotlin",
+        "dart",
+        "typescript",
+        "javascript",
+        "scala"
+      ],
       "text": "Coroutines plus syntactic sugar turn asynchronous code into sequential style. Suspension points stay explicitly visible; scheduling is left to the runtime."
     }
   ],
@@ -82,5 +103,10 @@
       "text": "Stackful coroutines can suspend at any nesting depth but each one needs reserved stack space; stackless coroutines (async/await) compile to state machines with tiny memory footprints, at the cost of \"function color\" infecting signatures along the call chain."
     }
   ],
-  "relatedFeatures": ["async", "coroutines", "actor", "single-thread"]
+  "relatedFeatures": [
+    "async",
+    "coroutines",
+    "actor",
+    "single-thread"
+  ]
 }

@@ -2,7 +2,7 @@
   "id": "array-programming",
   "name": "Array Programming",
   "nameEn": "",
-  "summary": "Whole arrays or vectors are the unit of operation, with loops implied inside operators — an idea from the APL lineage. The scientific computing foundation of R and Julia: vectorized expressions read close to mathematical notation and invite low-level optimization.",
+  "summary": "Whole arrays as the unit of operation, loops implied inside operators — the APL lineage and the scientific-computing core of R and Julia.",
   "aliases": [
     "数组编程",
     "向量化",

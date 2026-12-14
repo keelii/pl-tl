@@ -2,7 +2,7 @@
   "id": "module-system",
   "name": "Module System",
   "nameEn": "",
-  "summary": "A module system answers how a program is cut into nameable units: which internal symbols are visible outside, how units reference each other, and whether references resolve at compile time or run time. The layering of namespaces and packages, the treatment of circular dependencies, and the choice between explicit exports and implicit globals — these decide whether a hundred-thousand-line project can still be understood.",
+  "summary": "How a program is cut into nameable units: which symbols are visible, how units reference each other, and when references resolve.",
   "origin": "The original motivations were name collisions and compilation unit splitting: Wirth's Modula-2 (1978) put \"module\" in the name — explicit import/export plus independent per-unit compilation checks, solving Pascal's program-splitting problem head-on; ML's functors went further and put modules into the type system. On the engineering side, C's include is mere text pasting — true module semantics (visibility control, explicit dependency graphs) only reached mainstream languages with Java's packages and JavaScript's ES2015 modules. The newest lesson came from dependency management: Cargo and Go modules proved it is part of language design, not an external tool.",
   "evolution": [
     {
@@ -34,27 +34,52 @@
   "approaches": [
     {
       "name": "Explicit exports + namespaces",
-      "langs": ["java", "csharp", "rust", "swift", "kotlin", "scala", "dart", "elixir"],
+      "langs": [
+        "java",
+        "csharp",
+        "rust",
+        "swift",
+        "kotlin",
+        "scala",
+        "dart",
+        "elixir"
+      ],
       "text": "pub/use/export control visibility with statically resolvable qualified paths; the best determinism for refactoring and tooling."
     },
     {
       "name": "File-as-module",
-      "langs": ["python", "ruby", "javascript", "typescript", "lua", "perl"],
+      "langs": [
+        "python",
+        "ruby",
+        "javascript",
+        "typescript",
+        "lua",
+        "perl"
+      ],
       "text": "Modules mirror the file system: import paths are file paths, cognitive load is minimal, and the directory structure becomes the namespace directly."
     },
     {
       "name": "Declaration/implementation split",
-      "langs": ["c", "cpp", "objectivec"],
+      "langs": [
+        "c",
+        "cpp",
+        "objectivec"
+      ],
       "text": ".h declarations separated from .c implementations via textual inclusion: time-tested with mature toolchains, but \"the module boundary is by convention, not by language\" — neither visibility nor the dependency graph is compiler-guaranteed."
     },
     {
       "name": "Case as visibility",
-      "langs": ["go"],
+      "langs": [
+        "go"
+      ],
       "text": "Uppercase exports, lowercase stays private: visibility control with zero syntax cost — maximally concise, with only a single granularity on offer."
     },
     {
       "name": "Weak core modules + ecosystem completion",
-      "langs": ["php", "r"],
+      "langs": [
+        "php",
+        "r"
+      ],
       "text": "The language core provides only namespace mechanisms; package management and loading are carried by Composer/CRAN ecosystem conventions."
     }
   ],
@@ -72,5 +97,7 @@
       "text": "The cost of package management as an external tool is ecosystem fragmentation (both Python and JS paid in decade-long wars); Cargo and Go modules proved that version resolution and reproducible builds deserve a place in the language workflow — late built-in beats never, early beats late."
     }
   ],
-  "relatedFeatures": []
+  "relatedFeatures": [
+    "module-system"
+  ]
 }

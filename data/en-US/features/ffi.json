@@ -1,0 +1,149 @@
+{
+  "id": "ffi",
+  "name": "FFI & C Interop",
+  "nameEn": "",
+  "summary": "The bridge for C interop: every language must answer how it calls C and gets called back — the C ABI as the common foundation beneath them all.",
+  "aliases": [
+    "FFI",
+    "C 互操作",
+    "外部函数",
+    "foreign function interface",
+    "cgo",
+    "ctypes",
+    "P/Invoke",
+    "NIF",
+    "bindgen"
+  ],
+  "concept": "compilation",
+  "code": {
+    "python": {
+      "since": "2.5",
+      "date": "2006-09-19",
+      "lines": [
+        "from ctypes import CDLL",
+        "libm = CDLL(\"libm.so.6\")   # load a C library at runtime",
+        "libm.sqrt(2.0)"
+      ]
+    },
+    "go": {
+      "since": "1.0",
+      "date": "2012-03-28",
+      "lines": [
+        "/*",
+        "#include <math.h>",
+        "*/",
+        "import \"C\"   // cgo: C code lives in a comment",
+        "_ = C.sqrt(2.0)"
+      ]
+    },
+    "rust": {
+      "since": "1.0",
+      "date": "2015-05-15",
+      "lines": [
+        "extern \"C\" { fn abs(x: i32) -> i32; }   // calling C",
+        "fn main() { unsafe { print!(\"{}\", abs(-3)); } }",
+        "// the other way: #[no_mangle] extern \"C\" fn exports to C"
+      ]
+    },
+    "java": {
+      "since": "1.1",
+      "date": "1997-02",
+      "lines": [
+        "// JNI: a native declaration plus loading the shared library",
+        "static { System.loadLibrary(\"native\"); }",
+        "native long fib(long n);"
+      ]
+    },
+    "csharp": {
+      "since": "1.0",
+      "date": "2002-02-13",
+      "lines": [
+        "[DllImport(\"libm\", EntryPoint = \"sqrt\")]",
+        "static extern double Sqrt(double x);   // P/Invoke"
+      ]
+    },
+    "javascript": {
+      "since": "Node 8",
+      "date": "2017-05-30",
+      "lines": [
+        "// Node-API: a stable ABI layer for C++ addons",
+        "const addon = require('my_addon');",
+        "addon.sqrt(2);"
+      ]
+    },
+    "lua": {
+      "since": "1.0",
+      "date": "1993",
+      "lines": [
+        "/* Lua's whole philosophy is this boundary: the host C decides what to expose */",
+        "lua_pushcfunction(L, l_sqrt);",
+        "lua_setglobal(L, \"sqrt\");"
+      ]
+    },
+    "elixir": {
+      "since": "1.0",
+      "date": "2014-09",
+      "lines": [
+        "# NIF: register C functions directly into the BEAM",
+        "defmodule M do",
+        "  @on_load :init",
+        "  defp init, do: :erlang.load_nif(\"priv/m\", 0)",
+        "end"
+      ]
+    },
+    "julia": {
+      "since": "0.1",
+      "date": "2012-02",
+      "lines": [
+        "ccall((:sqrt, \"libm\"), Cdouble, (Cdouble,), 2.0)"
+      ]
+    },
+    "zig": {
+      "since": "0.1",
+      "date": "2016-02",
+      "lines": [
+        "const c = @cImport(@cInclude(\"math.h\"));   // import C headers at compile time",
+        "_ = c.sqrt(2.0);"
+      ]
+    },
+    "php": {
+      "since": "7.4",
+      "date": "2019-11-28",
+      "lines": [
+        "$ffi = FFI::cdef(\"float sqrt(float x);\", \"libm.so.6\");",
+        "$ffi->sqrt(2.0);"
+      ]
+    },
+    "perl": {
+      "since": "5.0",
+      "date": "1994-10-17",
+      "lines": [
+        "# XS: wrapping C functions as Perl subroutines",
+        "my $n = MyLib::sqrt(2.0);"
+      ]
+    },
+    "haskell": {
+      "since": "FFI Addendum",
+      "date": "2002-12",
+      "lines": [
+        "foreign import ccall \"math.h sqrt\"",
+        "  c_sqrt :: Double -> Double"
+      ]
+    },
+    "swift": {
+      "since": "1.0",
+      "date": "2014-09-09",
+      "lines": [
+        "import Glibc",
+        "_ = Glibc.sqrt(2.0)   // C symbols are directly visible; bridging is automatic"
+      ]
+    },
+    "cpp": {
+      "since": "C++98",
+      "date": "1998-09",
+      "lines": [
+        "extern \"C\" void api_hook(void);   // disables name mangling so C recognizes the symbol"
+      ]
+    }
+  }
+}

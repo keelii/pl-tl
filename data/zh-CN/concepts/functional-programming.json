@@ -2,7 +2,7 @@
   "id": "functional-programming",
   "name": "函数式编程",
   "nameEn": "Functional Programming",
-  "summary": "函数式编程把计算看作数学函数的求值：用不可变数据与纯函数组合程序，而不是用可变状态与副作用逐步修改。λ 演算给了它理论根基， Lisp 给了它第一个实现，六十年后，「函数是一等公民」几乎成了所有新语言的默认设定。",
+  "summary": "把计算看作数学函数的求值：用不可变数据与纯函数组合程序，而非可变状态与副作用。",
   "origin": "1930 年代 Church 的 λ 演算为「函数即数据」提供了数学模型；1958 年 McCarthy 用 Lisp 把它变成第一个实现的程序语言——虽然带上了可变 cons 的杂质。函数式的真正主张在此后逐渐清晰：引用透明（同样的输入永远得到同样的输出）让程序可以被等式推理，惰性求值让数据结构可以是无限的。这门范式长期是学术界与工业界之间的「小众语言特性供应商」——GC、闭包、类型推断、模式匹配都从函数式阵营流入主流。",
   "evolution": [
     {
@@ -39,22 +39,40 @@
   "approaches": [
     {
       "name": "纯函数式（默认不可变）",
-      "langs": ["haskell", "clojure", "elixir"],
+      "langs": [
+        "haskell",
+        "clojure",
+        "elixir"
+      ],
       "text": "不可变是默认而非选项：Haskell 用类型系统隔离副作用，Clojure 的持久数据结构让「改」即「造新」，Elixir 把不可变进程作为并发隔离的基石。"
     },
     {
       "name": "函数式优先的混合范式",
-      "langs": ["scala", "rust", "kotlin", "swift"],
+      "langs": [
+        "scala",
+        "rust",
+        "kotlin",
+        "swift"
+      ],
       "text": "语言鼓励函数式风格（一等函数、不可变量、模式匹配），但保留可变与命令式逃生舱，供性能与底层场景使用。"
     },
     {
       "name": "多范式脚本语言",
-      "langs": ["python", "javascript", "ruby", "r", "julia"],
+      "langs": [
+        "python",
+        "javascript",
+        "ruby",
+        "r",
+        "julia"
+      ],
       "text": "闭包、高阶函数、列表推导是日常工具，map/filter/reduce 与管道风格广泛使用；可变性默认开放，函数式是一种可选风格。"
     },
     {
       "name": "Lisp 家族",
-      "langs": ["clojure", "r"],
+      "langs": [
+        "clojure",
+        "r"
+      ],
       "text": "S-表达式与宏同源：程序即数据，代码变换是语言的一等能力。R 的向量化函数式是数据分析领域的自然形态。"
     }
   ],
@@ -72,5 +90,11 @@
       "text": "map/filter 说「要什么」，for 循环说「怎么做」：声明式更接近问题结构、便于并行化；命令式更接近机器执行模型、性能直觉直接。两边的互译能力是现代工程师的基本功。"
     }
   ],
-  "relatedFeatures": ["closure", "lazy-eval", "pattern-matching", "adt", "coroutines"]
+  "relatedFeatures": [
+    "closure",
+    "lazy-eval",
+    "pattern-matching",
+    "adt",
+    "coroutines"
+  ]
 }

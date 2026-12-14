@@ -2,7 +2,7 @@
   "id": "null-safety",
   "name": "Null Safety",
   "nameEn": "",
-  "summary": "Null safety uses the type system to answer 'might this value be absent?': possibly missing values must be modeled explicitly (Optional/?/Maybe) and handled before use. Starting from Tony Hoare's self-mocking 'billion-dollar mistake', languages have produced different answers — option types, nullable reference annotations, and safe-access operators.",
+  "summary": "Letting the type system answer can this value be absent: possible absence is modeled explicitly and must be handled before access — the answer to the billion-dollar mistake.",
   "aliases": [
     "空安全",
     "null safety",

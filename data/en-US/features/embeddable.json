@@ -2,7 +2,7 @@
   "id": "embeddable",
   "name": "Embeddable",
   "nameEn": "",
-  "summary": "An interpreter small enough to embed in any host program: the host language provides the C API, and Lua provides the scripting layer. This is what Lua is built on — it is the extension language inside games, Redis, and Nginx/OpenResty.",
+  "summary": "An interpreter small enough to embed in any host: the host provides a C API — Lua's foundation, the extension language inside games, Redis and Nginx.",
   "aliases": [
     "可嵌入",
     "embeddable",

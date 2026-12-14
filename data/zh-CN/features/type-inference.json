@@ -2,7 +2,7 @@
   "id": "type-inference",
   "name": "类型推断",
   "nameEn": "Type Inference",
-  "summary": "类型推断让编译器从上下文推导类型：少写类型标注，保留静态检查。Haskell 的 Hindley-Milner 是完全推断的理论标杆；C++/Java/C# 以局部推断的克制形态落地；Go/Rust/Swift/Kotlin 则把推断作为默认体验。",
+  "summary": "编译器从上下文推导类型：少写标注、保留静态检查——从 Hindley-Milner 到局部推断。",
   "aliases": [
     "类型推断",
     "type inference",

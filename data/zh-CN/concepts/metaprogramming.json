@@ -2,7 +2,7 @@
   "id": "metaprogramming",
   "name": "元编程",
   "nameEn": "Metaprogramming",
-  "summary": "元编程让程序把程序本身当作操作对象：在编译期展开代码的宏、在运行期检视结构的反射、以及运行期直接生成执行的 eval——语言用什么样的时机和边界提供这种能力，决定了它能长出什么样的生态。",
+  "summary": "把程序本身当作操作对象：编译期展开的宏、运行期检视结构的反射、动态生成执行的 eval。",
   "origin": "Lisp 1958 年就把代码和数据统一在 S-表达式里：程序即列表，列表即程序，`eval` 是第一代运行时元编程。宏随之成为 Lisp 的命脉——不是文本替换，而是「作用于语法树、产出语法树」的编译期函数。C 的预处理器把宏降维成文本替换，Java 把反射做成运行时检视类结构的工业标准。此后两条路线不断加深：编译期（C++ 模板图灵完备、Rust 过程宏）与运行期（JavaScript 的 Proxy、Ruby 的 method_missing）。元编程是语言能力的放大器——框架用它吃掉样板代码，代价是「看到的代码」不再是「运行的代码」。",
   "evolution": [
     {
@@ -39,27 +39,65 @@
   "approaches": [
     {
       "name": "编译期宏（语法树级）",
-      "langs": ["rust", "julia", "haskell", "elixir", "clojure", "c"],
+      "langs": [
+        "rust",
+        "julia",
+        "haskell",
+        "elixir",
+        "clojure",
+        "c"
+      ],
       "text": "宏作用于语法树而非文本：Lisp 系（Clojure/Elixir）的 defmacro、Julia 的卫生宏、Rust 的过程宏都在展开后再过类型检查。"
     },
     {
       "name": "运行时反射",
-      "langs": ["java", "csharp", "kotlin", "swift", "dart", "php", "python", "ruby", "javascript", "typescript", "scala", "perl", "r"],
+      "langs": [
+        "java",
+        "csharp",
+        "kotlin",
+        "swift",
+        "dart",
+        "php",
+        "python",
+        "ruby",
+        "javascript",
+        "typescript",
+        "scala",
+        "perl",
+        "r"
+      ],
       "text": "运行期检视类型结构与注解：序列化、ORM、依赖注入的基础设施。动态语言天然全量反射，静态语言在「语言边界上开窗」。"
     },
     {
       "name": "运行时生成与修改",
-      "langs": ["javascript", "python", "ruby", "clojure", "perl", "php", "lua"],
+      "langs": [
+        "javascript",
+        "python",
+        "ruby",
+        "clojure",
+        "perl",
+        "php",
+        "lua"
+      ],
       "text": "eval、动态定义方法、代理对象（Proxy）、猴子补丁：最强的灵活性，最难追踪的执行路径，安全边界最脆。"
     },
     {
       "name": "模板与泛型",
-      "langs": ["cpp", "rust", "haskell", "scala"],
+      "langs": [
+        "cpp",
+        "rust",
+        "haskell",
+        "scala"
+      ],
       "text": "C++ 模板的编译期计算与特化是元编程在类型系统里的形态；trait 与 type class 的派生（derive）让样板代码自动生成成为语言的一等服务。"
     },
     {
       "name": "编译期反射（静态派生）",
-      "langs": ["rust", "haskell", "swift"],
+      "langs": [
+        "rust",
+        "haskell",
+        "swift"
+      ],
       "text": "派生宏（#[derive]、deriving）与 Swift 的 Mirror：把反射从运行时挪到编译期，保留「检视结构」的便利、去掉运行时开销。"
     }
   ],
@@ -77,5 +115,8 @@
       "text": "卫生宏防止变量捕获等意外交织，但约束了展开的写法；非卫生宏（C 预处理器、部分动态手法）完全自由，代价是撞上作用域与求值顺序的暗礁时无保护。"
     }
   ],
-  "relatedFeatures": ["reflection", "macros"]
+  "relatedFeatures": [
+    "reflection",
+    "macros"
+  ]
 }

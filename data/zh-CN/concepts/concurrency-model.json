@@ -2,7 +2,7 @@
   "id": "concurrency-model",
   "name": "并发模型",
   "nameEn": "Concurrency Model",
-  "summary": "并发模型回答一个问题：当多个任务同时进行时，它们如何通信、如何共享状态、由谁调度。信号量、CSP、Actor、async/await 是同一问题的不同答案——选择哪种模型，几乎决定了一门语言的并发编程体验。",
+  "summary": "并发任务如何通信、由谁调度——信号量、CSP、Actor、async/await 是不同答案。",
   "origin": "并发最初是操作系统的问题：Dijkstra 在 1965 年提出信号量与互斥，把「多个进程安全共享资源」归结为一对 P/V 原语。语言层面，Hewitt 1973 年的 Actor 模型与 Hoare 1978 年的 CSP（通信顺序进程）给出了两条「以通信代替共享」的路径——前者以状态隔离的轻量进程与异步消息为核心，后者以同步通道为核心。此后四十多年的语言并发设计，大多是对这两条路径与共享内存路线的排列组合。",
   "evolution": [
     {
@@ -44,27 +44,48 @@
   "approaches": [
     {
       "name": "共享内存 + 锁",
-      "langs": ["java", "cpp", "c"],
+      "langs": [
+        "java",
+        "cpp",
+        "c"
+      ],
       "text": "线程共享地址空间，用锁与原子操作协调。性能上限最高，心智负担也最重，死锁与竞态伴随始终。"
     },
     {
       "name": "CSP 通道",
-      "langs": ["go"],
+      "langs": [
+        "go"
+      ],
       "text": "「不要通过共享内存来通信，而要通过通信来共享内存」：goroutine 轻量到可以随手开，channel 同步传递数据与所有权。"
     },
     {
       "name": "Actor 进程",
-      "langs": ["elixir"],
+      "langs": [
+        "elixir"
+      ],
       "text": "彼此隔离的轻量进程与异步信箱，错误隔离、监督树、热更新是一等设计。"
     },
     {
       "name": "事件循环 + 协作调度",
-      "langs": ["javascript", "lua"],
+      "langs": [
+        "javascript",
+        "lua"
+      ],
       "text": "单线程事件循环加异步 I/O：没有数据竞争，回调、Promise 与协程负责组织流程。"
     },
     {
       "name": "async/await 协程",
-      "langs": ["python", "csharp", "rust", "swift", "kotlin", "dart", "typescript", "javascript", "scala"],
+      "langs": [
+        "python",
+        "csharp",
+        "rust",
+        "swift",
+        "kotlin",
+        "dart",
+        "typescript",
+        "javascript",
+        "scala"
+      ],
       "text": "协程配语法糖，把异步代码写成顺序风格；挂起点显式可见，调度交给运行时。"
     }
   ],
@@ -82,5 +103,10 @@
       "text": "有栈协程能在任意嵌套深度挂起，但每个协程都要预留栈空间；无栈协程（async/await）编译为状态机、内存极省，代价是「函数颜色」沿着调用链传染签名。"
     }
   ],
-  "relatedFeatures": ["async", "coroutines", "actor", "single-thread"]
+  "relatedFeatures": [
+    "async",
+    "coroutines",
+    "actor",
+    "single-thread"
+  ]
 }

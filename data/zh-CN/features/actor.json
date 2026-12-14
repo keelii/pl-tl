@@ -2,7 +2,7 @@
   "id": "actor",
   "name": "Actor 模型",
   "nameEn": "Actor Model",
-  "summary": "并发的基本单位是 Actor：拥有私有状态的轻量进程，彼此只通过异步消息通信，不共享内存。这是 BEAM/Erlang 一脉语言容错并发的根基，Ruby 3 也以 Ractor 引入了类似模型。",
+  "summary": "以 Actor 为并发单位：私有状态的轻量进程，只以异步消息通信——BEAM 一脉容错的根基。",
   "aliases": [
     "actor",
     "actors",

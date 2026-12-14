@@ -2,7 +2,7 @@
   "id": "object-oriented-programming",
   "name": "面向对象编程",
   "nameEn": "Object-Oriented Programming",
-  "summary": "面向对象把状态与操作它的行为打包成对象，用消息传递组织程序间的协作。类继承与接口抽象是它的两把刻刀——前者塑造「是什么」，后者约定「能做什么」。Simula 造了它，Smalltalk 成全了它的纯粹形态，Java 把它推上工业王座，此后二十年「对象」几乎是软件建模的默认词。",
+  "summary": "把状态与行为打包成对象，以消息传递组织协作——类继承塑造「是什么」，接口抽象约定「能做什么」。",
   "origin": "1967 年 Simula 为了仿真现实世界（船舶进港、行人排队）把「一组数据 + 一组过程」封装成类与对象；十年后 Smalltalk-80 把这个想法推到纯粹：万物皆对象，一切交互皆消息，连 if 分支都是对象间协议。Alan Kay 后来强调他真正在意的是消息传递而非类。C++ 与 Java 把类继承做成代码复用的主引擎，「is-a」层级在 90 年代统治了软件设计词汇——直至「组合优于继承」的反思与接口、mixin、trait 等更松散的组合机制逐步接管了它的部分职责。",
   "evolution": [
     {
@@ -39,22 +39,42 @@
   "approaches": [
     {
       "name": "基于类（class-based）",
-      "langs": ["java", "csharp", "cpp", "php", "kotlin", "swift", "scala", "dart", "objectivec"],
+      "langs": [
+        "java",
+        "csharp",
+        "cpp",
+        "php",
+        "kotlin",
+        "swift",
+        "scala",
+        "dart",
+        "objectivec"
+      ],
       "text": "类是类型与模板：实例化生产对象，继承建立 is-a 层级。工程工具链（IDE 重构、文档、模式）最成熟。"
     },
     {
       "name": "基于原型（prototype-based）",
-      "langs": ["javascript", "lua"],
+      "langs": [
+        "javascript",
+        "lua"
+      ],
       "text": "没有类，对象直接克隆对象：JavaScript 的原型链（class 语法是后来的糖）、Lua 的 metatable 委托。更灵活也更难约束。"
     },
     {
       "name": "基于消息（message passing）",
-      "langs": ["objectivec", "ruby"],
+      "langs": [
+        "objectivec",
+        "ruby"
+      ],
       "text": "方法调用即发消息，接收者可在运行期决定如何响应：Objective-C 的 runtime 转发、Ruby 的 method_missing 提供极强的动态可塑空间。"
     },
     {
       "name": "无类多范式（对象轻量化）",
-      "langs": ["go", "rust", "typescript"],
+      "langs": [
+        "go",
+        "rust",
+        "typescript"
+      ],
       "text": "结构体 + 接口/trait + 组合代替继承链：对象仍是封装单位，但多态改由接口与泛型承载。"
     }
   ],
@@ -72,5 +92,10 @@
       "text": "面向对象按「事物」切分程序，适合建模有稳定身份的领域实体；而数据处理管道、并发协作更适合按「变换」切分的函数式风格。现代语言多数让两者共存，按问题选择切分轴。"
     }
   ],
-  "relatedFeatures": ["traits", "multiple-dispatch", "operator-overloading", "closure"]
+  "relatedFeatures": [
+    "traits",
+    "multiple-dispatch",
+    "operator-overloading",
+    "closure"
+  ]
 }

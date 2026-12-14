@@ -2,7 +2,7 @@
   "id": "generics",
   "name": "Generics",
   "nameEn": "",
-  "summary": "Generics make types themselves parameters: containers and algorithms are defined once and reused type-safely. C++ templates monomorphize at compile time, JVM/C# generics are reified at runtime with type information preserved, and Go/Rust/Swift use constraints to describe what a type must provide — one goal, many trade-offs.",
+  "summary": "Types as parameters: define containers and algorithms once, reuse them type-safely. C++ monomorphizes, the JVM reifies, Go/Rust constrain — one goal, many trade-offs.",
   "aliases": [
     "泛型",
     "类型参数",

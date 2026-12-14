@@ -2,7 +2,7 @@
   "id": "lazy-eval",
   "name": "惰性求值",
   "nameEn": "Lazy Evaluation",
-  "summary": "值只有在真正被用到时才计算：定义不求值，取值才触发。Haskell 把惰性作为默认语义，Clojure/Elixir/Scala 则以惰性序列/Stream 的形式提供按需计算。",
+  "summary": "值只有在被用到时才计算：定义不求值、取值才触发——Haskell 的默认，他处是惰性序列。",
   "aliases": [
     "惰性求值",
     "惰性序列",

@@ -1,0 +1,149 @@
+{
+  "id": "ffi",
+  "name": "FFI 与 C 互操作",
+  "nameEn": "FFI & C Interop",
+  "summary": "与 C 互操作的桥梁：每个语言都要回答怎么调 C、怎么被 C 调——C ABI 是公共底座。",
+  "aliases": [
+    "FFI",
+    "C 互操作",
+    "外部函数",
+    "foreign function interface",
+    "cgo",
+    "ctypes",
+    "P/Invoke",
+    "NIF",
+    "bindgen"
+  ],
+  "concept": "compilation",
+  "code": {
+    "python": {
+      "since": "2.5",
+      "date": "2006-09-19",
+      "lines": [
+        "from ctypes import CDLL",
+        "libm = CDLL(\"libm.so.6\")   # 运行时加载 C 库",
+        "libm.sqrt(2.0)"
+      ]
+    },
+    "go": {
+      "since": "1.0",
+      "date": "2012-03-28",
+      "lines": [
+        "/*",
+        "#include <math.h>",
+        "*/",
+        "import \"C\"   // cgo：C 代码写在注释里",
+        "_ = C.sqrt(2.0)"
+      ]
+    },
+    "rust": {
+      "since": "1.0",
+      "date": "2015-05-15",
+      "lines": [
+        "extern \"C\" { fn abs(x: i32) -> i32; }   // 调 C",
+        "fn main() { unsafe { print!(\"{}\", abs(-3)); } }",
+        "// 反向：#[no_mangle] extern \"C\" fn 导出给 C"
+      ]
+    },
+    "java": {
+      "since": "1.1",
+      "date": "1997-02",
+      "lines": [
+        "// JNI：native 声明 + 动态库装载",
+        "static { System.loadLibrary(\"native\"); }",
+        "native long fib(long n);"
+      ]
+    },
+    "csharp": {
+      "since": "1.0",
+      "date": "2002-02-13",
+      "lines": [
+        "[DllImport(\"libm\", EntryPoint = \"sqrt\")]",
+        "static extern double Sqrt(double x);   // P/Invoke"
+      ]
+    },
+    "javascript": {
+      "since": "Node 8",
+      "date": "2017-05-30",
+      "lines": [
+        "// Node-API：C++ 插件的稳定 ABI 层",
+        "const addon = require('my_addon');",
+        "addon.sqrt(2);"
+      ]
+    },
+    "lua": {
+      "since": "1.0",
+      "date": "1993",
+      "lines": [
+        "/* Lua 的整个哲学就是这层边界：宿主 C 决定暴露什么 */",
+        "lua_pushcfunction(L, l_sqrt);",
+        "lua_setglobal(L, \"sqrt\");"
+      ]
+    },
+    "elixir": {
+      "since": "1.0",
+      "date": "2014-09",
+      "lines": [
+        "# NIF：把 C 函数直接注册进 BEAM",
+        "defmodule M do",
+        "  @on_load :init",
+        "  defp init, do: :erlang.load_nif(\"priv/m\", 0)",
+        "end"
+      ]
+    },
+    "julia": {
+      "since": "0.1",
+      "date": "2012-02",
+      "lines": [
+        "ccall((:sqrt, \"libm\"), Cdouble, (Cdouble,), 2.0)"
+      ]
+    },
+    "zig": {
+      "since": "0.1",
+      "date": "2016-02",
+      "lines": [
+        "const c = @cImport(@cInclude(\"math.h\"));   // 编译期导入 C 头",
+        "_ = c.sqrt(2.0);"
+      ]
+    },
+    "php": {
+      "since": "7.4",
+      "date": "2019-11-28",
+      "lines": [
+        "$ffi = FFI::cdef(\"float sqrt(float x);\", \"libm.so.6\");",
+        "$ffi->sqrt(2.0);"
+      ]
+    },
+    "perl": {
+      "since": "5.0",
+      "date": "1994-10-17",
+      "lines": [
+        "# XS：把 C 函数包装成 Perl 子例程",
+        "my $n = MyLib::sqrt(2.0);"
+      ]
+    },
+    "haskell": {
+      "since": "FFI 附录",
+      "date": "2002-12",
+      "lines": [
+        "foreign import ccall \"math.h sqrt\"",
+        "  c_sqrt :: Double -> Double"
+      ]
+    },
+    "swift": {
+      "since": "1.0",
+      "date": "2014-09-09",
+      "lines": [
+        "import Glibc",
+        "_ = Glibc.sqrt(2.0)   // C 符号直接可见，桥接自动"
+      ]
+    },
+    "cpp": {
+      "since": "C++98",
+      "date": "1998-09",
+      "lines": [
+        "extern \"C\" void api_hook(void);   // 关闭名修饰，C 才认得这个符号"
+      ]
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "id": "lazy-eval",
   "name": "Lazy Evaluation",
   "nameEn": "",
-  "summary": "Values are computed only when actually used: definition doesn't evaluate, taking a value does. Haskell makes laziness the default semantics, while Clojure/Elixir/Scala offer on-demand computation as lazy sequences and Streams.",
+  "summary": "Values computed only when actually needed: definition does not evaluate, use does — Haskell's default, elsewhere provided as lazy sequences and streams.",
   "aliases": [
     "惰性求值",
     "惰性序列",

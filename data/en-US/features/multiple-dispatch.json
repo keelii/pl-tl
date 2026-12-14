@@ -2,7 +2,7 @@
   "id": "multiple-dispatch",
   "name": "Multiple Dispatch",
   "nameEn": "",
-  "summary": "Methods are selected by the runtime types of all arguments combined, not by the receiver alone. Julia's core design: functions belong to no class, and behavior is determined by argument combinations — which lets scientific computing libraries freely overload built-in operators.",
+  "summary": "Methods selected by the runtime types of all arguments, not the receiver alone — Julia's core design, where behavior is defined by argument combinations.",
   "aliases": [
     "多重派发",
     "multiple dispatch",

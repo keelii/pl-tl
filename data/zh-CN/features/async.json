@@ -2,7 +2,7 @@
   "id": "async",
   "name": "async/await",
   "nameEn": "Async / Await",
-  "summary": "async/await 用同步的书写风格表达异步计算：编译器把函数变换为状态机，await 处即挂起点。由 C# 5.0 首创，此后十年席卷 JavaScript、Python、Rust、Swift、Kotlin 与 C++。",
+  "summary": "用同步风格表达异步计算：编译器把函数变换为状态机，await 即挂起点——C# 5.0 后席卷主流。",
   "aliases": [
     "async",
     "await",

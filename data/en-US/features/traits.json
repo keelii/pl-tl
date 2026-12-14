@@ -2,7 +2,7 @@
   "id": "traits",
   "name": "Type Abstraction & Polymorphism",
   "nameEn": "",
-  "summary": "Polymorphism through type contracts without inheritance: callers depend only on what a type can do, not what it is. The shapes vary — Go/Java interfaces, Rust/Swift traits and protocols, Haskell type classes, PHP traits (a code-reuse variant) — with Haskell's type classes the common conceptual ancestor.",
+  "summary": "Inheritance-free polymorphism via type contracts: depend on what a type can do — the shared idea behind interfaces and traits.",
   "aliases": [
     "trait",
     "traits",

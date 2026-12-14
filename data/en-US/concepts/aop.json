@@ -2,7 +2,7 @@
   "id": "aop",
   "name": "Aspect-Oriented Programming",
   "nameEn": "",
-  "summary": "Aspect-oriented programming (AOP) pulls cross-cutting concerns — logging, transactions, authorization, caching — out of business logic and handles them declaratively: which points to intercept, what to weave in. Inheritance and composition both fail to express \"do X before and after every method\" cleanly; AOP is the direct answer to that kind of cross-cutting structure.",
+  "summary": "Pull cross-cutting concerns — logging, transactions, authorization — out of business logic, handling them by declaring what to weave in where.",
   "origin": "Object-oriented decomposition is naturally blind to certain concerns: logging, transactions and security checks scatter across nearly every module — written into each function they pollute business code, extracted into explicit calls every call site must remember to make. Gregor Kiczales's team at Xerox PARC made the cross-cutting structure itself the object of study, naming it AOP in a 1997 ECOOP paper; AspectJ 1.0 (2001) supplied the full vocabulary of pointcut/advice/weaving. AOP never succeeded as a standalone language, but it seeped into nearly every mainstream ecosystem in the form of dynamic proxies, decorators and macros.",
   "evolution": [
     {
@@ -34,27 +34,41 @@
   "approaches": [
     {
       "name": "Bytecode weaving (compile/load-time)",
-      "langs": ["java"],
+      "langs": [
+        "java"
+      ],
       "text": "AspectJ rewrites bytecode at compile time or class-load time: the most powerful option (can intercept field access and constructors) and the heaviest to build and debug."
     },
     {
       "name": "Dynamic proxies",
-      "langs": ["java", "csharp"],
+      "langs": [
+        "java",
+        "csharp"
+      ],
       "text": "Spring AOP and .NET's DispatchProxy generate proxy objects at run time: they only intercept interface or virtual methods, but require no build-time intrusion — the most common industrial form."
     },
     {
       "name": "Decorator syntax",
-      "langs": ["python", "typescript"],
+      "langs": [
+        "python",
+        "typescript"
+      ],
       "text": "Language-builtin explicit point marking: Python @decorator and TypeScript 5.0 decorators. Weave points stay visible and discoverable, at the cost of annotating each one by hand."
     },
     {
       "name": "Method wrapping and prepending",
-      "langs": ["ruby"],
+      "langs": [
+        "ruby"
+      ],
       "text": "The combination of alias_method, Module#prepend and method_missing: the classic Ruby AOP toolkit, underlying much of Rails' \"magic\"."
     },
     {
       "name": "Macro weaving",
-      "langs": ["elixir", "clojure", "rust"],
+      "langs": [
+        "elixir",
+        "clojure",
+        "rust"
+      ],
       "text": "Macros inject code at compile time: Elixir's use, Clojure macros, Rust proc macros (such as tracing's #[instrument]) — the earliest weave point with full type checking."
     }
   ],
@@ -72,5 +86,8 @@
       "text": "Web-framework middleware, interceptor chains and function composition cover most cross-cutting needs while staying fully explicit — AOP's niche has been squeezed into the cases that need all three of \"method granularity, non-invasive, declarative\"."
     }
   ],
-  "relatedFeatures": ["macros", "reflection"]
+  "relatedFeatures": [
+    "macros",
+    "reflection"
+  ]
 }

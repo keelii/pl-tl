@@ -2,7 +2,7 @@
   "id": "pattern-matching",
   "name": "模式匹配",
   "nameEn": "Pattern Matching",
-  "summary": "模式匹配按数据的结构进行分支与解构，而非一连串 if-else：检查形状的同时取出组成部分。它是函数式语言的核心机制，近十年陆续进入主流语言。",
+  "summary": "按数据的结构分支与解构，而非一连串 if-else：检查形状的同时取出组成部分。",
   "aliases": [
     "模式匹配",
     "match",

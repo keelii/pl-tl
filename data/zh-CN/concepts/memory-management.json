@@ -2,7 +2,7 @@
   "id": "memory-management",
   "name": "内存管理",
   "nameEn": "Memory Management",
-  "summary": "内存管理回答的问题是：一块内存何时分配、归谁所有、何时归还。手动管理把决定权交给程序员，自动管理（GC 或所有权系统）把它交给语言运行时——性能、安全与心智负担在三种方案之间此消彼长，这是语言设计中最古老也最持久的权衡。",
+  "summary": "内存何时分配、归谁所有、何时归还——手动管理、垃圾回收与所有权系统在性能与安全之间此消彼长。",
   "origin": "手动 malloc/free 是第一个答案：内存是程序员的职责，指针是至高权力，悬垂指针与内存泄漏是一生的对头。Lisp 1959 年就给出了另一个答案——垃圾回收，McCarthy 用它把「值什么时候死」从程序员手中拿走。此后六十年主线有两条：让 GC 更快更省（分代、并发、增量），以及让静态系统能力逼近无 GC 的安全（Rust 的所有权与借用检查）。引用计数是两条路线之间最被低估的中间态——Swift、Objective-C 与 Python 都用它。",
   "evolution": [
     {
@@ -39,27 +39,56 @@
   "approaches": [
     {
       "name": "追踪式垃圾回收（tracing GC）",
-      "langs": ["java", "csharp", "go", "clojure", "javascript", "ruby", "elixir", "haskell", "scala", "dart"],
+      "langs": [
+        "java",
+        "csharp",
+        "go",
+        "clojure",
+        "javascript",
+        "ruby",
+        "elixir",
+        "haskell",
+        "scala",
+        "dart"
+      ],
       "text": "运行时从根集追踪可达对象，回收其余。吞吐与停顿是核心指标：分代、并发、增量化各有取舍。"
     },
     {
       "name": "引用计数（RC）",
-      "langs": ["python", "swift", "objectivec", "php", "perl", "r"],
+      "langs": [
+        "python",
+        "swift",
+        "objectivec",
+        "php",
+        "perl",
+        "r"
+      ],
       "text": "每个对象记住被引用次数，归零即回收：确定性、无全局停顿，代价是频繁更新计数的开销与循环引用难题。"
     },
     {
       "name": "手动管理",
-      "langs": ["c", "cpp", "zig", "rust"],
+      "langs": [
+        "c",
+        "cpp",
+        "zig",
+        "rust"
+      ],
       "text": "分配与释放是显式代码：C/c++ 靠约定与规范，Zig 用 defer/分配器参数收紧纪律，Rust 的 unsafe 块与 C++ 的 RAII 是手动区域的安全围栏。"
     },
     {
       "name": "所有权系统（ownership）",
-      "langs": ["rust"],
+      "langs": [
+        "rust"
+      ],
       "text": "每个值有唯一所有者，移动语义转移所有权，借用检查器在编译期排除悬垂与数据竞争——GC 的安全 + 手动的零开销。"
     },
     {
       "name": "RAII 与作用域绑定",
-      "langs": ["cpp", "rust", "zig"],
+      "langs": [
+        "cpp",
+        "rust",
+        "zig"
+      ],
       "text": "资源生命周期绑定对象/作用域：构造即获取、析构即释放。GC 语言用 try-with-resources / with / defer 表达同一纪律。"
     }
   ],
@@ -77,5 +106,7 @@
       "text": "GC 的保证是运行时给予的，语言边界友好、与 FFI 无冲突；所有权系统的保证在编译期，零运行时成本，但学习曲线陡峭，部分模式需要与借用检查器搏斗。"
     }
   ],
-  "relatedFeatures": ["gc"]
+  "relatedFeatures": [
+    "gc"
+  ]
 }

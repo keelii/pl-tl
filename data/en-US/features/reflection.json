@@ -2,7 +2,7 @@
   "id": "reflection",
   "name": "Reflection & Runtime Metaprogramming",
   "nameEn": "",
-  "summary": "Treating the program itself as data at runtime: inspecting types and methods, intercepting unknown messages, assembling behavior on the fly. Ordinary APIs operate on values; reflection operates on the shape of the program. From Java's industrialized reflection and the dynamic languages' method_missing/__call/Proxy, to Go leaning on it for all of encoding/json — while Rust and Zig deliberately ship no runtime reflection, trading that flexibility for compile-time safety.",
+  "summary": "The program itself as data at run time: inspecting types and methods, intercepting unknown messages, assembling behavior dynamically — ordinary APIs operate on values, reflection on the program's shape.",
   "aliases": [
     "反射",
     "reflection",

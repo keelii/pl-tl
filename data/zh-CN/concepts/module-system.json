@@ -2,7 +2,7 @@
   "id": "module-system",
   "name": "模块系统",
   "nameEn": "Module System",
-  "summary": "模块系统回答程序如何切分成可命名的单元：内部符号哪些对外可见、单元之间如何引用、引用在编译期还是运行期解析。命名空间与包的分层、循环依赖的处理、显式导出与隐式全局的取舍——这些决定了一个项目长到十万行时是否还能被理解。",
+  "summary": "程序如何切分成可命名的单元：哪些符号对外可见、单元间如何引用、引用何时解析。",
   "origin": "模块化的原始动机是名字冲突与编译单元切分：Wirth 的 Modula-2（1978）以「模块」为名，显式 import/export 加上独立编译检查，正面解决了 Pascal 的程序切分问题；ML 的 functor 更把模块做进类型系统的高度。工程侧，C 的 include 只是文本粘贴——真正的模块语义（可见性控制、显式依赖图）要等 Java 的 package 与 JavaScript 的 ES2015 模块才在主流语言中补全。最新的一课来自依赖管理：Cargo 与 Go modules 证明它是语言设计的一部分，而不是外围工具。",
   "evolution": [
     {
@@ -34,27 +34,52 @@
   "approaches": [
     {
       "name": "显式导出 + 命名空间",
-      "langs": ["java", "csharp", "rust", "swift", "kotlin", "scala", "dart", "elixir"],
+      "langs": [
+        "java",
+        "csharp",
+        "rust",
+        "swift",
+        "kotlin",
+        "scala",
+        "dart",
+        "elixir"
+      ],
       "text": "pub/use/export 控制可见性，全限定路径静态可查；重构与工具链的确定性最好。"
     },
     {
       "name": "文件即模块",
-      "langs": ["python", "ruby", "javascript", "typescript", "lua", "perl"],
+      "langs": [
+        "python",
+        "ruby",
+        "javascript",
+        "typescript",
+        "lua",
+        "perl"
+      ],
       "text": "模块与文件系统同构：import 路径即文件路径，认知负担最低；目录结构直接成为命名空间。"
     },
     {
       "name": "声明与实现分离",
-      "langs": ["c", "cpp", "objectivec"],
+      "langs": [
+        "c",
+        "cpp",
+        "objectivec"
+      ],
       "text": ".h 声明与 .c 实现分离的文本包含：历史悠久、工具链成熟，但「模块边界靠约定不靠语言」——可见性与依赖图都不被编译器保证。"
     },
     {
       "name": "大小写即可见性",
-      "langs": ["go"],
+      "langs": [
+        "go"
+      ],
       "text": "首字母大写导出、小写私有：零语法成本的可见性控制，简洁到极致，代价是粒度只有一档。"
     },
     {
       "name": "语言弱模块 + 生态补全",
-      "langs": ["php", "r"],
+      "langs": [
+        "php",
+        "r"
+      ],
       "text": "语言核心只提供命名空间机制，包管理与加载由 Composer/CRAN 生态约定承担。"
     }
   ],
@@ -72,5 +97,7 @@
       "text": "包管理作为外围工具的代价是生态分裂（Python/JS 都付出过十年之争）；Cargo 与 Go modules 证明版本解析、可复现构建值得进语言工作流——晚内建比不内建好，早内建比晚内建好。"
     }
   ],
-  "relatedFeatures": []
+  "relatedFeatures": [
+    "module-system"
+  ]
 }

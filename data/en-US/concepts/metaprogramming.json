@@ -2,7 +2,7 @@
   "id": "metaprogramming",
   "name": "Metaprogramming",
   "nameEn": "",
-  "summary": "Metaprogramming lets a program treat programs themselves as the object of manipulation: macros expanding code at compile time, reflection inspecting structure at run time, and eval generating execution on the fly. When and within what boundaries a language offers this power determines what kind of ecosystem it can grow.",
+  "summary": "Treat programs themselves as the object of manipulation: macros expanding at compile time, reflection inspecting structure at run time, eval executing on the fly.",
   "origin": "Lisp unified code and data in S-expressions from 1958 onward: programs are lists, lists are programs, and eval was the first runtime metaprogramming primitive. Macros became Lisp's lifeblood — not text substitution but compile-time functions from syntax tree to syntax tree. The C preprocessor demoted macros to text replacement; Java industrialized reflection as the runtime inspection of class structure. Since then the two routes kept deepening: compile-time (C++ templates turning out to be Turing-complete, Rust proc macros) and run-time (JavaScript's Proxy, Ruby's method_missing). Metaprogramming is an amplifier of language power — frameworks use it to absorb boilerplate, at the cost that \"the code you read\" is no longer \"the code that runs\".",
   "evolution": [
     {
@@ -39,27 +39,65 @@
   "approaches": [
     {
       "name": "Compile-time macros (syntax-tree level)",
-      "langs": ["rust", "julia", "haskell", "elixir", "clojure", "c"],
+      "langs": [
+        "rust",
+        "julia",
+        "haskell",
+        "elixir",
+        "clojure",
+        "c"
+      ],
       "text": "Macros act on syntax trees rather than text: defmacro in the Lisp family (Clojure, Elixir), Julia's hygienic macros, and Rust's proc macros all expand before the type checker runs."
     },
     {
       "name": "Runtime reflection",
-      "langs": ["java", "csharp", "kotlin", "swift", "dart", "php", "python", "ruby", "javascript", "typescript", "scala", "perl", "r"],
+      "langs": [
+        "java",
+        "csharp",
+        "kotlin",
+        "swift",
+        "dart",
+        "php",
+        "python",
+        "ruby",
+        "javascript",
+        "typescript",
+        "scala",
+        "perl",
+        "r"
+      ],
       "text": "Inspecting type structure and annotations at run time: the infrastructure of serialization, ORM and dependency injection. Dynamic languages reflect on everything natively; static languages open a window at the boundary."
     },
     {
       "name": "Runtime generation and modification",
-      "langs": ["javascript", "python", "ruby", "clojure", "perl", "php", "lua"],
+      "langs": [
+        "javascript",
+        "python",
+        "ruby",
+        "clojure",
+        "perl",
+        "php",
+        "lua"
+      ],
       "text": "eval, dynamically defined methods, proxy objects (Proxy), monkey patching: the greatest flexibility, the hardest-to-trace execution paths, the most fragile security boundary."
     },
     {
       "name": "Templates and generics",
-      "langs": ["cpp", "rust", "haskell", "scala"],
+      "langs": [
+        "cpp",
+        "rust",
+        "haskell",
+        "scala"
+      ],
       "text": "C++ template computation and specialization are metaprogramming living inside the type system; trait and type class derivation makes boilerplate generation a first-class service of the language."
     },
     {
       "name": "Compile-time reflection (static derivation)",
-      "langs": ["rust", "haskell", "swift"],
+      "langs": [
+        "rust",
+        "haskell",
+        "swift"
+      ],
       "text": "Derive macros (#[derive], deriving) and Swift's Mirror move reflection from run time to compile time, keeping the convenience of structural inspection without the runtime cost."
     }
   ],
@@ -77,5 +115,8 @@
       "text": "Hygienic macros prevent accidental variable capture but constrain how expansion is written; unhygienic macros (the C preprocessor, some dynamic techniques) are completely free, with no protection when they hit the reefs of scope and evaluation order."
     }
   ],
-  "relatedFeatures": ["reflection", "macros"]
+  "relatedFeatures": [
+    "reflection",
+    "macros"
+  ]
 }

@@ -2,7 +2,7 @@
   "id": "closure",
   "name": "Closures",
   "nameEn": "",
-  "summary": "A closure is a function value that captures variables from its lexical environment: passed around as a first-class citizen, it can still refer to the scope where it was defined. It is a fundamental building block for callbacks, deferred computation, and functional style — and a recurring theme across language evolution.",
+  "summary": "A function value capturing its lexical environment: carried anywhere, still referring to the scope where it was defined — the building block of callbacks and functional style.",
   "aliases": [
     "闭包",
     "lambda",

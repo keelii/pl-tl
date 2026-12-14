@@ -1,0 +1,132 @@
+{
+  "id": "module-system",
+  "name": "模块与导入",
+  "nameEn": "Modules & Imports",
+  "summary": "代码如何切分、命名与复用：名字从哪来、依赖如何声明、边界如何执行——各语言答案不同。",
+  "aliases": [
+    "模块",
+    "导入",
+    "包管理",
+    "module",
+    "modules",
+    "import",
+    "package",
+    "namespace",
+    "crate"
+  ],
+  "concept": "module-system",
+  "code": {
+    "python": {
+      "since": "1.0",
+      "date": "1991-02",
+      "lines": [
+        "import json",
+        "from mypkg import core   # 包 = 目录 + __init__.py"
+      ]
+    },
+    "javascript": {
+      "since": "ES2015",
+      "date": "2015-06",
+      "lines": [
+        "import { readFileSync } from 'node:fs';",
+        "export const parse = s => s.trim();",
+        "// 静态结构，加载时机确定——CommonJS 之争的终局"
+      ]
+    },
+    "go": {
+      "since": "1.11",
+      "date": "2018-08",
+      "lines": [
+        "// go.mod: module example.com/app（声明模块路径与版本）",
+        "import \"example.com/mypkg\""
+      ]
+    },
+    "rust": {
+      "since": "1.0",
+      "date": "2015-05-15",
+      "lines": [
+        "// Cargo.toml: [dependencies] serde = \"1\"",
+        "use serde::Serialize;",
+        "// crate = 编译单元，workspace 组织多 crate"
+      ]
+    },
+    "java": {
+      "since": "9",
+      "date": "2017-09-21",
+      "lines": [
+        "// module-info.java：JPMS 把包升级为具名模块",
+        "module com.example.app {",
+        "    requires com.example.lib;",
+        "}"
+      ]
+    },
+    "cpp": {
+      "since": "C++20",
+      "date": "2020-12",
+      "lines": [
+        "import std;   // 具名模块，告别 #include 的文本包含"
+      ]
+    },
+    "php": {
+      "since": "5.3",
+      "date": "2009-06-30",
+      "lines": [
+        "namespace App\\Core;",
+        "use App\\Util\\Str;   // 5.3 命名空间：下划线前缀时代的终结"
+      ]
+    },
+    "perl": {
+      "since": "5.0",
+      "date": "1994-10-17",
+      "lines": [
+        "use List::Util qw(sum);   # use + CPAN：生态分发的地基"
+      ]
+    },
+    "ruby": {
+      "since": "1.0",
+      "date": "1996-12-25",
+      "lines": [
+        "require 'json'   # require 装载，gem 装包——两件事分开"
+      ]
+    },
+    "elixir": {
+      "since": "1.0",
+      "date": "2014-09",
+      "lines": [
+        "defmodule App.Core do",
+        "end",
+        "# Mix 项目结构，deps 声明依赖"
+      ]
+    },
+    "julia": {
+      "since": "0.1",
+      "date": "2012-02",
+      "lines": [
+        "using LinearAlgebra      # using 引入名字",
+        "import JSON as J3        # import 精确控制"
+      ]
+    },
+    "haskell": {
+      "since": "1.0",
+      "date": "1990-04",
+      "lines": [
+        "module App.Core (parse) where   -- 导出列表：模块的公开面"
+      ]
+    },
+    "clojure": {
+      "since": "1.0",
+      "date": "2009-05",
+      "lines": [
+        "(ns app.core",
+        "  (:require [clojure.string :as str]))"
+      ]
+    },
+    "zig": {
+      "since": "0.1",
+      "date": "2016-02",
+      "lines": [
+        "const std = @import(\"std\");   // 编译期解析路径，无全局安装"
+      ]
+    }
+  }
+}

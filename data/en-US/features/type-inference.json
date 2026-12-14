@@ -2,7 +2,7 @@
   "id": "type-inference",
   "name": "Type Inference",
   "nameEn": "",
-  "summary": "Type inference lets the compiler derive types from context: fewer type annotations while keeping static checking. Haskell's Hindley-Milner is the theoretical benchmark of complete inference; C++/Java/C# adopted it in a restrained, local form; Go/Rust/Swift/Kotlin make inference the default experience.",
+  "summary": "The compiler derives types from context: fewer annotations, static checking retained — from Hindley-Milner's full inference to the local forms in mainstream languages.",
   "aliases": [
     "类型推断",
     "type inference",

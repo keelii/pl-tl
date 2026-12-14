@@ -2,7 +2,7 @@
   "id": "coroutines",
   "name": "Coroutines & Generators",
   "nameEn": "",
-  "summary": "Coroutines and generators are functions that can pause and resume: they yield control at yield and continue from the suspension point on the next entry. Generators produce lazy sequences, and coroutines underpin cooperative concurrency — from Lua's stackful coroutines to goroutines, languages have answered 'a suspendable unit of execution' in different ways.",
+  "summary": "Functions that suspend and resume: yield hands over control, the next entry continues from the pause point — generators produce lazy sequences, coroutines power cooperative concurrency.",
   "aliases": [
     "协程",
     "生成器",

@@ -2,7 +2,7 @@
   "id": "jit",
   "name": "JIT 编译",
   "nameEn": "Just-In-Time Compilation",
-  "summary": "JIT 编译在运行时把热点代码编译为机器码，兼具解释器的启动速度与静态编译的峰值性能。Python 3.13、PHP 8、Ruby YJIT 先后引入，而 Java、JavaScript、Julia、C# 则生而构建于 JIT 之上。",
+  "summary": "运行时把热点代码编译为机器码：兼具解释器启动与静态编译的峰值性能——Java/JS 的地基。",
   "aliases": [
     "JIT",
     "即时编译"
