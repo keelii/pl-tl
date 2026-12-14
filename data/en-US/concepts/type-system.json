@@ -89,6 +89,20 @@
       "text": "Optional annotations layered over a dynamic language: unannotated code stays dynamic, annotated code gets checked. TypeScript was born this way, and Python's type hints follow the same idea."
     }
   ],
+  "cases": [
+    {
+      "name": "Haskell",
+      "text": "The type system as proof assistant: purity, type classes, inference — the banner of \"make illegal states unrepresentable\"."
+    },
+    {
+      "name": "Rust",
+      "text": "Memory safety carried by types: ownership, borrowing and lifetimes are all compile-time checks with zero runtime cost."
+    },
+    {
+      "name": "TypeScript",
+      "text": "The flag-bearer of gradual typing: structural types plus inference, adding types to a dynamic ecosystem without overturning it."
+    }
+  ],
   "tradeoffs": [
     {
       "title": "Static vs dynamic",

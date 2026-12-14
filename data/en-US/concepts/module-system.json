@@ -83,6 +83,20 @@
       "text": "The language core provides only namespace mechanisms; package management and loading are carried by Composer/CRAN ecosystem conventions."
     }
   ],
+  "cases": [
+    {
+      "name": "Cargo (Rust)",
+      "text": "The experience benchmark of package management: dependencies, build, test and publish in one — the community's acknowledged ceiling."
+    },
+    {
+      "name": "npm (JavaScript)",
+      "text": "The largest package ecosystem in history: from the CommonJS wars to ES modules, the standard eventually absorbed practice."
+    },
+    {
+      "name": "Go modules",
+      "text": "From a decade of GOPATH pain to declarative modules: a textbook of minimalist design."
+    }
+  ],
   "tradeoffs": [
     {
       "title": "Circular dependencies",

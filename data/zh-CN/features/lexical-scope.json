@@ -1,0 +1,149 @@
+{
+  "id": "lexical-scope",
+  "name": "词法作用域",
+  "nameEn": "Lexical Scope",
+  "summary": "作用域规则回答「名字指谁」：词法作用域在写代码的地方决定可见性（编译期可判定），动态作用域在调用的地方决定（运行时栈决定）。现代语言几乎清一色词法作用域——它是闭包的前提（捕获的是定义处的环境，不是调用处的）；而各语言在作用域的粒度上仍有真实分野：函数级还是块级、var 提升还是 let， Perl 用 my 与 local 把两种作用域并排放着当教材。",
+  "aliases": [
+    "词法作用域",
+    "作用域",
+    "scope",
+    "lexical scope",
+    "closure",
+    "shadowing",
+    "块级作用域",
+    "block scope"
+  ],
+  "concept": "functional-programming",
+  "code": {
+    "python": {
+      "since": "2.2",
+      "date": "2001-12-21",
+      "lines": [
+        "# PEP 227：嵌套作用域（闭包前提）；函数级粒度，无块级",
+        "def outer(x):",
+        "    def inner():",
+        "        return x   # 词法捕获外层",
+        "    return inner"
+      ]
+    },
+    "javascript": {
+      "since": "ES2015",
+      "date": "2015-06",
+      "lines": [
+        "var a = 1; let b = 2;",
+        "{ let b = 3; var a = 2; }   // let 块级，var 溢出到函数",
+        "console.log(a, b);          // 2 2 —— var 提升，let 不"
+      ]
+    },
+    "perl": {
+      "since": "5.0",
+      "date": "1994-10-17",
+      "lines": [
+        "my $x = 1;      # 词法作用域（块级）",
+        "local $y = 2;  # 动态作用域——两种规则并存的活教材",
+        "sub f { $x + $y }"
+      ]
+    },
+    "c": {
+      "since": "K&R C",
+      "date": "1978-02",
+      "lines": [
+        "int x = 1;",
+        "{ int x = 2;        /* 块级 shadowing */",
+        "  printf(\"%d\", x);  /* 2 */ }"
+      ]
+    },
+    "cpp": {
+      "since": "Cfront 时代",
+      "date": "1985-10",
+      "lines": [
+        "for (int i = 0; i < n; ++i) { /* i 只活在块内 */",
+        "}",
+        "// int i = 5;  // OK：外层 i 已离场"
+      ]
+    },
+    "java": {
+      "since": "1.0",
+      "date": "1996-01-23",
+      "lines": [
+        "int x = 1;",
+        "// for (int x : xs) {}  // 编译错：块内重复声明",
+        "if (true) { int y = 1; }  // y 只活在块内"
+      ]
+    },
+    "go": {
+      "since": "1.0",
+      "date": "2012-03-28",
+      "lines": [
+        "x := 1",
+        "if true {",
+        "    x := 2   // 块内 shadow——vet 会提醒你",
+        "    _ = x",
+        "}",
+        "_ = x"
+      ]
+    },
+    "rust": {
+      "since": "1.0",
+      "date": "2015-05-15",
+      "lines": [
+        "let x = 1;",
+        "let x = x + 1;   // shadowing 是惯用法不是错误",
+        "{ let x = 3; }  // 块结束即离场，Drop 在此触发"
+      ]
+    },
+    "ruby": {
+      "since": "1.0",
+      "date": "1996-12-25",
+      "lines": [
+        "x = 1",
+        "[1].each { |x| }   # 块自带新作用域",
+        "puts x             # 1：块内不污染外层"
+      ]
+    },
+    "clojure": {
+      "since": "1.0",
+      "date": "2009-05",
+      "lines": [
+        "(let [x 1]",
+        "  (let [x (inc x)]  ; 词法 shadow",
+        "    x))  ;=> 2 —— Lisp 家族改宗词法作用域"
+      ]
+    },
+    "lua": {
+      "since": "5.0",
+      "date": "2003-04",
+      "lines": [
+        "local x = 1",
+        "do local x = 2 end  -- do 块 = 词法边界",
+        "print(x)             -- 1"
+      ]
+    },
+    "haskell": {
+      "since": "1.0",
+      "date": "1990-04",
+      "lines": [
+        "f x = g + x",
+        "  where g = x * 2   -- where 绑定在词法上属于 f"
+      ]
+    },
+    "elixir": {
+      "since": "1.0",
+      "date": "2014-09",
+      "lines": [
+        "x = 1",
+        "if true do x = 2 end   # if 是宏，块级作用域",
+        "# x 仍是 1（不可变，重新绑定不出块）"
+      ]
+    },
+    "zig": {
+      "since": "0.1",
+      "date": "2016-02",
+      "lines": [
+        "const x: u8 = 1;",
+        "{ const x: u8 = 2; }  // 显式 shadow 是 Zig 惯例",
+        "_ = x;"
+      ]
+    }
+  }
+}

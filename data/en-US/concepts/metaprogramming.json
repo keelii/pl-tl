@@ -101,6 +101,20 @@
       "text": "Derive macros (#[derive], deriving) and Swift's Mirror move reflection from run time to compile time, keeping the convenience of structural inspection without the runtime cost."
     }
   ],
+  "cases": [
+    {
+      "name": "Clojure macros",
+      "text": "The last bastion of the Lisp family: code as data, macros transforming the language from within."
+    },
+    {
+      "name": "Ruby on Rails",
+      "text": "The industrial peak of metaprogramming: dynamic methods, module mixing — convention over configuration rests on it."
+    },
+    {
+      "name": "Java annotation processors",
+      "text": "The other face of the reflection era: Lombok and MapStruct replace runtime magic with compile-time generation."
+    }
+  ],
   "tradeoffs": [
     {
       "title": "Power vs readability",

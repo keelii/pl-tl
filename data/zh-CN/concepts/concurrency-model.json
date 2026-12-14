@@ -89,6 +89,24 @@
       "text": "协程配语法糖，把异步代码写成顺序风格；挂起点显式可见，调度交给运行时。"
     }
   ],
+  "cases": [
+    {
+      "name": "Go 与 goroutine",
+      "text": "CSP 的工业胜利：M:N 调度 + channel，并发不再是专家专属。"
+    },
+    {
+      "name": "Erlang/OTP（Elixir）",
+      "text": "Actor 模型的巅峰之作：亿万进程、监督树、九个九的可用性。"
+    },
+    {
+      "name": "Node.js 事件循环",
+      "text": "单线程并发的极端证明：I/O 密集场景下砍掉了所有锁。"
+    },
+    {
+      "name": "Java 虚拟线程（Loom）",
+      "text": "2023 年的新答案：百万级轻量线程，把回调时代拉回同步写法。"
+    }
+  ],
   "tradeoffs": [
     {
       "title": "共享内存 vs 消息传递",
@@ -107,6 +125,7 @@
     "async",
     "coroutines",
     "actor",
-    "single-thread"
+    "single-thread",
+    "locking"
   ]
 }

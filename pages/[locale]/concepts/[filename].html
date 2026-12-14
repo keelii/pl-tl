@@ -65,6 +65,20 @@
     </section>
     {% endif %}
 
+    {% if page.topic.cases %}
+    <section class="concept-section">
+      <h2 class="topic-nav-title">{{ "conceptCasesTitle" | t }}</h2>
+      <div class="concept-approaches">
+        {% for c in page.topic.cases %}
+        <article class="concept-approach">
+          <h3>{{ c.name }}</h3>
+          <p>{{ c.text }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
     {% if page.topic.tradeoffs %}
     <section class="concept-section">
       <h2 class="topic-nav-title">{{ "conceptTradeoffsTitle" | t }}</h2>

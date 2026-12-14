@@ -90,6 +90,24 @@
       "text": "The supervision tree takes over assembly, startup and crash-restarts — the dependency graph is the runtime graph: DI's distinctive BEAM-shaped form."
     }
   ],
+  "cases": [
+    {
+      "name": "Spring (Java)",
+      "text": "The totem of DI: from XML wiring to annotations, the container redefined enterprise Java."
+    },
+    {
+      "name": "ASP.NET Core (C#)",
+      "text": "DI as platform plumbing: IServiceCollection is the framework's foundation, not a plug-in."
+    },
+    {
+      "name": "Angular and NestJS",
+      "text": "Containers on the front-end and Node: decorators declare dependencies, the framework assembles."
+    },
+    {
+      "name": "Koin and Hilt (Kotlin/Android)",
+      "text": "Mobile's two routes: a lightweight DSL container vs annotation-driven code generation."
+    }
+  ],
   "tradeoffs": [
     {
       "title": "Explicit vs magic",

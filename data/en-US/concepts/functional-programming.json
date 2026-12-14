@@ -76,6 +76,20 @@
       "text": "S-expressions and macros share one root: program as data, transformation as a first-class capability. R's vectorized functional style is the natural shape of data analysis."
     }
   ],
+  "cases": [
+    {
+      "name": "Haskell",
+      "text": "Functional programming in its full form: purity, laziness, monads — \"no side effects\" built into the language skeleton."
+    },
+    {
+      "name": "React (JS)",
+      "text": "The largest deployment of functional ideas: UI = f(state), immutable data driving billions of front-ends."
+    },
+    {
+      "name": "Clojure",
+      "text": "The bridge between the Lisp family and industry: immutable data structures plus STM, running on the biggest managed platforms."
+    }
+  ],
   "tradeoffs": [
     {
       "title": "Mutable vs immutable",
@@ -95,6 +109,7 @@
     "lazy-eval",
     "pattern-matching",
     "adt",
-    "coroutines"
+    "coroutines",
+    "lexical-scope"
   ]
 }

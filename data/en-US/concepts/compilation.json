@@ -90,6 +90,24 @@
       "text": "JIT during development (hot reload) plus AOT for release: switching execution shape by scenario gains both iteration speed and shipped performance."
     }
   ],
+  "cases": [
+    {
+      "name": "HotSpot (JVM)",
+      "text": "The peak of tiered JIT: interpreter → C1 → C2, deep optimization driven by runtime profiling."
+    },
+    {
+      "name": "V8 (JavaScript)",
+      "text": "The engine miracle that pushed a scripting language toward native speed: hidden classes, inline caches, TurboFan."
+    },
+    {
+      "name": "The Go compiler",
+      "text": "Built for engineering experience: full builds in seconds, cross-compilation out of the box — no excuse for slow code."
+    },
+    {
+      "name": "The TypeScript compiler",
+      "text": "The representative of transpilation: type-check, then erase types and land on the host language."
+    }
+  ],
   "tradeoffs": [
     {
       "title": "Startup vs peak",

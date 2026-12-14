@@ -72,6 +72,20 @@
       "text": "Macros inject code at compile time: Elixir's use, Clojure macros, Rust proc macros (such as tracing's #[instrument]) — the earliest weave point with full type checking."
     }
   ],
+  "cases": [
+    {
+      "name": "Spring AOP / AspectJ (Java)",
+      "text": "The textbook implementation: dynamic proxies and bytecode weaving — transactions, logging, security all live on it."
+    },
+    {
+      "name": "The Rails middleware stack (Ruby)",
+      "text": "AOP in fact across the web world: Rack middleware inserts cross-cutting concerns into the request pipeline."
+    },
+    {
+      "name": "ASP.NET filters (C#)",
+      "text": "AOP on the MVC pipeline: action filters intercept execution from outside business code."
+    }
+  ],
   "tradeoffs": [
     {
       "title": "Implicit weaving vs explicit annotation",

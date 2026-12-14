@@ -2,7 +2,7 @@
   "site": {
     "title": "PL-TL · Programming Language Timeline",
     "subtitle": "Programming Language Timeline",
-    "description": "Programming language release timeline, feature comparison and concept deep dives: 24 languages, 290+ milestone releases, 24 feature topics and 12 concept topics."
+    "description": "Programming language release timeline, feature comparison and concept deep dives: 24 languages, 290+ milestone releases, 26 feature topics and 12 concept topics."
   },
   "ui": {
     "navHome": "Overview",
@@ -45,6 +45,7 @@
     "conceptOriginTitle": "Origin",
     "conceptEvolutionTitle": "Evolution",
     "conceptApproachesTitle": "How languages implement it",
+    "conceptCasesTitle": "In Practice",
     "conceptTradeoffsTitle": "Trade-offs & Reflections",
     "conceptRelatedTitle": "Related features",
     "featureUnit": "related features",

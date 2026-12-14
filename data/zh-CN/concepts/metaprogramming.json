@@ -101,6 +101,20 @@
       "text": "派生宏（#[derive]、deriving）与 Swift 的 Mirror：把反射从运行时挪到编译期，保留「检视结构」的便利、去掉运行时开销。"
     }
   ],
+  "cases": [
+    {
+      "name": "Clojure 宏",
+      "text": "Lisp 系的最后堡垒：代码即数据，宏在语言内变换语言本身。"
+    },
+    {
+      "name": "Ruby on Rails",
+      "text": "元编程的工业巅峰：动态方法、模块混入，约定优于配置全靠它撑腰。"
+    },
+    {
+      "name": "Java 注解处理器",
+      "text": "反射时代的另一面：Lombok、MapStruct 用编译期生成替代运行时魔法。"
+    }
+  ],
   "tradeoffs": [
     {
       "title": "能力 vs 可读性",

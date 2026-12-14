@@ -92,6 +92,20 @@
       "text": "资源生命周期绑定对象/作用域：构造即获取、析构即释放。GC 语言用 try-with-resources / with / defer 表达同一纪律。"
     }
   ],
+  "cases": [
+    {
+      "name": "JVM（HotSpot）",
+      "text": "分代收集的教科书：新生代复制、老年代标记整理，G1/ZGC 把停顿推进到毫秒以下。"
+    },
+    {
+      "name": "Go 运行时",
+      "text": "并发三色标记 + 写屏障：GC 与 goroutine 并行，为服务端延迟而生。"
+    },
+    {
+      "name": "Rust 所有权",
+      "text": "无 GC 安全的极致：内存正确性完全由类型系统在编译期裁决。"
+    }
+  ],
   "tradeoffs": [
     {
       "title": "GC vs 手动",

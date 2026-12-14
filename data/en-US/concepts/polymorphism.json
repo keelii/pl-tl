@@ -106,6 +106,20 @@
       "text": "\"If it quacks, it's a duck\": behavior, not declaration, decides. Polymorphism comes free with runtime method lookup, at the cost of errors surfacing only at run time."
     }
   ],
+  "cases": [
+    {
+      "name": "Java generics & interfaces",
+      "text": "The industrial standard of subtype polymorphism; type erasure the compromise of its generics."
+    },
+    {
+      "name": "Rust traits",
+      "text": "Parametric and ad-hoc polymorphism unified: monomorphization avoids vtable overhead, the orphan rule keeps coherence."
+    },
+    {
+      "name": "Go interfaces",
+      "text": "Structural typing: no need to declare \"implements\" — the statically safe version of duck typing."
+    }
+  ],
   "tradeoffs": [
     {
       "title": "Early vs late binding",

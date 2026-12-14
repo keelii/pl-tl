@@ -89,6 +89,24 @@
       "text": "Coroutines plus syntactic sugar turn asynchronous code into sequential style. Suspension points stay explicitly visible; scheduling is left to the runtime."
     }
   ],
+  "cases": [
+    {
+      "name": "Go and goroutines",
+      "text": "CSP's industrial victory: M:N scheduling plus channels made concurrency no longer expert-only."
+    },
+    {
+      "name": "Erlang/OTP (Elixir)",
+      "text": "The pinnacle of the Actor model: billions of processes, supervision trees, nine nines of availability."
+    },
+    {
+      "name": "The Node.js event loop",
+      "text": "The extreme proof of single-threaded concurrency: every lock eliminated in I/O-heavy workloads."
+    },
+    {
+      "name": "Java virtual threads (Loom)",
+      "text": "2023's new answer: millions of lightweight threads pulling the callback era back to synchronous code."
+    }
+  ],
   "tradeoffs": [
     {
       "title": "Shared memory vs message passing",
@@ -107,6 +125,7 @@
     "async",
     "coroutines",
     "actor",
-    "single-thread"
+    "single-thread",
+    "locking"
   ]
 }

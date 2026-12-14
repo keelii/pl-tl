@@ -1,0 +1,137 @@
+{
+  "id": "locking",
+  "name": "Locks & Atomics",
+  "nameEn": "",
+  "summary": "The foundation of shared-memory concurrency: mutexes make critical sections exclusive, read-write locks exploit read-heavy workloads, and atomics do lock-free read-modify-write on the smallest units. Languages differ in the semantics — Rust locks the data inside the lock (forget to lock and you cannot even access it), C++ makes forgetting to unlock impossible with RAII, Go leans on defer; the \"no locks\" of JS and PHP is a byproduct of being single-threaded, and Elixir retires locks via process isolation — but wherever shared mutable state exists, locks remain the inescapable primitive.",
+  "aliases": [
+    "锁",
+    "互斥锁",
+    "mutex",
+    "lock",
+    "rwlock",
+    "atomic",
+    "原子操作",
+    "synchronized",
+    "spinlock"
+  ],
+  "concept": "concurrency-model",
+  "code": {
+    "c": {
+      "since": "POSIX",
+      "date": "1995-06",
+      "lines": [
+        "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;",
+        "pthread_mutex_lock(&m);",
+        "counter++;",
+        "pthread_mutex_unlock(&m);   /* manual pairing — forget it and you deadlock */"
+      ]
+    },
+    "cpp": {
+      "since": "C++11",
+      "date": "2011-09",
+      "lines": [
+        "std::mutex m;",
+        "{",
+        "    std::lock_guard<std::mutex> g(m);  // RAII: unlocks when the block ends",
+        "    ++counter;",
+        "}"
+      ]
+    },
+    "java": {
+      "since": "1.0",
+      "date": "1996-01-23",
+      "lines": [
+        "synchronized (this) { counter++; }   // a language-level keyword",
+        "// Java 5+: ReentrantLock with timed/interruptible tryLock"
+      ]
+    },
+    "csharp": {
+      "since": "1.0",
+      "date": "2002-02-13",
+      "lines": [
+        "private readonly object gate = new();",
+        "lock (gate) { counter++; }   // syntactic sugar over Monitor"
+      ]
+    },
+    "go": {
+      "since": "1.0",
+      "date": "2012-03-28",
+      "lines": [
+        "var mu sync.Mutex",
+        "mu.Lock()",
+        "defer mu.Unlock()   // defer as the safety net: no leaked locks on panics",
+        "counter++"
+      ]
+    },
+    "rust": {
+      "since": "1.0",
+      "date": "2015-05-15",
+      "lines": [
+        "let counter = Mutex::new(0);",
+        "*counter.lock().unwrap() += 1;   // the data lives inside the lock:",
+        "// no lock, no reference — forgetting is a compile error"
+      ]
+    },
+    "kotlin": {
+      "since": "1.0",
+      "date": "2016-02-15",
+      "lines": [
+        "val m = Mutex()",
+        "m.withLock { counter++ }   // suspending lock, blocks no thread"
+      ]
+    },
+    "swift": {
+      "since": "5.5",
+      "date": "2021-09-20",
+      "lines": [
+        "// the 5.5 concurrency era: actor isolation over locks",
+        "actor Counter { var n = 0; func inc() { n += 1 } }"
+      ]
+    },
+    "python": {
+      "since": "1.5.1",
+      "date": "1998-04-30",
+      "lines": [
+        "lock = threading.Lock()",
+        "with lock:   # still needed inside the GIL for compound operations",
+        "    counter += 1"
+      ]
+    },
+    "ruby": {
+      "since": "1.0",
+      "date": "1996-12-25",
+      "lines": [
+        "m = Mutex.new",
+        "m.synchronize { counter += 1 }   # MRI has a GVL; the lock guards logical atomicity"
+      ]
+    },
+    "javascript": {
+      "since": "ES2017",
+      "date": "2017-06",
+      "lines": [
+        "// SharedArrayBuffer + Atomics: atomic primitives for shared memory between workers",
+        "Atomics.add(shared, 0, 1);"
+      ]
+    },
+    "julia": {
+      "since": "1.0",
+      "date": "2018-08-08",
+      "lines": [
+        "lock = ReentrantLock()",
+        "lock() do",
+        "    counter[] += 1",
+        "end"
+      ]
+    },
+    "zig": {
+      "since": "0.7",
+      "date": "2020-11",
+      "lines": [
+        "var mu: std.Thread.Mutex = .{};",
+        "mu.lock();",
+        "defer mu.unlock();",
+        "counter += 1;"
+      ]
+    }
+  }
+}

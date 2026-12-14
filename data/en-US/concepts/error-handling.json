@@ -87,6 +87,20 @@
       "text": "pcall/eval turn catching into an explicit return value: the pragmatic form of \"catch failure at the boundary\" in dynamic languages."
     }
   ],
+  "cases": [
+    {
+      "name": "Rust std::result",
+      "text": "Failure as a plain value, practiced across the whole standard library — Result everywhere, ? as the idiom."
+    },
+    {
+      "name": "The Go standard library",
+      "text": "The error-value philosophy at scale: a million if err != nil in exchange for failure paths visible in signatures."
+    },
+    {
+      "name": "Erlang/Elixir's let it crash",
+      "text": "The classic in the opposite direction: don't catch, let it crash — the supervision tree handles recovery."
+    }
+  ],
   "tradeoffs": [
     {
       "title": "Exceptions vs error values",

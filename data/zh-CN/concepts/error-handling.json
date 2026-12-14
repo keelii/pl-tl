@@ -87,6 +87,20 @@
       "text": "pcall/eval 把异常捕获为显式返回值：动态语言里「在边界处兜住失败」的实用主义形态。"
     }
   ],
+  "cases": [
+    {
+      "name": "Rust std::result",
+      "text": "把失败做成普通值的全库实践：Result 遍布标准库，? 传播成为惯用法。"
+    },
+    {
+      "name": "Go 标准库",
+      "text": "错误值哲学的大规模落地：if err != nil 重复百万次，换来签名可见的失败路径。"
+    },
+    {
+      "name": "Erlang/Elixir 的 let it crash",
+      "text": "反方向的经典：不捕获、让它崩溃，监督树负责重启——错误处理交给架构层。"
+    }
+  ],
   "tradeoffs": [
     {
       "title": "异常 vs 错误值",

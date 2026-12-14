@@ -78,6 +78,20 @@
       "text": "Structs plus interfaces/traits plus composition replace inheritance chains: the object remains the unit of encapsulation, but polymorphism is carried by interfaces and generics."
     }
   ],
+  "cases": [
+    {
+      "name": "Java",
+      "text": "OO's industrial flagship: \"everything is an object\" by design; class hierarchies carrying three decades of enterprise code."
+    },
+    {
+      "name": "Ruby",
+      "text": "Pure OO romanticism: even Integer is an object; metaprogramming lets classes grow at runtime."
+    },
+    {
+      "name": "C# and .NET",
+      "text": "The pragmatic component-oriented route: properties, events, default interface implementations — OO in service of engineering."
+    }
+  ],
   "tradeoffs": [
     {
       "title": "Inheritance vs composition",

@@ -76,6 +76,20 @@
       "text": "S-表达式与宏同源：程序即数据，代码变换是语言的一等能力。R 的向量化函数式是数据分析领域的自然形态。"
     }
   ],
+  "cases": [
+    {
+      "name": "Haskell",
+      "text": "函数式的完全体：纯度、惰性、单子——把「无副作用」贯彻到语言骨架。"
+    },
+    {
+      "name": "React（JS）",
+      "text": "函数式思想最大规模的落地：UI = f(state)，不可变数据驱动十亿级前端。"
+    },
+    {
+      "name": "Clojure",
+      "text": "Lisp 系与工业的桥梁：不可变数据结构 + STM，函数式跑在最大托管平台上。"
+    }
+  ],
   "tradeoffs": [
     {
       "title": "可变 vs 不可变",
@@ -95,6 +109,7 @@
     "lazy-eval",
     "pattern-matching",
     "adt",
-    "coroutines"
+    "coroutines",
+    "lexical-scope"
   ]
 }

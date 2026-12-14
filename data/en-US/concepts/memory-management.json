@@ -92,6 +92,20 @@
       "text": "Resource lifetimes bound to objects or scopes: construction acquires, destruction releases. GC languages express the same discipline with try-with-resources / with / defer."
     }
   ],
+  "cases": [
+    {
+      "name": "JVM (HotSpot)",
+      "text": "The textbook of generational collection: copying young gen, mark-compact old gen; G1/ZGC push pauses below milliseconds."
+    },
+    {
+      "name": "The Go runtime",
+      "text": "Concurrent tri-color marking plus write barriers: GC runs alongside goroutines, built for server latency."
+    },
+    {
+      "name": "Rust ownership",
+      "text": "The extreme of GC-free safety: memory correctness decided entirely by the type system at compile time."
+    }
+  ],
   "tradeoffs": [
     {
       "title": "GC vs manual",

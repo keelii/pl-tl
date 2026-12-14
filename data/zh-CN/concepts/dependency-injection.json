@@ -90,6 +90,24 @@
       "text": "监督树把装配、启动、崩溃重启一并接管——依赖图即运行图，这是 DI 在 BEAM 世界的独特形态。"
     }
   ],
+  "cases": [
+    {
+      "name": "Spring（Java）",
+      "text": "DI 的图腾：从 XML 装配到注解驱动，容器重新定义了企业 Java 的写法。"
+    },
+    {
+      "name": "ASP.NET Core（C#）",
+      "text": "把 DI 做成平台内置：IServiceCollection 是框架的地基而非插件。"
+    },
+    {
+      "name": "Angular 与 NestJS",
+      "text": "前端与 Node 的容器实践：装饰器声明依赖，框架负责装配。"
+    },
+    {
+      "name": "Koin 与 Hilt（Kotlin/Android）",
+      "text": "移动端的轻量与编译期两条路线：DSL 容器 vs 注解代码生成。"
+    }
+  ],
   "tradeoffs": [
     {
       "title": "显式 vs 魔法",

@@ -1,0 +1,137 @@
+{
+  "id": "locking",
+  "name": "锁与原子操作",
+  "nameEn": "Locks & Atomics",
+  "summary": "共享内存并发的地基：互斥锁保证临界区互斥、读写锁区分读多写少、原子操作免锁完成最小单位的读改写。语言的高下在语义细节——Rust 把数据锁在锁里（忘了加锁就无法访问数据）、C++ 用 RAII 让解锁不可能被忘掉、Go 靠 defer 兜底；JS 与 PHP 的「无锁」不是礼物而是单线程的产物，Elixir 干脆用进程隔离让锁退场——但只要共享 mutable 状态存在，锁就依然是绕不开的原始形状。",
+  "aliases": [
+    "锁",
+    "互斥锁",
+    "mutex",
+    "lock",
+    "rwlock",
+    "atomic",
+    "原子操作",
+    "synchronized",
+    "spinlock"
+  ],
+  "concept": "concurrency-model",
+  "code": {
+    "c": {
+      "since": "POSIX",
+      "date": "1995-06",
+      "lines": [
+        "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;",
+        "pthread_mutex_lock(&m);",
+        "counter++;",
+        "pthread_mutex_unlock(&m);   /* 手工配对，忘了就是死锁 */"
+      ]
+    },
+    "cpp": {
+      "since": "C++11",
+      "date": "2011-09",
+      "lines": [
+        "std::mutex m;",
+        "{",
+        "    std::lock_guard<std::mutex> g(m);  // RAII：出块自动解锁",
+        "    ++counter;",
+        "}"
+      ]
+    },
+    "java": {
+      "since": "1.0",
+      "date": "1996-01-23",
+      "lines": [
+        "synchronized (this) { counter++; }   // 语言级关键字",
+        "// Java 5+：ReentrantLock + tryLock 可限时/可打断"
+      ]
+    },
+    "csharp": {
+      "since": "1.0",
+      "date": "2002-02-13",
+      "lines": [
+        "private readonly object gate = new();",
+        "lock (gate) { counter++; }   // Monitor 语法糖"
+      ]
+    },
+    "go": {
+      "since": "1.0",
+      "date": "2012-03-28",
+      "lines": [
+        "var mu sync.Mutex",
+        "mu.Lock()",
+        "defer mu.Unlock()   // defer 兜底：异常路径也不忘解锁",
+        "counter++"
+      ]
+    },
+    "rust": {
+      "since": "1.0",
+      "date": "2015-05-15",
+      "lines": [
+        "let counter = Mutex::new(0);",
+        "*counter.lock().unwrap() += 1;   // 数据被锁「包住」：",
+        "// 不加锁就拿不到引用——忘锁在编译期就不可能"
+      ]
+    },
+    "kotlin": {
+      "since": "1.0",
+      "date": "2016-02-15",
+      "lines": [
+        "val m = Mutex()",
+        "m.withLock { counter++ }   // 挂起式锁，不阻塞线程"
+      ]
+    },
+    "swift": {
+      "since": "5.5",
+      "date": "2021-09-20",
+      "lines": [
+        "// 5.5 并发时代：actor 隔离优先于锁",
+        "actor Counter { var n = 0; func inc() { n += 1 } }"
+      ]
+    },
+    "python": {
+      "since": "1.5.1",
+      "date": "1998-04-30",
+      "lines": [
+        "lock = threading.Lock()",
+        "with lock:   # GIL 之内仍需它保护跨字节码的复合操作",
+        "    counter += 1"
+      ]
+    },
+    "ruby": {
+      "since": "1.0",
+      "date": "1996-12-25",
+      "lines": [
+        "m = Mutex.new",
+        "m.synchronize { counter += 1 }   # MRI 有 GVL，锁护的是逻辑原子性"
+      ]
+    },
+    "javascript": {
+      "since": "ES2017",
+      "date": "2017-06",
+      "lines": [
+        "// SharedArrayBuffer + Atomics：worker 间共享内存的原子原语",
+        "Atomics.add(shared, 0, 1);"
+      ]
+    },
+    "julia": {
+      "since": "1.0",
+      "date": "2018-08-08",
+      "lines": [
+        "lock = ReentrantLock()",
+        "lock() do",
+        "    counter[] += 1",
+        "end"
+      ]
+    },
+    "zig": {
+      "since": "0.7",
+      "date": "2020-11",
+      "lines": [
+        "var mu: std.Thread.Mutex = .{};",
+        "mu.lock();",
+        "defer mu.unlock();",
+        "counter += 1;"
+      ]
+    }
+  }
+}

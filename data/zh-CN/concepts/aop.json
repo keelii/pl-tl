@@ -72,6 +72,20 @@
       "text": "编译期宏注入代码：Elixir 的 use、Clojure 的宏、Rust 过程宏（如 tracing 的 #[instrument]）——织入时机最早、类型检查最全。"
     }
   ],
+  "cases": [
+    {
+      "name": "Spring AOP / AspectJ（Java）",
+      "text": "AOP 的教科书实现：动态代理与字节码织入，事务、日志、安全横切全靠它。"
+    },
+    {
+      "name": "Rails 中间件栈（Ruby）",
+      "text": "Web 世界的事实 AOP：Rack 中间件把横切关注点插进请求管道。"
+    },
+    {
+      "name": "ASP.NET 过滤器（C#）",
+      "text": "MVC 管道上的 AOP：Action Filter 在业务代码之外拦截执行。"
+    }
+  ],
   "tradeoffs": [
     {
       "title": "隐式织入 vs 显式标注",

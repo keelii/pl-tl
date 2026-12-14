@@ -83,6 +83,20 @@
       "text": "语言核心只提供命名空间机制，包管理与加载由 Composer/CRAN 生态约定承担。"
     }
   ],
+  "cases": [
+    {
+      "name": "Cargo（Rust）",
+      "text": "包管理的体验标杆：依赖、构建、测试、发布一体化，社区公认天花板。"
+    },
+    {
+      "name": "npm（JavaScript）",
+      "text": "史上最大包生态：从 CommonJS 之争到 ES 模块，标准最终收编实践。"
+    },
+    {
+      "name": "Go modules",
+      "text": "从 GOPATH 十年之痛到声明式模块：极简设计教科书。"
+    }
+  ],
   "tradeoffs": [
     {
       "title": "循环依赖",

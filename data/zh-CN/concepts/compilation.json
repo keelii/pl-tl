@@ -90,6 +90,24 @@
       "text": "开发期 JIT（热重载）+ 发布期 AOT：按场景切换执行形态，兼得迭代速度与发布性能。"
     }
   ],
+  "cases": [
+    {
+      "name": "HotSpot（JVM）",
+      "text": "分层 JIT 的巅峰：解释 → C1 → C2，运行时 profiling 驱动深度优化。"
+    },
+    {
+      "name": "V8（JavaScript）",
+      "text": "把脚本语言推向原生性能的引擎奇迹：隐藏类、内联缓存、TurboFan。"
+    },
+    {
+      "name": "Go 编译器",
+      "text": "为工程体验而生：秒级全量编译、交叉编译一把梭，慢代码没有借口。"
+    },
+    {
+      "name": "TypeScript 编译器",
+      "text": "转译形态的代表：类型检查后抹去类型，落地到宿主语言运行。"
+    }
+  ],
   "tradeoffs": [
     {
       "title": "启动 vs 峰值",

@@ -1,0 +1,149 @@
+{
+  "id": "lexical-scope",
+  "name": "Lexical Scope",
+  "nameEn": "",
+  "summary": "Scope rules answer \"which binding does a name refer to\": lexical scope decides visibility where the code is written (determinable at compile time); dynamic scope decides it at the call site (the runtime stack). Modern languages are nearly unanimous on lexical scope — it is the precondition of closures (capturing the definition environment, not the caller's); yet real differences remain in granularity: function-level or block-level, var hoisting or let — and Perl keeps my and local side by side as a live textbook of both rules.",
+  "aliases": [
+    "词法作用域",
+    "作用域",
+    "scope",
+    "lexical scope",
+    "closure",
+    "shadowing",
+    "块级作用域",
+    "block scope"
+  ],
+  "concept": "functional-programming",
+  "code": {
+    "python": {
+      "since": "2.2",
+      "date": "2001-12-21",
+      "lines": [
+        "# PEP 227: nested scopes (the precondition of closures); function-level only, no block scope",
+        "def outer(x):",
+        "    def inner():",
+        "        return x   # lexically captures the outer binding",
+        "    return inner"
+      ]
+    },
+    "javascript": {
+      "since": "ES2015",
+      "date": "2015-06",
+      "lines": [
+        "var a = 1; let b = 2;",
+        "{ let b = 3; var a = 2; }   // let is block-scoped, var leaks to the function",
+        "console.log(a, b);          // 2 2 — var hoists, let does not"
+      ]
+    },
+    "perl": {
+      "since": "5.0",
+      "date": "1994-10-17",
+      "lines": [
+        "my $x = 1;      # lexical scope (block-level)",
+        "local $y = 2;  # dynamic scope — both rules coexist as a living textbook",
+        "sub f { $x + $y }"
+      ]
+    },
+    "c": {
+      "since": "K&R C",
+      "date": "1978-02",
+      "lines": [
+        "int x = 1;",
+        "{ int x = 2;        /* block-level shadowing */",
+        "  printf(\"%d\", x);  /* 2 */ }"
+      ]
+    },
+    "cpp": {
+      "since": "Cfront era",
+      "date": "1985-10",
+      "lines": [
+        "for (int i = 0; i < n; ++i) { /* i lives only inside the block */",
+        "}",
+        "// int i = 5;  // OK: the loop's i is already gone"
+      ]
+    },
+    "java": {
+      "since": "1.0",
+      "date": "1996-01-23",
+      "lines": [
+        "int x = 1;",
+        "// for (int x : xs) {}  // compile error: duplicate in block",
+        "if (true) { int y = 1; }  // y lives only inside the block"
+      ]
+    },
+    "go": {
+      "since": "1.0",
+      "date": "2012-03-28",
+      "lines": [
+        "x := 1",
+        "if true {",
+        "    x := 2   // shadow inside the block — vet will warn you",
+        "    _ = x",
+        "}",
+        "_ = x"
+      ]
+    },
+    "rust": {
+      "since": "1.0",
+      "date": "2015-05-15",
+      "lines": [
+        "let x = 1;",
+        "let x = x + 1;   // shadowing as idiom, not error",
+        "{ let x = 3; }  // leaving the block drops it here"
+      ]
+    },
+    "ruby": {
+      "since": "1.0",
+      "date": "1996-12-25",
+      "lines": [
+        "x = 1",
+        "[1].each { |x| }   # a block brings its own scope",
+        "puts x             # 1: blocks do not pollute the outer binding"
+      ]
+    },
+    "clojure": {
+      "since": "1.0",
+      "date": "2009-05",
+      "lines": [
+        "(let [x 1]",
+        "  (let [x (inc x)]  ; lexical shadow",
+        "    x))  ;=> 2 — the Lisp family's conversion to lexical scope"
+      ]
+    },
+    "lua": {
+      "since": "5.0",
+      "date": "2003-04",
+      "lines": [
+        "local x = 1",
+        "do local x = 2 end  -- a do block = lexical boundary",
+        "print(x)             -- 1"
+      ]
+    },
+    "haskell": {
+      "since": "1.0",
+      "date": "1990-04",
+      "lines": [
+        "f x = g + x",
+        "  where g = x * 2   -- where binds lexically to f"
+      ]
+    },
+    "elixir": {
+      "since": "1.0",
+      "date": "2014-09",
+      "lines": [
+        "x = 1",
+        "if true do x = 2 end   # if is a macro with block scope",
+        "# x is still 1 (immutability: rebinding stays in the block)"
+      ]
+    },
+    "zig": {
+      "since": "0.1",
+      "date": "2016-02",
+      "lines": [
+        "const x: u8 = 1;",
+        "{ const x: u8 = 2; }  // explicit shadowing is Zig convention",
+        "_ = x;"
+      ]
+    }
+  }
+}
