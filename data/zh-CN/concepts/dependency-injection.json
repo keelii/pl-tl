@@ -1,0 +1,110 @@
+{
+  "id": "dependency-injection",
+  "name": "依赖注入",
+  "nameEn": "Dependency Injection",
+  "summary": "依赖从哪来不由组件自己决定：不 new，而由外部经构造器、容器或函数参数提供。",
+  "origin": "思想早于名字：GoF《设计模式》（1994）里的策略、命令等模式已经把「传入」当成了第一原则，接口让依赖可替换、测试驱动让「注入替身」成为刚需。2002 年前后 Rod Johnson 的 Spring 与 PicoContainer 用容器自动装配取代手工工厂，Java 企业开发的地基就此改变。2004 年 Martin Fowler 发文定名——他在这篇文章里把这种形态称为 Dependency Injection，与 Service Locator 相区分。",
+  "evolution": [
+    {
+      "year": "1994",
+      "title": "手工装配时代",
+      "text": "GoF 模式大量依赖「调用方传入」——依赖倒置的思想源头已经就位，但装配全靠手写工厂。"
+    },
+    {
+      "year": "2002",
+      "title": "容器登场",
+      "text": "Spring 与 PicoContainer 用「构造器注入 + 自动装配」取代手工工厂，IoC 容器成为 Java 企业开发的地基。"
+    },
+    {
+      "year": "2004",
+      "title": "定名 DI",
+      "text": "Fowler 发文《IoC Containers and the DSL Pattern》，把这种形态定名为 Dependency Injection 并与 Service Locator 划清界限；注解驱动（@Autowired）随后把声明推到字段级。"
+    },
+    {
+      "year": "2012",
+      "title": "进入前端与移动",
+      "text": "Angular 与 Android 把 DI 带进前端与移动端——框架自己当容器，组件只声明需要什么。"
+    },
+    {
+      "year": "2015",
+      "title": "编译期的反动",
+      "text": "对运行时魔法的反弹：Dagger 2、google/wire 用编译期代码生成替代反射容器；Go 与 Rust 社区干脆主张「显式传参就好，无需框架」。"
+    },
+    {
+      "year": "2020",
+      "title": "类型系统接管",
+      "text": "ZIO 的 ZLayer、tagless final、Reader 单子——依赖组装回归类型系统，装配错误在编译期就被抓住。"
+    }
+  ],
+  "approaches": [
+    {
+      "name": "运行时容器装配",
+      "langs": [
+        "java",
+        "kotlin",
+        "php"
+      ],
+      "text": "反射容器扫描装配，@Autowired/@Inject 声明依赖——零样板，但装配过程不可见，错误推迟到运行时。Spring 是这条路线的图腾。"
+    },
+    {
+      "name": "构造器注入（无容器或弱容器）",
+      "langs": [
+        "swift",
+        "csharp",
+        "go",
+        "rust",
+        "zig"
+      ],
+      "text": "依赖就是构造器/函数参数，组装责任上移到 main 或装配点。没有魔法，只有传参——Go 官方立场即「显式优于框架」；C# 的 ASP.NET Core 也以此为主推形态。"
+    },
+    {
+      "name": "参数签名注入",
+      "langs": [
+        "python",
+        "javascript"
+      ],
+      "text": "框架从函数签名读出依赖：FastAPI 的 Depends 按依赖函数自动装配，NestJS 用装饰器声明——声明与实现合一，Web 框架把 DI 变成了基础设施。"
+    },
+    {
+      "name": "编译期生成",
+      "langs": [
+        "go",
+        "kotlin"
+      ],
+      "text": "google/wire、Dagger 2 在编译期产出装配代码——容器的便利，没有运行时反射；Android 世界的标配。"
+    },
+    {
+      "name": "类型系统承载",
+      "langs": [
+        "haskell",
+        "scala",
+        "rust"
+      ],
+      "text": "Reader 单子、ZLayer、trait + 泛型参数——依赖的提供变成类型约束的一部分，装配错误在编译期报错而非运行时。"
+    },
+    {
+      "name": "生命周期树",
+      "langs": [
+        "elixir"
+      ],
+      "text": "监督树把装配、启动、崩溃重启一并接管——依赖图即运行图，这是 DI 在 BEAM 世界的独特形态。"
+    }
+  ],
+  "tradeoffs": [
+    {
+      "title": "显式 vs 魔法",
+      "text": "构造器注入一眼看穿依赖但样板多；容器注解零样板但装配藏在反射里——「为什么注入了 null」是每个 Spring 用户的必修课。"
+    },
+    {
+      "title": "可测性是最大兑现",
+      "text": "替身（stub/mock）可以注入，边界（时钟、网络、随机）可以被冻结——DI 的收益大半要在测试里兑现，这也是它诞生的动因之一。"
+    },
+    {
+      "title": "何时不需要",
+      "text": "纯函数语言里依赖天然是参数，「DI 问题」根本不存在；小项目引入容器是高射炮打蚊子——依赖注入 ≠ 依赖注入框架，前者是原则，后者只是实现它的工具。"
+    }
+  ],
+  "relatedFeatures": [
+    "traits"
+  ]
+}

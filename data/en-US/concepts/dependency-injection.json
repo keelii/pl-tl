@@ -1,0 +1,110 @@
+{
+  "id": "dependency-injection",
+  "name": "Dependency Injection",
+  "nameEn": "",
+  "summary": "Where a component's dependencies come from is not its own decision: no direct construction — they arrive via constructors, containers or function parameters.",
+  "origin": "The idea predates the name: the GoF patterns (1994) already made \"pass it in\" a first principle — interfaces made dependencies swappable, and test-driven development made injecting stand-ins a hard requirement. Around 2002, Rod Johnson's Spring and PicoContainer replaced hand-written factories with automatic container assembly, changing the foundation of enterprise Java. In 2004 Martin Fowler's essay gave the form its name — Dependency Injection — and drew the line against the Service Locator.",
+  "evolution": [
+    {
+      "year": "1994",
+      "title": "Manual assembly",
+      "text": "GoF patterns leaned on \"caller passes it in\" — dependency inversion in spirit, but all assembly still done by hand-written factories."
+    },
+    {
+      "year": "2002",
+      "title": "Containers arrive",
+      "text": "Spring and PicoContainer replaced manual factories with constructor injection plus auto-wiring; IoC containers became the foundation of enterprise Java."
+    },
+    {
+      "year": "2004",
+      "title": "The name DI",
+      "text": "Fowler's essay \"IoC Containers and the DSL Pattern\" coined Dependency Injection and separated it from the Service Locator; annotation-driven wiring (@Autowired) soon pushed declarations down to fields."
+    },
+    {
+      "year": "2012",
+      "title": "Front-end and mobile",
+      "text": "Angular and Android carried DI into front-end and mobile — the framework itself became the container, and components merely declared what they need."
+    },
+    {
+      "year": "2015",
+      "title": "The compile-time backlash",
+      "text": "A reaction against runtime magic: Dagger 2 and google/wire generate assembly code at compile time; the Go and Rust communities simply argue that explicit parameter passing needs no framework at all."
+    },
+    {
+      "year": "2020",
+      "title": "The type system takes over",
+      "text": "ZIO's ZLayer, tagless final, the Reader monad — dependency assembly returns to the type system, and wiring errors are caught at compile time."
+    }
+  ],
+  "approaches": [
+    {
+      "name": "Runtime container assembly",
+      "langs": [
+        "java",
+        "kotlin",
+        "php"
+      ],
+      "text": "Reflection-based containers scan and wire; @Autowired/@Inject declares dependencies — zero boilerplate, but the assembly is invisible and errors surface at runtime. Spring is the totem of this route."
+    },
+    {
+      "name": "Constructor injection (no or thin container)",
+      "langs": [
+        "swift",
+        "csharp",
+        "go",
+        "rust",
+        "zig"
+      ],
+      "text": "Dependencies are constructor/function parameters; assembly moves up to main or the composition root. No magic, just passing — the Go team's official stance is \"explicit over framework\"; ASP.NET Core also favors this shape."
+    },
+    {
+      "name": "Signature-driven injection",
+      "langs": [
+        "python",
+        "javascript"
+      ],
+      "text": "Frameworks read dependencies from function signatures: FastAPI's Depends auto-wires from dependency functions, NestJS uses decorators — the web framework made DI part of the infrastructure."
+    },
+    {
+      "name": "Compile-time generation",
+      "langs": [
+        "go",
+        "kotlin"
+      ],
+      "text": "google/wire and Dagger 2 emit assembly code at compile time — the convenience of a container without runtime reflection; the default in the Android world."
+    },
+    {
+      "name": "Carried by the type system",
+      "langs": [
+        "haskell",
+        "scala",
+        "rust"
+      ],
+      "text": "The Reader monad, ZLayer, traits plus generics — providing dependencies becomes part of the type constraints, and wiring errors fail to compile rather than crash at runtime."
+    },
+    {
+      "name": "Lifecycle tree",
+      "langs": [
+        "elixir"
+      ],
+      "text": "The supervision tree takes over assembly, startup and crash-restarts — the dependency graph is the runtime graph: DI's distinctive BEAM-shaped form."
+    }
+  ],
+  "tradeoffs": [
+    {
+      "title": "Explicit vs magic",
+      "text": "Constructor injection exposes dependencies at a glance but costs boilerplate; annotation containers cost nothing to declare but hide wiring inside reflection — \"why was null injected\" is a rite of passage for every Spring user."
+    },
+    {
+      "title": "Testability is the payoff",
+      "text": "Stubs and mocks can be injected; boundaries (clock, network, randomness) can be frozen — most of DI's value is redeemed in tests, which is also where it came from."
+    },
+    {
+      "title": "When you don't need it",
+      "text": "In pure functional languages dependencies are naturally just parameters — the \"DI problem\" never arises; a container in a small project is a cannon for a mosquito. Dependency injection ≠ a dependency injection framework: the first is a principle, the second merely one tool for it."
+    }
+  ],
+  "relatedFeatures": [
+    "traits"
+  ]
+}
