@@ -14,7 +14,7 @@
   ],
   "website": "https://www.lua.org",
   "governance": "Lua has no formal standard; the reference manual is the specification, developed and maintained by a small three-person team at PUC-Rio (including Ierusalimschy), with extremely conservative changes. Release process: irregular (two and a half years from 4.0 to 5.0, five from 5.3 to 5.4), with each major version highly backward compatible.",
-  "description": "A lightweight embeddable scripting language born at PUC-Rio in Brazil, guided by the creed of \"simple, small, embeddable\". The complete interpreter is only a few hundred KB; with tables as the core data structure and a minimalist C API serving host programs, it is the de facto extension language of games, Redis, nginx/OpenResty, and other systems.",
+  "description": "A lightweight embeddable scripting language: an interpreter of a few hundred kilobytes, the extension language of games, Redis and Nginx.",
   "origins": [
     {
       "date": "1993",

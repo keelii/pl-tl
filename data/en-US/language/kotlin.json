@@ -2,18 +2,32 @@
   "id": "kotlin",
   "name": "Kotlin",
   "color": "#7f52ff",
-  "categories": ["Statically typed","Compiled","Object-oriented"],
+  "categories": [
+    "Statically typed",
+    "Compiled",
+    "Object-oriented"
+  ],
   "creator": "JetBrains",
   "born": 2011,
-  "ext": ["kt","kts"],
+  "ext": [
+    "kt",
+    "kts"
+  ],
   "website": "https://kotlinlang.org",
   "governance": "Kotlin has no formal standard; evolution runs through the JetBrains-led KEEP process, with deep involvement from Google's Android team and the Kotlin Foundation (co-founded by JetBrains and Google) steering the direction. Release cadence: two feature releases per year (public language/compiler roadmaps), with an exceptionally strong backward-compatibility promise throughout 1.x.",
-  "description": "A statically typed JVM language built by JetBrains, designed to be more concise and safer while interoperating 100% with Java. Null safety, coroutines, and cross-platform capability are its core selling points; it became an official Android development language in 2017 and Android's preferred language in 2019, and through Kotlin Multiplatform it has extended to iOS, desktop, web, and native platforms.",
+  "description": "A JVM language from JetBrains, fully interoperable with Java yet more concise and safe — null safety and coroutines at its core.",
   "origins": [
-    {"date":"2010","text":"JetBrains started the Kotlin project to address its product line's long-standing frustrations with Java; it was only announced publicly in July 2011."}
+    {
+      "date": "2010",
+      "text": "JetBrains started the Kotlin project to address its product line's long-standing frustrations with Java; it was only announced publicly in July 2011."
+    }
   ],
   "events": [
-    {"date":"2017-05-17","title":"Official Language for Android","text":"At Google I/O 2017, Google announced Kotlin as an official language for Android. Usage exploded almost overnight, and two years later Android went Kotlin-first — a rare case of a platform decision rewriting a language's destiny."}
+    {
+      "date": "2017-05-17",
+      "title": "Official Language for Android",
+      "text": "At Google I/O 2017, Google announced Kotlin as an official language for Android. Usage exploded almost overnight, and two years later Android went Kotlin-first — a rare case of a platform decision rewriting a language's destiny."
+    }
   ],
   "releases": [
     {
@@ -22,11 +36,26 @@
       "tag": "null safety",
       "summary": "First stable release: concise, safe, and fully interoperable with Java.",
       "features": [
-        { "name": "Java Interoperability", "description": "100% interoperability with Java means any existing Java library or framework can be mixed in, and existing JVM projects can migrate incrementally, file by file." },
-        { "name": "Null Safety", "description": "The type system distinguishes nullable from non-nullable types, and the compiler enforces safe access, intercepting NullPointerExceptions on a large scale." },
-        { "name": "Data Classes", "description": "A single-line data class auto-generates equals, hashCode, toString, and copy — value-object boilerplate reduced to zero." },
-        { "name": "Extension Functions", "description": "Add methods to existing types without inheritance; used extensively by the standard library and the foundation for building DSLs." },
-        { "name": "Smart Casts", "description": "Casts complete automatically after a type check — no more cast boilerplate after if (x is String)." }
+        {
+          "name": "Java Interoperability",
+          "description": "100% interoperability with Java means any existing Java library or framework can be mixed in, and existing JVM projects can migrate incrementally, file by file."
+        },
+        {
+          "name": "Null Safety",
+          "description": "The type system distinguishes nullable from non-nullable types, and the compiler enforces safe access, intercepting NullPointerExceptions on a large scale."
+        },
+        {
+          "name": "Data Classes",
+          "description": "A single-line data class auto-generates equals, hashCode, toString, and copy — value-object boilerplate reduced to zero."
+        },
+        {
+          "name": "Extension Functions",
+          "description": "Add methods to existing types without inheritance; used extensively by the standard library and the foundation for building DSLs."
+        },
+        {
+          "name": "Smart Casts",
+          "description": "Casts complete automatically after a type check — no more cast boilerplate after if (x is String)."
+        }
       ]
     },
     {
@@ -35,9 +64,18 @@
       "tag": "coroutines",
       "summary": "Coroutines arrived as an experimental feature, opening a new async programming paradigm.",
       "features": [
-        { "name": "Coroutines, experimental", "description": "suspend functions deliver lightweight async as a library, without callbacks or thread overhead — the cornerstone of Kotlin's later structured concurrency model." },
-        { "name": "Type Aliases", "description": "typealias provides short names for existing types; complex function-type signatures benefit especially." },
-        { "name": "Bound Callable References", "description": "::member can be bound directly to an instance reference, making functional-style code more fluent." }
+        {
+          "name": "Coroutines, experimental",
+          "description": "suspend functions deliver lightweight async as a library, without callbacks or thread overhead — the cornerstone of Kotlin's later structured concurrency model."
+        },
+        {
+          "name": "Type Aliases",
+          "description": "typealias provides short names for existing types; complex function-type signatures benefit especially."
+        },
+        {
+          "name": "Bound Callable References",
+          "description": "::member can be bound directly to an instance reference, making functional-style code more fluent."
+        }
       ]
     },
     {
@@ -46,8 +84,14 @@
       "tag": "multiplatform",
       "summary": "Multiplatform projects debuted: one codebase running on the JVM and JS.",
       "features": [
-        { "name": "Multiplatform Projects, experimental", "description": "The same shared code can be compiled to both the JVM and JS, laying the groundwork for Kotlin's cross-platform ecosystem (later extended to Native)." },
-        { "name": "Shared Standard Library", "description": "kotlin-stdlib shares common APIs across the JVM and JS, giving shared code a unified dependency entry point." }
+        {
+          "name": "Multiplatform Projects, experimental",
+          "description": "The same shared code can be compiled to both the JVM and JS, laying the groundwork for Kotlin's cross-platform ecosystem (later extended to Native)."
+        },
+        {
+          "name": "Shared Standard Library",
+          "description": "kotlin-stdlib shares common APIs across the JVM and JS, giving shared code a unified dependency entry point."
+        }
       ]
     },
     {
@@ -56,9 +100,18 @@
       "tag": "structured concurrency",
       "summary": "Coroutines went stable and the structured concurrency model was established.",
       "features": [
-        { "name": "Stable Coroutines", "description": "The language feature and kotlinx.coroutines 1.0 were officially released; structured concurrency (coroutine scopes and cancellation propagation) became the organizing principle of Kotlin concurrency." },
-        { "name": "Inline Classes, experimental", "description": "Wrapper types without boxing overhead — modeling type-safe IDs and units of measure no longer costs anything at runtime." },
-        { "name": "Contracts, experimental", "description": "Gives the compiler extra type-checking promises, such as smart casts after requireNotNull." }
+        {
+          "name": "Stable Coroutines",
+          "description": "The language feature and kotlinx.coroutines 1.0 were officially released; structured concurrency (coroutine scopes and cancellation propagation) became the organizing principle of Kotlin concurrency."
+        },
+        {
+          "name": "Inline Classes, experimental",
+          "description": "Wrapper types without boxing overhead — modeling type-safe IDs and units of measure no longer costs anything at runtime."
+        },
+        {
+          "name": "Contracts, experimental",
+          "description": "Gives the compiler extra type-checking promises, such as smart casts after requireNotNull."
+        }
       ]
     },
     {
@@ -67,9 +120,18 @@
       "tag": "SAM conversion",
       "summary": "SAM conversion and explicit API mode — the language experience kept getting polished.",
       "features": [
-        { "name": "SAM Conversion for Kotlin Interfaces", "description": "Kotlin's own single-abstract-method interfaces can now take lambdas too, making Java-library-style APIs just as ergonomic in Kotlin." },
-        { "name": "Explicit API Mode", "description": "Library authors can force public APIs to declare types and visibility explicitly, standardizing public interface design." },
-        { "name": "Mixing Named and Positional Arguments", "description": "Call sites can freely mix positional and named arguments — flexibility on par with dynamic languages." }
+        {
+          "name": "SAM Conversion for Kotlin Interfaces",
+          "description": "Kotlin's own single-abstract-method interfaces can now take lambdas too, making Java-library-style APIs just as ergonomic in Kotlin."
+        },
+        {
+          "name": "Explicit API Mode",
+          "description": "Library authors can force public APIs to declare types and visibility explicitly, standardizing public interface design."
+        },
+        {
+          "name": "Mixing Named and Positional Arguments",
+          "description": "Call sites can freely mix positional and named arguments — flexibility on par with dynamic languages."
+        }
       ]
     },
     {
@@ -78,9 +140,18 @@
       "tag": "sealed interfaces",
       "summary": "Embracing new JVM features: sealed interfaces and records interop.",
       "features": [
-        { "name": "Sealed Interfaces", "description": "Sealed hierarchies can be expressed by combining classes and interfaces, greatly increasing modeling freedom for restricted inheritance." },
-        { "name": "JVM Records Interop", "description": "Kotlin data classes and Java records can implement and call each other, keeping value semantics consistent across the language boundary." },
-        { "name": "Stable Unsigned Integers", "description": "Unsigned types like UInt and ULong and their operations became officially available — the first large-scale application of the inline classes mechanism." }
+        {
+          "name": "Sealed Interfaces",
+          "description": "Sealed hierarchies can be expressed by combining classes and interfaces, greatly increasing modeling freedom for restricted inheritance."
+        },
+        {
+          "name": "JVM Records Interop",
+          "description": "Kotlin data classes and Java records can implement and call each other, keeping value semantics consistent across the language boundary."
+        },
+        {
+          "name": "Stable Unsigned Integers",
+          "description": "Unsigned types like UInt and ULong and their operations became officially available — the first large-scale application of the inline classes mechanism."
+        }
       ]
     },
     {
@@ -89,9 +160,18 @@
       "tag": "K2 announced",
       "summary": "The K2 compiler plan was announced, and exhaustive when checks began.",
       "features": [
-        { "name": "Exhaustive when Checks", "description": "Missing branches in when statements over enums, sealed types, and booleans began producing warnings (upgraded to errors in 1.7), moving statement and expression semantics toward unification." },
-        { "name": "New Kotlin/Native Memory Manager, experimental", "description": "The brand-new declarative memory management lifted the Native platform's concurrent-access restrictions — a key step toward multiplatform being production-ready." },
-        { "name": "K2 Compiler Announced", "description": "JetBrains announced a plan to completely rewrite the compiler frontend, bringing the next-generation compiler into the community's view." }
+        {
+          "name": "Exhaustive when Checks",
+          "description": "Missing branches in when statements over enums, sealed types, and booleans began producing warnings (upgraded to errors in 1.7), moving statement and expression semantics toward unification."
+        },
+        {
+          "name": "New Kotlin/Native Memory Manager, experimental",
+          "description": "The brand-new declarative memory management lifted the Native platform's concurrent-access restrictions — a key step toward multiplatform being production-ready."
+        },
+        {
+          "name": "K2 Compiler Announced",
+          "description": "JetBrains announced a plan to completely rewrite the compiler frontend, bringing the next-generation compiler into the community's view."
+        }
       ]
     },
     {
@@ -100,9 +180,18 @@
       "tag": "memory manager",
       "summary": "Builder inference went stable, and the new Native memory manager became the default.",
       "features": [
-        { "name": "Stable Builder Inference", "description": "Type inference in generic builders (like buildList) improved greatly, markedly bettering the experience of writing type-safe DSLs." },
-        { "name": "Definitely Non-Nullable Types", "description": "T & Any explicitly declares non-null in generic contexts, making types more precise when interoperating with Java APIs." },
-        { "name": "New Memory Manager by Default", "description": "Kotlin/Native enabled the new memory manager by default — the old restrictions on sharing object graphs became history." }
+        {
+          "name": "Stable Builder Inference",
+          "description": "Type inference in generic builders (like buildList) improved greatly, markedly bettering the experience of writing type-safe DSLs."
+        },
+        {
+          "name": "Definitely Non-Nullable Types",
+          "description": "T & Any explicitly declares non-null in generic contexts, making types more precise when interoperating with Java APIs."
+        },
+        {
+          "name": "New Memory Manager by Default",
+          "description": "Kotlin/Native enabled the new memory manager by default — the old restrictions on sharing object graphs became history."
+        }
       ]
     },
     {
@@ -111,8 +200,14 @@
       "tag": "K2 Beta",
       "summary": "The new K2 compiler entered Beta on the JVM target.",
       "features": [
-        { "name": "K2 Compiler in Beta", "description": "The rewritten compiler frontend reached Beta on the JVM target; its brand-new architecture paves the way for faster compilation and better diagnostics." },
-        { "name": "Improved kotlin-stdlib Performance", "description": "The standard library gained a series of runtime optimizations, speeding up common collection and string operations." }
+        {
+          "name": "K2 Compiler in Beta",
+          "description": "The rewritten compiler frontend reached Beta on the JVM target; its brand-new architecture paves the way for faster compilation and better diagnostics."
+        },
+        {
+          "name": "Improved kotlin-stdlib Performance",
+          "description": "The standard library gained a series of runtime optimizations, speeding up common collection and string operations."
+        }
       ]
     },
     {
@@ -121,9 +216,18 @@
       "tag": "K2 everywhere",
       "summary": "K2 Beta covered all platforms, paving the way for 2.0.",
       "features": [
-        { "name": "Stable Data Objects", "description": "object declarations gained data-semantics toString too, making error messages and print debugging friendlier in sealed hierarchies." },
-        { "name": "Enum entries", "description": "A high-performance, reusable way to iterate enums that replaces values() went stable." },
-        { "name": "K2 Beta for All Platforms", "description": "The new compiler covers all targets — JVM, JS, and Native — and the official switch is counting down." }
+        {
+          "name": "Stable Data Objects",
+          "description": "object declarations gained data-semantics toString too, making error messages and print debugging friendlier in sealed hierarchies."
+        },
+        {
+          "name": "Enum entries",
+          "description": "A high-performance, reusable way to iterate enums that replaces values() went stable."
+        },
+        {
+          "name": "K2 Beta for All Platforms",
+          "description": "The new compiler covers all targets — JVM, JS, and Native — and the official switch is counting down."
+        }
       ]
     },
     {
@@ -132,9 +236,18 @@
       "tag": "K2 compiler",
       "summary": "The K2 compiler era officially began.",
       "features": [
-        { "name": "Stable K2 Compiler", "description": "The brand-new compiler frontend officially became the default: more aggressive smart casts, clearer error messages, and markedly faster compilation — with language semantics unchanged." },
-        { "name": "Improved Smart Casts", "description": "More scenarios — local variables, captured variables, and beyond — can complete casts automatically: a direct dividend of the K2 frontend." },
-        { "name": "Guard Conditions, experimental", "description": "when branches support if guards, so complex conditions no longer have to be crammed into the subject matching expression." }
+        {
+          "name": "Stable K2 Compiler",
+          "description": "The brand-new compiler frontend officially became the default: more aggressive smart casts, clearer error messages, and markedly faster compilation — with language semantics unchanged."
+        },
+        {
+          "name": "Improved Smart Casts",
+          "description": "More scenarios — local variables, captured variables, and beyond — can complete casts automatically: a direct dividend of the K2 frontend."
+        },
+        {
+          "name": "Guard Conditions, experimental",
+          "description": "when branches support if guards, so complex conditions no longer have to be crammed into the subject matching expression."
+        }
       ]
     },
     {
@@ -143,8 +256,14 @@
       "tag": "guard conditions",
       "summary": "when guard conditions went stable, with multi-dollar string interpolation in preview.",
       "features": [
-        { "name": "Stable Guard Conditions", "description": "if guards on when branches are officially available, fully decoupling matching from condition checking." },
-        { "name": "Multi-Dollar String Interpolation, experimental", "description": "The $$ prefix spares dollar signs and templates like JSON from escaping, making interpolation syntax more natural." }
+        {
+          "name": "Stable Guard Conditions",
+          "description": "if guards on when branches are officially available, fully decoupling matching from condition checking."
+        },
+        {
+          "name": "Multi-Dollar String Interpolation, experimental",
+          "description": "The $$ prefix spares dollar signs and templates like JSON from escaping, making interpolation syntax more natural."
+        }
       ]
     },
     {
@@ -153,8 +272,14 @@
       "tag": "context parameters",
       "summary": "Context parameters arrived experimentally, revamping implicit dependency passing.",
       "features": [
-        { "name": "Context Parameters, experimental", "description": "As the evolution of context receivers, implicit context dependencies gain a clearer, more controllable passing mechanism." },
-        { "name": "Stable Multi-Dollar Interpolation", "description": "$$ string interpolation left the experimental stage and became officially available." }
+        {
+          "name": "Context Parameters, experimental",
+          "description": "As the evolution of context receivers, implicit context dependencies gain a clearer, more controllable passing mechanism."
+        },
+        {
+          "name": "Stable Multi-Dollar Interpolation",
+          "description": "$$ string interpolation left the experimental stage and became officially available."
+        }
       ]
     },
     {
@@ -163,9 +288,18 @@
       "tag": "stable Wasm",
       "summary": "Kotlin/Wasm stable, experimental companion blocks, and full value classes.",
       "features": [
-        { "name": "Stable Wasm", "description": "The WebAssembly target went stable: smaller binaries, consistent semantics across targets, production-ready." },
-        { "name": "Companion Blocks & Extensions", "description": "companion object boilerplate is no longer forced: static members and companion extensions are greatly simplified (experimental)." },
-        { "name": "Full Value Classes", "description": "Multi-property value classes landed experimentally, aligning with JVM Valhalla." }
+        {
+          "name": "Stable Wasm",
+          "description": "The WebAssembly target went stable: smaller binaries, consistent semantics across targets, production-ready."
+        },
+        {
+          "name": "Companion Blocks & Extensions",
+          "description": "companion object boilerplate is no longer forced: static members and companion extensions are greatly simplified (experimental)."
+        },
+        {
+          "name": "Full Value Classes",
+          "description": "Multi-property value classes landed experimentally, aligning with JVM Valhalla."
+        }
       ]
     }
   ]

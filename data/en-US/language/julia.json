@@ -2,13 +2,18 @@
   "id": "julia",
   "name": "Julia",
   "color": "#9558b2",
-  "categories": ["Dynamically typed","Compiled"],
+  "categories": [
+    "Dynamically typed",
+    "Compiled"
+  ],
   "creator": "Jeff Bezanson, Stefan Karpinski, Viral Shah, Alan Edelman",
   "born": 2012,
-  "ext": ["jl"],
+  "ext": [
+    "jl"
+  ],
   "website": "https://julialang.org",
   "governance": "Julia has no formal standard; from 1.0 the language API is frozen as the compatibility contract, with RFCs discussed openly on GitHub and evolution led by the MIT-originated community and JuliaLabs. Release process: after the long 0.x exploration, semantic versioning (the 1.x compatibility promise), with 1.6 and 1.10 as long-term support releases.",
-  "description": "A dynamic language born for scientific computing: multiple dispatch as its central abstraction, combined with LLVM just-in-time compilation approaching C's performance, aiming to end the two-language problem of \"prototype in Python, rewrite in C++ for production\". Its package ecosystem is active in differential equations, optimization, machine learning, and more, and it is widely used for data analysis, numerical simulation, and high-performance computing.",
+  "description": "Built for scientific computing: multiple dispatch as the central abstraction and LLVM JIT performance approaching C, ending the two-language problem.",
   "releases": [
     {
       "version": "0.1",
@@ -16,9 +21,18 @@
       "tag": "Multiple Dispatch",
       "summary": "The first version, published alongside the \"Why We Created Julia\" manifesto, declaring war on the two-language problem.",
       "features": [
-        { "name": "Multiple Dispatch", "description": "Method selection is determined jointly by the runtime types of all arguments rather than hanging off a single object's class hierarchy — the mechanism at the center of all Julia abstractions." },
-        { "name": "LLVM-based JIT", "description": "The interactive feel of a dynamic language coexists with native machine-code performance; MATLAB/Python users finally need not rewrite in another language for speed." },
-        { "name": "User Types on Equal Footing", "description": "No special treatment where \"built-in types are faster\" — user-defined types run as fast as Int, eliminating second-class citizens at the language level." }
+        {
+          "name": "Multiple Dispatch",
+          "description": "Method selection is determined jointly by the runtime types of all arguments rather than hanging off a single object's class hierarchy — the mechanism at the center of all Julia abstractions."
+        },
+        {
+          "name": "LLVM-based JIT",
+          "description": "The interactive feel of a dynamic language coexists with native machine-code performance; MATLAB/Python users finally need not rewrite in another language for speed."
+        },
+        {
+          "name": "User Types on Equal Footing",
+          "description": "No special treatment where \"built-in types are faster\" — user-defined types run as fast as Int, eliminating second-class citizens at the language level."
+        }
       ]
     },
     {
@@ -27,8 +41,14 @@
       "tag": "Documentation",
       "summary": "A key milestone in the language's formative period: the official documentation system and call overloading.",
       "features": [
-        { "name": "Documentation System", "description": "Triple-quoted docstrings are built into the language; paired with Documenter.jl for generating doc sites, documentation became a citizen of the language rather than an afterthought." },
-        { "name": "Call Overloading", "description": "Any type can overload the () operator to become a callable object (functor), letting user-defined types be used like functions." }
+        {
+          "name": "Documentation System",
+          "description": "Triple-quoted docstrings are built into the language; paired with Documenter.jl for generating doc sites, documentation became a citizen of the language rather than an afterthought."
+        },
+        {
+          "name": "Call Overloading",
+          "description": "Any type can overload the () operator to become a callable object (functor), letting user-defined types be used like functions."
+        }
       ]
     },
     {
@@ -37,9 +57,18 @@
       "tag": "Syntax Settled",
       "summary": "The last \"long-lived\" release before 1.0: the syntax settled and the package ecosystem stayed on 0.6 for a long time.",
       "features": [
-        { "name": "where Syntax", "description": "Vector{T} where T unified the spelling of type parameters, replacing the old f{T}(x::T) method signature style." },
-        { "name": "struct Keywords", "description": "Type-definition keywords were renamed: immutable became struct and type became mutable struct, making immutability the default mental model." },
-        { "name": "Compiler Maturity", "description": "0.6's stability kept a large number of packages on this version; the great migration only completed after 1.0 froze the API." }
+        {
+          "name": "where Syntax",
+          "description": "Vector{T} where T unified the spelling of type parameters, replacing the old f{T}(x::T) method signature style."
+        },
+        {
+          "name": "struct Keywords",
+          "description": "Type-definition keywords were renamed: immutable became struct and type became mutable struct, making immutability the default mental model."
+        },
+        {
+          "name": "Compiler Maturity",
+          "description": "0.6's stability kept a large number of packages on this version; the great migration only completed after 1.0 froze the API."
+        }
       ]
     },
     {
@@ -48,10 +77,22 @@
       "tag": "API Freeze",
       "summary": "The language and standard library APIs were frozen and Julia entered the 1.x compatibility era; 0.7, a transitional release with deprecation warnings, shipped the same day.",
       "features": [
-        { "name": "1.0 Stability", "description": "The official promise of no breaking changes to the language or Base within 1.x means scientific computing code can be reused long-term — the key threshold for Julia reaching production." },
-        { "name": "Pkg3", "description": "Project.toml/Manifest.toml declare environments and exact dependencies; package installation and version management got their first official standard answer." },
-        { "name": "Missing Values", "description": "The three-valued-logic missing replaced the DataFrames-era NA, with a clear division of labor from nothing — statistical missing values formally entered the language." },
-        { "name": "NamedTuples", "description": "The lightweight record structure (a=1, b=2) became a language type, replacing many scenarios where Dicts simulated labeled structures." }
+        {
+          "name": "1.0 Stability",
+          "description": "The official promise of no breaking changes to the language or Base within 1.x means scientific computing code can be reused long-term — the key threshold for Julia reaching production."
+        },
+        {
+          "name": "Pkg3",
+          "description": "Project.toml/Manifest.toml declare environments and exact dependencies; package installation and version management got their first official standard answer."
+        },
+        {
+          "name": "Missing Values",
+          "description": "The three-valued-logic missing replaced the DataFrames-era NA, with a clear division of labor from nothing — statistical missing values formally entered the language."
+        },
+        {
+          "name": "NamedTuples",
+          "description": "The lightweight record structure (a=1, b=2) became a language type, replacing many scenarios where Dicts simulated labeled structures."
+        }
       ]
     },
     {
@@ -60,8 +101,14 @@
       "tag": "Multithreading",
       "summary": "A composable multitasking runtime lands, giving Julia's parallelism story a fresh start.",
       "features": [
-        { "name": "Composable Multithreading", "description": "Threads.@spawn and stackless Tasks let units of concurrency be composed, passed, and awaited like ordinary values; task orchestration no longer depends on callbacks." },
-        { "name": "Channels", "description": "Buffered Channels provide producer-consumer primitives, making data-flow pipelines between tasks idiomatic." }
+        {
+          "name": "Composable Multithreading",
+          "description": "Threads.@spawn and stackless Tasks let units of concurrency be composed, passed, and awaited like ordinary values; task orchestration no longer depends on callbacks."
+        },
+        {
+          "name": "Channels",
+          "description": "Buffered Channels provide producer-consumer primitives, making data-flow pipelines between tasks idiomatic."
+        }
       ]
     },
     {
@@ -69,8 +116,14 @@
       "date": "2020-08",
       "summary": "A transitional release of syntax polish and robustness improvements.",
       "features": [
-        { "name": "@ccall Macro", "description": "C function calls got a macro syntax with clearer pointer style; compared with the ccall function, arguments and types are plain to see." },
-        { "name": "StackOverflowError", "description": "Stack overflows turned from segfaults into a catchable StackOverflowError — a runaway recursion no longer crashes the whole process." }
+        {
+          "name": "@ccall Macro",
+          "description": "C function calls got a macro syntax with clearer pointer style; compared with the ccall function, arguments and types are plain to see."
+        },
+        {
+          "name": "StackOverflowError",
+          "description": "Stack overflows turned from segfaults into a catchable StackOverflowError — a runaway recursion no longer crashes the whole process."
+        }
       ]
     },
     {
@@ -79,8 +132,14 @@
       "tag": "LTS",
       "summary": "The first long-term support release: maintained alongside the latest version for the next three years, it became the compatibility baseline of the package ecosystem.",
       "features": [
-        { "name": "Long-Term Support", "description": "The official LTS regime was established for the first time; 1.6 was maintained alongside the latest release until 1.10 took over, giving CI and production environments a clear anchor." },
-        { "name": "Latency Improvements", "description": "The 1.6 series markedly reduced package loading and first-call latency; together with precompilation caching, complaints that \"Julia is slow to start\" began to ease." }
+        {
+          "name": "Long-Term Support",
+          "description": "The official LTS regime was established for the first time; 1.6 was maintained alongside the latest release until 1.10 took over, giving CI and production environments a clear anchor."
+        },
+        {
+          "name": "Latency Improvements",
+          "description": "The 1.6 series markedly reduced package loading and first-call latency; together with precompilation caching, complaints that \"Julia is slow to start\" began to ease."
+        }
       ]
     },
     {
@@ -89,9 +148,18 @@
       "tag": "Code Caching",
       "summary": "The decisive battle against compile latency: package load times dropped by an order of magnitude.",
       "features": [
-        { "name": "Native Code Caching", "description": "Precompilation artifacts store complete native machine code and are reused across the dependency graph; loading heavy packages no longer recompiles on the spot, and first-call times dropped sharply." },
-        { "name": "Parallel Precompilation", "description": "The dependency tree precompiles in parallel, cutting the wait for installing or updating hundreds of packages from hours to minutes." },
-        { "name": "Package Extensions", "description": "A weak-dependency mechanism lets packages attach conditional code on demand: install a downstream package and support extends automatically, without pulling in a heavy hard dependency." }
+        {
+          "name": "Native Code Caching",
+          "description": "Precompilation artifacts store complete native machine code and are reused across the dependency graph; loading heavy packages no longer recompiles on the spot, and first-call times dropped sharply."
+        },
+        {
+          "name": "Parallel Precompilation",
+          "description": "The dependency tree precompiles in parallel, cutting the wait for installing or updating hundreds of packages from hours to minutes."
+        },
+        {
+          "name": "Package Extensions",
+          "description": "A weak-dependency mechanism lets packages attach conditional code on demand: install a downstream package and support extends automatically, without pulling in a heavy hard dependency."
+        }
       ]
     },
     {
@@ -100,8 +168,14 @@
       "tag": "New LTS",
       "summary": "The new long-term support release succeeding 1.6, with continued gains in startup and runtime performance.",
       "features": [
-        { "name": "New LTS", "description": "1.10 became the new long-term support release as 1.6 retired from duty, upgrading the package ecosystem's compatibility baseline across the board." },
-        { "name": "Startup Time", "description": "Runtime loading and initialization got significantly faster, noticeably improving REPL cold starts and script scenarios." }
+        {
+          "name": "New LTS",
+          "description": "1.10 became the new long-term support release as 1.6 retired from duty, upgrading the package ecosystem's compatibility baseline across the board."
+        },
+        {
+          "name": "Startup Time",
+          "description": "Runtime loading and initialization got significantly faster, noticeably improving REPL cold starts and script scenarios."
+        }
       ]
     },
     {
@@ -110,8 +184,14 @@
       "tag": "Runtime Refactor",
       "summary": "A runtime-refactoring release: upgrades to memory management and the profiling toolchain.",
       "features": [
-        { "name": "Heap Snapshots", "description": "Official support for generating and analyzing heap snapshots, paired with IDE visualization — tracking down memory leaks finally has a standard toolchain." },
-        { "name": "Runtime Refactor", "description": "Arrays moved to a new Memory type underneath and the runtime code was modernized, paving the way for a parallel GC and the new parallel runtime." }
+        {
+          "name": "Heap Snapshots",
+          "description": "Official support for generating and analyzing heap snapshots, paired with IDE visualization — tracking down memory leaks finally has a standard toolchain."
+        },
+        {
+          "name": "Runtime Refactor",
+          "description": "Arrays moved to a new Memory type underneath and the runtime code was modernized, paving the way for a parallel GC and the new parallel runtime."
+        }
       ]
     },
     {
@@ -120,8 +200,14 @@
       "tag": "Parallel Runtime",
       "summary": "The new parallel runtime lands in full, taking multithreading and the scheduler into a new stage.",
       "features": [
-        { "name": "New Parallel Runtime", "description": "Continuing 1.11's refactor, task scheduling, thread pools, and the world age mechanism pave the way for safe method redefinition under multithreading." },
-        { "name": "Static Compilation", "description": "Static compilation efforts like juliac, targeting standalone executables, keep advancing; distributing Julia programs no longer strictly depends on shipping the full runtime." }
+        {
+          "name": "New Parallel Runtime",
+          "description": "Continuing 1.11's refactor, task scheduling, thread pools, and the world age mechanism pave the way for safe method redefinition under multithreading."
+        },
+        {
+          "name": "Static Compilation",
+          "description": "Static compilation efforts like juliac, targeting standalone executables, keep advancing; distributing Julia programs no longer strictly depends on shipping the full runtime."
+        }
       ]
     },
     {
@@ -130,7 +216,10 @@
       "tag": "Annual Release",
       "summary": "The annual release following the 1.12 parallel runtime.",
       "features": [
-        { "name": "Annual Evolution", "description": "A stable release continuing the multithreading and runtime modernization route of 1.11/1.12." }
+        {
+          "name": "Annual Evolution",
+          "description": "A stable release continuing the multithreading and runtime modernization route of 1.11/1.12."
+        }
       ]
     }
   ]

@@ -2,25 +2,55 @@
   "id": "javascript",
   "name": "JavaScript",
   "color": "#f7df1e",
-  "categories": ["Dynamically typed","Interpreted","Scripting"],
+  "categories": [
+    "Dynamically typed",
+    "Interpreted",
+    "Scripting"
+  ],
   "creator": "Brendan Eich (Netscape)",
   "people": [
-    {"name":"Brendan Eich","born":"1961-07-04"}
+    {
+      "name": "Brendan Eich",
+      "born": "1961-07-04"
+    }
   ],
-
   "born": 1995,
-  "ext": ["js","mjs"],
+  "ext": [
+    "js",
+    "mjs"
+  ],
   "website": "https://developer.mozilla.org/docs/Web/JavaScript",
   "governance": "The ECMAScript standard (ECMA-262) is developed and maintained by Ecma International's TC39 committee; proposals enter the standard after maturing through the five Stage 0–4 process. Release process: one edition every June since ES2015, features admitted upon reaching Stage 4, with browser engines and Node.js implementing at their own pace.",
-  "description": "A dynamic language born for the browser, evolving via the ECMAScript standard. From a ten-day rushed scripting language it grew into the most widely deployed programming language in the world, now spanning front end, back end, and edge through runtimes like Node.js and Deno.",
+  "description": "A dynamic language born for the browser, evolving through the ECMAScript standard — from a ten-day sprint to the most widely deployed language.",
   "origins": [
-    {"date":"1995-05","text":"Brendan Eich joined Netscape and wrote the Mocha prototype in ten days — it was later renamed LiveScript and finally JavaScript."}
+    {
+      "date": "1995-05",
+      "text": "Brendan Eich joined Netscape and wrote the Mocha prototype in ten days — it was later renamed LiveScript and finally JavaScript."
+    }
   ],
   "events": [
-    {"date":"2006-01-14","type":"software","title":"jQuery Released","text":"John Resig released jQuery at BarCamp NYC. Its \"write less, do more\" philosophy took over the web — at its peak it powered most of the top sites, the de facto standard of the browser-compatibility dark ages."},
-    {"date":"2008-09-02","title":"V8 Open-Sourced with Chrome","text":"Chrome shipped with the V8 engine open-sourced the same day, and JIT compilation lifted JavaScript performance by an order of magnitude. Node.js, the front-end tooling era, and the ES6 renaissance were all built on this performance revolution."},
-    {"date":"2009-11","title":"Node.js Debuts","text":"Ryan Dahl presented Node.js at JSConf EU: V8 on the server, with an event loop for high concurrency. JavaScript broke out of the browser and became a full-stack language."},
-    {"date":"2013-05-29","type":"software","title":"React Open-Sourced","text":"Facebook open-sourced React at JSConf US. Components and the virtual DOM redefined front-end architecture, and React went on to dominate front-end frameworks for years."}
+    {
+      "date": "2006-01-14",
+      "type": "software",
+      "title": "jQuery Released",
+      "text": "John Resig released jQuery at BarCamp NYC. Its \"write less, do more\" philosophy took over the web — at its peak it powered most of the top sites, the de facto standard of the browser-compatibility dark ages."
+    },
+    {
+      "date": "2008-09-02",
+      "title": "V8 Open-Sourced with Chrome",
+      "text": "Chrome shipped with the V8 engine open-sourced the same day, and JIT compilation lifted JavaScript performance by an order of magnitude. Node.js, the front-end tooling era, and the ES6 renaissance were all built on this performance revolution."
+    },
+    {
+      "date": "2009-11",
+      "title": "Node.js Debuts",
+      "text": "Ryan Dahl presented Node.js at JSConf EU: V8 on the server, with an event loop for high concurrency. JavaScript broke out of the browser and became a full-stack language."
+    },
+    {
+      "date": "2013-05-29",
+      "type": "software",
+      "title": "React Open-Sourced",
+      "text": "Facebook open-sourced React at JSConf US. Components and the virtual DOM redefined front-end architecture, and React went on to dominate front-end frameworks for years."
+    }
   ],
   "releases": [
     {
@@ -29,8 +59,14 @@
       "tag": "Standardization",
       "summary": "The first ECMAScript standard — the starting point of the language's normalization.",
       "features": [
-        { "name": "Standardization", "description": "Netscape's LiveScript/JScript was submitted to Ecma International for standardization, preventing browsers from splitting into competing dialects." },
-        { "name": "Core Model", "description": "Prototype chains, first-class functions, dynamic typing, and other core designs were fixed in the first standard and have not changed for nearly thirty years." }
+        {
+          "name": "Standardization",
+          "description": "Netscape's LiveScript/JScript was submitted to Ecma International for standardization, preventing browsers from splitting into competing dialects."
+        },
+        {
+          "name": "Core Model",
+          "description": "Prototype chains, first-class functions, dynamic typing, and other core designs were fixed in the first standard and have not changed for nearly thirty years."
+        }
       ]
     },
     {
@@ -39,9 +75,18 @@
       "tag": "Regex",
       "summary": "The classic baseline — the de facto standard of the IE era.",
       "features": [
-        { "name": "Regular Expressions", "description": "Built-in RegExp with Perl-style syntax greatly strengthened text processing; this version ruled browsers through the early and mid 2000s." },
-        { "name": "Exception Handling", "description": "Structured exception handling joined the language, with throw and finally providing the standard mechanism for error propagation." },
-        { "name": "Statements & Formatting", "description": "switch, do-while, labeled statements and other control flow completed the set, bringing the language's expressiveness up to mainstream par." }
+        {
+          "name": "Regular Expressions",
+          "description": "Built-in RegExp with Perl-style syntax greatly strengthened text processing; this version ruled browsers through the early and mid 2000s."
+        },
+        {
+          "name": "Exception Handling",
+          "description": "Structured exception handling joined the language, with throw and finally providing the standard mechanism for error propagation."
+        },
+        {
+          "name": "Statements & Formatting",
+          "description": "switch, do-while, labeled statements and other control flow completed the set, bringing the language's expressiveness up to mainstream par."
+        }
       ]
     },
     {
@@ -50,9 +95,18 @@
       "tag": "Strict mode",
       "summary": "A small restart after a decade of stagnation, with far-reaching strict mode.",
       "features": [
-        { "name": "Strict Mode", "description": "\"use strict\" turns off silent errors and historical quirks, providing a testing ground for the breaking cleanups of future versions." },
-        { "name": "Native JSON", "description": "Built-in JSON.parse/stringify — the data-exchange format of the Ajax era got first-class treatment." },
-        { "name": "Array & Object APIs", "description": "Functional array methods like forEach/map/filter/reduce, Object.defineProperty and getter/setter paved the way for the framework era (Backbone, AngularJS)." }
+        {
+          "name": "Strict Mode",
+          "description": "\"use strict\" turns off silent errors and historical quirks, providing a testing ground for the breaking cleanups of future versions."
+        },
+        {
+          "name": "Native JSON",
+          "description": "Built-in JSON.parse/stringify — the data-exchange format of the Ajax era got first-class treatment."
+        },
+        {
+          "name": "Array & Object APIs",
+          "description": "Functional array methods like forEach/map/filter/reduce, Object.defineProperty and getter/setter paved the way for the framework era (Backbone, AngularJS)."
+        }
       ]
     },
     {
@@ -61,12 +115,30 @@
       "tag": "let/const",
       "summary": "The most important edition in history: the language moves to a yearly cadence.",
       "features": [
-        { "name": "let/const", "description": "Block scoping and non-rebindable declarations ended the classic var-hoisting bugs — new code never writes var again." },
-        { "name": "Class Syntax", "description": "class syntax sugar landed, giving prototype-based inheritance a mainstream spelling — traditional OOP developers transition seamlessly." },
-        { "name": "ES Modules", "description": "A native import/export module system — dependency organization at the language level, later unifying front-end and back-end package ecosystems." },
-        { "name": "Promises", "description": "The official antidote to callback pyramids — async programming gained a composable first-class abstraction, and the prerequisite for await syntax." },
-        { "name": "Arrow Functions & Destructuring", "description": "Lexical-this arrow functions, parameter defaults, rest/spread, template literals and more — the foundation of modern JS code style." },
-        { "name": "Generators & Iteration Protocols", "description": "function* and the unified iterable protocol made lazy sequences and for...of loops part of the language." }
+        {
+          "name": "let/const",
+          "description": "Block scoping and non-rebindable declarations ended the classic var-hoisting bugs — new code never writes var again."
+        },
+        {
+          "name": "Class Syntax",
+          "description": "class syntax sugar landed, giving prototype-based inheritance a mainstream spelling — traditional OOP developers transition seamlessly."
+        },
+        {
+          "name": "ES Modules",
+          "description": "A native import/export module system — dependency organization at the language level, later unifying front-end and back-end package ecosystems."
+        },
+        {
+          "name": "Promises",
+          "description": "The official antidote to callback pyramids — async programming gained a composable first-class abstraction, and the prerequisite for await syntax."
+        },
+        {
+          "name": "Arrow Functions & Destructuring",
+          "description": "Lexical-this arrow functions, parameter defaults, rest/spread, template literals and more — the foundation of modern JS code style."
+        },
+        {
+          "name": "Generators & Iteration Protocols",
+          "description": "function* and the unified iterable protocol made lazy sequences and for...of loops part of the language."
+        }
       ]
     },
     {
@@ -75,8 +147,14 @@
       "tag": "Exponentiation",
       "summary": "The smallest edition on the yearly cadence — two new features.",
       "features": [
-        { "name": "Exponentiation Operator", "description": "x ** 2 replaces Math.pow — an infix power operator enters the language." },
-        { "name": "Array.prototype.includes", "description": "Array containment finally gets a first-class method, retiring the indexOf !== -1 idiom." }
+        {
+          "name": "Exponentiation Operator",
+          "description": "x ** 2 replaces Math.pow — an infix power operator enters the language."
+        },
+        {
+          "name": "Array.prototype.includes",
+          "description": "Array containment finally gets a first-class method, retiring the indexOf !== -1 idiom."
+        }
       ]
     },
     {
@@ -85,10 +163,22 @@
       "tag": "async/await",
       "summary": "async/await lands — the async programming paradigm is settled.",
       "features": [
-        { "name": "async/await", "description": "The final form of asynchronous code in synchronous style — syntactic wrapping over Promises, becoming the paradigm every language rushed to imitate." },
-        { "name": "Object.values / Object.entries", "description": "Iterable views of objects completed; paired with destructuring, key-value operations flow more smoothly." },
-        { "name": "padStart / padEnd", "description": "String padding APIs — the standard tools for alignment and formatting." },
-        { "name": "SharedArrayBuffer & Atomics", "description": "Low-level primitives for sharing linear memory across threads (Workers) — infrastructure for high-performance computing and wasm." }
+        {
+          "name": "async/await",
+          "description": "The final form of asynchronous code in synchronous style — syntactic wrapping over Promises, becoming the paradigm every language rushed to imitate."
+        },
+        {
+          "name": "Object.values / Object.entries",
+          "description": "Iterable views of objects completed; paired with destructuring, key-value operations flow more smoothly."
+        },
+        {
+          "name": "padStart / padEnd",
+          "description": "String padding APIs — the standard tools for alignment and formatting."
+        },
+        {
+          "name": "SharedArrayBuffer & Atomics",
+          "description": "Low-level primitives for sharing linear memory across threads (Workers) — infrastructure for high-performance computing and wasm."
+        }
       ]
     },
     {
@@ -97,10 +187,22 @@
       "tag": "Async iteration",
       "summary": "Async iteration and object spread.",
       "features": [
-        { "name": "for await...of", "description": "The async iterable protocol and the for await loop give streaming sources (HTTP responses, database cursors) natural syntax." },
-        { "name": "Object Rest/Spread", "description": "const { a, ...rest } = obj and {...obj} shallow copy/merge — object operations catch up with arrays." },
-        { "name": "Promise.prototype.finally", "description": "A cleanup hook that runs on success or failure alike, aligned with try/finally semantics." },
-        { "name": "RegExp Improvements", "description": "Named capture groups (?<name>...), the s (dotAll) flag, lookbehind assertions, and Unicode property escapes." }
+        {
+          "name": "for await...of",
+          "description": "The async iterable protocol and the for await loop give streaming sources (HTTP responses, database cursors) natural syntax."
+        },
+        {
+          "name": "Object Rest/Spread",
+          "description": "const { a, ...rest } = obj and {...obj} shallow copy/merge — object operations catch up with arrays."
+        },
+        {
+          "name": "Promise.prototype.finally",
+          "description": "A cleanup hook that runs on success or failure alike, aligned with try/finally semantics."
+        },
+        {
+          "name": "RegExp Improvements",
+          "description": "Named capture groups (?<name>...), the s (dotAll) flag, lookbehind assertions, and Unicode property escapes."
+        }
       ]
     },
     {
@@ -109,10 +211,22 @@
       "tag": "flat/flatMap",
       "summary": "A gentle release focused on polishing existing APIs.",
       "features": [
-        { "name": "Optional Catch Binding", "description": "try {} catch {} omits the unused error parameter, cutting noise." },
-        { "name": "Array.flat / flatMap", "description": "First-class array flattening and map-then-flatten — another weapon for functional data processing." },
-        { "name": "Object.fromEntries", "description": "Turns key-value lists into objects, the inverse of Object.entries." },
-        { "name": "trimStart / trimEnd", "description": "Semantic partial trimming methods, replacing regex idioms." }
+        {
+          "name": "Optional Catch Binding",
+          "description": "try {} catch {} omits the unused error parameter, cutting noise."
+        },
+        {
+          "name": "Array.flat / flatMap",
+          "description": "First-class array flattening and map-then-flatten — another weapon for functional data processing."
+        },
+        {
+          "name": "Object.fromEntries",
+          "description": "Turns key-value lists into objects, the inverse of Object.entries."
+        },
+        {
+          "name": "trimStart / trimEnd",
+          "description": "Semantic partial trimming methods, replacing regex idioms."
+        }
       ]
     },
     {
@@ -121,11 +235,26 @@
       "tag": "Optional chaining",
       "summary": "The modern JS syntax trio: ?., ??, BigInt.",
       "features": [
-        { "name": "Optional Chaining", "description": "obj?.a?.b safely accesses deep properties — more precise semantics and smarter short-circuiting than && chains; one of the most-used new syntaxes in daily code." },
-        { "name": "Nullish Coalescing", "description": "Defaults apply only on null/undefined, no longer tripping over legitimate falsy values like 0 and empty strings." },
-        { "name": "BigInt", "description": "Arbitrary-precision integers as a first-class type — integer arithmetic beyond 2^53 (cryptography, blockchains, scientific computing) no longer needs libraries." },
-        { "name": "Dynamic Import", "description": "Loading modules at runtime on demand — code splitting becomes a native language capability." },
-        { "name": "Promise.allSettled", "description": "Waits for all to settle without short-circuiting — the standard tool for fault-tolerant batch statistics." }
+        {
+          "name": "Optional Chaining",
+          "description": "obj?.a?.b safely accesses deep properties — more precise semantics and smarter short-circuiting than && chains; one of the most-used new syntaxes in daily code."
+        },
+        {
+          "name": "Nullish Coalescing",
+          "description": "Defaults apply only on null/undefined, no longer tripping over legitimate falsy values like 0 and empty strings."
+        },
+        {
+          "name": "BigInt",
+          "description": "Arbitrary-precision integers as a first-class type — integer arithmetic beyond 2^53 (cryptography, blockchains, scientific computing) no longer needs libraries."
+        },
+        {
+          "name": "Dynamic Import",
+          "description": "Loading modules at runtime on demand — code splitting becomes a native language capability."
+        },
+        {
+          "name": "Promise.allSettled",
+          "description": "Waits for all to settle without short-circuiting — the standard tool for fault-tolerant batch statistics."
+        }
       ]
     },
     {
@@ -134,10 +263,22 @@
       "tag": "Logical assignment",
       "summary": "Logical assignment operators and other small, lovely upgrades.",
       "features": [
-        { "name": "Logical Assignment Operators", "description": "||=, &&=, ??= compound assignments — more concise conditional initialization and fallback fills." },
-        { "name": "String.prototype.replaceAll", "description": "First-class global string replacement — the regex g flag is no longer required." },
-        { "name": "Promise.any", "description": "A racing combinator returning the first fulfillment, complementing race's first-settle semantics." },
-        { "name": "Numeric Separators", "description": "The readable 1_000_000 spelling enters the language." }
+        {
+          "name": "Logical Assignment Operators",
+          "description": "||=, &&=, ??= compound assignments — more concise conditional initialization and fallback fills."
+        },
+        {
+          "name": "String.prototype.replaceAll",
+          "description": "First-class global string replacement — the regex g flag is no longer required."
+        },
+        {
+          "name": "Promise.any",
+          "description": "A racing combinator returning the first fulfillment, complementing race's first-settle semantics."
+        },
+        {
+          "name": "Numeric Separators",
+          "description": "The readable 1_000_000 spelling enters the language."
+        }
       ]
     },
     {
@@ -146,10 +287,22 @@
       "tag": "Private fields",
       "summary": "Private class members and top-level await.",
       "features": [
-        { "name": "Private Class Members", "description": "#field private instance fields and methods, plus static initialization blocks — encapsulation finally stops relying on convention." },
-        { "name": "Top-Level await", "description": "await directly at module top level gives ESM initialization async powers, greatly simplifying config loading and similar scenarios." },
-        { "name": ".at() & Error cause", "description": "arr.at(-1) tail indexing becomes idiomatic; new Error(msg, { cause }) supports error chains, standardizing cause tracking." },
-        { "name": "Object.hasOwn", "description": "A safer, more direct own-property check, replacing the Object.prototype.hasOwnProperty.call idiom." }
+        {
+          "name": "Private Class Members",
+          "description": "#field private instance fields and methods, plus static initialization blocks — encapsulation finally stops relying on convention."
+        },
+        {
+          "name": "Top-Level await",
+          "description": "await directly at module top level gives ESM initialization async powers, greatly simplifying config loading and similar scenarios."
+        },
+        {
+          "name": ".at() & Error cause",
+          "description": "arr.at(-1) tail indexing becomes idiomatic; new Error(msg, { cause }) supports error chains, standardizing cause tracking."
+        },
+        {
+          "name": "Object.hasOwn",
+          "description": "A safer, more direct own-property check, replacing the Object.prototype.hasOwnProperty.call idiom."
+        }
       ]
     },
     {
@@ -158,9 +311,18 @@
       "tag": "Immutable arrays",
       "summary": "Immutable versions of array mutations.",
       "features": [
-        { "name": "Change Array by Copy", "description": "toSorted/toReversed/toSpliced/with return new arrays instead of mutating in place — functional style and immutable-data paradigms like React benefit." },
-        { "name": "findLast / findLastIndex", "description": "First-class searching from the end — no need to reverse first anymore." },
-        { "name": "Hashbang Grammar", "description": "The #!/usr/bin/env node first line enters the standard — script files get first-class treatment." }
+        {
+          "name": "Change Array by Copy",
+          "description": "toSorted/toReversed/toSpliced/with return new arrays instead of mutating in place — functional style and immutable-data paradigms like React benefit."
+        },
+        {
+          "name": "findLast / findLastIndex",
+          "description": "First-class searching from the end — no need to reverse first anymore."
+        },
+        {
+          "name": "Hashbang Grammar",
+          "description": "The #!/usr/bin/env node first line enters the standard — script files get first-class treatment."
+        }
       ]
     },
     {
@@ -169,10 +331,22 @@
       "tag": "groupBy",
       "summary": "Upgrades to grouping, regex, and buffer capabilities.",
       "features": [
-        { "name": "Object.groupBy / Map.groupBy", "description": "First-class data grouping — the Lodash groupBy scenario standardized." },
-        { "name": "Promise.withResolvers", "description": "Destructuring resolve/reject out — bridging event-driven code to Promises no longer needs outer-variable tricks." },
-        { "name": "RegExp v Flag", "description": "An upgraded u flag supporting set operations and string property escapes — a big boost for Unicode text matching." },
-        { "name": "Resizable ArrayBuffer", "description": "Buffers can grow and shrink in place, reducing copies with wasm and streaming." }
+        {
+          "name": "Object.groupBy / Map.groupBy",
+          "description": "First-class data grouping — the Lodash groupBy scenario standardized."
+        },
+        {
+          "name": "Promise.withResolvers",
+          "description": "Destructuring resolve/reject out — bridging event-driven code to Promises no longer needs outer-variable tricks."
+        },
+        {
+          "name": "RegExp v Flag",
+          "description": "An upgraded u flag supporting set operations and string property escapes — a big boost for Unicode text matching."
+        },
+        {
+          "name": "Resizable ArrayBuffer",
+          "description": "Buffers can grow and shrink in place, reducing copies with wasm and streaming."
+        }
       ]
     },
     {
@@ -181,10 +355,22 @@
       "tag": "Iterator helpers",
       "summary": "Iterator helpers and Set operations.",
       "features": [
-        { "name": "Iterator Helpers", "description": "Chained methods like map/filter/take/drop arrive on all iterators — lazy pipelines become a native capability." },
-        { "name": "Set Methods", "description": "union, intersection, difference, isSubsetOf and other set-algebra methods — Set becomes genuinely usable as a mathematical set." },
-        { "name": "Import Attributes", "description": "import json with { type: 'json' } explicitly declares module types, standardizing imports of JSON modules and other non-JS resources." },
-        { "name": "RegExp.escape", "description": "Escapes arbitrary strings for regex composition — the safety cornerstone for putting user input into regular expressions." }
+        {
+          "name": "Iterator Helpers",
+          "description": "Chained methods like map/filter/take/drop arrive on all iterators — lazy pipelines become a native capability."
+        },
+        {
+          "name": "Set Methods",
+          "description": "union, intersection, difference, isSubsetOf and other set-algebra methods — Set becomes genuinely usable as a mathematical set."
+        },
+        {
+          "name": "Import Attributes",
+          "description": "import json with { type: 'json' } explicitly declares module types, standardizing imports of JSON modules and other non-JS resources."
+        },
+        {
+          "name": "RegExp.escape",
+          "description": "Escapes arbitrary strings for regex composition — the safety cornerstone for putting user input into regular expressions."
+        }
       ]
     }
   ]

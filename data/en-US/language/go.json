@@ -2,23 +2,44 @@
   "id": "go",
   "name": "Go",
   "color": "#00add8",
-  "categories": ["Statically typed","Compiled","Systems"],
+  "categories": [
+    "Statically typed",
+    "Compiled",
+    "Systems"
+  ],
   "creator": "Robert Griesemer, Rob Pike, Ken Thompson (Google)",
   "people": [
-    {"name":"Ken Thompson","born":"1943-02-04"}
+    {
+      "name": "Ken Thompson",
+      "born": "1943-02-04"
+    }
   ],
-
   "born": 2009,
-  "ext": ["go"],
+  "ext": [
+    "go"
+  ],
   "website": "https://go.dev",
   "governance": "Go has no independent standards body; the official language specification (go.dev/ref/spec) is developed and maintained by the Google team, with proposals going through GitHub issues (design docs) and team review. Release cadence: minor releases every 6 weeks since 1.0; since 2022, two feature releases per year, in February and August (the twice-yearly cadence began with generics in 1.18).",
-  "description": "A concurrency-first systems language from Google, built around \"less is more\". Language-level goroutines and channels make writing concurrent services remarkably natural, with fast compilation, simple deployment, and an integrated toolchain. Through projects like Docker and Kubernetes, it became the de facto standard for cloud computing and infrastructure.",
+  "description": "Google's concurrency-first systems language: goroutines and channels make concurrent services natural to write.",
   "origins": [
-    {"date":"2007-09","text":"While waiting out a long C++ build at Google, Griesemer, Pike, and Thompson sketched the idea for a new language on a whiteboard; it was then started as a project under Google's 20% time."}
+    {
+      "date": "2007-09",
+      "text": "While waiting out a long C++ build at Google, Griesemer, Pike, and Thompson sketched the idea for a new language on a whiteboard; it was then started as a project under Google's 20% time."
+    }
   ],
   "events": [
-    {"date":"2013-03-20","type":"software","title":"Docker Open-Sourced","text":"dotCloud open-sourced its container tooling as Docker — written in Go, it ignited the container revolution and made Go synonymous with cloud computing."},
-    {"date":"2014-06-25","type":"software","title":"Kubernetes Announced","text":"Google announced Kubernetes at I/O — a container orchestration platform born from its internal Borg system, written in Go. It became the operating system of cloud-native computing and crowned Go as the language of infrastructure."}
+    {
+      "date": "2013-03-20",
+      "type": "software",
+      "title": "Docker Open-Sourced",
+      "text": "dotCloud open-sourced its container tooling as Docker — written in Go, it ignited the container revolution and made Go synonymous with cloud computing."
+    },
+    {
+      "date": "2014-06-25",
+      "type": "software",
+      "title": "Kubernetes Announced",
+      "text": "Google announced Kubernetes at I/O — a container orchestration platform born from its internal Borg system, written in Go. It became the operating system of cloud-native computing and crowned Go as the language of infrastructure."
+    }
   ],
   "releases": [
     {
@@ -27,9 +48,18 @@
       "tag": "goroutine",
       "summary": "First stable release, establishing the compatibility promise.",
       "features": [
-        { "name": "Go 1 Compatibility Promise", "description": "The official promise that code built on Go 1 keeps compiling and running in future versions, letting the ecosystem accumulate on a stable foundation — the fundamental prerequisite for Go's engineering success." },
-        { "name": "Goroutines & Channels", "description": "Lightweight concurrency built on the CSP model: the go keyword launches a unit of concurrency, and channels pass data instead of sharing memory — \"Do not communicate by sharing memory\" became the mantra." },
-        { "name": "Integrated Tooling", "description": "A single go command covers building, testing, and documentation, and gofmt unified code formatting across the world — one less language argument, one notch smoother collaboration." }
+        {
+          "name": "Go 1 Compatibility Promise",
+          "description": "The official promise that code built on Go 1 keeps compiling and running in future versions, letting the ecosystem accumulate on a stable foundation — the fundamental prerequisite for Go's engineering success."
+        },
+        {
+          "name": "Goroutines & Channels",
+          "description": "Lightweight concurrency built on the CSP model: the go keyword launches a unit of concurrency, and channels pass data instead of sharing memory — \"Do not communicate by sharing memory\" became the mantra."
+        },
+        {
+          "name": "Integrated Tooling",
+          "description": "A single go command covers building, testing, and documentation, and gofmt unified code formatting across the world — one less language argument, one notch smoother collaboration."
+        }
       ]
     },
     {
@@ -38,9 +68,18 @@
       "tag": "self-hosted",
       "summary": "The compiler and runtime became self-hosted, and the GC went concurrent.",
       "features": [
-        { "name": "Self-Hosted Compiler", "description": "The runtime and compiler were migrated from C to Go itself, making \"Go is written in Go\" true and dramatically lowering the barrier for contributors." },
-        { "name": "Concurrent GC", "description": "The GC now runs concurrently with the program, with the goal of pushing pause times below 10 milliseconds — clearing the major obstacle to Go's move into network services." },
-        { "name": "Multi-Core GOMAXPROCS", "description": "The default changed to the number of CPU cores, so multi-core parallelism works out of the box with no manual configuration." }
+        {
+          "name": "Self-Hosted Compiler",
+          "description": "The runtime and compiler were migrated from C to Go itself, making \"Go is written in Go\" true and dramatically lowering the barrier for contributors."
+        },
+        {
+          "name": "Concurrent GC",
+          "description": "The GC now runs concurrently with the program, with the goal of pushing pause times below 10 milliseconds — clearing the major obstacle to Go's move into network services."
+        },
+        {
+          "name": "Multi-Core GOMAXPROCS",
+          "description": "The default changed to the number of CPU cores, so multi-core parallelism works out of the box with no manual configuration."
+        }
       ]
     },
     {
@@ -49,8 +88,14 @@
       "tag": "Go Modules",
       "summary": "Go Modules arrived, and the GOPATH era ended.",
       "features": [
-        { "name": "Go Modules", "description": "Dependency management with versioning and checksums landed (initially requiring GO111MODULE to be enabled); code escaped the GOPATH directory constraint, and reproducible builds became the norm." },
-        { "name": "WebAssembly Port", "description": "GOOS=js GOARCH=wasm brought Go into the browser in one stroke, extending the language's footprint beyond the server." }
+        {
+          "name": "Go Modules",
+          "description": "Dependency management with versioning and checksums landed (initially requiring GO111MODULE to be enabled); code escaped the GOPATH directory constraint, and reproducible builds became the norm."
+        },
+        {
+          "name": "WebAssembly Port",
+          "description": "GOOS=js GOARCH=wasm brought Go into the browser in one stroke, extending the language's footprint beyond the server."
+        }
       ]
     },
     {
@@ -59,8 +104,14 @@
       "tag": "error wrapping",
       "summary": "Error wrapping landed and the package management infrastructure took shape.",
       "features": [
-        { "name": "Error Wrapping", "description": "The %w verb in fmt.Errorf, together with errors.Is/As/Unwrap, established a standard error-chain protocol — the first deliverable of the Go 2 error values design proposals." },
-        { "name": "Module Mirror & Checksum DB", "description": "proxy.golang.org and sum.golang.org became the default services, making dependency fetches both faster and verifiable and giving supply-chain security a public foundation." }
+        {
+          "name": "Error Wrapping",
+          "description": "The %w verb in fmt.Errorf, together with errors.Is/As/Unwrap, established a standard error-chain protocol — the first deliverable of the Go 2 error values design proposals."
+        },
+        {
+          "name": "Module Mirror & Checksum DB",
+          "description": "proxy.golang.org and sum.golang.org became the default services, making dependency fetches both faster and verifiable and giving supply-chain security a public foundation."
+        }
       ]
     },
     {
@@ -69,9 +120,18 @@
       "tag": "generics",
       "summary": "Generics finally arrived, closing a decade-long open question.",
       "features": [
-        { "name": "Generics", "description": "Type parameters with any/comparable constraints shipped after a decade of design and iteration — the biggest language change since Go 1, making type-safe container and algorithm libraries possible." },
-        { "name": "Native Fuzzing", "description": "go test -fuzz works out of the box, giving the standard toolchain built-in testing that continuously explores the input space." },
-        { "name": "Workspace Mode", "description": "go.work supports coordinated local development across multiple modules, so multi-repo work no longer relies on replace tricks." }
+        {
+          "name": "Generics",
+          "description": "Type parameters with any/comparable constraints shipped after a decade of design and iteration — the biggest language change since Go 1, making type-safe container and algorithm libraries possible."
+        },
+        {
+          "name": "Native Fuzzing",
+          "description": "go test -fuzz works out of the box, giving the standard toolchain built-in testing that continuously explores the input space."
+        },
+        {
+          "name": "Workspace Mode",
+          "description": "go.work supports coordinated local development across multiple modules, so multi-repo work no longer relies on replace tricks."
+        }
       ]
     },
     {
@@ -80,10 +140,22 @@
       "tag": "PGO",
       "summary": "More built-in functions and PGO — a shift into deep performance work.",
       "features": [
-        { "name": "Built-in min, max, clear", "description": "Three high-frequency operations became language built-ins; with generics in place, no more hand-rolled utility functions." },
-        { "name": "Profile-Guided Optimization", "description": "PGO became generally available, feeding production profile data back into hot-code optimization, with sizable gains for CPU-intensive workloads." },
-        { "name": "Structured Logging", "description": "A high-performance structured logging package built into the standard library — the log format debate got an official default answer." },
-        { "name": "WASI Preview", "description": "Preview support via GOOS=wasip1 — a first step for Go programs targeting server-side WebAssembly." }
+        {
+          "name": "Built-in min, max, clear",
+          "description": "Three high-frequency operations became language built-ins; with generics in place, no more hand-rolled utility functions."
+        },
+        {
+          "name": "Profile-Guided Optimization",
+          "description": "PGO became generally available, feeding production profile data back into hot-code optimization, with sizable gains for CPU-intensive workloads."
+        },
+        {
+          "name": "Structured Logging",
+          "description": "A high-performance structured logging package built into the standard library — the log format debate got an official default answer."
+        },
+        {
+          "name": "WASI Preview",
+          "description": "Preview support via GOOS=wasip1 — a first step for Go programs targeting server-side WebAssembly."
+        }
       ]
     },
     {
@@ -92,10 +164,22 @@
       "tag": "loop variables",
       "summary": "Loop variable scoping fixed — the final chapter of a long-standing gotcha.",
       "features": [
-        { "name": "Per-Iteration Loop Variables", "description": "for loop variables are now created fresh on each iteration, erasing at the language level the classic closure-capture pitfall that had tripped developers for a decade — fulfilling years of community calls." },
-        { "name": "Range Over Int", "description": "for i := range 10 expresses an n-iteration loop directly, unified with slice iteration syntax." },
-        { "name": "Enhanced net/http Routing", "description": "The standard library's ServeMux now supports method and wildcard patterns (GET /users/{id}), so simple services no longer need a third-party routing framework." },
-        { "name": "math/rand/v2", "description": "The first v2 API in the standard library, fixing old interface design flaws and leaving room for algorithm upgrades." }
+        {
+          "name": "Per-Iteration Loop Variables",
+          "description": "for loop variables are now created fresh on each iteration, erasing at the language level the classic closure-capture pitfall that had tripped developers for a decade — fulfilling years of community calls."
+        },
+        {
+          "name": "Range Over Int",
+          "description": "for i := range 10 expresses an n-iteration loop directly, unified with slice iteration syntax."
+        },
+        {
+          "name": "Enhanced net/http Routing",
+          "description": "The standard library's ServeMux now supports method and wildcard patterns (GET /users/{id}), so simple services no longer need a third-party routing framework."
+        },
+        {
+          "name": "math/rand/v2",
+          "description": "The first v2 API in the standard library, fixing old interface design flaws and leaving room for algorithm upgrades."
+        }
       ]
     },
     {
@@ -104,9 +188,18 @@
       "tag": "iterator functions",
       "summary": "Custom iterators — for-range fully generalized.",
       "features": [
-        { "name": "Iterator Functions, range-over-func", "description": "for range can now iterate over any function implementing the iteration protocol; paired with the new iter package (iter.Seq), custom containers and lazy sequences gained first-class traversal." },
-        { "name": "Garbage-Collectible Timers", "description": "Timers/Tickers no longer referenced can now be garbage collected, eliminating a common leak source in long-lived services." },
-        { "name": "unique Package", "description": "An official tool for string and value interning, cutting both memory and comparison overhead for frequently repeated values." }
+        {
+          "name": "Iterator Functions, range-over-func",
+          "description": "for range can now iterate over any function implementing the iteration protocol; paired with the new iter package (iter.Seq), custom containers and lazy sequences gained first-class traversal."
+        },
+        {
+          "name": "Garbage-Collectible Timers",
+          "description": "Timers/Tickers no longer referenced can now be garbage collected, eliminating a common leak source in long-lived services."
+        },
+        {
+          "name": "unique Package",
+          "description": "An official tool for string and value interning, cutting both memory and comparison overhead for frequently repeated values."
+        }
       ]
     },
     {
@@ -115,9 +208,18 @@
       "tag": "Swiss Tables",
       "summary": "Generic aliases and Swiss Tables — the runtime gets a new core.",
       "features": [
-        { "name": "Generic Type Aliases", "description": "Aliases can now point to generic types with some type arguments left unspecified, filling in the flexibility needed to refactor and migrate large generic libraries." },
-        { "name": "Swiss Tables Maps", "description": "The built-in map's runtime implementation switched to Swiss Tables, improving CPU and memory behavior across operations — application code benefits with zero changes." },
-        { "name": "tool Directives", "description": "Tool dependencies are now managed in go.mod; version-locking dev tools like stringer no longer requires shell scripts." }
+        {
+          "name": "Generic Type Aliases",
+          "description": "Aliases can now point to generic types with some type arguments left unspecified, filling in the flexibility needed to refactor and migrate large generic libraries."
+        },
+        {
+          "name": "Swiss Tables Maps",
+          "description": "The built-in map's runtime implementation switched to Swiss Tables, improving CPU and memory behavior across operations — application code benefits with zero changes."
+        },
+        {
+          "name": "tool Directives",
+          "description": "Tool dependencies are now managed in go.mod; version-locking dev tools like stringer no longer requires shell scripts."
+        }
       ]
     },
     {
@@ -126,10 +228,22 @@
       "tag": "container-aware",
       "summary": "Container awareness and the Green Tea GC experiment.",
       "features": [
-        { "name": "Container-Aware GOMAXPROCS", "description": "The default now respects the cgroup CPU quota, so Go processes in containers are no longer scheduled against the host's full core count — cloud utilization becomes more accurate." },
-        { "name": "testing/synctest", "description": "Concurrent tests run deterministically inside a virtual-time bubble; tests of network and timeout logic no longer have to wait for real time." },
-        { "name": "Green Tea Garbage Collector", "description": "An experimental flag for the next-generation GC (GOEXPERIMENT=greenteagc), tuned for high core counts and small-object workloads — a preview of the next stop in GC evolution." },
-        { "name": "encoding/json/v2 Experiment", "description": "The JSON package's first complete overhaul in twenty years entered the experimental stage, modernizing performance, API semantics, and error messages across the board." }
+        {
+          "name": "Container-Aware GOMAXPROCS",
+          "description": "The default now respects the cgroup CPU quota, so Go processes in containers are no longer scheduled against the host's full core count — cloud utilization becomes more accurate."
+        },
+        {
+          "name": "testing/synctest",
+          "description": "Concurrent tests run deterministically inside a virtual-time bubble; tests of network and timeout logic no longer have to wait for real time."
+        },
+        {
+          "name": "Green Tea Garbage Collector",
+          "description": "An experimental flag for the next-generation GC (GOEXPERIMENT=greenteagc), tuned for high core counts and small-object workloads — a preview of the next stop in GC evolution."
+        },
+        {
+          "name": "encoding/json/v2 Experiment",
+          "description": "The JSON package's first complete overhaul in twenty years entered the experimental stage, modernizing performance, API semantics, and error messages across the board."
+        }
       ]
     },
     {
@@ -138,9 +252,18 @@
       "tag": "Green Tea",
       "summary": "Green Tea GC enabled by default, plus new(expression) and self-referential generics.",
       "features": [
-        { "name": "new(expression)", "description": "new(int64(300)) allocates a pointer with an initial value directly, without declaring a variable first and taking its address." },
-        { "name": "Self-Referential Generics", "description": "Generic types can reference themselves in their own type parameter lists, simplifying the definition of complex data structures." },
-        { "name": "Green Tea GC Default", "description": "The new-generation concurrent mark GC graduated from experiment to default: lower latency for small-object allocation, and roughly 30% lower baseline cgo overhead." }
+        {
+          "name": "new(expression)",
+          "description": "new(int64(300)) allocates a pointer with an initial value directly, without declaring a variable first and taking its address."
+        },
+        {
+          "name": "Self-Referential Generics",
+          "description": "Generic types can reference themselves in their own type parameter lists, simplifying the definition of complex data structures."
+        },
+        {
+          "name": "Green Tea GC Default",
+          "description": "The new-generation concurrent mark GC graduated from experiment to default: lower latency for small-object allocation, and roughly 30% lower baseline cgo overhead."
+        }
       ]
     },
     {
@@ -149,9 +272,18 @@
       "tag": "generic methods",
       "summary": "Generic methods landed, and encoding/json/v2 went stable.",
       "features": [
-        { "name": "Generic Methods", "description": "Methods can now take type parameters — Go's biggest language gap for a decade is filled, and methods duplicated type by type are history." },
-        { "name": "encoding/json/v2 GA", "description": "Configurable options, stricter defaults, and the low-level jsontext streaming API; the legacy json package got a speed boost from v2." },
-        { "name": "uuid & simd", "description": "UUID and experimental SIMD joined the standard library; post-quantum ML-DSA signatures arrived in crypto/x509 and tls." }
+        {
+          "name": "Generic Methods",
+          "description": "Methods can now take type parameters — Go's biggest language gap for a decade is filled, and methods duplicated type by type are history."
+        },
+        {
+          "name": "encoding/json/v2 GA",
+          "description": "Configurable options, stricter defaults, and the low-level jsontext streaming API; the legacy json package got a speed boost from v2."
+        },
+        {
+          "name": "uuid & simd",
+          "description": "UUID and experimental SIMD joined the standard library; post-quantum ML-DSA signatures arrived in crypto/x509 and tls."
+        }
       ]
     }
   ]

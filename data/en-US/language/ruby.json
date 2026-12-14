@@ -2,23 +2,44 @@
   "id": "ruby",
   "name": "Ruby",
   "color": "#cc342d",
-  "categories": ["Dynamically typed","Interpreted","Scripting","Object-oriented"],
+  "categories": [
+    "Dynamically typed",
+    "Interpreted",
+    "Scripting",
+    "Object-oriented"
+  ],
   "creator": "Yukihiro \"Matz\" Matsumoto",
   "people": [
-    {"name":"Yukihiro Matsumoto","born":"1965-04-14"}
+    {
+      "name": "Yukihiro Matsumoto",
+      "born": "1965-04-14"
+    }
   ],
-
   "born": 1995,
-  "ext": ["rb"],
+  "ext": [
+    "rb"
+  ],
   "website": "https://www.ruby-lang.org",
   "governance": "Ruby has an ISO/IEC 30170:2012 international standard, long dormant; in practice the language's designer Matz (Yukihiro Matsumoto) holds the final say, the ruby-core team implements, and features are debated through Redmine tickets. Releases: an annual version ships every Christmas (December 25), with occasional previews.",
-  "description": "A purely object-oriented dynamic language designed for \"programmer happiness\" — everything is an object, and blocks and iterators are its soul. With elegant, expressive syntax, it became widely known on the Web through Ruby on Rails, and in recent years has kept renewing its performance and engineering capabilities with YJIT, Ractor, and typing tools.",
+  "description": "A pure object-oriented dynamic language designed for programmer happiness: everything is an object, blocks are its soul — made famous by Rails.",
   "origins": [
-    {"date":"1993-02-24","text":"Yukihiro Matsumoto began developing Ruby: he wanted a scripting language \"more powerful than Perl and more object-oriented than Python.\" Matz regards this day as Ruby's birthday."}
+    {
+      "date": "1993-02-24",
+      "text": "Yukihiro Matsumoto began developing Ruby: he wanted a scripting language \"more powerful than Perl and more object-oriented than Python.\" Matz regards this day as Ruby's birthday."
+    }
   ],
   "events": [
-    {"date":"2004-07","title":"Ruby on Rails Open-Sourced","text":"DHH open-sourced the framework he had extracted from Basecamp. \"Convention over configuration\" reshaped web development, and Ruby rose with it from a niche Japanese language to the global mainstream."},
-    {"date":"2008-04-10","type":"software","title":"GitHub Launches","text":"Three years after git, GitHub — built on Rails — went live and made open-source collaboration mainstream. Ruby on Rails became the hottest web stack of its era."}
+    {
+      "date": "2004-07",
+      "title": "Ruby on Rails Open-Sourced",
+      "text": "DHH open-sourced the framework he had extracted from Basecamp. \"Convention over configuration\" reshaped web development, and Ruby rose with it from a niche Japanese language to the global mainstream."
+    },
+    {
+      "date": "2008-04-10",
+      "type": "software",
+      "title": "GitHub Launches",
+      "text": "Three years after git, GitHub — built on Rails — went live and made open-source collaboration mainstream. Ruby on Rails became the hottest web stack of its era."
+    }
   ],
   "releases": [
     {
@@ -27,8 +48,14 @@
       "tag": "Pure OOP",
       "summary": "First released on Christmas night, Ruby officially goes out into the world.",
       "features": [
-        { "name": "Core Language", "description": "Purely object-oriented — integers and nil are objects too; blocks and iterators, module mixins, dynamic typing, exception handling, and garbage collection are all there." },
-        { "name": "Programmer Happiness", "description": "Matz blended Perl's pragmatism, Smalltalk's purity, and Lisp's flexibility; the design goal has always been making programmers happy and code natural to write." }
+        {
+          "name": "Core Language",
+          "description": "Purely object-oriented — integers and nil are objects too; blocks and iterators, module mixins, dynamic typing, exception handling, and garbage collection are all there."
+        },
+        {
+          "name": "Programmer Happiness",
+          "description": "Matz blended Perl's pragmatism, Smalltalk's purity, and Lisp's flexibility; the design goal has always been making programmers happy and code natural to write."
+        }
       ]
     },
     {
@@ -37,8 +64,14 @@
       "tag": "Rails",
       "summary": "The era-defining release that carried Rails' rise, maintained for nearly a decade.",
       "features": [
-        { "name": "The Rails Era", "description": "Ruby on Rails burst onto the scene in 2004; the 1.8 series became the star pairing of the Web 2.0 era and was even preinstalled on Mac OS X Tiger." },
-        { "name": "RubyGems and Rake", "description": "The package manager RubyGems and the build tool rake were born and spread in the same period; the \"gem install\" workflow took shape, paving the way for official bundling from 1.9 onward." }
+        {
+          "name": "The Rails Era",
+          "description": "Ruby on Rails burst onto the scene in 2004; the 1.8 series became the star pairing of the Web 2.0 era and was even preinstalled on Mac OS X Tiger."
+        },
+        {
+          "name": "RubyGems and Rake",
+          "description": "The package manager RubyGems and the build tool rake were born and spread in the same period; the \"gem install\" workflow took shape, paving the way for official bundling from 1.9 onward."
+        }
       ]
     },
     {
@@ -47,10 +80,22 @@
       "tag": "YARV",
       "summary": "The YARV virtual machine brought several-fold speedups, ushering the language into its modern form.",
       "features": [
-        { "name": "YARV", "description": "The interpreter was replaced by a bytecode virtual machine, multiplying execution speed — a watershed in Ruby's performance history." },
-        { "name": "New Literal Syntax", "description": "The Symbol-keyed hash shorthand {name: \"matz\"} and the ->(x){} lambda literal were born, establishing idioms still in use today." },
-        { "name": "Character Encodings", "description": "Every string object carries its own encoding tag, and the regex engine was switched to Oniguruma, greatly strengthening international text processing." },
-        { "name": "Block Scoping", "description": "Block-local variables no longer leak into the outer scope, restoring intuitive semantics; RubyGems and Rake have also been bundled with the distribution since then." }
+        {
+          "name": "YARV",
+          "description": "The interpreter was replaced by a bytecode virtual machine, multiplying execution speed — a watershed in Ruby's performance history."
+        },
+        {
+          "name": "New Literal Syntax",
+          "description": "The Symbol-keyed hash shorthand {name: \"matz\"} and the ->(x){} lambda literal were born, establishing idioms still in use today."
+        },
+        {
+          "name": "Character Encodings",
+          "description": "Every string object carries its own encoding tag, and the regex engine was switched to Oniguruma, greatly strengthening international text processing."
+        },
+        {
+          "name": "Block Scoping",
+          "description": "Block-local variables no longer leak into the outer scope, restoring intuitive semantics; RubyGems and Rake have also been bundled with the distribution since then."
+        }
       ]
     },
     {
@@ -59,11 +104,26 @@
       "tag": "Keyword Arguments",
       "summary": "Twentieth-anniversary release: keyword arguments and prepend.",
       "features": [
-        { "name": "Keyword Arguments", "description": "Named parameters in the form def foo(key: default) became a language-level feature; the old convention of simulating them with hashes was made official." },
-        { "name": "Module#prepend", "description": "Inserts a module ahead of the inheritance chain — the standard tool for method wrapping, logging, and AOP-style extensions." },
-        { "name": "Enumerator::Lazy", "description": "each_lazy allows infinite sequences to be evaluated lazily, so functional pipelines are no longer stuck on memory." },
-        { "name": "Refinements (experimental)", "description": "Scoped class extensions debuted, a safe alternative to monkey patching." },
-        { "name": "Default UTF-8", "description": "The default source encoding switched to UTF-8, sparing international projects plenty of encoding declarations." }
+        {
+          "name": "Keyword Arguments",
+          "description": "Named parameters in the form def foo(key: default) became a language-level feature; the old convention of simulating them with hashes was made official."
+        },
+        {
+          "name": "Module#prepend",
+          "description": "Inserts a module ahead of the inheritance chain — the standard tool for method wrapping, logging, and AOP-style extensions."
+        },
+        {
+          "name": "Enumerator::Lazy",
+          "description": "each_lazy allows infinite sequences to be evaluated lazily, so functional pipelines are no longer stuck on memory."
+        },
+        {
+          "name": "Refinements (experimental)",
+          "description": "Scoped class extensions debuted, a safe alternative to monkey patching."
+        },
+        {
+          "name": "Default UTF-8",
+          "description": "The default source encoding switched to UTF-8, sparing international projects plenty of encoding declarations."
+        }
       ]
     },
     {
@@ -72,9 +132,18 @@
       "tag": "Generational GC",
       "summary": "Generational garbage collection opens a new performance era.",
       "features": [
-        { "name": "Generational GC", "description": "RGenGC introduced generational collection: long-lived objects are no longer repeatedly scanned, markedly improving Web request throughput." },
-        { "name": "Rational and Complex Literals", "description": "The r and i suffixes made rationals and complexes first-class literals, making scientific computing code more natural." },
-        { "name": "Required Keyword Arguments", "description": "def foo(name:) without a default value is mandatory, allowing more precise parameter constraints." }
+        {
+          "name": "Generational GC",
+          "description": "RGenGC introduced generational collection: long-lived objects are no longer repeatedly scanned, markedly improving Web request throughput."
+        },
+        {
+          "name": "Rational and Complex Literals",
+          "description": "The r and i suffixes made rationals and complexes first-class literals, making scientific computing code more natural."
+        },
+        {
+          "name": "Required Keyword Arguments",
+          "description": "def foo(name:) without a default value is mandatory, allowing more precise parameter constraints."
+        }
       ]
     },
     {
@@ -83,10 +152,22 @@
       "tag": "Safe Navigation",
       "summary": "The safe navigation operator and did_you_mean — a developer-experience-oriented release.",
       "features": [
-        { "name": "Safe Navigation Operator &.", "description": "obj&.foo matches ?. in C# and Swift; chained calls on nil no longer blow up." },
-        { "name": "did_you_mean", "description": "Spelling suggestions entered the core distribution: on NameError it hints \"Did you mean...?\" — emblematic of Ruby's friendly error experience." },
-        { "name": "frozen_string_literal Magic Comment", "description": "Enables string freezing per file, a first step toward a future of immutable strings." },
-        { "name": "dig", "description": "Hash#dig and Array#dig safely fetch nested values; layered nil checks and rescue NoMethodError become history." }
+        {
+          "name": "Safe Navigation Operator &.",
+          "description": "obj&.foo matches ?. in C# and Swift; chained calls on nil no longer blow up."
+        },
+        {
+          "name": "did_you_mean",
+          "description": "Spelling suggestions entered the core distribution: on NameError it hints \"Did you mean...?\" — emblematic of Ruby's friendly error experience."
+        },
+        {
+          "name": "frozen_string_literal Magic Comment",
+          "description": "Enables string freezing per file, a first step toward a future of immutable strings."
+        },
+        {
+          "name": "dig",
+          "description": "Hash#dig and Array#dig safely fetch nested values; layered nil checks and rescue NoMethodError become history."
+        }
       ]
     },
     {
@@ -95,9 +176,18 @@
       "tag": "MJIT",
       "summary": "The first JIT compiler, MJIT, makes its debut.",
       "features": [
-        { "name": "MJIT (experimental)", "description": "The first official JIT compiler arrived, kicking off the delivery phase of the Ruby 3 performance roadmap." },
-        { "name": "Endless Ranges", "description": "Unbounded Range objects like (1..) became literals, making infinite sequences and step expressions more concise." },
-        { "name": "Kernel#then", "description": "A smoother-reading alias for yield_self, making chained data-transformation pipelines read more naturally." }
+        {
+          "name": "MJIT (experimental)",
+          "description": "The first official JIT compiler arrived, kicking off the delivery phase of the Ruby 3 performance roadmap."
+        },
+        {
+          "name": "Endless Ranges",
+          "description": "Unbounded Range objects like (1..) became literals, making infinite sequences and step expressions more concise."
+        },
+        {
+          "name": "Kernel#then",
+          "description": "A smoother-reading alias for yield_self, making chained data-transformation pipelines read more naturally."
+        }
       ]
     },
     {
@@ -106,10 +196,22 @@
       "tag": "Pattern Matching",
       "summary": "A pattern-matching preview and GC compaction — a transitional release before 3.0.",
       "features": [
-        { "name": "Pattern Matching (experimental)", "description": "Structured matching with case/in debuted: arrays, hashes, and objects can all serve as patterns for destructuring." },
-        { "name": "GC Compaction", "description": "GC.compact defragments the heap, giving long-running processes a language-level tool for memory health." },
-        { "name": "Beginless Ranges", "description": "Lower-bound-free Ranges like (..10) complete the expressiveness of ranges." },
-        { "name": "Argument Forwarding (...)", "description": "def foo(...) forwards all arguments and the block in one line, wiping out wrapper-method boilerplate." }
+        {
+          "name": "Pattern Matching (experimental)",
+          "description": "Structured matching with case/in debuted: arrays, hashes, and objects can all serve as patterns for destructuring."
+        },
+        {
+          "name": "GC Compaction",
+          "description": "GC.compact defragments the heap, giving long-running processes a language-level tool for memory health."
+        },
+        {
+          "name": "Beginless Ranges",
+          "description": "Lower-bound-free Ranges like (..10) complete the expressiveness of ranges."
+        },
+        {
+          "name": "Argument Forwarding (...)",
+          "description": "def foo(...) forwards all arguments and the block in one line, wiping out wrapper-method boilerplate."
+        }
       ]
     },
     {
@@ -118,10 +220,22 @@
       "tag": "Ractor",
       "summary": "Parallelism (Ractor), types (RBS), and performance land all at once.",
       "features": [
-        { "name": "Ractor (experimental)", "description": "An Actor-style parallel execution model that avoids the GVL by not sharing mutable state, achieving true multi-core parallelism." },
-        { "name": "Fiber Scheduler", "description": "Blocking operations can be transparently scheduled onto Fibers, laying a language-level foundation for a Ruby async/await ecosystem." },
-        { "name": "RBS and TypeProf", "description": "The official type signature language RBS and the type inference tool TypeProf entered the distribution, as Ruby formally embraced static type analysis." },
-        { "name": "Separation of Keywords and Positional Arguments", "description": "The breaking change flagged in 2.7 finally landed: keyword arguments can no longer be implicitly replaced by ordinary hashes." }
+        {
+          "name": "Ractor (experimental)",
+          "description": "An Actor-style parallel execution model that avoids the GVL by not sharing mutable state, achieving true multi-core parallelism."
+        },
+        {
+          "name": "Fiber Scheduler",
+          "description": "Blocking operations can be transparently scheduled onto Fibers, laying a language-level foundation for a Ruby async/await ecosystem."
+        },
+        {
+          "name": "RBS and TypeProf",
+          "description": "The official type signature language RBS and the type inference tool TypeProf entered the distribution, as Ruby formally embraced static type analysis."
+        },
+        {
+          "name": "Separation of Keywords and Positional Arguments",
+          "description": "The breaking change flagged in 2.7 finally landed: keyword arguments can no longer be implicitly replaced by ordinary hashes."
+        }
       ]
     },
     {
@@ -130,10 +244,22 @@
       "tag": "YJIT",
       "summary": "YJIT reaches production readiness, and a WebAssembly target arrives.",
       "features": [
-        { "name": "YJIT", "description": "The JIT compiler contributed by the Shopify team became production-ready, with up to roughly 1.4x speedups on official Rails benchmarks." },
-        { "name": "WebAssembly/WASI", "description": "Official support for compiling to WASI lets Ruby scripts run in browsers and edge computing environments." },
-        { "name": "Data Class", "description": "Data.define provides immutable, lightweight value objects — better suited than Struct for read-only data modeling." },
-        { "name": "Regexp.timeout", "description": "A global setting for regex match timeouts gives a language-level answer to defending against ReDoS." }
+        {
+          "name": "YJIT",
+          "description": "The JIT compiler contributed by the Shopify team became production-ready, with up to roughly 1.4x speedups on official Rails benchmarks."
+        },
+        {
+          "name": "WebAssembly/WASI",
+          "description": "Official support for compiling to WASI lets Ruby scripts run in browsers and edge computing environments."
+        },
+        {
+          "name": "Data Class",
+          "description": "Data.define provides immutable, lightweight value objects — better suited than Struct for read-only data modeling."
+        },
+        {
+          "name": "Regexp.timeout",
+          "description": "A global setting for regex match timeouts gives a language-level answer to defending against ReDoS."
+        }
       ]
     },
     {
@@ -142,10 +268,22 @@
       "tag": "Prism",
       "summary": "The Prism parser and an M:N thread scheduler arrive.",
       "features": [
-        { "name": "Prism Parser", "description": "A brand-new, maintenance-friendly, more fault-tolerant parser shipped with the release and reached production quality, providing a solid foundation for tooling ecosystems such as LSP and RuboCop." },
-        { "name": "M:N Thread Scheduler", "description": "Schedules many Ruby threads onto fewer native threads, sharply reducing thread creation and switching costs." },
-        { "name": "YJIT Improvements", "description": "Compilation speed, memory footprint, and speedup ratios all improved." },
-        { "name": "Lrama", "description": "The parser generator moved from bison to the actively maintained Lrama, refreshing an aging toolchain." }
+        {
+          "name": "Prism Parser",
+          "description": "A brand-new, maintenance-friendly, more fault-tolerant parser shipped with the release and reached production quality, providing a solid foundation for tooling ecosystems such as LSP and RuboCop."
+        },
+        {
+          "name": "M:N Thread Scheduler",
+          "description": "Schedules many Ruby threads onto fewer native threads, sharply reducing thread creation and switching costs."
+        },
+        {
+          "name": "YJIT Improvements",
+          "description": "Compilation speed, memory footprint, and speedup ratios all improved."
+        },
+        {
+          "name": "Lrama",
+          "description": "The parser generator moved from bison to the actively maintained Lrama, refreshing an aging toolchain."
+        }
       ]
     },
     {
@@ -154,9 +292,18 @@
       "tag": "it",
       "summary": "The it block parameter and Prism becoming the default.",
       "features": [
-        { "name": "it", "description": "The anonymous block parameter gained an official spelling: [1, 2, 3].map { it * 2 } needs no |param| boilerplate." },
-        { "name": "Prism as Default Parser", "description": "The default parser switched to Prism; the old parse.y can still be temporarily re-enabled via a flag." },
-        { "name": "Modular GC (experimental)", "description": "The garbage collection algorithm becomes replaceable via extensions, opening the door to multiple GC strategies in the future." }
+        {
+          "name": "it",
+          "description": "The anonymous block parameter gained an official spelling: [1, 2, 3].map { it * 2 } needs no |param| boilerplate."
+        },
+        {
+          "name": "Prism as Default Parser",
+          "description": "The default parser switched to Prism; the old parse.y can still be temporarily re-enabled via a flag."
+        },
+        {
+          "name": "Modular GC (experimental)",
+          "description": "The garbage collection algorithm becomes replaceable via extensions, opening the door to multiple GC strategies in the future."
+        }
       ]
     },
     {
@@ -165,9 +312,19 @@
       "tag": "Ruby Box",
       "summary": "A major-version leap: Ruby Box isolation, the next-generation ZJIT compiler, and Ractor::Port.",
       "features": [
-        { "name": "Ruby Box", "description": "An experimental isolation mechanism (RUBY_BOX=1): monkey patches, global variables, class definitions, and loaded libraries inside a Box are isolated from the main program — the groundwork for running multiple applications in parallel in a single process, blue-green deployment, and a future package API." },
-        { "name": "ZJIT", "description": "The next-generation JIT after YJIT: larger compilation units and an SSA IR; its method-level compiler design is easier for external contributors, aiming to surpass YJIT in 4.1." },
-        { "name": "Ractor::Port", "description": "A new primitive for communication between Ractors, replacing the old message-passing API — a prelude to Ractor shedding its experimental label." }
-      ]    }
+        {
+          "name": "Ruby Box",
+          "description": "An experimental isolation mechanism (RUBY_BOX=1): monkey patches, global variables, class definitions, and loaded libraries inside a Box are isolated from the main program — the groundwork for running multiple applications in parallel in a single process, blue-green deployment, and a future package API."
+        },
+        {
+          "name": "ZJIT",
+          "description": "The next-generation JIT after YJIT: larger compilation units and an SSA IR; its method-level compiler design is easier for external contributors, aiming to surpass YJIT in 4.1."
+        },
+        {
+          "name": "Ractor::Port",
+          "description": "A new primitive for communication between Ractors, replacing the old message-passing API — a prelude to Ractor shedding its experimental label."
+        }
+      ]
+    }
   ]
 }

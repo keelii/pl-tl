@@ -2,23 +2,43 @@
   "id": "csharp",
   "name": "C#",
   "color": "#512bd4",
-  "categories": ["Statically typed","Compiled","Object-oriented"],
+  "categories": [
+    "Statically typed",
+    "Compiled",
+    "Object-oriented"
+  ],
   "creator": "Anders Hejlsberg (Microsoft)",
   "people": [
-    {"name":"Anders Hejlsberg","born":"1960"}
+    {
+      "name": "Anders Hejlsberg",
+      "born": "1960"
+    }
   ],
-
   "born": 2000,
-  "ext": ["cs"],
+  "ext": [
+    "cs"
+  ],
   "website": "https://dotnet.microsoft.com/languages/csharp",
   "governance": "C# was standardized early on as ECMA-334 and ISO/IEC 23270, but that line is no longer evolving; the current specification is developed and maintained by Microsoft (the Roslyn compiler is open source, with proposals public in the dotnet/csharplang repo). Release process: an annual November release alongside .NET since 2020 (from .NET 5/C# 9).",
-  "description": "A strongly typed managed language running on .NET, designed under the leadership of Anders Hejlsberg — the father of Turbo Pascal and Delphi. Blending object-oriented and functional styles, it has kept leading language-design trends from LINQ to async/await, and is a mainstay of enterprise backends, desktop apps, and game development (Unity).",
+  "description": "A strongly typed managed language on .NET — from LINQ to async/await, a serial trendsetter in language design.",
   "origins": [
-    {"date":"1999","text":"Microsoft's internal project codenamed \"Cool\" took shape — Anders Hejlsberg's team built this new language for the .NET platform, renamed C# in 2000."}
+    {
+      "date": "1999",
+      "text": "Microsoft's internal project codenamed \"Cool\" took shape — Anders Hejlsberg's team built this new language for the .NET platform, renamed C# in 2000."
+    }
   ],
   "events": [
-    {"date":"2008-09-15","type":"software","title":"Stack Overflow Launches","text":"Jeff Atwood and Joel Spolsky launched Stack Overflow — a Q&A community for programmers written in C# and ASP.NET, which became the default help desk for developers worldwide."},
-    {"date":"2014-11-12","title":".NET Open-Sourced and Cross-Platform","text":"Microsoft announced .NET Core as open source under MIT, running on Linux and macOS. C# shed its Windows binding and became a genuinely open, cross-platform language — a defining step in Microsoft's turn to open source."}
+    {
+      "date": "2008-09-15",
+      "type": "software",
+      "title": "Stack Overflow Launches",
+      "text": "Jeff Atwood and Joel Spolsky launched Stack Overflow — a Q&A community for programmers written in C# and ASP.NET, which became the default help desk for developers worldwide."
+    },
+    {
+      "date": "2014-11-12",
+      "title": ".NET Open-Sourced and Cross-Platform",
+      "text": "Microsoft announced .NET Core as open source under MIT, running on Linux and macOS. C# shed its Windows binding and became a genuinely open, cross-platform language — a defining step in Microsoft's turn to open source."
+    }
   ],
   "releases": [
     {
@@ -27,9 +47,18 @@
       "tag": "Properties & events",
       "summary": "Debuts alongside .NET Framework 1.0 and Visual Studio .NET.",
       "features": [
-        { "name": "Properties & Events", "description": "get/set accessors unify fields and logic encapsulation in one declaration; together with events and delegates they form the basic vocabulary of component-based programming, fully retiring Java-style getter/setter boilerplate." },
-        { "name": "Delegates", "description": "Type-safe function references as first-class language citizens, laying the groundwork for the event model and the later functional evolution." },
-        { "name": "Unified Type System", "description": "All types derive from object, value and reference types interoperate via boxing/unboxing, and foreach, indexers, and attributes make everyday development smooth." }
+        {
+          "name": "Properties & Events",
+          "description": "get/set accessors unify fields and logic encapsulation in one declaration; together with events and delegates they form the basic vocabulary of component-based programming, fully retiring Java-style getter/setter boilerplate."
+        },
+        {
+          "name": "Delegates",
+          "description": "Type-safe function references as first-class language citizens, laying the groundwork for the event model and the later functional evolution."
+        },
+        {
+          "name": "Unified Type System",
+          "description": "All types derive from object, value and reference types interoperate via boxing/unboxing, and foreach, indexers, and attributes make everyday development smooth."
+        }
       ]
     },
     {
@@ -38,10 +67,22 @@
       "tag": "Generics",
       "summary": "Generics land — a key step forward for the type system.",
       "features": [
-        { "name": "Generics", "description": "CLR-level reified generics (not erasure) keep type information at runtime — no performance loss and more complete than Java's erased generics; List<T> replaced seas of cast-heavy collections." },
-        { "name": "Nullable Value Types", "description": "int? wraps value types in Nullable<T>, finally giving a type-safe expression for \"no value\" in databases and forms." },
-        { "name": "Iterators", "description": "yield return has the compiler generate a state machine — implementing IEnumerable only requires describing how to produce elements one by one." },
-        { "name": "Anonymous Methods & Partial Classes", "description": "delegate writes callback logic inline; partial lets generated code and handwritten code coexist in separate files, paving the way for designers and ORMs." }
+        {
+          "name": "Generics",
+          "description": "CLR-level reified generics (not erasure) keep type information at runtime — no performance loss and more complete than Java's erased generics; List<T> replaced seas of cast-heavy collections."
+        },
+        {
+          "name": "Nullable Value Types",
+          "description": "int? wraps value types in Nullable<T>, finally giving a type-safe expression for \"no value\" in databases and forms."
+        },
+        {
+          "name": "Iterators",
+          "description": "yield return has the compiler generate a state machine — implementing IEnumerable only requires describing how to produce elements one by one."
+        },
+        {
+          "name": "Anonymous Methods & Partial Classes",
+          "description": "delegate writes callback logic inline; partial lets generated code and handwritten code coexist in separate files, paving the way for designers and ORMs."
+        }
       ]
     },
     {
@@ -50,11 +91,26 @@
       "tag": "LINQ",
       "summary": "LINQ arrives — language-integrated query changes everything.",
       "features": [
-        { "name": "Language Integrated Query", "description": "A unified query syntax operates on collections, databases, and XML; queries become part of the language and the data-access paradigm is rewritten — the most far-reaching design in C# history." },
-        { "name": "Lambda Expressions", "description": "A lighter closure syntax than anonymous methods, paired with => and Func/Action, brings functional style fully into C#." },
-        { "name": "Extension Methods", "description": "Add methods to existing types without touching their source — IEnumerable's fluent API and LINQ's syntactic sugar are both built on this." },
-        { "name": "var & Anonymous Types", "description": "var local inference and projection-friendly anonymous types reduce the ceremony of query results, opening the absorption of dynamic-language expressiveness." },
-        { "name": "Expression Trees", "description": "Representing code as data lets providers like LINQ to SQL translate lambdas into SQL — the seed of metaprogramming is planted." }
+        {
+          "name": "Language Integrated Query",
+          "description": "A unified query syntax operates on collections, databases, and XML; queries become part of the language and the data-access paradigm is rewritten — the most far-reaching design in C# history."
+        },
+        {
+          "name": "Lambda Expressions",
+          "description": "A lighter closure syntax than anonymous methods, paired with => and Func/Action, brings functional style fully into C#."
+        },
+        {
+          "name": "Extension Methods",
+          "description": "Add methods to existing types without touching their source — IEnumerable's fluent API and LINQ's syntactic sugar are both built on this."
+        },
+        {
+          "name": "var & Anonymous Types",
+          "description": "var local inference and projection-friendly anonymous types reduce the ceremony of query results, opening the absorption of dynamic-language expressiveness."
+        },
+        {
+          "name": "Expression Trees",
+          "description": "Representing code as data lets providers like LINQ to SQL translate lambdas into SQL — the seed of metaprogramming is planted."
+        }
       ]
     },
     {
@@ -63,9 +119,18 @@
       "tag": "dynamic",
       "summary": "dynamic and stronger interoperability.",
       "features": [
-        { "name": "Dynamic Binding", "description": "The dynamic type defers binding to runtime — interacting with dynamic environments like IronPython and COM objects no longer needs swathes of reflection code." },
-        { "name": "Named & Optional Arguments", "description": "Parameters can have defaults and be passed by name — rows of Type.Missing in Office interop finally become history." },
-        { "name": "Generic Co/Contravariance", "description": "Interfaces and delegates accept in/out variance modifiers; IEnumerable<string> can be used directly as IEnumerable<object>, completing the generics system." }
+        {
+          "name": "Dynamic Binding",
+          "description": "The dynamic type defers binding to runtime — interacting with dynamic environments like IronPython and COM objects no longer needs swathes of reflection code."
+        },
+        {
+          "name": "Named & Optional Arguments",
+          "description": "Parameters can have defaults and be passed by name — rows of Type.Missing in Office interop finally become history."
+        },
+        {
+          "name": "Generic Co/Contravariance",
+          "description": "Interfaces and delegates accept in/out variance modifiers; IEnumerable<string> can be used directly as IEnumerable<object>, completing the generics system."
+        }
       ]
     },
     {
@@ -74,8 +139,14 @@
       "tag": "async/await",
       "summary": "async/await ignites the asynchronous programming revolution.",
       "features": [
-        { "name": "Async/Await", "description": "The compiler rewrites async code into a state machine — asynchronous performance with synchronous readability, callback hell pulled out by the roots; the syntax was subsequently imitated by nearly every mainstream language." },
-        { "name": "Caller Information Attributes", "description": "The compiler automatically injects call-site info like CallerMemberName, greatly reducing boilerplate in patterns like INotifyPropertyChanged." }
+        {
+          "name": "Async/Await",
+          "description": "The compiler rewrites async code into a state machine — asynchronous performance with synchronous readability, callback hell pulled out by the roots; the syntax was subsequently imitated by nearly every mainstream language."
+        },
+        {
+          "name": "Caller Information Attributes",
+          "description": "The compiler automatically injects call-site info like CallerMemberName, greatly reducing boilerplate in patterns like INotifyPropertyChanged."
+        }
       ]
     },
     {
@@ -84,10 +155,22 @@
       "tag": "String interpolation",
       "summary": "All-around syntax polish — a refreshed development experience.",
       "features": [
-        { "name": "String Interpolation", "description": "$\"Hello {name}\" replaces strings of Format placeholders — one of C#'s most-used features." },
-        { "name": "Null-Conditional Operators", "description": "?. and ?[] handle null safely in chained access — one line instead of layer upon layer of if checks." },
-        { "name": "nameof & Expression-Bodied Members", "description": "nameof replaces magic strings with compile-time checks; methods and properties support one-line => definitions, making lightweight members more concise." },
-        { "name": "Exception Filters & Auto-Property Initializers", "description": "catch (ex) when (...) filters precisely; auto-properties can be initialized inline — readonly-property scenarios no longer need constructor assignment." }
+        {
+          "name": "String Interpolation",
+          "description": "$\"Hello {name}\" replaces strings of Format placeholders — one of C#'s most-used features."
+        },
+        {
+          "name": "Null-Conditional Operators",
+          "description": "?. and ?[] handle null safely in chained access — one line instead of layer upon layer of if checks."
+        },
+        {
+          "name": "nameof & Expression-Bodied Members",
+          "description": "nameof replaces magic strings with compile-time checks; methods and properties support one-line => definitions, making lightweight members more concise."
+        },
+        {
+          "name": "Exception Filters & Auto-Property Initializers",
+          "description": "catch (ex) when (...) filters precisely; auto-properties can be initialized inline — readonly-property scenarios no longer need constructor assignment."
+        }
       ]
     },
     {
@@ -96,10 +179,22 @@
       "tag": "Pattern matching",
       "summary": "Tuples and pattern matching — the functional wave rises.",
       "features": [
-        { "name": "Tuples & Deconstruction", "description": "(int x, int y) value tuples and var (x, y) = p deconstruction — multi-value returns no longer need dedicated types." },
-        { "name": "Pattern Matching", "description": "is type patterns and switch matching by type/constant/property with when clauses transform the readability of discriminating code, with continuous enhancement in later versions." },
-        { "name": "Local Functions & ref Returns", "description": "Functions inside functions and returns by reference — algorithm-dense code gains in both writing and performance." },
-        { "name": "The 7.x Series", "description": "Progressive updates 7.1–7.3 across 2017–2018: async Main, readonly struct, in parameters, private protected, and ref struct supporting Span<T> — the small-fast-steps cadence begins." }
+        {
+          "name": "Tuples & Deconstruction",
+          "description": "(int x, int y) value tuples and var (x, y) = p deconstruction — multi-value returns no longer need dedicated types."
+        },
+        {
+          "name": "Pattern Matching",
+          "description": "is type patterns and switch matching by type/constant/property with when clauses transform the readability of discriminating code, with continuous enhancement in later versions."
+        },
+        {
+          "name": "Local Functions & ref Returns",
+          "description": "Functions inside functions and returns by reference — algorithm-dense code gains in both writing and performance."
+        },
+        {
+          "name": "The 7.x Series",
+          "description": "Progressive updates 7.1–7.3 across 2017–2018: async Main, readonly struct, in parameters, private protected, and ref struct supporting Span<T> — the small-fast-steps cadence begins."
+        }
       ]
     },
     {
@@ -108,11 +203,26 @@
       "tag": "Nullable reference types",
       "summary": "Nullable reference types face the \"billion-dollar mistake\" head-on.",
       "features": [
-        { "name": "Nullable Reference Types", "description": "string? and flow analysis warn about possible null dereferences at compile time — a gradual solution to a thirty-year-old null-reference problem, and C#'s biggest type-system innovation." },
-        { "name": "Switch Expressions", "description": "switch becomes an assignable expression with recursive property patterns; combined with 7.0's type patterns, the pattern-matching system takes its basic shape." },
-        { "name": "Default Interface Methods", "description": "Interfaces can carry default implementations, so interface evolution no longer inherently breaks existing implementations — a trade-off moving toward Java." },
-        { "name": "Async Streams", "description": "await foreach and IAsyncEnumerable<T> produce data streams item by item asynchronously — a standard shape for paginated fetching and similar scenarios." },
-        { "name": "Indices & Ranges", "description": "^1 end-indexing and a[..3] range slicing make collection access syntax more modern." }
+        {
+          "name": "Nullable Reference Types",
+          "description": "string? and flow analysis warn about possible null dereferences at compile time — a gradual solution to a thirty-year-old null-reference problem, and C#'s biggest type-system innovation."
+        },
+        {
+          "name": "Switch Expressions",
+          "description": "switch becomes an assignable expression with recursive property patterns; combined with 7.0's type patterns, the pattern-matching system takes its basic shape."
+        },
+        {
+          "name": "Default Interface Methods",
+          "description": "Interfaces can carry default implementations, so interface evolution no longer inherently breaks existing implementations — a trade-off moving toward Java."
+        },
+        {
+          "name": "Async Streams",
+          "description": "await foreach and IAsyncEnumerable<T> produce data streams item by item asynchronously — a standard shape for paginated fetching and similar scenarios."
+        },
+        {
+          "name": "Indices & Ranges",
+          "description": "^1 end-indexing and a[..3] range slicing make collection access syntax more modern."
+        }
       ]
     },
     {
@@ -121,10 +231,22 @@
       "tag": "record",
       "summary": "records and top-level statements — modern C# takes shape.",
       "features": [
-        { "name": "Records", "description": "One line declares a value-based immutable reference type with auto-generated equality and with-clone syntax — DTO boilerplate takes a full bow." },
-        { "name": "Init-Only Setters & with Expressions", "description": "init restricts assignment to construction time; paired with with for non-destructive modification, immutable data modeling gets its final piece." },
-        { "name": "Top-Level Statements", "description": "Hello World goes from a pile of Main boilerplate to one line of Console.WriteLine — much lower barrier for beginners and scripts." },
-        { "name": "Relational & Logical Patterns", "description": "Relational patterns (> 18), logical patterns (and/or/not), and target-typed new lighten expressions further." }
+        {
+          "name": "Records",
+          "description": "One line declares a value-based immutable reference type with auto-generated equality and with-clone syntax — DTO boilerplate takes a full bow."
+        },
+        {
+          "name": "Init-Only Setters & with Expressions",
+          "description": "init restricts assignment to construction time; paired with with for non-destructive modification, immutable data modeling gets its final piece."
+        },
+        {
+          "name": "Top-Level Statements",
+          "description": "Hello World goes from a pile of Main boilerplate to one line of Console.WriteLine — much lower barrier for beginners and scripts."
+        },
+        {
+          "name": "Relational & Logical Patterns",
+          "description": "Relational patterns (> 18), logical patterns (and/or/not), and target-typed new lighten expressions further."
+        }
       ]
     },
     {
@@ -133,10 +255,22 @@
       "tag": "Global usings",
       "summary": "Boilerplate reduction, productivity-oriented.",
       "features": [
-        { "name": "Global Usings & File-Scoped Namespaces", "description": "using condenses into one global declaration; namespace Foo; saves a level of indentation — every file slims down by two cuts." },
-        { "name": "Record Structs", "description": "The record family gains its value-type form — small immutable data on the stack, spared from boxing." },
-        { "name": "Lambda Improvements", "description": "Lambdas get natural types, inferable return types, and attributes — smoother writing of functional APIs and higher-order tools." },
-        { "name": "Interpolated String Handlers", "description": "Custom handlers take over the construction of $\"\", enabling on-demand zero-overhead logging — key infrastructure for high-performance libraries." }
+        {
+          "name": "Global Usings & File-Scoped Namespaces",
+          "description": "using condenses into one global declaration; namespace Foo; saves a level of indentation — every file slims down by two cuts."
+        },
+        {
+          "name": "Record Structs",
+          "description": "The record family gains its value-type form — small immutable data on the stack, spared from boxing."
+        },
+        {
+          "name": "Lambda Improvements",
+          "description": "Lambdas get natural types, inferable return types, and attributes — smoother writing of functional APIs and higher-order tools."
+        },
+        {
+          "name": "Interpolated String Handlers",
+          "description": "Custom handlers take over the construction of $\"\", enabling on-demand zero-overhead logging — key infrastructure for high-performance libraries."
+        }
       ]
     },
     {
@@ -145,10 +279,22 @@
       "tag": "Generic math",
       "summary": "Generic math and raw strings — performance and expressiveness together.",
       "features": [
-        { "name": "Raw String Literals", "description": "\"\"\"...\"\"\" triple quotes keep content verbatim — the escaping nightmare in regex, JSON, and paths is over." },
-        { "name": "Generic Math via static abstract members", "description": "Interfaces can declare static abstract members, operators enter interfaces, and generic code can finally write x + y — numerical libraries implement once and work for all numeric types." },
-        { "name": "Required Members", "description": "required marks properties that must be provided by the object initializer, with the compiler guarding against omissions — safer immutable-object initialization." },
-        { "name": "List Patterns", "description": "[1, .., 3] patterns match collection elements and slices directly, extending pattern matching to sequences." }
+        {
+          "name": "Raw String Literals",
+          "description": "\"\"\"...\"\"\" triple quotes keep content verbatim — the escaping nightmare in regex, JSON, and paths is over."
+        },
+        {
+          "name": "Generic Math via static abstract members",
+          "description": "Interfaces can declare static abstract members, operators enter interfaces, and generic code can finally write x + y — numerical libraries implement once and work for all numeric types."
+        },
+        {
+          "name": "Required Members",
+          "description": "required marks properties that must be provided by the object initializer, with the compiler guarding against omissions — safer immutable-object initialization."
+        },
+        {
+          "name": "List Patterns",
+          "description": "[1, .., 3] patterns match collection elements and slices directly, extending pattern matching to sequences."
+        }
       ]
     },
     {
@@ -157,10 +303,22 @@
       "tag": "Primary constructors",
       "summary": "Primary constructors and collection expressions.",
       "features": [
-        { "name": "Primary Constructors", "description": "class Point(int x, int y) — declarative constructor parameters usable across the whole class, one less layer of constructor boilerplate." },
-        { "name": "Collection Expressions", "description": "[1, 2, ..others] uniformly initializes arrays, List, Span, and other collections, with target-type inference throughout." },
-        { "name": "Alias Any Type", "description": "using can name tuples, pointers, arrays, and any other type — an official answer to the readability of complex signatures." },
-        { "name": "Inline Arrays", "description": "Language-level support for fixed-length buffers in structs — safe code can now write high-performance fixed buffers." }
+        {
+          "name": "Primary Constructors",
+          "description": "class Point(int x, int y) — declarative constructor parameters usable across the whole class, one less layer of constructor boilerplate."
+        },
+        {
+          "name": "Collection Expressions",
+          "description": "[1, 2, ..others] uniformly initializes arrays, List, Span, and other collections, with target-type inference throughout."
+        },
+        {
+          "name": "Alias Any Type",
+          "description": "using can name tuples, pointers, arrays, and any other type — an official answer to the readability of complex signatures."
+        },
+        {
+          "name": "Inline Arrays",
+          "description": "Language-level support for fixed-length buffers in structs — safe code can now write high-performance fixed buffers."
+        }
       ]
     },
     {
@@ -169,9 +327,18 @@
       "tag": "params collections",
       "summary": "params collections and the new Lock.",
       "features": [
-        { "name": "params Collections", "description": "params is no longer limited to arrays — Span<T>, IEnumerable<T>, and more can receive variadic arguments, making allocation-free hot paths possible." },
-        { "name": "System.Threading.Lock", "description": "A dedicated Lock object with the lock statement provides a more efficient locking implementation — same lock (obj) semantics, better performance." },
-        { "name": "Partial Properties", "description": "partial extends to property and event members — source generators can generate implementations for properties, and the generator ecosystem keeps expanding." }
+        {
+          "name": "params Collections",
+          "description": "params is no longer limited to arrays — Span<T>, IEnumerable<T>, and more can receive variadic arguments, making allocation-free hot paths possible."
+        },
+        {
+          "name": "System.Threading.Lock",
+          "description": "A dedicated Lock object with the lock statement provides a more efficient locking implementation — same lock (obj) semantics, better performance."
+        },
+        {
+          "name": "Partial Properties",
+          "description": "partial extends to property and event members — source generators can generate implementations for properties, and the generator ecosystem keeps expanding."
+        }
       ]
     },
     {
@@ -180,9 +347,18 @@
       "tag": "field keyword",
       "summary": "Ships with .NET 10: extension members and the field contextual keyword.",
       "features": [
-        { "name": "Extension Members", "description": "A brand-new extension block unifies and replaces extension-method syntax, adding static and instance members (properties, methods) to types without inheritance." },
-        { "name": "field Keyword", "description": "Inside property accessors, field refers directly to the compiler-generated backing field — property logic no longer needs a hand-declared field." },
-        { "name": "Null-Conditional Assignment", "description": "obj?.Prop = value safely skips the assignment when obj is null — cleaner chained-call code." }
+        {
+          "name": "Extension Members",
+          "description": "A brand-new extension block unifies and replaces extension-method syntax, adding static and instance members (properties, methods) to types without inheritance."
+        },
+        {
+          "name": "field Keyword",
+          "description": "Inside property accessors, field refers directly to the compiler-generated backing field — property logic no longer needs a hand-declared field."
+        },
+        {
+          "name": "Null-Conditional Assignment",
+          "description": "obj?.Prop = value safely skips the assignment when obj is null — cleaner chained-call code."
+        }
       ]
     }
   ]

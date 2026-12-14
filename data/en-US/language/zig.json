@@ -2,15 +2,26 @@
   "id": "zig",
   "name": "Zig",
   "color": "#f7a41d",
-  "categories": ["Statically typed","Compiled","Systems"],
+  "categories": [
+    "Statically typed",
+    "Compiled",
+    "Systems"
+  ],
   "creator": "Andrew Kelley",
   "born": 2016,
-  "ext": ["zig"],
+  "ext": [
+    "zig"
+  ],
   "website": "https://ziglang.org",
   "governance": "Zig has no complete language specification yet (a formal spec is still being written); it is led by founder Andrew Kelley and the Zig Software Foundation (ZSF), with proposals going through GitHub issues and core-team review, and anything can break during 0.x. Releases: time-driven since 2024 (0.12 → 0.13 was just two months apart, targeting roughly one release every 4 months).",
-  "description": "A systems language positioned as 'a better C': manual memory management with explicit allocators, no hidden control flow, and comptime compile-time evaluation instead of a macro system, with cross-compilation out of the box. It trades aggressive breaking changes during 0.x for long-term correctness; the self-hosted compiler, package manager, and a brand-new I/O interface have landed in turn. Suited to systems programming, CLI tools, and replacing C/C++ — and still without a 1.0.",
+  "description": "Positioned as a better C: manual memory, explicit allocators, comptime instead of macros — not yet 1.0.",
   "events": [
-    {"date":"2023-09-03","type":"software","title":"Bun Released","text":"Jarred Sumner released Bun 1.0 — a JavaScript runtime and bundler written in Zig, touting several times Node's performance and putting Zig on the map."}
+    {
+      "date": "2023-09-03",
+      "type": "software",
+      "title": "Bun Released",
+      "text": "Jarred Sumner released Bun 1.0 — a JavaScript runtime and bundler written in Zig, touting several times Node's performance and putting Zig on the map."
+    }
   ],
   "releases": [
     {
@@ -19,9 +30,18 @@
       "tag": "Explicit allocators",
       "summary": "Andrew Kelley released the first version, a blueprint for a systems language where explicit beats implicit.",
       "features": [
-        { "name": "No Hidden Control Flow", "description": "No exceptions, no macros, no hidden heap allocation — the cost of every function call and memory operation is visible in the source." },
-        { "name": "Error Unions", "description": "!T writes errors explicitly into function signatures, and try/catch lets errors be propagated and handled like values." },
-        { "name": "Explicit Allocators", "description": "All allocation happens through a passed-in allocator, data structures take allocators as parameters, and memory management turns from a global convention into an explicit interface." }
+        {
+          "name": "No Hidden Control Flow",
+          "description": "No exceptions, no macros, no hidden heap allocation — the cost of every function call and memory operation is visible in the source."
+        },
+        {
+          "name": "Error Unions",
+          "description": "!T writes errors explicitly into function signatures, and try/catch lets errors be propagated and handled like values."
+        },
+        {
+          "name": "Explicit Allocators",
+          "description": "All allocation happens through a passed-in allocator, data structures take allocators as parameters, and memory management turns from a global convention into an explicit interface."
+        }
       ]
     },
     {
@@ -30,8 +50,14 @@
       "tag": "zig cc",
       "summary": "The cross-compilation story took shape: zig cc and bundled libc make any target work out of the box.",
       "features": [
-        { "name": "zig cc & Bundled libc", "description": "C/C++ compilation via zig cc, combined with libc sources like musl shipped with the compiler, made statically cross-compiling to any target in a single command the flagship capability." },
-        { "name": "The Road to Zig 1.0", "description": "The project sketched a roadmap centered on a self-hosted compiler, incremental compilation, and a package manager — delivered one by one across subsequent releases." }
+        {
+          "name": "zig cc & Bundled libc",
+          "description": "C/C++ compilation via zig cc, combined with libc sources like musl shipped with the compiler, made statically cross-compiling to any target in a single command the flagship capability."
+        },
+        {
+          "name": "The Road to Zig 1.0",
+          "description": "The project sketched a roadmap centered on a self-hosted compiler, incremental compilation, and a package manager — delivered one by one across subsequent releases."
+        }
       ]
     },
     {
@@ -40,8 +66,14 @@
       "tag": "build.zig",
       "summary": "Build scripts moved fully to the Zig language, establishing the cadence of breaking-change evolution.",
       "features": [
-        { "name": "Zig-based Build System", "description": "Build logic is written in Zig as build.zig, making build scripts debuggable, reusable code rather than yet another configuration DSL." },
-        { "name": "Pre-1.0 Churn", "description": "Standard library API renames and reorganizations that accept breaking changes for long-term correctness became the norm in this period — before 1.0 there is no compatibility promise." }
+        {
+          "name": "Zig-based Build System",
+          "description": "Build logic is written in Zig as build.zig, making build scripts debuggable, reusable code rather than yet another configuration DSL."
+        },
+        {
+          "name": "Pre-1.0 Churn",
+          "description": "Standard library API renames and reorganizations that accept breaking changes for long-term correctness became the norm in this period — before 1.0 there is no compatibility promise."
+        }
       ]
     },
     {
@@ -50,8 +82,14 @@
       "tag": "Bootstrapped builds",
       "summary": "The compiler itself switched to building with zig build, and the self-hosted compiler entered its final sprint.",
       "features": [
-        { "name": "Bootstrapping the Build", "description": "The compiler repository dropped Makefiles and fully switched its own build to zig build, putting the build system through real-world use." },
-        { "name": "stage2 Progress", "description": "The stage2 compiler completed support for a large share of language features, making final preparations for becoming the default in 0.10." }
+        {
+          "name": "Bootstrapping the Build",
+          "description": "The compiler repository dropped Makefiles and fully switched its own build to zig build, putting the build system through real-world use."
+        },
+        {
+          "name": "stage2 Progress",
+          "description": "The stage2 compiler completed support for a large share of language features, making final preparations for becoming the default in 0.10."
+        }
       ]
     },
     {
@@ -60,8 +98,14 @@
       "tag": "Self-hosted compiler",
       "summary": "The self-hosted compiler became the default, and the C++ implementation began its retirement.",
       "features": [
-        { "name": "Self-hosted Compiler Default", "description": "The stage2 frontend written in Zig replaced the C++ implementation as the default compilation path, and a decade-plus of C++ legacy began its exit." },
-        { "name": "stage1 Demoted", "description": "The old C++ compiler was kept only as a transitional component, paving the way for its full removal in 0.11." }
+        {
+          "name": "Self-hosted Compiler Default",
+          "description": "The stage2 frontend written in Zig replaced the C++ implementation as the default compilation path, and a decade-plus of C++ legacy began its exit."
+        },
+        {
+          "name": "stage1 Demoted",
+          "description": "The old C++ compiler was kept only as a transitional component, paving the way for its full removal in 0.11."
+        }
       ]
     },
     {
@@ -70,9 +114,18 @@
       "tag": "Package manager",
       "summary": "The package manager shipped, C++ source was eliminated, and async/await was removed — a major release for the fully self-hosted era.",
       "features": [
-        { "name": "Package Manager", "description": "Dependencies are declared in build.zig.zon and stored by content-addressed hashes, and packages are reused as source at zero build cost — the final piece of the roadmap trio." },
-        { "name": "Fully Self-hosted", "description": "The C++-written stage1 source was completely deleted from the repository; the compiler is Zig from top to bottom — truly self-hosted." },
-        { "name": "Removing async/await", "description": "The previously introduced async fn and stackless coroutines were removed entirely, waiting to return alongside the new I/O model." }
+        {
+          "name": "Package Manager",
+          "description": "Dependencies are declared in build.zig.zon and stored by content-addressed hashes, and packages are reused as source at zero build cost — the final piece of the roadmap trio."
+        },
+        {
+          "name": "Fully Self-hosted",
+          "description": "The C++-written stage1 source was completely deleted from the repository; the compiler is Zig from top to bottom — truly self-hosted."
+        },
+        {
+          "name": "Removing async/await",
+          "description": "The previously introduced async fn and stackless coroutines were removed entirely, waiting to return alongside the new I/O model."
+        }
       ]
     },
     {
@@ -81,8 +134,14 @@
       "tag": "Build system overhaul",
       "summary": "A transitional release with a major build system API overhaul and standard library cleanup.",
       "features": [
-        { "name": "Build API Overhaul", "description": "The build.zig API changed significantly, unifying module declarations and step organization, and community build scripts went through concentrated migration." },
-        { "name": "Standard Library Churn", "description": "Core modules like ArrayList and fmt continued their breaking rework, making room for the unified new I/O interface." }
+        {
+          "name": "Build API Overhaul",
+          "description": "The build.zig API changed significantly, unifying module declarations and step organization, and community build scripts went through concentrated migration."
+        },
+        {
+          "name": "Standard Library Churn",
+          "description": "Core modules like ArrayList and fmt continued their breaking rework, making room for the unified new I/O interface."
+        }
       ]
     },
     {
@@ -90,8 +149,14 @@
       "date": "2024-06",
       "summary": "The second minor release on the time-driven cadence; the new std.Io interface was being developed on main during this period and was not yet available in a stable release.",
       "features": [
-        { "name": "std.Io Landing in Main", "description": "The new std.Io.Reader/Writer progressed on main — development progress rather than a stable-release capability; full takeover came only in 0.15, when it became the only way." },
-        { "name": "Faster Minor Releases", "description": "Only two months between 0.12 and 0.13: the release cadence picked up, and fragmented changes reached users faster." }
+        {
+          "name": "std.Io Landing in Main",
+          "description": "The new std.Io.Reader/Writer progressed on main — development progress rather than a stable-release capability; full takeover came only in 0.15, when it became the only way."
+        },
+        {
+          "name": "Faster Minor Releases",
+          "description": "Only two months between 0.12 and 0.13: the release cadence picked up, and fragmented changes reached users faster."
+        }
       ]
     },
     {
@@ -100,8 +165,14 @@
       "tag": "I/O migration",
       "summary": "The new I/O interface expanded to files and formatting while legacy APIs retired faster.",
       "features": [
-        { "name": "I/O Migration Expands", "description": "Standard library components like files and processes migrated to the new Reader/Writer, and the formatting API changed generation in step." },
-        { "name": "Legacy API Removal", "description": "Legacy interfaces like std.fmt were removed on schedule, and official example code was rewritten in the new I/O style." }
+        {
+          "name": "I/O Migration Expands",
+          "description": "Standard library components like files and processes migrated to the new Reader/Writer, and the formatting API changed generation in step."
+        },
+        {
+          "name": "Legacy API Removal",
+          "description": "Legacy interfaces like std.fmt were removed on schedule, and official example code was rewritten in the new I/O style."
+        }
       ]
     },
     {
@@ -110,8 +181,14 @@
       "tag": "Writergate",
       "summary": "'Writergate' fully landed: the new I/O became the only way, and startup code was rewritten.",
       "features": [
-        { "name": "std.Io Everywhere", "description": "Reading and writing files, pipes, and processes all switched to std.Io.Reader/Writer, the old interfaces were completely deleted, and the community dubbed the great migration writergate." },
-        { "name": "std.start Rework", "description": "The program startup path was rewritten, binary size and startup overhead dropped noticeably, paving the way for statically compiled standalone executables." }
+        {
+          "name": "std.Io Everywhere",
+          "description": "Reading and writing files, pipes, and processes all switched to std.Io.Reader/Writer, the old interfaces were completely deleted, and the community dubbed the great migration writergate."
+        },
+        {
+          "name": "std.start Rework",
+          "description": "The program startup path was rewritten, binary size and startup overhead dropped noticeably, paving the way for statically compiled standalone executables."
+        }
       ]
     },
     {
@@ -120,9 +197,18 @@
       "tag": "Io interface",
       "summary": "I/O becomes an interface: blocking and non-determinism are fully explicit.",
       "features": [
-        { "name": "I/O as an Interface", "description": "All I/O must take an Io instance: the Threaded implementation graduated, Evented (M:N threading) and experimental Io.Uring/Kqueue arrived, and task-level abstractions — Future/Group/Batch — plus cancellation became first-class." },
-        { "name": "cImport Retired", "description": "C translation moved into the build system (addTranslateC), and @Type was split into concrete builtins like @Int/@Struct/@Union." },
-        { "name": "Juicy Main", "description": "main can take std.process.Init: a pre-initialized arena, allocator, Io, and environment — environment variables and CLI arguments are no longer global state." }
+        {
+          "name": "I/O as an Interface",
+          "description": "All I/O must take an Io instance: the Threaded implementation graduated, Evented (M:N threading) and experimental Io.Uring/Kqueue arrived, and task-level abstractions — Future/Group/Batch — plus cancellation became first-class."
+        },
+        {
+          "name": "cImport Retired",
+          "description": "C translation moved into the build system (addTranslateC), and @Type was split into concrete builtins like @Int/@Struct/@Union."
+        },
+        {
+          "name": "Juicy Main",
+          "description": "main can take std.process.Init: a pre-initialized arena, allocator, Io, and environment — environment variables and CLI arguments are no longer global state."
+        }
       ]
     },
     {
@@ -131,7 +217,10 @@
       "tag": "Stabilization",
       "summary": "A stabilization release after the big 0.16 rework.",
       "features": [
-        { "name": "Stabilization", "description": "Following the 0.16 I/O overhaul: mostly fixes and new target support, evolving toward 0.18." }
+        {
+          "name": "Stabilization",
+          "description": "Following the 0.16 I/O overhaul: mostly fixes and new target support, evolving toward 0.18."
+        }
       ]
     }
   ]

@@ -2,23 +2,45 @@
   "id": "objectivec",
   "name": "Objective-C",
   "color": "#438eff",
-  "categories": ["Statically typed","Compiled","Object-oriented"],
+  "categories": [
+    "Statically typed",
+    "Compiled",
+    "Object-oriented"
+  ],
   "creator": "Brad Cox, Tom Love",
   "people": [
-    {"name":"Brad Cox","born":"1944","died":"2021"}
+    {
+      "name": "Brad Cox",
+      "born": "1944",
+      "died": "2021"
+    }
   ],
-
   "born": 1984,
-  "ext": ["m","mm"],
+  "ext": [
+    "m",
+    "mm"
+  ],
   "website": "https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/",
   "governance": "Objective-C has no open standardization process; the language specification is exclusively controlled by Apple (the earlier Stepstone and NeXT-era processes are long over). Releases: fully tied to Apple platforms and the Xcode toolchain, updated annually with the macOS/iOS SDKs; after 2014 the focus of evolution shifted to Swift.",
-  "description": "An object-oriented extension of C grafted with Smalltalk-style messaging, marked by @interface/@implementation declarations and bracketed message syntax. Its design philosophy: add the thinnest possible object layer to C — fully C-compatible, with dynamic dispatch delegated to the runtime. Evolved in a straight line from NeXTSTEP into Cocoa, long the primary native language of macOS and iOS development, and a deep influence on Swift's design.",
+  "description": "Smalltalk-style message passing grafted onto C, dispatch deferred to the runtime — the longtime workhorse of macOS and iOS.",
   "origins": [
-    {"date":"1981","text":"At ITT, Brad Cox began researching whether Smalltalk's objects and messaging could be grafted onto C — that research became Objective-C."}
+    {
+      "date": "1981",
+      "text": "At ITT, Brad Cox began researching whether Smalltalk's objects and messaging could be grafted onto C — that research became Objective-C."
+    }
   ],
   "events": [
-    {"date":"1996-12-20","title":"Apple Acquires NeXT","text":"Apple bought NeXT for roughly $429 million, and its Objective-C codebase became the foundation of Mac OS X and iOS — lifting a nearly forgotten language onto the center of the industry's stage."},
-    {"date":"2007-01-09","type":"software","title":"iPhone Announced","text":"The iPhone debuted with its first apps and system frameworks built in Objective-C, putting the language at the center of the mobile era."}
+    {
+      "date": "1996-12-20",
+      "title": "Apple Acquires NeXT",
+      "text": "Apple bought NeXT for roughly $429 million, and its Objective-C codebase became the foundation of Mac OS X and iOS — lifting a nearly forgotten language onto the center of the industry's stage."
+    },
+    {
+      "date": "2007-01-09",
+      "type": "software",
+      "title": "iPhone Announced",
+      "text": "The iPhone debuted with its first apps and system frameworks built in Objective-C, putting the language at the center of the mobile era."
+    }
   ],
   "releases": [
     {
@@ -27,9 +49,18 @@
       "tag": "Message passing",
       "summary": "Brad Cox and Tom Love created Objective-C, grafting Smalltalk's object model onto C.",
       "features": [
-        { "name": "Message Passing", "description": "The [obj doSomething:arg] bracket message syntax comes straight from Smalltalk; method calls are runtime message dispatch rather than static binding, and late binding became the soul of the language." },
-        { "name": "Strict Superset of C", "description": "Any valid C program is a valid Objective-C program; the object mechanism is a lightweight extension of C, so C programmers start at zero cost." },
-        { "name": "@interface/@implementation", "description": "The syntax separating class declaration from implementation files comes from Smalltalk and became the basic organization of Cocoa code for the next forty years." }
+        {
+          "name": "Message Passing",
+          "description": "The [obj doSomething:arg] bracket message syntax comes straight from Smalltalk; method calls are runtime message dispatch rather than static binding, and late binding became the soul of the language."
+        },
+        {
+          "name": "Strict Superset of C",
+          "description": "Any valid C program is a valid Objective-C program; the object mechanism is a lightweight extension of C, so C programmers start at zero cost."
+        },
+        {
+          "name": "@interface/@implementation",
+          "description": "The syntax separating class declaration from implementation files comes from Smalltalk and became the basic organization of Cocoa code for the next forty years."
+        }
       ]
     },
     {
@@ -38,8 +69,14 @@
       "tag": "Interface Builder",
       "summary": "NeXT licensed Objective-C and made it the core language of the NeXTSTEP operating system and its development frameworks.",
       "features": [
-        { "name": "NeXTSTEP", "description": "Objective-C was never a standalone language but deeply bound to NeXTSTEP's frameworks and toolchain; AppKit demonstrated the framework-driven development paradigm." },
-        { "name": "Interface Builder", "description": "UIs were assembled graphically by drag and drop and serialized to nib files; visually wiring object graphs deeply influenced the later Xib and Storyboard." }
+        {
+          "name": "NeXTSTEP",
+          "description": "Objective-C was never a standalone language but deeply bound to NeXTSTEP's frameworks and toolchain; AppKit demonstrated the framework-driven development paradigm."
+        },
+        {
+          "name": "Interface Builder",
+          "description": "UIs were assembled graphically by drag and drop and serialized to nib files; visually wiring object graphs deeply influenced the later Xib and Storyboard."
+        }
       ]
     },
     {
@@ -48,8 +85,14 @@
       "tag": "Open specification",
       "summary": "NeXT and Sun jointly published the OpenStep specification, and Objective-C frameworks became a cross-platform standard for the first time.",
       "features": [
-        { "name": "OpenStep Specification", "description": "The framework APIs were decoupled from any one implementation so other systems like Solaris could implement them; this specification later evolved into Mac OS X's Cocoa." },
-        { "name": "GNUstep", "description": "The free software community launched GNUstep based on the specification, extending Objective-C development to the Linux/BSD world." }
+        {
+          "name": "OpenStep Specification",
+          "description": "The framework APIs were decoupled from any one implementation so other systems like Solaris could implement them; this specification later evolved into Mac OS X's Cocoa."
+        },
+        {
+          "name": "GNUstep",
+          "description": "The free software community launched GNUstep based on the specification, extending Objective-C development to the Linux/BSD world."
+        }
       ]
     },
     {
@@ -58,8 +101,14 @@
       "tag": "Objective-C++",
       "summary": "After Apple acquired NeXT and launched Mac OS X, Objective-C became the native development language of a consumer operating system.",
       "features": [
-        { "name": "Cocoa", "description": "Foundation and AppKit evolved into Cocoa, and via a mainstream operating system Objective-C gained a developer base of unprecedented scale." },
-        { "name": "Objective-C++", "description": ".mm source files allow Objective-C and C++ to mix in the same translation unit, letting legacy C++ codebases integrate with Cocoa incrementally." }
+        {
+          "name": "Cocoa",
+          "description": "Foundation and AppKit evolved into Cocoa, and via a mainstream operating system Objective-C gained a developer base of unprecedented scale."
+        },
+        {
+          "name": "Objective-C++",
+          "description": ".mm source files allow Objective-C and C++ to mix in the same translation unit, letting legacy C++ codebases integrate with Cocoa incrementally."
+        }
       ]
     },
     {
@@ -68,10 +117,22 @@
       "tag": "@property",
       "summary": "Shipped with Mac OS X 10.5 Leopard, Objective-C 2.0 was the language's biggest update in over twenty years.",
       "features": [
-        { "name": "Declared Properties", "description": "@property/@synthesize replaced hand-written getter/setter boilerplate; dot-syntax property access is still in use today." },
-        { "name": "Fast Enumeration", "description": "The for (NSString *s in array) syntax, based on the NSFastEnumeration protocol, delivers both performance and readability." },
-        { "name": "Garbage Collection", "description": "An optional conservative GC was introduced for the first time, but pauses and interop overheads led to its replacement by ARC and eventual deprecation." },
-        { "name": "Non-fragile ivars", "description": "Under the new runtime, instance variable layout offsets are negotiated between compiler and runtime, so a subclass adding ivars no longer forces the superclass to recompile." }
+        {
+          "name": "Declared Properties",
+          "description": "@property/@synthesize replaced hand-written getter/setter boilerplate; dot-syntax property access is still in use today."
+        },
+        {
+          "name": "Fast Enumeration",
+          "description": "The for (NSString *s in array) syntax, based on the NSFastEnumeration protocol, delivers both performance and readability."
+        },
+        {
+          "name": "Garbage Collection",
+          "description": "An optional conservative GC was introduced for the first time, but pauses and interop overheads led to its replacement by ARC and eventual deprecation."
+        },
+        {
+          "name": "Non-fragile ivars",
+          "description": "Under the new runtime, instance variable layout offsets are negotiated between compiler and runtime, so a subclass adding ivars no longer forces the superclass to recompile."
+        }
       ]
     },
     {
@@ -80,8 +141,14 @@
       "tag": "GCD",
       "summary": "Snow Leopard introduced Blocks closures and Grand Central Dispatch (reaching mobile with iOS 4 the following year), and Objective-C fully embraced multicore concurrency.",
       "features": [
-        { "name": "Blocks", "description": "The ^{ ... } closure literal entered the language as a C-level extension, with stack/heap blocks and the __block qualifier forming complete closure semantics." },
-        { "name": "Grand Central Dispatch (GCD)", "description": "System-level dispatch queues manage concurrent tasks, with blocks passed as first-class citizens — the standard paradigm for iOS/macOS concurrent programming." }
+        {
+          "name": "Blocks",
+          "description": "The ^{ ... } closure literal entered the language as a C-level extension, with stack/heap blocks and the __block qualifier forming complete closure semantics."
+        },
+        {
+          "name": "Grand Central Dispatch (GCD)",
+          "description": "System-level dispatch queues manage concurrent tasks, with blocks passed as first-class citizens — the standard paradigm for iOS/macOS concurrent programming."
+        }
       ]
     },
     {
@@ -90,9 +157,18 @@
       "tag": "ARC",
       "summary": "Automatic Reference Counting, announced at WWDC 2011, landed with Xcode 4.2 and iOS 5, ending the era of manual retain/release.",
       "features": [
-        { "name": "Automatic Reference Counting", "description": "The compiler statically inserts retain/release/autorelease at compile time — no GC pauses, no extra runtime overhead, and manual memory-management boilerplate disappeared." },
-        { "name": "Ownership Qualifiers", "description": "__strong/__weak/__unsafe_unretained/__autoreleasing explicitly express object lifetime relationships, with weak references automatically set to nil when the object deallocates." },
-        { "name": "From GC to ARC", "description": "The GC introduced in 2007 was officially abandoned as ARC became the sole memory model; Mountain Lion in 2012 formally deprecated GC." }
+        {
+          "name": "Automatic Reference Counting",
+          "description": "The compiler statically inserts retain/release/autorelease at compile time — no GC pauses, no extra runtime overhead, and manual memory-management boilerplate disappeared."
+        },
+        {
+          "name": "Ownership Qualifiers",
+          "description": "__strong/__weak/__unsafe_unretained/__autoreleasing explicitly express object lifetime relationships, with weak references automatically set to nil when the object deallocates."
+        },
+        {
+          "name": "From GC to ARC",
+          "description": "The GC introduced in 2007 was officially abandoned as ARC became the sole memory model; Mountain Lion in 2012 formally deprecated GC."
+        }
       ]
     },
     {
@@ -101,9 +177,18 @@
       "tag": "Literals",
       "summary": "The syntax modernization introduced at WWDC 2012 landed with Xcode 4.4, consigning verbose idioms to history.",
       "features": [
-        { "name": "Literals", "description": "@42, @(x), @[a, b], @{k: v} directly produce NSNumber/NSArray/NSDictionary literals, dramatically cutting boxing code." },
-        { "name": "Subscripting", "description": "array[i] and dict[key] replace objectAtIndex:/objectForKey:; custom classes get the same syntax by implementing the subscripting methods." },
-        { "name": "Auto-synthesis", "description": "@property auto-synthesizes instance variables and accessors by default, making @synthesize declarations unnecessary." }
+        {
+          "name": "Literals",
+          "description": "@42, @(x), @[a, b], @{k: v} directly produce NSNumber/NSArray/NSDictionary literals, dramatically cutting boxing code."
+        },
+        {
+          "name": "Subscripting",
+          "description": "array[i] and dict[key] replace objectAtIndex:/objectForKey:; custom classes get the same syntax by implementing the subscripting methods."
+        },
+        {
+          "name": "Auto-synthesis",
+          "description": "@property auto-synthesizes instance variables and accessors by default, making @synthesize declarations unnecessary."
+        }
       ]
     },
     {
@@ -112,8 +197,14 @@
       "tag": "@import",
       "summary": "Xcode 5 introduced @import modules and fully switched to Clang, entering the single-compiler era.",
       "features": [
-        { "name": "Modules, @import", "description": "Precompiled modular imports replaced #import's repeated header parsing — faster, more memory-efficient compilation with no manual pch maintenance." },
-        { "name": "Clang-only Toolchain", "description": "Xcode 5 removed the GCC build option; Objective-C compilation on Apple platforms has been carried by LLVM/Clang alone ever since." }
+        {
+          "name": "Modules, @import",
+          "description": "Precompiled modular imports replaced #import's repeated header parsing — faster, more memory-efficient compilation with no manual pch maintenance."
+        },
+        {
+          "name": "Clang-only Toolchain",
+          "description": "Xcode 5 removed the GCC build option; Objective-C compilation on Apple platforms has been carried by LLVM/Clang alone ever since."
+        }
       ]
     },
     {
@@ -122,8 +213,14 @@
       "tag": "Nullability",
       "summary": "Xcode 7 brought lightweight generics and nullability annotations to Objective-C, paving the way for Swift interoperability.",
       "features": [
-        { "name": "Lightweight Generics", "description": "NSArray<NSString *> and NSDictionary<Key, Value> express element types at the declaration site, automatically carrying generic information when bridging to Swift." },
-        { "name": "Nullability Annotations", "description": "nullable/nonnull annotate an API's null semantics, eliminating screens full of implicitly unwrapped optionals when talking to Swift." }
+        {
+          "name": "Lightweight Generics",
+          "description": "NSArray<NSString *> and NSDictionary<Key, Value> express element types at the declaration site, automatically carrying generic information when bridging to Swift."
+        },
+        {
+          "name": "Nullability Annotations",
+          "description": "nullable/nonnull annotate an API's null semantics, eliminating screens full of implicitly unwrapped optionals when talking to Swift."
+        }
       ]
     }
   ]

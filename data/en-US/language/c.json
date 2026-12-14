@@ -22,7 +22,7 @@
   ],
   "website": "https://www.open-std.org/jtc1/sc22/wg14/",
   "governance": "The C standard (ISO/IEC 9899) is developed and maintained by the ISO/IEC JTC1/SC22/WG14 committee; proposals enter the standard through national-body votes. Release process: no fixed cadence — C89/C99/C11/C17/C23 arrived roughly a decade apart.",
-  "description": "A systems programming language born at Bell Labs in 1972 to rewrite UNIX. Compact syntax that stays close to the hardware while remaining portable, built on the creed of \"trust the programmer.\" It is the foundation of operating systems, embedded systems, and nearly every modern language runtime.",
+  "description": "The systems language born at Bell Labs in 1972 for UNIX — the foundation beneath nearly every modern language runtime.",
   "origins": [
     {
       "date": "1971",

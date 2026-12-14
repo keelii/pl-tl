@@ -2,18 +2,30 @@
   "id": "swift",
   "name": "Swift",
   "color": "#f05138",
-  "categories": ["Statically typed","Compiled"],
+  "categories": [
+    "Statically typed",
+    "Compiled"
+  ],
   "creator": "Chris Lattner (Apple)",
   "born": 2014,
-  "ext": ["swift"],
+  "ext": [
+    "swift"
+  ],
   "website": "https://www.swift.org",
   "governance": "Swift is an open-source project initiated by Apple, with no formal standards body; evolution is driven by Swift Evolution (SE proposals, public review on GitHub), with Apple leading the implementation. Release cadence: annual releases aligned with WWDC (in sync with Xcode from 6.0 on).",
-  "description": "A modern systems language from Apple, started by Chris Lattner, the father of LLVM. Balancing safety, expressiveness, and performance, it eliminates whole classes of bugs with Optionals, value types, and automatic reference counting. It is the new foundation for app and server-side development across all Apple platforms, and after being open-sourced it expanded to Linux and other platforms.",
+  "description": "Apple's modern systems language, eliminating whole classes of errors through Optionals and value types — the new foundation for apps and servers alike.",
   "origins": [
-    {"date":"2010","text":"Chris Lattner, the father of LLVM, started designing Swift inside Apple, incubating it as a personal project for nearly four years before it was revealed publicly."}
+    {
+      "date": "2010",
+      "text": "Chris Lattner, the father of LLVM, started designing Swift inside Apple, incubating it as a personal project for nearly four years before it was revealed publicly."
+    }
   ],
   "events": [
-    {"date":"2015-12-03","title":"Open-Sourced, Ported to Linux","text":"Apple open-sourced Swift and shipped a Linux port, turning a company-owned language into a community project and opening the door to server-side Swift and cross-platform tooling."}
+    {
+      "date": "2015-12-03",
+      "title": "Open-Sourced, Ported to Linux",
+      "text": "Apple open-sourced Swift and shipped a Linux port, turning a company-owned language into a community project and opening the door to server-side Swift and cross-platform tooling."
+    }
   ],
   "releases": [
     {
@@ -22,10 +34,22 @@
       "tag": "Optional",
       "summary": "1.0 shipped with the Xcode 6 GM, opening a new chapter for Apple platform languages.",
       "features": [
-        { "name": "Optionals", "description": "Values that might be absent must be explicitly marked ? and cannot be used until unwrapped, so \"nil pointer\" crashes are caught at compile time — the first pillar of Swift's safety." },
-        { "name": "Modern Syntax", "description": "Concise expressiveness built from type inference, generics, closures, and tuples — the writing experience of a scripting language with the performance of a compiled one, aimed straight at Objective-C's historical baggage." },
-        { "name": "Objective-C Interoperability", "description": "Zero-friction interop with the existing Cocoa ecosystem, sharing ARC and the LLVM toolchain; migration could proceed file by file, solving the cold-start problem of a new language through engineering." },
-        { "name": "Playgrounds", "description": "An interactive coding environment with live feedback, where results appear as you type — the cost of learning and prototyping dropped sharply." }
+        {
+          "name": "Optionals",
+          "description": "Values that might be absent must be explicitly marked ? and cannot be used until unwrapped, so \"nil pointer\" crashes are caught at compile time — the first pillar of Swift's safety."
+        },
+        {
+          "name": "Modern Syntax",
+          "description": "Concise expressiveness built from type inference, generics, closures, and tuples — the writing experience of a scripting language with the performance of a compiled one, aimed straight at Objective-C's historical baggage."
+        },
+        {
+          "name": "Objective-C Interoperability",
+          "description": "Zero-friction interop with the existing Cocoa ecosystem, sharing ARC and the LLVM toolchain; migration could proceed file by file, solving the cold-start problem of a new language through engineering."
+        },
+        {
+          "name": "Playgrounds",
+          "description": "An interactive coding environment with live feedback, where results appear as you type — the cost of learning and prototyping dropped sharply."
+        }
       ]
     },
     {
@@ -34,10 +58,22 @@
       "tag": "protocol extensions",
       "summary": "Error handling and protocol extensions; open-sourcing announced the same year.",
       "features": [
-        { "name": "Error Handling", "description": "The error propagation model of throws functions paired with try/do/catch was established; fallible paths became explicit in signatures, forming a two-track error handling scheme together with Optionals." },
-        { "name": "Protocol Extensions", "description": "Protocols can provide default implementations and conditional constraints, making \"protocol-oriented programming\" possible and giving value types a reuse mechanism rivaling inheritance — a watershed in Swift's type design." },
-        { "name": "guard & defer", "description": "guard's early exit keeps main logic free of nesting pyramids; defer declares cleanup that always runs on scope exit, making resource management more reliable." },
-        { "name": "Open Source & Linux", "description": "In December of the same year, the language was open-sourced under Apache 2.0 with swift.org launched; the compiler and standard library evolved in public, and the community proposal process began." }
+        {
+          "name": "Error Handling",
+          "description": "The error propagation model of throws functions paired with try/do/catch was established; fallible paths became explicit in signatures, forming a two-track error handling scheme together with Optionals."
+        },
+        {
+          "name": "Protocol Extensions",
+          "description": "Protocols can provide default implementations and conditional constraints, making \"protocol-oriented programming\" possible and giving value types a reuse mechanism rivaling inheritance — a watershed in Swift's type design."
+        },
+        {
+          "name": "guard & defer",
+          "description": "guard's early exit keeps main logic free of nesting pyramids; defer declares cleanup that always runs on scope exit, making resource management more reliable."
+        },
+        {
+          "name": "Open Source & Linux",
+          "description": "In December of the same year, the language was open-sourced under Apache 2.0 with swift.org launched; the compiler and standard library evolved in public, and the community proposal process began."
+        }
       ]
     },
     {
@@ -46,9 +82,18 @@
       "tag": "grand renaming",
       "summary": "Swift Evolution and the grand API renaming — the community-driven direction took shape.",
       "features": [
-        { "name": "Swift Evolution Process", "description": "The public proposal review process was established; language changes are driven by SE proposals and community discussion, turning Swift from Apple's language into the community's language." },
-        { "name": "The Grand Renaming", "description": "Core libraries were systematically renamed per the Swift API Design Guidelines — dropping NS prefixes, leading with verbs, labeling parameters — so Cocoa APIs now speak Swift." },
-        { "name": "Removal of C-style Constructs", "description": "++/--, C-style for loops, and legacy pointer APIs were retired in turn, and UnsafePointer was fully redesigned — the language slimmed down." }
+        {
+          "name": "Swift Evolution Process",
+          "description": "The public proposal review process was established; language changes are driven by SE proposals and community discussion, turning Swift from Apple's language into the community's language."
+        },
+        {
+          "name": "The Grand Renaming",
+          "description": "Core libraries were systematically renamed per the Swift API Design Guidelines — dropping NS prefixes, leading with verbs, labeling parameters — so Cocoa APIs now speak Swift."
+        },
+        {
+          "name": "Removal of C-style Constructs",
+          "description": "++/--, C-style for loops, and legacy pointer APIs were retired in turn, and UnsafePointer was fully redesigned — the language slimmed down."
+        }
       ]
     },
     {
@@ -57,10 +102,22 @@
       "tag": "Codable",
       "summary": "Codable and ownership — API stability gets its start.",
       "features": [
-        { "name": "Codable", "description": "A single declaration enables automatic encoding and decoding between types and formats like JSON; serialization boilerplate took a final bow — a benchmark of standard library design." },
-        { "name": "String Overhaul", "description": "String was reimplemented as a bidirectional collection over UTF-8, unifying Unicode semantics so character counting and slicing are no longer counterintuitive." },
-        { "name": "Ownership & Exclusive Access", "description": "Introduced the law of exclusivity (Enforced Exclusivity), paving the way for later move semantics and memory optimizations." },
-        { "name": "Key Paths", "description": "\\Person.name typed key paths support reading, writing, and references, giving KVO-style dynamic access a compile-time-safe modern form." }
+        {
+          "name": "Codable",
+          "description": "A single declaration enables automatic encoding and decoding between types and formats like JSON; serialization boilerplate took a final bow — a benchmark of standard library design."
+        },
+        {
+          "name": "String Overhaul",
+          "description": "String was reimplemented as a bidirectional collection over UTF-8, unifying Unicode semantics so character counting and slicing are no longer counterintuitive."
+        },
+        {
+          "name": "Ownership & Exclusive Access",
+          "description": "Introduced the law of exclusivity (Enforced Exclusivity), paving the way for later move semantics and memory optimizations."
+        },
+        {
+          "name": "Key Paths",
+          "description": "\\Person.name typed key paths support reading, writing, and references, giving KVO-style dynamic access a compile-time-safe modern form."
+        }
       ]
     },
     {
@@ -69,9 +126,18 @@
       "tag": "ABI stability",
       "summary": "ABI stable — Swift reaches maturity.",
       "features": [
-        { "name": "ABI Stability", "description": "The binary interface is frozen, decoupling compiled artifacts from the runtime; the Swift runtime ships with the operating system, benefiting app size and framework compatibility at once — a key cornerstone of Swift's infrastructure." },
-        { "name": "Raw String Literals", "description": "Raw strings delimited by #\"...\"# spare regexes and file paths from double escaping." },
-        { "name": "Standard Library Additions", "description": "The introduction of Result unified error propagation, and a batch of more intuitive APIs like isMultiple(of:) landed." }
+        {
+          "name": "ABI Stability",
+          "description": "The binary interface is frozen, decoupling compiled artifacts from the runtime; the Swift runtime ships with the operating system, benefiting app size and framework compatibility at once — a key cornerstone of Swift's infrastructure."
+        },
+        {
+          "name": "Raw String Literals",
+          "description": "Raw strings delimited by #\"...\"# spare regexes and file paths from double escaping."
+        },
+        {
+          "name": "Standard Library Additions",
+          "description": "The introduction of Result unified error propagation, and a batch of more intuitive APIs like isMultiple(of:) landed."
+        }
       ]
     },
     {
@@ -80,10 +146,22 @@
       "tag": "async/await",
       "summary": "async/await and actors — a concurrency paradigm shift.",
       "features": [
-        { "name": "async/await", "description": "Structured asynchrony became language-level syntax: functions marked async, call sites suspending with await — the callback pyramid was flattened for good." },
-        { "name": "Structured Concurrency", "description": "Tasks and task groups (async let, TaskGroup) bind the lifecycle of concurrent work to scopes — child tasks cannot escape, errors can be aggregated, and concurrency gained discipline." },
-        { "name": "Actors", "description": "Actors encapsulate state in serially accessed domains, and the compiler statically forbids touching mutable state directly across actors — data races are defended at the source." },
-        { "name": "Async Sequences", "description": "for await loops and AsyncStream bring the async/await model to on-demand, pushed data streams." }
+        {
+          "name": "async/await",
+          "description": "Structured asynchrony became language-level syntax: functions marked async, call sites suspending with await — the callback pyramid was flattened for good."
+        },
+        {
+          "name": "Structured Concurrency",
+          "description": "Tasks and task groups (async let, TaskGroup) bind the lifecycle of concurrent work to scopes — child tasks cannot escape, errors can be aggregated, and concurrency gained discipline."
+        },
+        {
+          "name": "Actors",
+          "description": "Actors encapsulate state in serially accessed domains, and the compiler statically forbids touching mutable state directly across actors — data races are defended at the source."
+        },
+        {
+          "name": "Async Sequences",
+          "description": "for await loops and AsyncStream bring the async/await model to on-demand, pushed data streams."
+        }
       ]
     },
     {
@@ -92,9 +170,18 @@
       "tag": "regex",
       "summary": "A double upgrade for regex and generics ergonomics.",
       "features": [
-        { "name": "Regex Literals & RegexBuilder", "description": "Language-level regex literals paired with the type-safe RegexBuilder DSL, plus a runtime engine unifying dialects — regex went from string magic to compile-time verifiable values." },
-        { "name": "Opaque Parameter Declarations", "description": "Reverse generics like func f(_ items: some Sequence) make APIs both generic and lightweight, easing the burden on callers and implementers of generic functions alike." },
-        { "name": "Existential Improvements", "description": "A batch of generics-usability proposals landed — the any P spelling, implicit opening of existentials, and shorthand if let — loosening protocol pain points long complained about." }
+        {
+          "name": "Regex Literals & RegexBuilder",
+          "description": "Language-level regex literals paired with the type-safe RegexBuilder DSL, plus a runtime engine unifying dialects — regex went from string magic to compile-time verifiable values."
+        },
+        {
+          "name": "Opaque Parameter Declarations",
+          "description": "Reverse generics like func f(_ items: some Sequence) make APIs both generic and lightweight, easing the burden on callers and implementers of generic functions alike."
+        },
+        {
+          "name": "Existential Improvements",
+          "description": "A batch of generics-usability proposals landed — the any P spelling, implicit opening of existentials, and shorthand if let — loosening protocol pain points long complained about."
+        }
       ]
     },
     {
@@ -103,9 +190,18 @@
       "tag": "macros",
       "summary": "Macros and parameter packs — twin breakthroughs in metaprogramming and generics.",
       "features": [
-        { "name": "Macros", "description": "A compile-time macro system built on SwiftSyntax: @attached/@freestanding macros generate declarations and code — the boilerplate slayer formally enlisted (available by default from Swift 6)." },
-        { "name": "Parameter Packs", "description": "Variadic generics let functions and types accept any number of heterogeneous type parameters; patterns like forEach and tuple conversion get zero-boilerplate spellings — a years-in-coming completion of the generics system." },
-        { "name": "if & switch Expressions", "description": "if and switch can now be evaluated as expressions that return values; with implicit return, function bodies get more compact." }
+        {
+          "name": "Macros",
+          "description": "A compile-time macro system built on SwiftSyntax: @attached/@freestanding macros generate declarations and code — the boilerplate slayer formally enlisted (available by default from Swift 6)."
+        },
+        {
+          "name": "Parameter Packs",
+          "description": "Variadic generics let functions and types accept any number of heterogeneous type parameters; patterns like forEach and tuple conversion get zero-boilerplate spellings — a years-in-coming completion of the generics system."
+        },
+        {
+          "name": "if & switch Expressions",
+          "description": "if and switch can now be evaluated as expressions that return values; with implicit return, function bodies get more compact."
+        }
       ]
     },
     {
@@ -114,9 +210,18 @@
       "tag": "data race safety",
       "summary": "Compile-time data race safety with the Swift 6 language mode.",
       "features": [
-        { "name": "Compile-Time Data Race Safety", "description": "The Swift 6 language mode fully enables Sendable checking and region isolation analysis, turning concurrency errors into compile-time errors — the capstone of years of concurrency investment. Upgrading is gradual and optional; older modes still run." },
-        { "name": "Typed Throws", "description": "throws E explicitly declares the failure type so callers can handle it precisely — the type gap between error handling and generic code (Result-style) is gone." },
-        { "name": "Embedded Swift", "description": "A restricted subset for environments without an operating system keeps evolving, and with stricter trimming capabilities it extends to embedded platforms like MCUs." }
+        {
+          "name": "Compile-Time Data Race Safety",
+          "description": "The Swift 6 language mode fully enables Sendable checking and region isolation analysis, turning concurrency errors into compile-time errors — the capstone of years of concurrency investment. Upgrading is gradual and optional; older modes still run."
+        },
+        {
+          "name": "Typed Throws",
+          "description": "throws E explicitly declares the failure type so callers can handle it precisely — the type gap between error handling and generic code (Result-style) is gone."
+        },
+        {
+          "name": "Embedded Swift",
+          "description": "A restricted subset for environments without an operating system keeps evolving, and with stricter trimming capabilities it extends to embedded platforms like MCUs."
+        }
       ]
     },
     {
@@ -125,8 +230,14 @@
       "tag": "ergonomics",
       "summary": "A minor release for concurrency and error handling ergonomics.",
       "features": [
-        { "name": "Internal Imports by Default", "description": "Types within the same package are visible to each other by default, notably reducing import boilerplate." },
-        { "name": "Tooling", "description": "Continued polishing of compiler diagnostics and Expression Macros support." }
+        {
+          "name": "Internal Imports by Default",
+          "description": "Types within the same package are visible to each other by default, notably reducing import boilerplate."
+        },
+        {
+          "name": "Tooling",
+          "description": "Continued polishing of compiler diagnostics and Expression Macros support."
+        }
       ]
     },
     {
@@ -135,9 +246,18 @@
       "tag": "concurrency ergonomics",
       "summary": "Making every Swift developer more productive: approachable concurrency, InlineArray/Span, and Wasm.",
       "features": [
-        { "name": "Approachable Concurrency", "description": "MainActor isolation by default for scripting and UI targets, async functions running in the caller's context, and explicit parallelism with @concurrent — the everyday usability of data race safety greatly improved." },
-        { "name": "Safe Systems Programming", "description": "InlineArray, a fixed-size stack-allocated array, and Span, safe access to contiguous memory — a new foundation for safe systems programming; safer C++ interop, with strict memory safety checking optional." },
-        { "name": "Wasm", "description": "Official support for building client and server applications targeting Wasm runtimes." }
+        {
+          "name": "Approachable Concurrency",
+          "description": "MainActor isolation by default for scripting and UI targets, async functions running in the caller's context, and explicit parallelism with @concurrent — the everyday usability of data race safety greatly improved."
+        },
+        {
+          "name": "Safe Systems Programming",
+          "description": "InlineArray, a fixed-size stack-allocated array, and Span, safe access to contiguous memory — a new foundation for safe systems programming; safer C++ interop, with strict memory safety checking optional."
+        },
+        {
+          "name": "Wasm",
+          "description": "Official support for building client and server applications targeting Wasm runtimes."
+        }
       ]
     },
     {
@@ -146,9 +266,18 @@
       "tag": "C interop",
       "summary": "C interop, an official Android SDK, and Swift Build previews.",
       "features": [
-        { "name": "C Interoperability", "description": "Swift functions and enums can be exposed directly to C code, with @implementation implementing C header declarations in Swift." },
-        { "name": "Official Android SDK", "description": "The first official Android SDK — native development, with integration into Kotlin/Java apps via Swift Java." },
-        { "name": "Performance Attributes", "description": "@specialize pre-specializes generic implementations and @inline(always) guarantees inlining — optimization tools for library authors." }
+        {
+          "name": "C Interoperability",
+          "description": "Swift functions and enums can be exposed directly to C code, with @implementation implementing C header declarations in Swift."
+        },
+        {
+          "name": "Official Android SDK",
+          "description": "The first official Android SDK — native development, with integration into Kotlin/Java apps via Swift Java."
+        },
+        {
+          "name": "Performance Attributes",
+          "description": "@specialize pre-specializes generic implementations and @inline(always) guarantees inlining — optimization tools for library authors."
+        }
       ]
     },
     {
@@ -157,9 +286,18 @@
       "tag": "unified builds",
       "summary": "Unified builds with Swift Build, Subprocess 1.0, and a faster Wasm.",
       "features": [
-        { "name": "Unified Builds", "description": "Swift Build becomes SwiftPM's default build engine, giving consistent builds across Linux, macOS, and Windows." },
-        { "name": "Subprocess 1.0", "description": "A stable cross-platform subprocess library built on Swift concurrency." },
-        { "name": "Faster Wasm", "description": "The JavaScriptKit bridge got up to 40x faster, and the Wasm SDK is officially distributed." }
+        {
+          "name": "Unified Builds",
+          "description": "Swift Build becomes SwiftPM's default build engine, giving consistent builds across Linux, macOS, and Windows."
+        },
+        {
+          "name": "Subprocess 1.0",
+          "description": "A stable cross-platform subprocess library built on Swift concurrency."
+        },
+        {
+          "name": "Faster Wasm",
+          "description": "The JavaScriptKit bridge got up to 40x faster, and the Wasm SDK is officially distributed."
+        }
       ]
     }
   ]

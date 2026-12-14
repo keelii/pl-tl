@@ -21,7 +21,7 @@
   ],
   "website": "https://www.perl.org",
   "governance": "Perl has no formal standard; the language is developed and maintained by the p5p (Perl 5 Porters) mailing-list community, led over the years by successive pumpkings such as Ricardo Signes. Release process: one maintenance release per year (the 5.x series), with new features enabled progressively behind feature switches.",
-  "description": "A general-purpose scripting language created by Larry Wall for text processing and system administration, known for its built-in regular expressions and the \"there's more than one way to do it\" (TMTOWTDI) philosophy, and nicknamed the \"Swiss Army knife\". Once the absolute mainstay of CGI-era Web development and Unix system administration, its massive CPAN module ecosystem has had lasting influence; in recent years it has moved toward modern Perl with features like subroutine signatures and built-in class syntax.",
+  "description": "Larry Wall's language for text processing and system administration: built-in regexes and TMTOWTDI — the Swiss Army knife.",
   "origins": [
     {
       "date": "1987",
@@ -29,8 +29,16 @@
     }
   ],
   "events": [
-    {"date":"2000-07-19","title":"Perl 6 Project Launched","text":"A famous mug-smashing outburst at the O'Reilly office after the Perl conference ignited the Perl 6 project. Its ground-up reinvention drained the community's energy for a decade while Perl 5's momentum and talent drained away — widely seen today as the turning point of Perl's decline."},
-    {"date":"2019-10","title":"Perl 6 Renamed Raku","text":"After fifteen years of struggle, Perl 6 was renamed Raku and formally split from Perl. The long divorce finally closed, but the language landscape had long since been claimed by Python and Ruby."}
+    {
+      "date": "2000-07-19",
+      "title": "Perl 6 Project Launched",
+      "text": "A famous mug-smashing outburst at the O'Reilly office after the Perl conference ignited the Perl 6 project. Its ground-up reinvention drained the community's energy for a decade while Perl 5's momentum and talent drained away — widely seen today as the turning point of Perl's decline."
+    },
+    {
+      "date": "2019-10",
+      "title": "Perl 6 Renamed Raku",
+      "text": "After fifteen years of struggle, Perl 6 was renamed Raku and formally split from Perl. The long divorce finally closed, but the language landscape had long since been claimed by Python and Ruby."
+    }
   ],
   "releases": [
     {

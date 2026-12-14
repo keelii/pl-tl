@@ -2,22 +2,38 @@
   "id": "typescript",
   "name": "TypeScript",
   "color": "#3178c6",
-  "categories": ["Statically typed","Compiled"],
+  "categories": [
+    "Statically typed",
+    "Compiled"
+  ],
   "creator": "Anders Hejlsberg (Microsoft)",
   "people": [
-    {"name":"Anders Hejlsberg","born":"1960"}
+    {
+      "name": "Anders Hejlsberg",
+      "born": "1960"
+    }
   ],
-
   "born": 2012,
-  "ext": ["ts","tsx"],
+  "ext": [
+    "ts",
+    "tsx"
+  ],
   "website": "https://www.typescriptlang.org",
   "governance": "TypeScript has no formal standard (the specification document is no longer updated; the compiler's behavior is the spec); the Microsoft team discusses evolution openly on GitHub via proposal issues and PRs, with design anchored to following ECMAScript and established C# conventions. Release process: roughly quarterly (the 5.x line); from 2025, 6.x as the JS-implementation transition line and 7.x the Go-native line.",
-  "description": "A typed superset of JavaScript that compiles to plain JavaScript, designed under the leadership of Anders Hejlsberg — the father of C# and Turbo Pascal. Gradual static typing helps large projects catch errors during development while fully tracking the ECMAScript standard; today it is the de facto standard for large web front ends and Node.js engineering.",
+  "description": "A typed superset of JavaScript: gradual static typing catches errors during development, tracking ECMAScript completely.",
   "origins": [
-    {"date":"2010","text":"Anders Hejlsberg's team started this \"add types to JavaScript\" project inside Microsoft; after nearly two years of internal polishing it went public in 2012."}
+    {
+      "date": "2010",
+      "text": "Anders Hejlsberg's team started this \"add types to JavaScript\" project inside Microsoft; after nearly two years of internal polishing it went public in 2012."
+    }
   ],
   "events": [
-    {"date":"2015-04-29","type":"software","title":"VS Code Released","text":"Microsoft released VS Code at Build. The editor itself is written in TypeScript; it became one of the most popular development tools — and TypeScript's best advertisement."}
+    {
+      "date": "2015-04-29",
+      "type": "software",
+      "title": "VS Code Released",
+      "text": "Microsoft released VS Code at Build. The editor itself is written in TypeScript; it became one of the most popular development tools — and TypeScript's best advertisement."
+    }
   ],
   "releases": [
     {
@@ -26,9 +42,18 @@
       "tag": "Static typing",
       "summary": "The first version debuts at the Goto conference — a typed superset of JavaScript is born.",
       "features": [
-        { "name": "Typed Superset of JavaScript", "description": "Optional static types, interfaces, and modules layered on top of JavaScript, compiling to plain JS; any valid JS is valid TS, so existing projects can migrate gradually at zero cost." },
-        { "name": "Classes and Modules", "description": "Supported the class, inheritance, and module syntax of the then-current ES draft, letting developers from traditional OOP backgrounds enter front-end development smoothly." },
-        { "name": "First-Class Tooling", "description": "The compiler-as-language-service architecture was designed from day one for IDE completion, refactoring, and error checking, deeply integrated with Visual Studio." }
+        {
+          "name": "Typed Superset of JavaScript",
+          "description": "Optional static types, interfaces, and modules layered on top of JavaScript, compiling to plain JS; any valid JS is valid TS, so existing projects can migrate gradually at zero cost."
+        },
+        {
+          "name": "Classes and Modules",
+          "description": "Supported the class, inheritance, and module syntax of the then-current ES draft, letting developers from traditional OOP backgrounds enter front-end development smoothly."
+        },
+        {
+          "name": "First-Class Tooling",
+          "description": "The compiler-as-language-service architecture was designed from day one for IDE completion, refactoring, and error checking, deeply integrated with Visual Studio."
+        }
       ]
     },
     {
@@ -37,8 +62,14 @@
       "tag": "Generics",
       "summary": "A major compiler rewrite adds the key missing piece: generics.",
       "features": [
-        { "name": "Generics", "description": "Generic types and generic functions greatly expanded the type system's expressiveness — containers and reusable abstractions could finally be described precisely." },
-        { "name": "Compiler Rewrite", "description": "The compiler underwent its first large-scale rewrite, laying the foundation for later versions' type-checking power and toolchain performance." }
+        {
+          "name": "Generics",
+          "description": "Generic types and generic functions greatly expanded the type system's expressiveness — containers and reusable abstractions could finally be described precisely."
+        },
+        {
+          "name": "Compiler Rewrite",
+          "description": "The compiler underwent its first large-scale rewrite, laying the foundation for later versions' type-checking power and toolchain performance."
+        }
       ]
     },
     {
@@ -47,9 +78,18 @@
       "tag": "Production ready",
       "summary": "The first official release — language and toolchain reach production quality.",
       "features": [
-        { "name": "Production Ready", "description": "The first stable release; the language core and compiler API stabilized, and large projects inside and outside Microsoft began serious adoption evaluations." },
-        { "name": "Declaration Files", "description": ".d.ts declaration files and the DefinitelyTyped community repository took shape — the mechanism for typing the vast existing JS library ecosystem is still in use today." },
-        { "name": "Editor Support", "description": "The language-service architecture brought Sublime, Vim, Emacs, and other editors the same grade of completion and error hints as Visual Studio." }
+        {
+          "name": "Production Ready",
+          "description": "The first stable release; the language core and compiler API stabilized, and large projects inside and outside Microsoft began serious adoption evaluations."
+        },
+        {
+          "name": "Declaration Files",
+          "description": ".d.ts declaration files and the DefinitelyTyped community repository took shape — the mechanism for typing the vast existing JS library ecosystem is still in use today."
+        },
+        {
+          "name": "Editor Support",
+          "description": "The language-service architecture brought Sublime, Vim, Emacs, and other editors the same grade of completion and error hints as Visual Studio."
+        }
       ]
     },
     {
@@ -58,9 +98,18 @@
       "tag": "Union types",
       "summary": "Union types land — a pivotal expansion of the type system.",
       "features": [
-        { "name": "Union Types", "description": "Combined types like string | number became first-class — the cornerstone of later null modeling and discriminated unions, and one of the soul features of the TS type system." },
-        { "name": "Type Aliases", "description": "type Name = ... lets complex types be named and reused, complementing interfaces." },
-        { "name": "let and const", "description": "Support for ES6 block-scoped declarations, with literal-narrowing inference added for const." }
+        {
+          "name": "Union Types",
+          "description": "Combined types like string | number became first-class — the cornerstone of later null modeling and discriminated unions, and one of the soul features of the TS type system."
+        },
+        {
+          "name": "Type Aliases",
+          "description": "type Name = ... lets complex types be named and reused, complementing interfaces."
+        },
+        {
+          "name": "let and const",
+          "description": "Support for ES6 block-scoped declarations, with literal-narrowing inference added for const."
+        }
       ]
     },
     {
@@ -69,9 +118,18 @@
       "tag": "ES6 modules",
       "summary": "A full embrace of ES6: modules, decorators, and tsconfig arrive together.",
       "features": [
-        { "name": "ES6 Modules", "description": "Native import/export module syntax, with compilation output selectable among CommonJS, AMD, UMD, and other module formats." },
-        { "name": "Decorators", "description": "Experimental @decorator syntax introduced — later the cornerstone of frameworks like Angular and NestJS." },
-        { "name": "tsconfig.json", "description": "The project configuration file landed; the compiler began working at project scale, giving team collaboration and engineering a standard entry point." }
+        {
+          "name": "ES6 Modules",
+          "description": "Native import/export module syntax, with compilation output selectable among CommonJS, AMD, UMD, and other module formats."
+        },
+        {
+          "name": "Decorators",
+          "description": "Experimental @decorator syntax introduced — later the cornerstone of frameworks like Angular and NestJS."
+        },
+        {
+          "name": "tsconfig.json",
+          "description": "The project configuration file landed; the compiler began working at project scale, giving team collaboration and engineering a standard entry point."
+        }
       ]
     },
     {
@@ -80,10 +138,22 @@
       "tag": "Null checks",
       "summary": "Strict null checking intercepts null errors at compile time.",
       "features": [
-        { "name": "Strict Null Checks", "description": "null and undefined are no longer implicitly compatible with every type — the \"billion-dollar mistake\" is intercepted at the type level; one of the most important watershed releases in TS history." },
-        { "name": "Tagged/Discriminated Unions", "description": "Automatic narrowing of unions by literal tag properties transformed state-machine-style modeling." },
-        { "name": "Control Flow Analysis", "description": "Type narrowing began happening automatically based on assignments and control flow — no repeated assertions after if/return." },
-        { "name": "never and readonly", "description": "never expresses the type of branches that never return; the readonly modifier lets immutability be expressed in the type system." }
+        {
+          "name": "Strict Null Checks",
+          "description": "null and undefined are no longer implicitly compatible with every type — the \"billion-dollar mistake\" is intercepted at the type level; one of the most important watershed releases in TS history."
+        },
+        {
+          "name": "Tagged/Discriminated Unions",
+          "description": "Automatic narrowing of unions by literal tag properties transformed state-machine-style modeling."
+        },
+        {
+          "name": "Control Flow Analysis",
+          "description": "Type narrowing began happening automatically based on assignments and control flow — no repeated assertions after if/return."
+        },
+        {
+          "name": "never and readonly",
+          "description": "never expresses the type of branches that never return; the readonly modifier lets immutability be expressed in the type system."
+        }
       ]
     },
     {
@@ -92,9 +162,18 @@
       "tag": "Conditional types",
       "summary": "Conditional types and infer open the door to type-level metaprogramming.",
       "features": [
-        { "name": "Conditional Types", "description": "T extends U ? X : Y enables logical branching at the type level — a milestone of TS type metaprogramming." },
-        { "name": "Type Inference in Conditional Types", "description": "Declaring infer type variables inside conditional types — the implementation core of classic utilities like ReturnType." },
-        { "name": "Predefined Conditional Types", "description": "Official utilities like Exclude, Extract, and NonNullable landed, unifying the previously community-fragmented Utilities." }
+        {
+          "name": "Conditional Types",
+          "description": "T extends U ? X : Y enables logical branching at the type level — a milestone of TS type metaprogramming."
+        },
+        {
+          "name": "Type Inference in Conditional Types",
+          "description": "Declaring infer type variables inside conditional types — the implementation core of classic utilities like ReturnType."
+        },
+        {
+          "name": "Predefined Conditional Types",
+          "description": "Official utilities like Exclude, Extract, and NonNullable landed, unifying the previously community-fragmented Utilities."
+        }
       ]
     },
     {
@@ -103,9 +182,18 @@
       "tag": "Project references",
       "summary": "Project references and the unknown type, aimed at large codebases.",
       "features": [
-        { "name": "Project References", "description": "Large repos can split into inter-referencing subprojects with incremental builds — a qualitative change for monorepo engineering." },
-        { "name": "unknown", "description": "A type-safe any that must be narrowed before use, giving library authors a semantically correct top type." },
-        { "name": "Tuples in Rest Parameters", "description": "Tuple types can spread into parameter lists — more precise types for function composition and higher-order functions." }
+        {
+          "name": "Project References",
+          "description": "Large repos can split into inter-referencing subprojects with incremental builds — a qualitative change for monorepo engineering."
+        },
+        {
+          "name": "unknown",
+          "description": "A type-safe any that must be narrowed before use, giving library authors a semantically correct top type."
+        },
+        {
+          "name": "Tuples in Rest Parameters",
+          "description": "Tuple types can spread into parameter lists — more precise types for function composition and higher-order functions."
+        }
       ]
     },
     {
@@ -114,9 +202,18 @@
       "tag": "Optional chaining",
       "summary": "Optional chaining and nullish coalescing land in sync with the JS standard.",
       "features": [
-        { "name": "Optional Chaining and Nullish Coalescing", "description": "?. and ?? landed; TS was deeply involved in standardizing this syntax, shipping nearly in lockstep with the proposals' finalization." },
-        { "name": "Assertion Functions", "description": "Signatures like assertIsString let runtime validation results feed back into type narrowing." },
-        { "name": "Recursive Type References", "description": "Types can reference themselves — recursive data structures like JSON and linked lists can finally be modeled precisely." }
+        {
+          "name": "Optional Chaining and Nullish Coalescing",
+          "description": "?. and ?? landed; TS was deeply involved in standardizing this syntax, shipping nearly in lockstep with the proposals' finalization."
+        },
+        {
+          "name": "Assertion Functions",
+          "description": "Signatures like assertIsString let runtime validation results feed back into type narrowing."
+        },
+        {
+          "name": "Recursive Type References",
+          "description": "Types can reference themselves — recursive data structures like JSON and linked lists can finally be modeled precisely."
+        }
       ]
     },
     {
@@ -125,9 +222,18 @@
       "tag": "Variadic tuples",
       "summary": "Variadic tuple types bring precise types to function composition.",
       "features": [
-        { "name": "Variadic Tuple Types", "description": "[...T, ...U] lets tuples be concatenated, sliced, and mapped — a qualitative leap in typing higher-order patterns like curry and compose." },
-        { "name": "Labeled Tuple Elements", "description": "[first: string, second: number] gives tuples built-in semantics and much better readability." },
-        { "name": "Class Constructor Declarations", "description": "Overload declarations in the constructor() form are allowed in .d.ts — no more tricks for describing overloaded constructors." }
+        {
+          "name": "Variadic Tuple Types",
+          "description": "[...T, ...U] lets tuples be concatenated, sliced, and mapped — a qualitative leap in typing higher-order patterns like curry and compose."
+        },
+        {
+          "name": "Labeled Tuple Elements",
+          "description": "[first: string, second: number] gives tuples built-in semantics and much better readability."
+        },
+        {
+          "name": "Class Constructor Declarations",
+          "description": "Overload declarations in the constructor() form are allowed in .d.ts — no more tricks for describing overloaded constructors."
+        }
       ]
     },
     {
@@ -136,9 +242,18 @@
       "tag": "Template literals",
       "summary": "Template literal types unlock string type programming.",
       "features": [
-        { "name": "Template Literal Types", "description": "String literal types gained template syntax — concatenating, replacing, and pattern-matching strings; string-level APIs like routes and event names can finally be modeled precisely." },
-        { "name": "Key Remapping in Mapped Types", "description": "The as clause lets mapped types rename and filter keys — hugely powerful combined with template literal types." },
-        { "name": "Recursive Conditional Types", "description": "Conditional types can reference themselves recursively, making complex utilities like DeepPartial possible." }
+        {
+          "name": "Template Literal Types",
+          "description": "String literal types gained template syntax — concatenating, replacing, and pattern-matching strings; string-level APIs like routes and event names can finally be modeled precisely."
+        },
+        {
+          "name": "Key Remapping in Mapped Types",
+          "description": "The as clause lets mapped types rename and filter keys — hugely powerful combined with template literal types."
+        },
+        {
+          "name": "Recursive Conditional Types",
+          "description": "Conditional types can reference themselves recursively, making complex utilities like DeepPartial possible."
+        }
       ]
     },
     {
@@ -147,9 +262,18 @@
       "tag": "Decorators",
       "summary": "Standardized decorators and const type parameters land.",
       "features": [
-        { "name": "Standard Decorators", "description": "Decorators aligned with the TC39 Stage 3 proposal landed — incompatible with the old experimental decorators, and framework ecosystems gradually migrated." },
-        { "name": "const Type Parameters", "description": "The const modifier on generic parameters makes inference default to the narrowest literal types." },
-        { "name": "moduleResolution: bundler", "description": "A module-resolution strategy for modern bundlers like esbuild and Vite, with Node ESM support improved in step." }
+        {
+          "name": "Standard Decorators",
+          "description": "Decorators aligned with the TC39 Stage 3 proposal landed — incompatible with the old experimental decorators, and framework ecosystems gradually migrated."
+        },
+        {
+          "name": "const Type Parameters",
+          "description": "The const modifier on generic parameters makes inference default to the narrowest literal types."
+        },
+        {
+          "name": "moduleResolution: bundler",
+          "description": "A module-resolution strategy for modern bundlers like esbuild and Vite, with Node ESM support improved in step."
+        }
       ]
     },
     {
@@ -158,8 +282,14 @@
       "tag": "using declarations",
       "summary": "using declarations support automatic resource management.",
       "features": [
-        { "name": "using Declarations", "description": "Support for the Explicit Resource Management proposal — the Symbol.dispose release pattern automatically cleans up files, locks, and other resources at scope end." },
-        { "name": "Decorator Metadata", "description": "Decorators can carry metadata, paving the way for dependency injection and other framework scenarios." }
+        {
+          "name": "using Declarations",
+          "description": "Support for the Explicit Resource Management proposal — the Symbol.dispose release pattern automatically cleans up files, locks, and other resources at scope end."
+        },
+        {
+          "name": "Decorator Metadata",
+          "description": "Decorators can carry metadata, paving the way for dependency injection and other framework scenarios."
+        }
       ]
     },
     {
@@ -168,9 +298,18 @@
       "tag": "Type predicates",
       "summary": "Inferred type predicates improve the everyday coding experience.",
       "features": [
-        { "name": "Inferred Type Predicates", "description": "Narrowing logic in callbacks like filter is automatically inferred as is predicates — arr.filter(x => x != null) finally stops losing types." },
-        { "name": "Regular Expression Syntax Checking", "description": "Regex literals are syntax-checked at compile time — typos have nowhere to hide." },
-        { "name": "isolatedDeclarations", "description": "A compilation mode where explicitly annotated types allow .d.ts files to be emitted directly, speeding up declaration generation in large monorepos." }
+        {
+          "name": "Inferred Type Predicates",
+          "description": "Narrowing logic in callbacks like filter is automatically inferred as is predicates — arr.filter(x => x != null) finally stops losing types."
+        },
+        {
+          "name": "Regular Expression Syntax Checking",
+          "description": "Regex literals are syntax-checked at compile time — typos have nowhere to hide."
+        },
+        {
+          "name": "isolatedDeclarations",
+          "description": "A compilation mode where explicitly annotated types allow .d.ts files to be emitted directly, speeding up declaration generation in large monorepos."
+        }
       ]
     },
     {
@@ -179,8 +318,14 @@
       "tag": "Path rewriting",
       "summary": "Path rewriting keeps relative imports correct as files move.",
       "features": [
-        { "name": "Path Rewriting", "description": "Relative imports are rewritten at compile time into runtime paths with extensions — under Node ESM, compiled output runs without --experimental-import-meta-resolve." },
-        { "name": "--target es2024", "description": "The target baseline moves to ES2024, emitting v-flag regex and other features directly." }
+        {
+          "name": "Path Rewriting",
+          "description": "Relative imports are rewritten at compile time into runtime paths with extensions — under Node ESM, compiled output runs without --experimental-import-meta-resolve."
+        },
+        {
+          "name": "--target es2024",
+          "description": "The target baseline moves to ES2024, emitting v-flag regex and other features directly."
+        }
       ]
     },
     {
@@ -189,8 +334,14 @@
       "tag": "Node20 modules",
       "summary": "Module resolution aligns with Node 20's real behavior.",
       "features": [
-        { "name": "--module node20", "description": "The new node20 module target makes require/import mixing and ESM resolution rules match Node's actual behavior — migration no longer a guessing game." },
-        { "name": "Granular Consistency Checks", "description": "Finer-grained internal checks for declaration emission, paving the way for the native compiler." }
+        {
+          "name": "--module node20",
+          "description": "The new node20 module target makes require/import mixing and ESM resolution rules match Node's actual behavior — migration no longer a guessing game."
+        },
+        {
+          "name": "Granular Consistency Checks",
+          "description": "Finer-grained internal checks for declaration emission, paving the way for the native compiler."
+        }
       ]
     },
     {
@@ -199,9 +350,18 @@
       "tag": "import defer",
       "summary": "import defer and a leaner tsc --init.",
       "features": [
-        { "name": "Deferred Imports", "description": "Implements the ECMAScript deferred module evaluation proposal: import defer * as ns runs a module's side effects only on first property access — startup overhead can be amortized on demand." },
-        { "name": "Leaner --init", "description": "Generated tsconfig defaults to strict settings (nodenext, strict, exactOptionalPropertyTypes, etc.) — new projects start with best practices out of the box." },
-        { "name": "Expandable Hovers, Preview", "description": "Editor hovers can expand/collapse type details, with a configurable maximum hover length." }
+        {
+          "name": "Deferred Imports",
+          "description": "Implements the ECMAScript deferred module evaluation proposal: import defer * as ns runs a module's side effects only on first property access — startup overhead can be amortized on demand."
+        },
+        {
+          "name": "Leaner --init",
+          "description": "Generated tsconfig defaults to strict settings (nodenext, strict, exactOptionalPropertyTypes, etc.) — new projects start with best practices out of the box."
+        },
+        {
+          "name": "Expandable Hovers, Preview",
+          "description": "Editor hovers can expand/collapse type details, with a configurable maximum hover length."
+        }
       ]
     },
     {
@@ -210,9 +370,18 @@
       "tag": "Bridge release",
       "summary": "A transitional bridge toward the 7.0 native compiler: new defaults and deprecation cleanup.",
       "features": [
-        { "name": "Bridge to 7.0", "description": "\"TypeScript 6.0 is the bridge between 5.9 and 7.0\": API-compatible with 5.9, but with future breaking changes and deprecations landed early — deprecated items become hard errors in 7.0." },
-        { "name": "New Defaults", "description": "strict: true, module: esnext, types: [] (20–50% faster builds), rootDir: . — the biggest defaults refresh in six years." },
-        { "name": "Retirements", "description": "target: es5, --moduleResolution node10, --baseUrl, AMD/UMD output, and other legacy options formally retired, converging on the modern toolchain." }
+        {
+          "name": "Bridge to 7.0",
+          "description": "\"TypeScript 6.0 is the bridge between 5.9 and 7.0\": API-compatible with 5.9, but with future breaking changes and deprecations landed early — deprecated items become hard errors in 7.0."
+        },
+        {
+          "name": "New Defaults",
+          "description": "strict: true, module: esnext, types: [] (20–50% faster builds), rootDir: . — the biggest defaults refresh in six years."
+        },
+        {
+          "name": "Retirements",
+          "description": "target: es5, --moduleResolution node10, --baseUrl, AMD/UMD output, and other legacy options formally retired, converging on the modern toolchain."
+        }
       ]
     },
     {
@@ -221,9 +390,18 @@
       "tag": "Native Go",
       "summary": "Official release: the Go-rewritten native compiler, 8–12x faster full builds.",
       "features": [
-        { "name": "Native Compiler", "description": "The compiler rewritten from JavaScript into Go: shared-memory multithreading + native code — VS Code full-project checking drops from 125.7s to 10.6s (11.9x), with memory usage falling in step." },
-        { "name": "Parallel Builders", "description": "--builders builds project references in parallel, --checkers controls the number of type-checking workers (default 4), and --watch is rebuilt on a Go port of the Parcel file watcher." },
-        { "name": "Side-by-Side", "description": "npm aliases and @typescript/typescript6 (tsc6) let old and new versions coexist; deprecated items became hard errors, with the programmatic API arriving in 7.1." }
+        {
+          "name": "Native Compiler",
+          "description": "The compiler rewritten from JavaScript into Go: shared-memory multithreading + native code — VS Code full-project checking drops from 125.7s to 10.6s (11.9x), with memory usage falling in step."
+        },
+        {
+          "name": "Parallel Builders",
+          "description": "--builders builds project references in parallel, --checkers controls the number of type-checking workers (default 4), and --watch is rebuilt on a Go port of the Parcel file watcher."
+        },
+        {
+          "name": "Side-by-Side",
+          "description": "npm aliases and @typescript/typescript6 (tsc6) let old and new versions coexist; deprecated items became hard errors, with the programmatic API arriving in 7.1."
+        }
       ]
     }
   ]

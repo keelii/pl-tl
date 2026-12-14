@@ -16,7 +16,7 @@
   ],
   "website": "https://clojure.org",
   "governance": "Clojure has no formal standard; language evolution is personally decided by Rich Hickey (Cognitect), with changes discussed on Clojure's JIRA/GitHub. Releases: no fixed cadence, few but polished features, breaking changes are rare.",
-  "description": "A modern Lisp dialect running on the JVM, known for functional programming, immutable data, and the philosophy that simple beats complex. Structural-sharing persistent data structures, the homoiconicity of Lisp macros, and seamless Java interoperability earned it wide adoption in data processing and large systems (Nubank, Netflix, and others).",
+  "description": "A modern Lisp dialect on the JVM: functional, immutable, seamlessly interoperable with Java, with homoiconic macros intact.",
   "origins": [
     {
       "date": "2005",

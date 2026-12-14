@@ -2,15 +2,25 @@
   "id": "elixir",
   "name": "Elixir",
   "color": "#6e4a7e",
-  "categories": ["Dynamically typed","Compiled","Functional"],
+  "categories": [
+    "Dynamically typed",
+    "Compiled",
+    "Functional"
+  ],
   "creator": "José Valim",
   "born": 2011,
-  "ext": ["ex","exs"],
+  "ext": [
+    "ex",
+    "exs"
+  ],
   "website": "https://elixir-lang.org",
   "governance": "Elixir has no formal standard; language evolution is led by José Valim and the core team, with proposals discussed via GitHub PRs and the mailing list. Releases: roughly one minor version per quarter, breaking changes are rare, and the Erlang/OTP compatibility matrix is clear.",
-  "description": "A dynamic functional language built on the Erlang virtual machine (BEAM), wrapping Erlang's concurrency and fault tolerance in Ruby-friendly syntax. Immutable data, the Actor model, and supervision trees make it a formidable tool for highly concurrent web and real-time systems, while Phoenix, LiveView, and the Nx/machine-learning ecosystem keep it thriving.",
+  "description": "A dynamic functional language on the BEAM, wrapping Erlang's concurrency and fault tolerance in Ruby-like syntax.",
   "origins": [
-    {"date":"2011","text":"While exploring Ruby's concurrency limits, Rails core team member José Valim decided to build a more modern language for the Erlang VM."}
+    {
+      "date": "2011",
+      "text": "While exploring Ruby's concurrency limits, Rails core team member José Valim decided to build a more modern language for the Erlang VM."
+    }
   ],
   "releases": [
     {
@@ -19,11 +29,26 @@
       "tag": "Pipe operator",
       "summary": "The first stable release: language and ecosystem took shape together.",
       "features": [
-        { "name": "Core Language", "description": "Pattern matching, immutable data, higher-order functions, and documentation conventions all in place — a Ruby-friendly look fused with an Erlang functional core." },
-        { "name": "Pipe Operator |>", "description": "The value |> f() |> g() pipe syntax flattens nested calls into a linear data flow, becoming Elixir's most recognizable signature." },
-        { "name": "Metaprogramming", "description": "The macro system and protocols provide Lisp-grade syntactic abstraction, where the DSL-driven framework culture took root." },
-        { "name": "OTP Integration", "description": "Behaviours like GenServer and Supervisor work out of the box — thirty-plus years of Erlang's fault-tolerance engineering became Elixir's foundation." },
-        { "name": "Mix and Hex", "description": "A first-class build tool and package manager landed together; dependency management, testing, and release workflows were remarkably complete from day one." }
+        {
+          "name": "Core Language",
+          "description": "Pattern matching, immutable data, higher-order functions, and documentation conventions all in place — a Ruby-friendly look fused with an Erlang functional core."
+        },
+        {
+          "name": "Pipe Operator |>",
+          "description": "The value |> f() |> g() pipe syntax flattens nested calls into a linear data flow, becoming Elixir's most recognizable signature."
+        },
+        {
+          "name": "Metaprogramming",
+          "description": "The macro system and protocols provide Lisp-grade syntactic abstraction, where the DSL-driven framework culture took root."
+        },
+        {
+          "name": "OTP Integration",
+          "description": "Behaviours like GenServer and Supervisor work out of the box — thirty-plus years of Erlang's fault-tolerance engineering became Elixir's foundation."
+        },
+        {
+          "name": "Mix and Hex",
+          "description": "A first-class build tool and package manager landed together; dependency management, testing, and release workflows were remarkably complete from day one."
+        }
       ]
     },
     {
@@ -32,8 +57,14 @@
       "tag": "with",
       "summary": "The first round of ergonomic polishing.",
       "features": [
-        { "name": "with Special Form", "description": "with chains composable clauses, expressing keep-going-on-success logic in a linear structure — multi-step matching no longer sinks into nested case." },
-        { "name": "Multi-alias Syntax", "description": "alias Foo.{Bar, Baz} aliases multiple modules in one line, sharply reducing reference noise." }
+        {
+          "name": "with Special Form",
+          "description": "with chains composable clauses, expressing keep-going-on-success logic in a linear structure — multi-step matching no longer sinks into nested case."
+        },
+        {
+          "name": "Multi-alias Syntax",
+          "description": "alias Foo.{Bar, Baz} aliases multiple modules in one line, sharply reducing reference noise."
+        }
       ]
     },
     {
@@ -42,9 +73,18 @@
       "tag": "Date & time types",
       "summary": "Date and time types enter the standard library.",
       "features": [
-        { "name": "Date, Time, DateTime", "description": "Four date-time types — Date, Time, NaiveDateTime, DateTime — landed, moving time handling from the raw Erlang-tuple era into the structured era." },
-        { "name": "Calendar Module", "description": "A unified calendar abstraction provides a standard interface for building and converting date-time types, drawing clear boundaries around time zones and calendars for the first time." },
-        { "name": "mix xref", "description": "The cross-reference analysis tool inspects module and dependency relationships — dead code and circular dependencies could be discovered systematically for the first time." }
+        {
+          "name": "Date, Time, DateTime",
+          "description": "Four date-time types — Date, Time, NaiveDateTime, DateTime — landed, moving time handling from the raw Erlang-tuple era into the structured era."
+        },
+        {
+          "name": "Calendar Module",
+          "description": "A unified calendar abstraction provides a standard interface for building and converting date-time types, drawing clear boundaries around time zones and calendars for the first time."
+        },
+        {
+          "name": "mix xref",
+          "description": "The cross-reference analysis tool inspects module and dependency relationships — dead code and circular dependencies could be discovered systematically for the first time."
+        }
       ]
     },
     {
@@ -53,8 +93,14 @@
       "tag": "IEx enhancements",
       "summary": "A big release for developer experience.",
       "features": [
-        { "name": "IEx Autocomplete", "description": "Full completion inside expressions, for local variables and functions, upgraded IEx from a simple shell into an exploratory development environment." },
-        { "name": "IEx.break", "description": "Set a breakpoint at any function and drop into an interactive inspection when it triggers — the pure BEAM world got a smooth debugging experience for the first time." }
+        {
+          "name": "IEx Autocomplete",
+          "description": "Full completion inside expressions, for local variables and functions, upgraded IEx from a simple shell into an exploratory development environment."
+        },
+        {
+          "name": "IEx.break",
+          "description": "Set a breakpoint at any function and drop into an interactive inspection when it triggers — the pure BEAM world got a smooth debugging experience for the first time."
+        }
       ]
     },
     {
@@ -63,8 +109,14 @@
       "tag": "mix release",
       "summary": "Releases join the language core.",
       "features": [
-        { "name": "mix release", "description": "Building self-contained releases entered Mix core, producing fully deployable systems without third-party tools — the operations story was completed." },
-        { "name": "Config Providers", "description": "Releases can read external configuration at boot via config providers, turning configuration from a compile-time constant into a deployment-time decision." }
+        {
+          "name": "mix release",
+          "description": "Building self-contained releases entered Mix core, producing fully deployable systems without third-party tools — the operations story was completed."
+        },
+        {
+          "name": "Config Providers",
+          "description": "Releases can read external configuration at boot via config providers, turning configuration from a compile-time constant into a deployment-time decision."
+        }
       ]
     },
     {
@@ -72,8 +124,14 @@
       "date": "2021-05",
       "summary": "Polished language details and more expressive data structures.",
       "features": [
-        { "name": "Step Ranges", "description": "The 1..10//2 stepped-range syntax entered the language; paired with Date.range, arithmetic progressions of numbers and dates are both covered." },
-        { "name": "tap/2 and then/2", "description": "tap for side-effect taps and then for chained transforms give the two most common pipe operations standard entry points." }
+        {
+          "name": "Step Ranges",
+          "description": "The 1..10//2 stepped-range syntax entered the language; paired with Date.range, arithmetic progressions of numbers and dates are both covered."
+        },
+        {
+          "name": "tap/2 and then/2",
+          "description": "tap for side-effect taps and then for chained transforms give the two most common pipe operations standard entry points."
+        }
       ]
     },
     {
@@ -82,8 +140,14 @@
       "tag": "dbg",
       "summary": "An iconic improvement to the debugging experience.",
       "features": [
-        { "name": "dbg", "description": "The pipe-friendly debugging macro shows evaluation and data flow at a glance — println debugging finally got a first-class form." },
-        { "name": "mix format --migrate", "description": "The formatter gained the ability to auto-migrate deprecated syntax, greatly diluting the cleanup cost of language evolution." }
+        {
+          "name": "dbg",
+          "description": "The pipe-friendly debugging macro shows evaluation and data flow at a glance — println debugging finally got a first-class form."
+        },
+        {
+          "name": "mix format --migrate",
+          "description": "The formatter gained the ability to auto-migrate deprecated syntax, greatly diluting the cleanup cost of language evolution."
+        }
       ]
     },
     {
@@ -91,8 +155,14 @@
       "date": "2022-09",
       "summary": "Compiler diagnostics and the testing experience advance together.",
       "features": [
-        { "name": "Improved Diagnostics", "description": "Compiler diagnostics point more precisely to problem locations, with warnings and errors steadily approaching an 'actionable' standard." },
-        { "name": "ExUnit Enhancements", "description": "Test governance tools like rerunning failures and assertion diffs filled in, giving flaky tests a systematic path to diagnosis and stabilization." }
+        {
+          "name": "Improved Diagnostics",
+          "description": "Compiler diagnostics point more precisely to problem locations, with warnings and errors steadily approaching an 'actionable' standard."
+        },
+        {
+          "name": "ExUnit Enhancements",
+          "description": "Test governance tools like rerunning failures and assertion diffs filled in, giving flaky tests a systematic path to diagnosis and stabilization."
+        }
       ]
     },
     {
@@ -100,8 +170,14 @@
       "date": "2023-06",
       "summary": "Tracking OTP 26 with compilation improvements.",
       "features": [
-        { "name": "Compilation Improvements", "description": "The compilation pipeline and diagnostics flow were further streamlined, with incremental compilation and error location steadily improving." },
-        { "name": "OTP 26 Support", "description": "Full compatibility with Erlang/OTP 26, bringing the runtime's new features and improvements into the ecosystem." }
+        {
+          "name": "Compilation Improvements",
+          "description": "The compilation pipeline and diagnostics flow were further streamlined, with incremental compilation and error location steadily improving."
+        },
+        {
+          "name": "OTP 26 Support",
+          "description": "Full compatibility with Erlang/OTP 26, bringing the runtime's new features and improvements into the ecosystem."
+        }
       ]
     },
     {
@@ -109,8 +185,14 @@
       "date": "2023-12",
       "summary": "A steady release paving the way for the type system.",
       "features": [
-        { "name": "Warnings and Errors", "description": "Compiler warnings became more precise with fewer false positives, laying groundwork for diagnostics once the type system arrives." },
-        { "name": "Groundwork for Types", "description": "Internal compiler refactoring for the upcoming type system continued, on the eve of the language's biggest change." }
+        {
+          "name": "Warnings and Errors",
+          "description": "Compiler warnings became more precise with fewer false positives, laying groundwork for diagnostics once the type system arrives."
+        },
+        {
+          "name": "Groundwork for Types",
+          "description": "Internal compiler refactoring for the upcoming type system continued, on the eve of the language's biggest change."
+        }
       ]
     },
     {
@@ -119,8 +201,14 @@
       "tag": "Set-theoretic types",
       "summary": "The first phase of the type system officially debuts.",
       "features": [
-        { "name": "Set-theoretic Types, Phase 1", "description": "A gradual type system based on set-theoretic semantics landed: the compiler infers types from patterns and guards, annotates the standard library, and warns on evident mistakes — Elixir's biggest language change in a decade." },
-        { "name": "OTP 27 Support", "description": "Full sync with Erlang/OTP 27 features and improvements." }
+        {
+          "name": "Set-theoretic Types, Phase 1",
+          "description": "A gradual type system based on set-theoretic semantics landed: the compiler infers types from patterns and guards, annotates the standard library, and warns on evident mistakes — Elixir's biggest language change in a decade."
+        },
+        {
+          "name": "OTP 27 Support",
+          "description": "Full sync with Erlang/OTP 27 features and improvements."
+        }
       ]
     },
     {
@@ -129,8 +217,14 @@
       "tag": "User-defined types",
       "summary": "Type system phase two: user-defined types.",
       "features": [
-        { "name": "Set-theoretic Types, Phase 2", "description": "Modules can define their own types and use them in function signatures, extending type checking from the standard library to application code — a key step for the gradual type system." },
-        { "name": "Process Labels", "description": "Processes can carry human-readable labels that observability tools recognize, greatly improving observability with huge process counts." }
+        {
+          "name": "Set-theoretic Types, Phase 2",
+          "description": "Modules can define their own types and use them in function signatures, extending type checking from the standard library to application code — a key step for the gradual type system."
+        },
+        {
+          "name": "Process Labels",
+          "description": "Processes can carry human-readable labels that observability tools recognize, greatly improving observability with huge process counts."
+        }
       ]
     },
     {
@@ -139,7 +233,10 @@
       "tag": "Gradual typing",
       "summary": "The gradual type system fully applied: every program is type-checked by default.",
       "features": [
-        { "name": "Gradual Typing by Default", "description": "The set-theoretic type system covers all language constructs: every program is type-checked by default, catching proven bugs and type violations — the milestone of years of type-system work." }
+        {
+          "name": "Gradual Typing by Default",
+          "description": "The set-theoretic type system covers all language constructs: every program is type-checked by default, catching proven bugs and type violations — the milestone of years of type-system work."
+        }
       ]
     }
   ]

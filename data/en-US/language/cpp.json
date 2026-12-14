@@ -2,24 +2,53 @@
   "id": "cpp",
   "name": "C++",
   "color": "#00599c",
-  "categories": ["Statically typed","Compiled","Systems","Object-oriented"],
+  "categories": [
+    "Statically typed",
+    "Compiled",
+    "Systems",
+    "Object-oriented"
+  ],
   "creator": "Bjarne Stroustrup",
   "people": [
-    {"name":"Bjarne Stroustrup","born":"1950-12-30"}
+    {
+      "name": "Bjarne Stroustrup",
+      "born": "1950-12-30"
+    }
   ],
-
   "born": 1985,
-  "ext": ["cpp","cc","hpp"],
+  "ext": [
+    "cpp",
+    "cc",
+    "hpp"
+  ],
   "website": "https://isocpp.org",
   "governance": "The C++ standard (ISO/IEC 14882) is developed and maintained by the ISO/IEC JTC1/SC22/WG21 committee; proposals enter through papers, working-group review, and plenary votes. Release process: a 3-year train model since C++11 (14/17/20/23/26).",
-  "description": "A multi-paradigm systems language built on the creed of \"zero-overhead abstraction,\" evolved by Bjarne Stroustrup from 1979's \"C with Classes.\" It offers the expressive power of object orientation, generics, and template metaprogramming without giving up C-level performance control, and is widely used in performance-sensitive fields such as game engines, browsers, databases, and high-frequency trading.",
+  "description": "A multi-paradigm systems language built on zero-overhead abstraction: full OO, generics and template metaprogramming without giving up C-level performance control.",
   "origins": [
-    {"date":"1979","text":"Bjarne Stroustrup began \"C with Classes\" at Bell Labs — his Cambridge PhD research carried forward into the starting point of C++."}
+    {
+      "date": "1979",
+      "text": "Bjarne Stroustrup began \"C with Classes\" at Bell Labs — his Cambridge PhD research carried forward into the starting point of C++."
+    }
   ],
   "events": [
-    {"date":"1995","type":"software","title":"MySQL Released","text":"Michael Widenius released the open-source database MySQL, which together with Linux and Apache formed the storage backbone of the LAMP era — a database written in C/C++ powering much of the early web."},
-    {"date":"2003-10","type":"software","title":"LLVM Open-Sourced","text":"Chris Lattner open-sourced the compiler infrastructure from his PhD thesis as LLVM, which later became the shared compiler backend of Swift, Rust, Julia and more — the new plumbing of the compiler world, written in C++."},
-    {"date":"2008-09-02","type":"software","title":"Chrome Released","text":"Google released Chrome, whose rendering and scripting engines (V8) are written largely in C++ — the modern browser is the biggest live showcase of C++ engineering."}
+    {
+      "date": "1995",
+      "type": "software",
+      "title": "MySQL Released",
+      "text": "Michael Widenius released the open-source database MySQL, which together with Linux and Apache formed the storage backbone of the LAMP era — a database written in C/C++ powering much of the early web."
+    },
+    {
+      "date": "2003-10",
+      "type": "software",
+      "title": "LLVM Open-Sourced",
+      "text": "Chris Lattner open-sourced the compiler infrastructure from his PhD thesis as LLVM, which later became the shared compiler backend of Swift, Rust, Julia and more — the new plumbing of the compiler world, written in C++."
+    },
+    {
+      "date": "2008-09-02",
+      "type": "software",
+      "title": "Chrome Released",
+      "text": "Google released Chrome, whose rendering and scripting engines (V8) are written largely in C++ — the modern browser is the biggest live showcase of C++ engineering."
+    }
   ],
   "releases": [
     {
@@ -28,9 +57,18 @@
       "tag": "Object orientation",
       "summary": "The first commercial compiler, Cfront, ships — \"C with Classes\" becomes a language.",
       "features": [
-        { "name": "Cfront", "description": "The strategy of transpiling C++ to C let the new language run on any platform with a C compiler almost immediately; the first commercial release in October 1985 marks C++'s year one." },
-        { "name": "Core Object Orientation", "description": "Classes, inheritance and virtual functions, operator overloading, constructors/destructors, new/delete, and access control were all in place — the foundation of statically typed OOP was laid." },
-        { "name": "Multiple Inheritance & Templates", "description": "Cfront 2.0 (1989) added multiple inheritance, Cfront 3.0 (1991) added templates — the latter would grow into C++'s most powerful weapon for generics and metaprogramming." }
+        {
+          "name": "Cfront",
+          "description": "The strategy of transpiling C++ to C let the new language run on any platform with a C compiler almost immediately; the first commercial release in October 1985 marks C++'s year one."
+        },
+        {
+          "name": "Core Object Orientation",
+          "description": "Classes, inheritance and virtual functions, operator overloading, constructors/destructors, new/delete, and access control were all in place — the foundation of statically typed OOP was laid."
+        },
+        {
+          "name": "Multiple Inheritance & Templates",
+          "description": "Cfront 2.0 (1989) added multiple inheritance, Cfront 3.0 (1991) added templates — the latter would grow into C++'s most powerful weapon for generics and metaprogramming."
+        }
       ]
     },
     {
@@ -39,10 +77,22 @@
       "tag": "STL",
       "summary": "The first ISO standard; the STL is canonized and the language is unified.",
       "features": [
-        { "name": "Standard Template Library", "description": "Stepanov's containers, iterators, and algorithms became the standard library's cornerstone, turning \"generic programming\" from a lab result into an industry standard." },
-        { "name": "Namespaces & New Keywords", "description": "namespace resolved naming conflicts; bool, explicit, mutable, reinterpret_cast and other keywords made types and conversions more precisely expressible." },
-        { "name": "Exceptions & RTTI", "description": "try/catch exceptions and dynamic_cast/typeid runtime type information were standardized, giving error handling a unified framework." },
-        { "name": "Strings & Streams", "description": "std::string and stream I/O entered the standard library, fixing the modern alternative to C strings and printf." }
+        {
+          "name": "Standard Template Library",
+          "description": "Stepanov's containers, iterators, and algorithms became the standard library's cornerstone, turning \"generic programming\" from a lab result into an industry standard."
+        },
+        {
+          "name": "Namespaces & New Keywords",
+          "description": "namespace resolved naming conflicts; bool, explicit, mutable, reinterpret_cast and other keywords made types and conversions more precisely expressible."
+        },
+        {
+          "name": "Exceptions & RTTI",
+          "description": "try/catch exceptions and dynamic_cast/typeid runtime type information were standardized, giving error handling a unified framework."
+        },
+        {
+          "name": "Strings & Streams",
+          "description": "std::string and stream I/O entered the standard library, fixing the modern alternative to C strings and printf."
+        }
       ]
     },
     {
@@ -50,8 +100,14 @@
       "date": "2003-10",
       "summary": "A technical-corrigendum minor release, with TR1 extensions brewing alongside.",
       "features": [
-        { "name": "Technical Corrigendum", "description": "Fixed C++98 wording and defects (e.g., clarifying value-initialization semantics); virtually no new features — the standard's first maintenance update." },
-        { "name": "Technical Report 1", "description": "std::tr1 introduced shared_ptr, function, regex, tuple and more; though never formally standard, it was the rehearsal and testing ground for the C++11 standard library." }
+        {
+          "name": "Technical Corrigendum",
+          "description": "Fixed C++98 wording and defects (e.g., clarifying value-initialization semantics); virtually no new features — the standard's first maintenance update."
+        },
+        {
+          "name": "Technical Report 1",
+          "description": "std::tr1 introduced shared_ptr, function, regex, tuple and more; though never formally standard, it was the rehearsal and testing ground for the C++11 standard library."
+        }
       ]
     },
     {
@@ -60,11 +116,26 @@
       "tag": "Modern C++",
       "summary": "From C++0x to C++11: the watershed of Modern C++.",
       "features": [
-        { "name": "auto & Range-Based for", "description": "Type deduction and concise iteration slashed code volume, beginning the reversal of the old verbose C++ writing experience." },
-        { "name": "Lambda Expressions", "description": "Anonymous closures entered the language, transforming how callbacks, predicates, and concurrent tasks are written — C++ finally got a functional feel." },
-        { "name": "Move Semantics & Rvalue References", "description": "Resource ownership became transferable, sparing containers and strings deep copies; both the performance gains and unique_ptr's ownership expression stem from this." },
-        { "name": "Smart Pointers", "description": "unique_ptr/shared_ptr/weak_ptr replaced the deprecated auto_ptr, completing the RAII puzzle and closing the era of memory leaks." },
-        { "name": "constexpr, Variadic Templates & <thread>", "description": "Compile-time computation, recursive variadic templates, and a standard thread library — three cornerstones paving the way for metaprogramming and native concurrency at once." }
+        {
+          "name": "auto & Range-Based for",
+          "description": "Type deduction and concise iteration slashed code volume, beginning the reversal of the old verbose C++ writing experience."
+        },
+        {
+          "name": "Lambda Expressions",
+          "description": "Anonymous closures entered the language, transforming how callbacks, predicates, and concurrent tasks are written — C++ finally got a functional feel."
+        },
+        {
+          "name": "Move Semantics & Rvalue References",
+          "description": "Resource ownership became transferable, sparing containers and strings deep copies; both the performance gains and unique_ptr's ownership expression stem from this."
+        },
+        {
+          "name": "Smart Pointers",
+          "description": "unique_ptr/shared_ptr/weak_ptr replaced the deprecated auto_ptr, completing the RAII puzzle and closing the era of memory leaks."
+        },
+        {
+          "name": "constexpr, Variadic Templates & <thread>",
+          "description": "Compile-time computation, recursive variadic templates, and a standard thread library — three cornerstones paving the way for metaprogramming and native concurrency at once."
+        }
       ]
     },
     {
@@ -73,10 +144,22 @@
       "tag": "Generic lambdas",
       "summary": "C++11 polished and completed, arriving on the three-year mark.",
       "features": [
-        { "name": "Generic Lambdas", "description": "auto parameters turn lambdas into templates; combined with return-type deduction, functional style became much smoother." },
-        { "name": "Relaxed constexpr", "description": "Compile-time functions gained loops and branches, taking compile-time programming from toy to practical." },
-        { "name": "Variable Templates", "description": "Parameterized variable definitions (like pi<T>) — a basic building block for generic constant expressions and the later concepts system." },
-        { "name": "Library Extras", "description": "make_unique filled the ownership toolbox gap, with exchange, integer_sequence, shared mutexes, and other practical pieces in tow." }
+        {
+          "name": "Generic Lambdas",
+          "description": "auto parameters turn lambdas into templates; combined with return-type deduction, functional style became much smoother."
+        },
+        {
+          "name": "Relaxed constexpr",
+          "description": "Compile-time functions gained loops and branches, taking compile-time programming from toy to practical."
+        },
+        {
+          "name": "Variable Templates",
+          "description": "Parameterized variable definitions (like pi<T>) — a basic building block for generic constant expressions and the later concepts system."
+        },
+        {
+          "name": "Library Extras",
+          "description": "make_unique filled the ownership toolbox gap, with exchange, integer_sequence, shared mutexes, and other practical pieces in tow."
+        }
       ]
     },
     {
@@ -85,11 +168,26 @@
       "tag": "Structured bindings",
       "summary": "A pragmatic update that greatly improves day-to-day development.",
       "features": [
-        { "name": "Structured Bindings", "description": "auto [k, v] = pair destructures multiple return values and tuples in one line — the _pair.first style of access begins to exit." },
-        { "name": "if constexpr & Fold Expressions", "description": "Compile-time conditional compilation greatly simplified template code; fold expressions collapse parameter packs into one expression, lightening variadic metaprogramming." },
-        { "name": "Vocabulary Types (optional, variant, string_view)", "description": "optional for nullable, variant for tagged unions, string_view for zero-copy slices — the trio became standard vocabulary in modern C++ interface design." },
-        { "name": "CTAD", "description": "std::lock_guard lk(m) no longer needs template arguments — deduction at the construction site eases the burden of spelling template types." },
-        { "name": "Parallel Algorithms", "description": "Standard algorithms accept execution policies, enabling parallelization with a one-line call; multicore utilization entered the standard library era." }
+        {
+          "name": "Structured Bindings",
+          "description": "auto [k, v] = pair destructures multiple return values and tuples in one line — the _pair.first style of access begins to exit."
+        },
+        {
+          "name": "if constexpr & Fold Expressions",
+          "description": "Compile-time conditional compilation greatly simplified template code; fold expressions collapse parameter packs into one expression, lightening variadic metaprogramming."
+        },
+        {
+          "name": "Vocabulary Types (optional, variant, string_view)",
+          "description": "optional for nullable, variant for tagged unions, string_view for zero-copy slices — the trio became standard vocabulary in modern C++ interface design."
+        },
+        {
+          "name": "CTAD",
+          "description": "std::lock_guard lk(m) no longer needs template arguments — deduction at the construction site eases the burden of spelling template types."
+        },
+        {
+          "name": "Parallel Algorithms",
+          "description": "Standard algorithms accept execution policies, enabling parallelization with a one-line call; multicore utilization entered the standard library era."
+        }
       ]
     },
     {
@@ -98,11 +196,26 @@
       "tag": "Concepts",
       "summary": "The \"big four\" arrive together — the biggest change in forty years.",
       "features": [
-        { "name": "Concepts", "description": "Named constraints on template parameters turn error messages from gibberish into readable diagnostics, improving both the barrier to entry and the experience of generic code — the completion of thirty years of Templates." },
-        { "name": "Ranges", "description": "A lazy pipeline-style algorithm library built on concept constraints — ranges::views::filter | transform gives C++ modern collection-processing syntax." },
-        { "name": "Coroutines", "description": "co_await/co_yield/co_return language-level coroutine primitives landed, giving generators and async frameworks a unified underlying mechanism." },
-        { "name": "Modules", "description": "import replaces header inclusion — the age-old problem of compilation isolation and build speedup gets an official solution (ecosystem adoption is still ongoing)." },
-        { "name": "Spaceship Operator & std::format", "description": "<=> defines all comparison relations at once; std::format brings type-safe Python-style formatting, alongside designated initializers and other syntax completions." }
+        {
+          "name": "Concepts",
+          "description": "Named constraints on template parameters turn error messages from gibberish into readable diagnostics, improving both the barrier to entry and the experience of generic code — the completion of thirty years of Templates."
+        },
+        {
+          "name": "Ranges",
+          "description": "A lazy pipeline-style algorithm library built on concept constraints — ranges::views::filter | transform gives C++ modern collection-processing syntax."
+        },
+        {
+          "name": "Coroutines",
+          "description": "co_await/co_yield/co_return language-level coroutine primitives landed, giving generators and async frameworks a unified underlying mechanism."
+        },
+        {
+          "name": "Modules",
+          "description": "import replaces header inclusion — the age-old problem of compilation isolation and build speedup gets an official solution (ecosystem adoption is still ongoing)."
+        },
+        {
+          "name": "Spaceship Operator & std::format",
+          "description": "<=> defines all comparison relations at once; std::format brings type-safe Python-style formatting, alongside designated initializers and other syntax completions."
+        }
       ]
     },
     {
@@ -111,10 +224,22 @@
       "tag": "std::expected",
       "summary": "The standard library keeps modernizing as the language moves in small quick steps.",
       "features": [
-        { "name": "std::expected", "description": "The vocabulary type for \"value or error\" was canonized — error handling gains an idiomatic third option between error codes and exceptions." },
-        { "name": "std::print", "description": "The standard library directly provides formatted output, sidestepping printf's safety hazards and iostream's verbosity at the same time." },
-        { "name": "Deducing this", "description": "Member functions can declare the this parameter explicitly — overloads and perfect forwarding no longer need four cv-qualifier copies of boilerplate; a long-requested feature lands." },
-        { "name": "Library Expansion", "description": "mdspan multidimensional views, the std::generator coroutine generator, flat_map, stacktrace, ranges::to, and a batch of new pieces entered the standard, steadily widening coverage." }
+        {
+          "name": "std::expected",
+          "description": "The vocabulary type for \"value or error\" was canonized — error handling gains an idiomatic third option between error codes and exceptions."
+        },
+        {
+          "name": "std::print",
+          "description": "The standard library directly provides formatted output, sidestepping printf's safety hazards and iostream's verbosity at the same time."
+        },
+        {
+          "name": "Deducing this",
+          "description": "Member functions can declare the this parameter explicitly — overloads and perfect forwarding no longer need four cv-qualifier copies of boilerplate; a long-requested feature lands."
+        },
+        {
+          "name": "Library Expansion",
+          "description": "mdspan multidimensional views, the std::generator coroutine generator, flat_map, stacktrace, ranges::to, and a batch of new pieces entered the standard, steadily widening coverage."
+        }
       ]
     }
   ]

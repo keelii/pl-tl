@@ -2,16 +2,30 @@
   "id": "dart",
   "name": "Dart",
   "color": "#0175c2",
-  "categories": ["Statically typed","Compiled","Object-oriented"],
+  "categories": [
+    "Statically typed",
+    "Compiled",
+    "Object-oriented"
+  ],
   "creator": "Lars Bak, Kasper Lund (Google)",
   "born": 2011,
-  "ext": ["dart"],
+  "ext": [
+    "dart"
+  ],
   "website": "https://dart.dev",
   "governance": "Dart was standardized early on as ECMA-408; the current language specification is developed and maintained by Google, with changes going through GitHub proposals and DEP (Dart Enhancement Process) review. Release cadence: in step with Flutter stable releases (quarterly), with major version numbers from 3.0 tracking language-level breaking changes.",
-  "description": "A client-optimized language from Google with a sound type system and predictable high performance. It is the official language of the Flutter framework and the cornerstone of the Fuchsia OS; one codebase compiles to mobile, desktop, WebAssembly, and the backend, with fluid UI and productive development as its core goals.",
+  "description": "Google's client-first language and the official language of Flutter: sound types and predictable performance, one codebase compiled to every target.",
   "events": [
-    {"date":"2015-03","title":"Chrome Drops the Built-in Dart VM","text":"Google announced that the Dart VM would not ship in Chrome. Dart's strategy to own the web stalled and its ecosystem went into decline, pushing the language toward compiling to JavaScript — and toward betting its future on mobile."},
-    {"date":"2018-12-04","title":"Flutter Released","text":"Flutter 1.0 debuted at the Flutter Live event, reviving Dart as the language of a cross-platform UI toolkit and carrying it into the mobile mainstream — a language's fortunes completely rewritten."}
+    {
+      "date": "2015-03",
+      "title": "Chrome Drops the Built-in Dart VM",
+      "text": "Google announced that the Dart VM would not ship in Chrome. Dart's strategy to own the web stalled and its ecosystem went into decline, pushing the language toward compiling to JavaScript — and toward betting its future on mobile."
+    },
+    {
+      "date": "2018-12-04",
+      "title": "Flutter Released",
+      "text": "Flutter 1.0 debuted at the Flutter Live event, reviving Dart as the language of a cross-platform UI toolkit and carrying it into the mobile mainstream — a language's fortunes completely rewritten."
+    }
   ],
   "releases": [
     {
@@ -20,9 +34,18 @@
       "tag": "stable SDK",
       "summary": "The first stable SDK release.",
       "features": [
-        { "name": "Stable SDK", "description": "The language, core libraries, and tooling (analyzer, pub package manager, dart2js compiler) reached the 1.0 stability promise for the first time." },
-        { "name": "Structured Web Programming", "description": "Classes, interfaces, optional types, and familiar C-family syntax offered an engineering-grade alternative for large web apps." },
-        { "name": "dart2js", "description": "Compiled Dart to compact, efficient JavaScript, with the compiler guaranteeing browser compatibility." }
+        {
+          "name": "Stable SDK",
+          "description": "The language, core libraries, and tooling (analyzer, pub package manager, dart2js compiler) reached the 1.0 stability promise for the first time."
+        },
+        {
+          "name": "Structured Web Programming",
+          "description": "Classes, interfaces, optional types, and familiar C-family syntax offered an engineering-grade alternative for large web apps."
+        },
+        {
+          "name": "dart2js",
+          "description": "Compiled Dart to compact, efficient JavaScript, with the compiler guaranteeing browser compatibility."
+        }
       ]
     },
     {
@@ -31,8 +54,14 @@
       "tag": "sound types",
       "summary": "The type system was completely rebuilt as sound and strong.",
       "features": [
-        { "name": "Sound Type System", "description": "The type system was rebuilt as statically sound and strong: generics are covariant by default with runtime checks, the unsound optional-types mode was removed — the type is the guarantee." },
-        { "name": "Optimized for UI", "description": "Deeply tied to Flutter, the design of the language and core libraries pivoted entirely toward fast, predictable UI rendering." }
+        {
+          "name": "Sound Type System",
+          "description": "The type system was rebuilt as statically sound and strong: generics are covariant by default with runtime checks, the unsound optional-types mode was removed — the type is the guarantee."
+        },
+        {
+          "name": "Optimized for UI",
+          "description": "Deeply tied to Flutter, the design of the language and core libraries pivoted entirely toward fast, predictable UI rendering."
+        }
       ]
     },
     {
@@ -41,8 +70,14 @@
       "tag": "spread operator",
       "summary": "UI-oriented collection syntax: the spread operator and collection-if.",
       "features": [
-        { "name": "Spread Operator", "description": "...list embeds child items directly in collection literals, so nested UI structures can be expressed in one line — declarative UI code got far simpler." },
-        { "name": "Collection-If", "description": "Inside list and map literals, if conditions decide whether elements are included, so conditional rendering logic no longer has to be pulled out into variables." }
+        {
+          "name": "Spread Operator",
+          "description": "...list embeds child items directly in collection literals, so nested UI structures can be expressed in one line — declarative UI code got far simpler."
+        },
+        {
+          "name": "Collection-If",
+          "description": "Inside list and map literals, if conditions decide whether elements are included, so conditional rendering logic no longer has to be pulled out into variables."
+        }
       ]
     },
     {
@@ -51,8 +86,14 @@
       "tag": "dart:ffi",
       "summary": "The dart:ffi preview opened up native interop.",
       "features": [
-        { "name": "dart:ffi Preview", "description": "A mechanism for calling C/C++ native libraries directly got its first preview, laying the groundwork for later platform plugins and interop with Rust and Go." },
-        { "name": "ML-Complete Code Completion", "description": "Machine-learning-based code completion, making long API names effortless to type." }
+        {
+          "name": "dart:ffi Preview",
+          "description": "A mechanism for calling C/C++ native libraries directly got its first preview, laying the groundwork for later platform plugins and interop with Rust and Go."
+        },
+        {
+          "name": "ML-Complete Code Completion",
+          "description": "Machine-learning-based code completion, making long API names effortless to type."
+        }
       ]
     },
     {
@@ -61,8 +102,14 @@
       "tag": "null safety",
       "summary": "Null safety officially landed, and the ecosystem migrated wholesale alongside Flutter 2.0.",
       "features": [
-        { "name": "Null Safety", "description": "Sound null safety went stable: types are non-nullable by default, nullable types are explicitly marked and require safe handling — null reference errors are eliminated at compile time." },
-        { "name": "Stable dart:ffi", "description": "The native interop mechanism became officially available, making C libraries first-class citizens of the Dart ecosystem." }
+        {
+          "name": "Null Safety",
+          "description": "Sound null safety went stable: types are non-nullable by default, nullable types are explicitly marked and require safe handling — null reference errors are eliminated at compile time."
+        },
+        {
+          "name": "Stable dart:ffi",
+          "description": "The native interop mechanism became officially available, making C libraries first-class citizens of the Dart ecosystem."
+        }
       ]
     },
     {
@@ -71,8 +118,14 @@
       "tag": "Apple Silicon",
       "summary": "Native Apple Silicon support and FFI enhancements.",
       "features": [
-        { "name": "Apple Silicon Support", "description": "The SDK shipped native arm64 binaries, notably speeding up builds and development on the Mac." },
-        { "name": "Structs by Value in FFI", "description": "FFI gained support for passing and returning structs by value, widening the range of callable C APIs." }
+        {
+          "name": "Apple Silicon Support",
+          "description": "The SDK shipped native arm64 binaries, notably speeding up builds and development on the Mac."
+        },
+        {
+          "name": "Structs by Value in FFI",
+          "description": "FFI gained support for passing and returning structs by value, widening the range of callable C APIs."
+        }
       ]
     },
     {
@@ -81,8 +134,14 @@
       "tag": "constructor tear-offs",
       "summary": "Constructor tear-offs and isolate groups.",
       "features": [
-        { "name": "Constructor Tear-Offs", "description": "Constructors like List.filled can be passed directly as function values, with generic method instantiation capabilities enhanced in step." },
-        { "name": "Isolate Groups", "description": "Isolates in the same group share code and the heap, slashing creation overhead and making lightweight concurrent isolation truly practical." }
+        {
+          "name": "Constructor Tear-Offs",
+          "description": "Constructors like List.filled can be passed directly as function values, with generic method instantiation capabilities enhanced in step."
+        },
+        {
+          "name": "Isolate Groups",
+          "description": "Isolates in the same group share code and the heap, slashing creation overhead and making lightweight concurrent isolation truly practical."
+        }
       ]
     },
     {
@@ -91,8 +150,14 @@
       "tag": "enhanced enums",
       "summary": "Enhanced enums and super parameters.",
       "features": [
-        { "name": "Enhanced Enums", "description": "Enums can carry fields, constructors, and methods — nearly isomorphic with ordinary classes, aligning modeling power with mainstream languages." },
-        { "name": "Super Parameters", "description": "A constructor-parameter shorthand forwarded to the superclass constructor, halving inheritance boilerplate." }
+        {
+          "name": "Enhanced Enums",
+          "description": "Enums can carry fields, constructors, and methods — nearly isomorphic with ordinary classes, aligning modeling power with mainstream languages."
+        },
+        {
+          "name": "Super Parameters",
+          "description": "A constructor-parameter shorthand forwarded to the superclass constructor, halving inheritance boilerplate."
+        }
       ]
     },
     {
@@ -101,8 +166,14 @@
       "tag": "Records",
       "summary": "Dart 3's new language features made their first appearance as experiments.",
       "features": [
-        { "name": "Records, experimental", "description": "Language-level record/tuple types became available for the first time, making it possible for functions to return multiple values." },
-        { "name": "Patterns, experimental", "description": "A preview of structural matching and destructuring syntax, which together with records form Dart 3's core language capabilities." }
+        {
+          "name": "Records, experimental",
+          "description": "Language-level record/tuple types became available for the first time, making it possible for functions to return multiple values."
+        },
+        {
+          "name": "Patterns, experimental",
+          "description": "A preview of structural matching and destructuring syntax, which together with records form Dart 3's core language capabilities."
+        }
       ]
     },
     {
@@ -111,10 +182,22 @@
       "tag": "pattern matching",
       "summary": "Records, patterns, and class modifiers — the sound Dart 3 era.",
       "features": [
-        { "name": "Records", "description": "First-class record types landed, enabling multiple return values in one step; tuple-style lightweight data modeling became idiomatic." },
-        { "name": "Patterns and Switch Expressions", "description": "Structural pattern matching landed in full, switch was upgraded to an expression, and destructuring assignment changed the shape of data-processing code." },
-        { "name": "Class Modifiers", "description": "sealed, final, base, and interface control the implementation boundaries of classes, making algebraic data type modeling possible." },
-        { "name": "100% Sound Null Safety", "description": "The legacy unsound execution mode was removed — soundness is the only mode." }
+        {
+          "name": "Records",
+          "description": "First-class record types landed, enabling multiple return values in one step; tuple-style lightweight data modeling became idiomatic."
+        },
+        {
+          "name": "Patterns and Switch Expressions",
+          "description": "Structural pattern matching landed in full, switch was upgraded to an expression, and destructuring assignment changed the shape of data-processing code."
+        },
+        {
+          "name": "Class Modifiers",
+          "description": "sealed, final, base, and interface control the implementation boundaries of classes, making algebraic data type modeling possible."
+        },
+        {
+          "name": "100% Sound Null Safety",
+          "description": "The legacy unsound execution mode was removed — soundness is the only mode."
+        }
       ]
     },
     {
@@ -123,8 +206,14 @@
       "tag": "WasmGC",
       "summary": "The WasmGC compilation target entered preview.",
       "features": [
-        { "name": "WasmGC Preview", "description": "The WasmGC-based web compilation target entered preview: Dart value objects map directly to GC references, escaping the JS glue layer." },
-        { "name": "Web Tooling Improvements", "description": "dart2js output size and the development compile experience kept improving." }
+        {
+          "name": "WasmGC Preview",
+          "description": "The WasmGC-based web compilation target entered preview: Dart value objects map directly to GC references, escaping the JS glue layer."
+        },
+        {
+          "name": "Web Tooling Improvements",
+          "description": "dart2js output size and the development compile experience kept improving."
+        }
       ]
     },
     {
@@ -133,8 +222,14 @@
       "tag": "extension types",
       "summary": "Extension types went stable.",
       "features": [
-        { "name": "Extension Types", "description": "Compile-time zero-cost wrapper types went stable, replacing the earlier inline class experiment — serving JS/Wasm interop and zero-cost abstraction." },
-        { "name": "JavaScript Interop", "description": "dart:js_interop became the unified JS interop model for the Wasm future." }
+        {
+          "name": "Extension Types",
+          "description": "Compile-time zero-cost wrapper types went stable, replacing the earlier inline class experiment — serving JS/Wasm interop and zero-cost abstraction."
+        },
+        {
+          "name": "JavaScript Interop",
+          "description": "dart:js_interop became the unified JS interop model for the Wasm future."
+        }
       ]
     },
     {
@@ -143,8 +238,14 @@
       "tag": "Wasm stable",
       "summary": "WebAssembly support reached the stable stage.",
       "features": [
-        { "name": "WebAssembly Stable", "description": "Alongside Flutter 3.24, the Wasm compilation target went stable, significantly raising the performance ceiling of web apps." },
-        { "name": "ICU4X-Powered Intl", "description": "The localization data engine switched to ICU4X, written in Rust — smaller and faster." }
+        {
+          "name": "WebAssembly Stable",
+          "description": "Alongside Flutter 3.24, the Wasm compilation target went stable, significantly raising the performance ceiling of web apps."
+        },
+        {
+          "name": "ICU4X-Powered Intl",
+          "description": "The localization data engine switched to ICU4X, written in Rust — smaller and faster."
+        }
       ]
     },
     {
@@ -153,8 +254,14 @@
       "tag": "digit separators",
       "summary": "Digit separators and other language refinements.",
       "features": [
-        { "name": "Digit Separators", "description": "Underscore separators like 1_000_000 improve the readability of large numbers, finally landing after years of proposals." },
-        { "name": "Wasm Expansions", "description": "The Wasm compilation target extended support to non-browser runtimes like Node.js." }
+        {
+          "name": "Digit Separators",
+          "description": "Underscore separators like 1_000_000 improve the readability of large numbers, finally landing after years of proposals."
+        },
+        {
+          "name": "Wasm Expansions",
+          "description": "The Wasm compilation target extended support to non-browser runtimes like Node.js."
+        }
       ]
     },
     {
@@ -163,7 +270,10 @@
       "tag": "quarterly evolution",
       "summary": "The quarterly 3.7–3.14 evolution in step with Flutter (selected highlights).",
       "features": [
-        { "name": "Quarterly Evolution", "description": "The language iterates in small steps, with continued Wasm and toolchain polish; engineering capabilities like automated SDK migrations were strengthened." }
+        {
+          "name": "Quarterly Evolution",
+          "description": "The language iterates in small steps, with continued Wasm and toolchain polish; engineering capabilities like automated SDK migrations were strengthened."
+        }
       ]
     }
   ]

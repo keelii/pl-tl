@@ -1,30 +1,18 @@
 {
   "id": "reflection",
-  "name": "反射与运行时元编程",
-  "nameEn": "Reflection & Runtime Metaprogramming",
-  "summary": "运行时把程序本身当作数据：检视类型方法、拦截未知消息——普通 API 操作值，反射操作程序形状。",
+  "name": "反射",
+  "nameEn": "Reflection",
+  "summary": "运行时检视程序结构：类型、方法、注解可查可调——普通 API 操作值，反射操作类型签名。",
   "aliases": [
     "反射",
     "reflection",
+    "内省",
+    "introspection",
     "元编程",
-    "metaprogramming",
-    "method_missing",
-    "decorator",
-    "Proxy"
+    "metaprogramming"
   ],
   "concept": "metaprogramming",
   "code": {
-    "perl": {
-      "since": "5.0",
-      "date": "1994-10",
-      "lines": [
-        "sub AUTOLOAD {",
-        "    my $name = $AUTOLOAD;   # 被调方法的全名",
-        "    $name =~ s/.*:://;",
-        "    return \"no method: $name\";",
-        "}"
-      ]
-    },
     "java": {
       "since": "1.1",
       "date": "1997-02",
@@ -33,41 +21,12 @@
         "int n = (int) m.invoke(\"hello\"); // 5"
       ]
     },
-    "ruby": {
+    "csharp": {
       "since": "1.0",
-      "date": "1996-12",
+      "date": "2002-02",
       "lines": [
-        "class Ghost",
-        "  def method_missing(name, *args)",
-        "    \"no method: #{name}\"",
-        "  end",
-        "end",
-        "Ghost.new.foo # => \"no method: foo\""
-      ]
-    },
-    "php": {
-      "since": "5.0",
-      "date": "2004-07",
-      "lines": [
-        "class Ghost {",
-        "    public function __call($name, $args) {",
-        "        return \"no method: $name\";",
-        "    }",
-        "}"
-      ]
-    },
-    "python": {
-      "since": "2.4",
-      "date": "2004-11",
-      "lines": [
-        "def log(f):",
-        "    def wrap(*args, **kw):",
-        "        print(f.__name__, 'called')",
-        "        return f(*args, **kw)",
-        "    return wrap",
-        "",
-        "@log",
-        "def run(): ..."
+        "foreach (var m in typeof(string).GetMethods())",
+        "    Console.WriteLine(m.Name);"
       ]
     },
     "go": {
@@ -79,31 +38,21 @@
         "// encoding/json 的全部魔法都建立在 reflect 之上"
       ]
     },
-    "javascript": {
-      "since": "ES2015",
-      "date": "2015-06",
-      "lines": [
-        "const h = new Proxy({}, {",
-        "  get(t, k) { return k === 'hi' ? 42 : undefined; },",
-        "});",
-        "h.hi // 42"
-      ]
-    },
-    "lua": {
-      "since": "5.0",
-      "date": "2003",
-      "lines": [
-        "local base = { greet = function() return 'hi' end }",
-        "local obj = setmetatable({}, { __index = base })",
-        "obj.greet() -- 查找落到元表"
-      ]
-    },
-    "csharp": {
+    "python": {
       "since": "1.0",
-      "date": "2002-02",
+      "date": "1991-02",
       "lines": [
-        "foreach (var m in typeof(string).GetMethods())",
-        "    Console.WriteLine(m.Name);"
+        "t = type(\"hello\")          # <class 'str'>",
+        "m = getattr(t, \"upper\")",
+        "m(\"hi\") == \"HI\"            # 1.0 时代即有"
+      ]
+    },
+    "php": {
+      "since": "5.0",
+      "date": "2004-07-13",
+      "lines": [
+        "$r = new ReflectionClass('ArrayObject');",
+        "$r->getMethods(); // 检视方法清单"
       ]
     }
   }

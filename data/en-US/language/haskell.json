@@ -14,7 +14,7 @@
   ],
   "website": "https://www.haskell.org",
   "governance": "The official standard is the Haskell Report (98/2010) produced by the Haskell Committee, but the de facto standard has long been the GHC compiler and its extension ecosystem; a GHC steering committee manages its evolution. Releases: GHC ships roughly one major version per year, with language extensions introduced one proposal at a time (-X switches).",
-  "description": "The academic flagship of pure functional programming, lazy evaluation, and strong static typing. Core abstractions like type classes and monads profoundly shaped the design of modern languages such as Rust, Swift, and Scala 3; it sees serious production use everywhere from compilers and formal verification to finance.",
+  "description": "The academic flagship of pure functional, lazy, strongly typed programming — its type classes and monads deeply shaped modern language design.",
   "origins": [
     {
       "date": "1987-09",

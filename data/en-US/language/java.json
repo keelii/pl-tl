@@ -2,27 +2,65 @@
   "id": "java",
   "name": "Java",
   "color": "#f89820",
-  "categories": ["Statically typed","Compiled","Object-oriented"],
+  "categories": [
+    "Statically typed",
+    "Compiled",
+    "Object-oriented"
+  ],
   "creator": "James Gosling (Sun Microsystems)",
   "people": [
-    {"name":"James Gosling","born":"1955-05-19"}
+    {
+      "name": "James Gosling",
+      "born": "1955-05-19"
+    }
   ],
-
   "born": 1995,
-  "ext": ["java"],
+  "ext": [
+    "java"
+  ],
   "website": "https://www.java.com",
   "governance": "The Java Language Specification is developed and maintained through the JSR/JEP process under the JCP (Java Community Process); development happens in the OpenJDK community, led by Oracle. Release process: every six months since 2017 (March/September), with an LTS every 6 versions (11, 17, 21, 25).",
-  "description": "A general-purpose managed language built on the creed of \"write once, run anywhere.\" JVM bytecode and automatic garbage collection deliver cross-platform support, while the language itself stays conservative with backward compatibility as the top priority. It has long dominated enterprise backends, big data, and Android development.",
+  "description": "A managed language built on write once, run anywhere: JVM bytecode plus automatic garbage collection for cross-platform reach, long dominant in enterprise backends.",
   "origins": [
-    {"date":"1991-06","text":"Sun launched the Green Project: Gosling, Sheridan, and Naughton set out to build a new language for set-top boxes and other embedded devices, initially named Oak after an oak tree outside the window."}
+    {
+      "date": "1991-06",
+      "text": "Sun launched the Green Project: Gosling, Sheridan, and Naughton set out to build a new language for set-top boxes and other embedded devices, initially named Oak after an oak tree outside the window."
+    }
   ],
   "events": [
-    {"date":"2001-01","type":"software","title":"IntelliJ IDEA Released","text":"JetBrains released IntelliJ IDEA — a Java IDE written in Java. Its platform later gave birth to Android Studio and PyCharm, proof of a mature Java desktop ecosystem."},
-    {"date":"2006-11-13","title":"Open-Sourced under the GPL","text":"Sun announced at JavaOne that Java would be open-sourced under the GPL, giving birth to OpenJDK. Every major distribution since — including Oracle's own JDK — is built on OpenJDK: Java went from one company's asset to the industry's shared foundation."},
-    {"date":"2009-05-17","type":"software","title":"Minecraft Classic Goes Public","text":"Markus Persson released Minecraft Classic — a sandbox game written in Java that became the best-selling game of all time, carrying Java onto hundreds of millions of desktops."},
-    {"date":"2010-01-27","title":"Oracle Completes the Sun Acquisition","text":"Oracle closed its $7.4 billion acquisition of Sun, taking over Java's trademarks and copyrights. Tighter licensing and the Google lawsuit followed as Java entered its post-Sun era."},
-    {"date":"2010-02-08","type":"software","title":"Elasticsearch Open-Sourced","text":"Shay Banon open-sourced Elasticsearch — a distributed search engine built on Lucene, written in Java and a flagship of the Java ecosystem in search and observability."},
-    {"date":"2010-08","title":"Oracle Sues Google over Java APIs","text":"Oracle sued Google over its use of Java APIs in Android. After a decade of litigation, the U.S. Supreme Court ruled in April 2021 that Google's use was fair — a landmark precedent for the copyright boundaries of programming-language APIs."}
+    {
+      "date": "2001-01",
+      "type": "software",
+      "title": "IntelliJ IDEA Released",
+      "text": "JetBrains released IntelliJ IDEA — a Java IDE written in Java. Its platform later gave birth to Android Studio and PyCharm, proof of a mature Java desktop ecosystem."
+    },
+    {
+      "date": "2006-11-13",
+      "title": "Open-Sourced under the GPL",
+      "text": "Sun announced at JavaOne that Java would be open-sourced under the GPL, giving birth to OpenJDK. Every major distribution since — including Oracle's own JDK — is built on OpenJDK: Java went from one company's asset to the industry's shared foundation."
+    },
+    {
+      "date": "2009-05-17",
+      "type": "software",
+      "title": "Minecraft Classic Goes Public",
+      "text": "Markus Persson released Minecraft Classic — a sandbox game written in Java that became the best-selling game of all time, carrying Java onto hundreds of millions of desktops."
+    },
+    {
+      "date": "2010-01-27",
+      "title": "Oracle Completes the Sun Acquisition",
+      "text": "Oracle closed its $7.4 billion acquisition of Sun, taking over Java's trademarks and copyrights. Tighter licensing and the Google lawsuit followed as Java entered its post-Sun era."
+    },
+    {
+      "date": "2010-02-08",
+      "type": "software",
+      "title": "Elasticsearch Open-Sourced",
+      "text": "Shay Banon open-sourced Elasticsearch — a distributed search engine built on Lucene, written in Java and a flagship of the Java ecosystem in search and observability."
+    },
+    {
+      "date": "2010-08",
+      "title": "Oracle Sues Google over Java APIs",
+      "text": "Oracle sued Google over its use of Java APIs in Android. After a decade of litigation, the U.S. Supreme Court ruled in April 2021 that Google's use was fair — a landmark precedent for the copyright boundaries of programming-language APIs."
+    }
   ],
   "releases": [
     {
@@ -31,9 +69,18 @@
       "tag": "Cross-platform",
       "summary": "JDK 1.0 ships — the Java language and JVM officially debut.",
       "features": [
-        { "name": "Write Once, Run Anywhere", "description": "Source code compiles to platform-independent bytecode, interpreted and JIT-executed by the JVM on each platform — becoming the byword for cross-platform development." },
-        { "name": "Automatic Memory Management", "description": "Built-in garbage collection eliminates manual memory management, trading controlled performance overhead for developer productivity and memory safety." },
-        { "name": "Applets", "description": "Mini programs could run embedded in Netscape browsers of the day — riding the Internet wave, Java quickly became a household name." }
+        {
+          "name": "Write Once, Run Anywhere",
+          "description": "Source code compiles to platform-independent bytecode, interpreted and JIT-executed by the JVM on each platform — becoming the byword for cross-platform development."
+        },
+        {
+          "name": "Automatic Memory Management",
+          "description": "Built-in garbage collection eliminates manual memory management, trading controlled performance overhead for developer productivity and memory safety."
+        },
+        {
+          "name": "Applets",
+          "description": "Mini programs could run embedded in Netscape browsers of the day — riding the Internet wave, Java quickly became a household name."
+        }
       ]
     },
     {
@@ -42,9 +89,18 @@
       "tag": "JDBC",
       "summary": "Inner classes and JDBC join in, pushing toward enterprise applications.",
       "features": [
-        { "name": "Inner Classes", "description": "Nested and anonymous inner classes were introduced for the first time, making callback-based event programming feasible and foreshadowing later closures and lambdas." },
-        { "name": "Delegation Event Model", "description": "AWT event handling moved to a listener-based delegation model, establishing the event-handling paradigm for Java GUIs and the frameworks that followed." },
-        { "name": "JDBC & RMI", "description": "JDBC unified database access and RMI provided remote method invocation — Java's first step into the enterprise market." }
+        {
+          "name": "Inner Classes",
+          "description": "Nested and anonymous inner classes were introduced for the first time, making callback-based event programming feasible and foreshadowing later closures and lambdas."
+        },
+        {
+          "name": "Delegation Event Model",
+          "description": "AWT event handling moved to a listener-based delegation model, establishing the event-handling paradigm for Java GUIs and the frameworks that followed."
+        },
+        {
+          "name": "JDBC & RMI",
+          "description": "JDBC unified database access and RMI provided remote method invocation — Java's first step into the enterprise market."
+        }
       ]
     },
     {
@@ -53,9 +109,18 @@
       "tag": "Collections Framework",
       "summary": "Renamed Java 2; the platform splits in three, Swing and the Collections Framework take shape.",
       "features": [
-        { "name": "J2SE / J2EE / J2ME", "description": "The platform was reorganized into desktop (J2SE), enterprise (J2EE), and mobile/embedded (J2ME) editions sharing one language core — the ecosystem's division of labor was set." },
-        { "name": "Swing GUI Toolkit", "description": "A lightweight pure-Java component library replaced AWT as the mainstay of desktop development; pluggable look-and-feel kept UIs both cross-platform and customizable." },
-        { "name": "Collections Framework", "description": "A unified container system of List/Set/Map and iterators — still the basic vocabulary of Java code more than twenty years later." }
+        {
+          "name": "J2SE / J2EE / J2ME",
+          "description": "The platform was reorganized into desktop (J2SE), enterprise (J2EE), and mobile/embedded (J2ME) editions sharing one language core — the ecosystem's division of labor was set."
+        },
+        {
+          "name": "Swing GUI Toolkit",
+          "description": "A lightweight pure-Java component library replaced AWT as the mainstay of desktop development; pluggable look-and-feel kept UIs both cross-platform and customizable."
+        },
+        {
+          "name": "Collections Framework",
+          "description": "A unified container system of List/Set/Map and iterators — still the basic vocabulary of Java code more than twenty years later."
+        }
       ]
     },
     {
@@ -64,9 +129,18 @@
       "tag": "NIO",
       "summary": "assert and NIO advance on two fronts — language and I/O evolve in step.",
       "features": [
-        { "name": "assert Keyword", "description": "Java's first new keyword, enabling on-demand assertion checks — a language-level tool for defensive programming and testing." },
-        { "name": "New I/O", "description": "An I/O system of buffers, channels, and charsets with non-blocking readiness selection (Selector), laying the foundation for high-performance network programming." },
-        { "name": "Regex & XML Support", "description": "java.util.regex and XML parsing (JAXP) entered the standard library — two basic capabilities of modern development, available out of the box." }
+        {
+          "name": "assert Keyword",
+          "description": "Java's first new keyword, enabling on-demand assertion checks — a language-level tool for defensive programming and testing."
+        },
+        {
+          "name": "New I/O",
+          "description": "An I/O system of buffers, channels, and charsets with non-blocking readiness selection (Selector), laying the foundation for high-performance network programming."
+        },
+        {
+          "name": "Regex & XML Support",
+          "description": "java.util.regex and XML parsing (JAXP) entered the standard library — two basic capabilities of modern development, available out of the box."
+        }
       ]
     },
     {
@@ -75,11 +149,26 @@
       "tag": "Generics",
       "summary": "The biggest leap in the language's history: generics, enums, and annotations all at once.",
       "features": [
-        { "name": "Generics", "description": "Type parameters made collections type-safe; implemented with type erasure for old-bytecode compatibility, with wildcards supporting variance — deeply influencing every later JVM language." },
-        { "name": "Enums", "description": "Type-safe enums went far beyond C's integer constants, carrying methods, constructors, and fields, and staying efficient with EnumSet/EnumMap." },
-        { "name": "Annotations", "description": "A metadata mechanism letting frameworks describe behavior declaratively — the big bang of Spring, JUnit, and friends started here; one of Java's most far-reaching inventions." },
-        { "name": "for-each, Autoboxing, Varargs", "description": "Enhanced for loops, autoboxing/unboxing, and variadic parameters slashed boilerplate; together with static imports, the writing experience leapt forward." },
-        { "name": "java.util.concurrent, JSR 166", "description": "Doug Lea's thread pools, concurrent collections, Locks, and atomics — Java server-side concurrency left the raw-thread era behind." }
+        {
+          "name": "Generics",
+          "description": "Type parameters made collections type-safe; implemented with type erasure for old-bytecode compatibility, with wildcards supporting variance — deeply influencing every later JVM language."
+        },
+        {
+          "name": "Enums",
+          "description": "Type-safe enums went far beyond C's integer constants, carrying methods, constructors, and fields, and staying efficient with EnumSet/EnumMap."
+        },
+        {
+          "name": "Annotations",
+          "description": "A metadata mechanism letting frameworks describe behavior declaratively — the big bang of Spring, JUnit, and friends started here; one of Java's most far-reaching inventions."
+        },
+        {
+          "name": "for-each, Autoboxing, Varargs",
+          "description": "Enhanced for loops, autoboxing/unboxing, and variadic parameters slashed boilerplate; together with static imports, the writing experience leapt forward."
+        },
+        {
+          "name": "java.util.concurrent, JSR 166",
+          "description": "Doug Lea's thread pools, concurrent collections, Locks, and atomics — Java server-side concurrency left the raw-thread era behind."
+        }
       ]
     },
     {
@@ -88,11 +177,26 @@
       "tag": "lambda",
       "summary": "The Lambda era dawns — Java embraces functional programming.",
       "features": [
-        { "name": "Lambda Expressions", "description": "After years of waiting they finally landed, making functions first-class; the functional-interface and @FunctionalInterface conventions emerged, and collection-traversal style changed completely." },
-        { "name": "Streams", "description": "Declarative map/filter/collect data pipelines with lazy evaluation and automatic parallelism — the paradigm of collection processing was rewritten." },
-        { "name": "Default Methods", "description": "Interfaces can carry default implementations, letting new APIs like stream() be grafted into existing interfaces painlessly — a balance between evolution and compatibility." },
-        { "name": "java.time, JSR 310", "description": "A brand-new date library — immutable, fluent, and domain-clear — drawing on Joda-Time experience and ending the Date/Calendar legacy burden." },
-        { "name": "Optional & CompletableFuture", "description": "Optional explicitly expresses possibly-absent values and CompletableFuture provides composable async orchestration — null safety and async programming upgraded together." }
+        {
+          "name": "Lambda Expressions",
+          "description": "After years of waiting they finally landed, making functions first-class; the functional-interface and @FunctionalInterface conventions emerged, and collection-traversal style changed completely."
+        },
+        {
+          "name": "Streams",
+          "description": "Declarative map/filter/collect data pipelines with lazy evaluation and automatic parallelism — the paradigm of collection processing was rewritten."
+        },
+        {
+          "name": "Default Methods",
+          "description": "Interfaces can carry default implementations, letting new APIs like stream() be grafted into existing interfaces painlessly — a balance between evolution and compatibility."
+        },
+        {
+          "name": "java.time, JSR 310",
+          "description": "A brand-new date library — immutable, fluent, and domain-clear — drawing on Joda-Time experience and ending the Date/Calendar legacy burden."
+        },
+        {
+          "name": "Optional & CompletableFuture",
+          "description": "Optional explicitly expresses possibly-absent values and CompletableFuture provides composable async orchestration — null safety and async programming upgraded together."
+        }
       ]
     },
     {
@@ -101,10 +205,22 @@
       "tag": "Modularity",
       "summary": "Modularity lands; Java boards the fast release train.",
       "features": [
-        { "name": "Module System, Project Jigsaw", "description": "module-info.java explicitly declares dependencies and exports, the JDK itself was modularized, and jlink can trim a minimal runtime." },
-        { "name": "JShell REPL", "description": "The official REPL arrives — the cost of language experimentation and teaching drops sharply." },
-        { "name": "Collection Factory Methods", "description": "List.of()/Map.of() creates immutable collections in one line; Stream gained takeWhile/dropWhile and more — the API grows more complete." },
-        { "name": "Private Interface Methods", "description": "Interfaces can define private methods shared among default implementations — the expressive power of interfaces as abstraction units keeps growing." }
+        {
+          "name": "Module System, Project Jigsaw",
+          "description": "module-info.java explicitly declares dependencies and exports, the JDK itself was modularized, and jlink can trim a minimal runtime."
+        },
+        {
+          "name": "JShell REPL",
+          "description": "The official REPL arrives — the cost of language experimentation and teaching drops sharply."
+        },
+        {
+          "name": "Collection Factory Methods",
+          "description": "List.of()/Map.of() creates immutable collections in one line; Stream gained takeWhile/dropWhile and more — the API grows more complete."
+        },
+        {
+          "name": "Private Interface Methods",
+          "description": "Interfaces can define private methods shared among default implementations — the expressive power of interfaces as abstraction units keeps growing."
+        }
       ]
     },
     {
@@ -113,9 +229,18 @@
       "tag": "var",
       "summary": "var inference and a time-driven release cadence are established.",
       "features": [
-        { "name": "Local-Variable Type Inference", "description": "var slims down verbose local declarations; limited to local variables, static typing semantics unchanged — a restrained version of type inference." },
-        { "name": "Parallel Full GC for G1", "description": "Reinforcement after G1 became the default collector (from Java 9): Full GC went from single-threaded to parallel, markedly shortening worst-case pauses." },
-        { "name": "Time-Based Releases", "description": "Java moved to a time-driven, six-month release model — small quick steps replacing big-bang releases, shipping every March and September on schedule." }
+        {
+          "name": "Local-Variable Type Inference",
+          "description": "var slims down verbose local declarations; limited to local variables, static typing semantics unchanged — a restrained version of type inference."
+        },
+        {
+          "name": "Parallel Full GC for G1",
+          "description": "Reinforcement after G1 became the default collector (from Java 9): Full GC went from single-threaded to parallel, markedly shortening worst-case pauses."
+        },
+        {
+          "name": "Time-Based Releases",
+          "description": "Java moved to a time-driven, six-month release model — small quick steps replacing big-bang releases, shipping every March and September on schedule."
+        }
       ]
     },
     {
@@ -124,10 +249,22 @@
       "tag": "HttpClient",
       "summary": "The first modern LTS — the landing point after Java 8.",
       "features": [
-        { "name": "Standard HTTP Client", "description": "The built-in HttpClient graduated, natively supporting HTTP/2 and WebSocket with both sync and async modes, replacing the aging HttpURLConnection." },
-        { "name": "Single-File Source Programs", "description": "java Hello.java runs directly without compiling via javac first — scripting scenarios and the beginner experience greatly simplified." },
-        { "name": "Open-Sourced Flight Recorder", "description": "JFR's low-overhead production-grade profiling went from commercial feature to open source, benefiting all users alongside the open Mission Control." },
-        { "name": "var in Lambda", "description": "Lambda parameters can be annotated with var, which enables adding annotations to them — small but handy." }
+        {
+          "name": "Standard HTTP Client",
+          "description": "The built-in HttpClient graduated, natively supporting HTTP/2 and WebSocket with both sync and async modes, replacing the aging HttpURLConnection."
+        },
+        {
+          "name": "Single-File Source Programs",
+          "description": "java Hello.java runs directly without compiling via javac first — scripting scenarios and the beginner experience greatly simplified."
+        },
+        {
+          "name": "Open-Sourced Flight Recorder",
+          "description": "JFR's low-overhead production-grade profiling went from commercial feature to open source, benefiting all users alongside the open Mission Control."
+        },
+        {
+          "name": "var in Lambda",
+          "description": "Lambda parameters can be annotated with var, which enables adding annotations to them — small but handy."
+        }
       ]
     },
     {
@@ -136,9 +273,18 @@
       "tag": "record",
       "summary": "records and instanceof pattern matching graduate.",
       "features": [
-        { "name": "Records", "description": "One line declares an immutable data carrier with auto-generated equals/hashCode/toString and a compact constructor, wiping out swathes of boilerplate." },
-        { "name": "Pattern Matching for instanceof", "description": "if (obj instanceof String s) tests and binds in one go — no more casting after the type check; the first puzzle piece of the pattern-matching system." },
-        { "name": "Vector API Incubator", "description": "A portable SIMD vector computation API offered as an incubating module for the first time, paving the way for machine learning and other numerical workloads." }
+        {
+          "name": "Records",
+          "description": "One line declares an immutable data carrier with auto-generated equals/hashCode/toString and a compact constructor, wiping out swathes of boilerplate."
+        },
+        {
+          "name": "Pattern Matching for instanceof",
+          "description": "if (obj instanceof String s) tests and binds in one go — no more casting after the type check; the first puzzle piece of the pattern-matching system."
+        },
+        {
+          "name": "Vector API Incubator",
+          "description": "A portable SIMD vector computation API offered as an incubating module for the first time, paving the way for machine learning and other numerical workloads."
+        }
       ]
     },
     {
@@ -147,10 +293,22 @@
       "tag": "Sealed classes",
       "summary": "LTS: sealed classes land, and internal encapsulation tightens.",
       "features": [
-        { "name": "Sealed Classes", "description": "sealed interfaces/classes precisely control the set of implementers, making algebraic data type modeling possible — a trio together with records and pattern matching." },
-        { "name": "Pattern Matching for switch, Preview", "description": "switch can match by type and sealed hierarchy and bind variables — the first preview alone sparked wide community debate." },
-        { "name": "Strong Encapsulation of JDK Internals", "description": "Reflective access to JDK internal APIs is denied by default, closing the loop on modularization and security boundaries and forcing libraries depending on sun.misc to migrate." },
-        { "name": "Foreign Function & Memory API", "description": "The replacement for JNI began incubating — a modern path for calling native code and manipulating off-heap memory." }
+        {
+          "name": "Sealed Classes",
+          "description": "sealed interfaces/classes precisely control the set of implementers, making algebraic data type modeling possible — a trio together with records and pattern matching."
+        },
+        {
+          "name": "Pattern Matching for switch, Preview",
+          "description": "switch can match by type and sealed hierarchy and bind variables — the first preview alone sparked wide community debate."
+        },
+        {
+          "name": "Strong Encapsulation of JDK Internals",
+          "description": "Reflective access to JDK internal APIs is denied by default, closing the loop on modularization and security boundaries and forcing libraries depending on sun.misc to migrate."
+        },
+        {
+          "name": "Foreign Function & Memory API",
+          "description": "The replacement for JNI began incubating — a modern path for calling native code and manipulating off-heap memory."
+        }
       ]
     },
     {
@@ -159,10 +317,22 @@
       "tag": "Virtual threads",
       "summary": "LTS: virtual threads finally arrive — a concurrency paradigm shift.",
       "features": [
-        { "name": "Virtual Threads, Project Loom", "description": "JVM-scheduled lightweight threads make million-scale concurrency possible — blocking-style code with high throughput; the server-side concurrency model gets a generational change." },
-        { "name": "Pattern Matching for switch", "description": "Type patterns, record destructuring, and when clauses fully graduated — Java's pattern-matching system takes its initial shape." },
-        { "name": "Record Patterns", "description": "case Point(int x, int y) destructures nested data directly; combined with sealed classes it completes the expression loop of algebraic data types." },
-        { "name": "Sequenced Collections", "description": "A unified notion of encounter order across List, Deque, and more — getFirst/getLast/reversed get a common interface." }
+        {
+          "name": "Virtual Threads, Project Loom",
+          "description": "JVM-scheduled lightweight threads make million-scale concurrency possible — blocking-style code with high throughput; the server-side concurrency model gets a generational change."
+        },
+        {
+          "name": "Pattern Matching for switch",
+          "description": "Type patterns, record destructuring, and when clauses fully graduated — Java's pattern-matching system takes its initial shape."
+        },
+        {
+          "name": "Record Patterns",
+          "description": "case Point(int x, int y) destructures nested data directly; combined with sealed classes it completes the expression loop of algebraic data types."
+        },
+        {
+          "name": "Sequenced Collections",
+          "description": "A unified notion of encounter order across List, Deque, and more — getFirst/getLast/reversed get a common interface."
+        }
       ]
     },
     {
@@ -171,10 +341,22 @@
       "tag": "Compact source files",
       "summary": "LTS: modernization aimed at beginners and concurrency.",
       "features": [
-        { "name": "Compact Source Files & Instance Main Methods", "description": "main no longer needs static or a String[] parameter, and a single file just runs — the barrier to a beginner's first line of code drops sharply." },
-        { "name": "Module Import Declarations", "description": "import module java.base pulls in all exported packages of a module at once, trimming rows of import statements." },
-        { "name": "Flexible Constructor Bodies", "description": "Initialization statements may run before super(...) in constructors — a more natural way to write final-field safety." },
-        { "name": "Scoped Values", "description": "An immutable, bounded context-propagation mechanism graduated — the replacement for ThreadLocal in the virtual-thread era." }
+        {
+          "name": "Compact Source Files & Instance Main Methods",
+          "description": "main no longer needs static or a String[] parameter, and a single file just runs — the barrier to a beginner's first line of code drops sharply."
+        },
+        {
+          "name": "Module Import Declarations",
+          "description": "import module java.base pulls in all exported packages of a module at once, trimming rows of import statements."
+        },
+        {
+          "name": "Flexible Constructor Bodies",
+          "description": "Initialization statements may run before super(...) in constructors — a more natural way to write final-field safety."
+        },
+        {
+          "name": "Scoped Values",
+          "description": "An immutable, bounded context-propagation mechanism graduated — the replacement for ThreadLocal in the virtual-thread era."
+        }
       ]
     }
   ]

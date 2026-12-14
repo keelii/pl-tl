@@ -2,26 +2,60 @@
   "id": "python",
   "name": "Python",
   "color": "#3776ab",
-  "categories": ["Dynamically typed","Interpreted","Scripting"],
+  "categories": [
+    "Dynamically typed",
+    "Interpreted",
+    "Scripting"
+  ],
   "creator": "Guido van Rossum",
   "people": [
-    {"name":"Guido van Rossum","born":"1956-01-31"}
+    {
+      "name": "Guido van Rossum",
+      "born": "1956-01-31"
+    }
   ],
-
   "born": 1991,
-  "ext": ["py"],
+  "ext": [
+    "py"
+  ],
   "website": "https://www.python.org",
   "governance": "Python has no independent standards body; the PEP (Python Enhancement Proposal) process is the de facto specification process — PEP 1 sets process, PEP 8 style, PEP 20 the Zen. After Guido stepped down as BDFL (PEP 13), a 5-member steering council took the helm. Releases: one feature release each October (PEP 602), maintained by the CPython team and the PSF.",
-  "description": "A general-purpose scripting language that emphasizes readability and developer productivity. With a huge standard library and rich ecosystems in scientific computing, data science, web development, and automation, it has become one of the most popular programming languages today.",
+  "description": "A general-purpose scripting language that prizes readability and developer efficiency — its vast standard library and scientific ecosystem make it one of the most popular languages.",
   "origins": [
-    {"date":"1989-12","text":"Over Christmas break at CWI, Guido van Rossum started writing the Python interpreter as a side project — he later called it 'a hobby programming project'."}
+    {
+      "date": "1989-12",
+      "text": "Over Christmas break at CWI, Guido van Rossum started writing the Python interpreter as a side project — he later called it 'a hobby programming project'."
+    }
   ],
   "events": [
-    {"date":"2005-07","type":"software","title":"Django Open-Sourced","text":"Two programmers at the Lawrence Journal-World open-sourced their newsroom CMS framework as Django. Its batteries-included philosophy made Python a mainstay of web development."},
-    {"date":"2006-10-25","type":"software","title":"NumPy Released","text":"Travis Oliphant released NumPy 1.0, unifying Numeric and numarray. Python + NumPy became the de facto standard for scientific computing — the first brick in Python's road to data science."},
-    {"date":"2008","type":"software","title":"pandas Begins","text":"Wes McKinney started pandas at AQR, giving Python the missing dataframe piece. Python went on to conquer data science, with pandas as its most important weapon."},
-    {"date":"2018-07-12","title":"Guido Steps Down as BDFL","text":"After the heated debate over PEP 572 (the walrus operator), Guido van Rossum permanently stepped down as Python's Benevolent Dictator For Life, and Python moved to a steering council — a historic shift in how the language is governed."},
-    {"date":"2020-01-01","title":"Python 2 Reaches End of Life","text":"After repeated extensions, Python 2.7 reached end of life, closing twenty years of the Python 2/3 era. Few language-version retirements have ever become a global engineering event."}
+    {
+      "date": "2005-07",
+      "type": "software",
+      "title": "Django Open-Sourced",
+      "text": "Two programmers at the Lawrence Journal-World open-sourced their newsroom CMS framework as Django. Its batteries-included philosophy made Python a mainstay of web development."
+    },
+    {
+      "date": "2006-10-25",
+      "type": "software",
+      "title": "NumPy Released",
+      "text": "Travis Oliphant released NumPy 1.0, unifying Numeric and numarray. Python + NumPy became the de facto standard for scientific computing — the first brick in Python's road to data science."
+    },
+    {
+      "date": "2008",
+      "type": "software",
+      "title": "pandas Begins",
+      "text": "Wes McKinney started pandas at AQR, giving Python the missing dataframe piece. Python went on to conquer data science, with pandas as its most important weapon."
+    },
+    {
+      "date": "2018-07-12",
+      "title": "Guido Steps Down as BDFL",
+      "text": "After the heated debate over PEP 572 (the walrus operator), Guido van Rossum permanently stepped down as Python's Benevolent Dictator For Life, and Python moved to a steering council — a historic shift in how the language is governed."
+    },
+    {
+      "date": "2020-01-01",
+      "title": "Python 2 Reaches End of Life",
+      "text": "After repeated extensions, Python 2.7 reached end of life, closing twenty years of the Python 2/3 era. Few language-version retirements have ever become a global engineering event."
+    }
   ],
   "releases": [
     {
@@ -30,8 +64,14 @@
       "tag": "Readability",
       "summary": "The first public release, establishing the language's core shape.",
       "features": [
-        { "name": "Core Language", "description": "Classes and exception handling, a module system, dynamic typing, and other core building blocks were already present, executed by a bytecode VM — setting the language's tone for the next thirty-plus years." },
-        { "name": "Functional Constructs", "description": "Functional tools like lambda, map, filter, and reduce have been part of the standard library since 1.0, heavily influenced by ABC and Lisp." }
+        {
+          "name": "Core Language",
+          "description": "Classes and exception handling, a module system, dynamic typing, and other core building blocks were already present, executed by a bytecode VM — setting the language's tone for the next thirty-plus years."
+        },
+        {
+          "name": "Functional Constructs",
+          "description": "Functional tools like lambda, map, filter, and reduce have been part of the standard library since 1.0, heavily influenced by ABC and Lisp."
+        }
       ]
     },
     {
@@ -40,9 +80,18 @@
       "tag": "List comprehensions",
       "summary": "The 2.x era begins; the language matures.",
       "features": [
-        { "name": "List Comprehensions", "description": "Comprehension syntax borrowed from functional languages does mapping and filtering in a single expression, becoming one of Python's most recognizable constructs." },
-        { "name": "Unicode Support", "description": "A new unicode type handled non-ASCII text, paving the way for 3.x's full move to Unicode." },
-        { "name": "Cycle-Detecting GC", "description": "A garbage collector that detects reference cycles supplemented reference counting, solving the problem of mutually referring objects never being freed." }
+        {
+          "name": "List Comprehensions",
+          "description": "Comprehension syntax borrowed from functional languages does mapping and filtering in a single expression, becoming one of Python's most recognizable constructs."
+        },
+        {
+          "name": "Unicode Support",
+          "description": "A new unicode type handled non-ASCII text, paving the way for 3.x's full move to Unicode."
+        },
+        {
+          "name": "Cycle-Detecting GC",
+          "description": "A garbage collector that detects reference cycles supplemented reference counting, solving the problem of mutually referring objects never being freed."
+        }
       ]
     },
     {
@@ -51,9 +100,18 @@
       "tag": "Generators",
       "summary": "Unified types and classes, plus the iterator protocol.",
       "features": [
-        { "name": "Iterators, PEP 234", "description": "The iterator protocol (iter/next) let for loops stop depending on sequence indexes, laying the groundwork for the language's move toward lazy evaluation." },
-        { "name": "Generators, PEP 255", "description": "The yield statement lets functions pause and produce values step by step — lazy sequences written in synchronous syntax." },
-        { "name": "New-Style Classes, PEP 252/253", "description": "Built-in types and user classes were unified (type/class unification), and the descriptor mechanism arrived — property, classmethod, and super are all built on it." }
+        {
+          "name": "Iterators, PEP 234",
+          "description": "The iterator protocol (iter/next) let for loops stop depending on sequence indexes, laying the groundwork for the language's move toward lazy evaluation."
+        },
+        {
+          "name": "Generators, PEP 255",
+          "description": "The yield statement lets functions pause and produce values step by step — lazy sequences written in synchronous syntax."
+        },
+        {
+          "name": "New-Style Classes, PEP 252/253",
+          "description": "Built-in types and user classes were unified (type/class unification), and the descriptor mechanism arrived — property, classmethod, and super are all built on it."
+        }
       ]
     },
     {
@@ -62,8 +120,14 @@
       "tag": "Decorators",
       "summary": "Decorator syntax arrived, greatly boosting metaprogramming.",
       "features": [
-        { "name": "Decorators, PEP 318", "description": "The @decorator sugar stacks wrapper functions onto definitions declaratively, becoming a cornerstone of frameworks and AOP-style code organization." },
-        { "name": "Generator Expressions, PEP 289", "description": "Parenthesized lazy comprehensions like sum(x*x for x in nums) save memory and read closer to natural language." }
+        {
+          "name": "Decorators, PEP 318",
+          "description": "The @decorator sugar stacks wrapper functions onto definitions declaratively, becoming a cornerstone of frameworks and AOP-style code organization."
+        },
+        {
+          "name": "Generator Expressions, PEP 289",
+          "description": "Parenthesized lazy comprehensions like sum(x*x for x in nums) save memory and read closer to natural language."
+        }
       ]
     },
     {
@@ -72,8 +136,14 @@
       "tag": "with statement",
       "summary": "The with statement gave resource management a standard idiom.",
       "features": [
-        { "name": "The with Statement, PEP 343", "description": "A statement block built on the context manager protocol (__enter__/__exit__), ensuring files, locks, and other resources are properly released with or without exceptions." },
-        { "name": "Conditional Expressions, PEP 308", "description": "The ternary expression x if cond else y finally landed, ending years of syntax debates." }
+        {
+          "name": "The with Statement, PEP 343",
+          "description": "A statement block built on the context manager protocol (__enter__/__exit__), ensuring files, locks, and other resources are properly released with or without exceptions."
+        },
+        {
+          "name": "Conditional Expressions, PEP 308",
+          "description": "The ternary expression x if cond else y finally landed, ending years of syntax debates."
+        }
       ]
     },
     {
@@ -82,9 +152,18 @@
       "tag": "print function",
       "summary": "The incompatible rework: Python 3 is born.",
       "features": [
-        { "name": "Unicode by Default", "description": "str became Unicode text across the board, byte strings became the separate bytes type, fixing 2.x's text/bytes confusion at the root." },
-        { "name": "print as a Function", "description": "Statement to function: the most famous and most controversial breaking change, the symbol of the watershed between the two Pythons." },
-        { "name": "True Division / Iterators Everywhere", "description": "/ is always float division and // floor division; range returns a lazy object, map/filter return iterators — the language de-listed itself overall." }
+        {
+          "name": "Unicode by Default",
+          "description": "str became Unicode text across the board, byte strings became the separate bytes type, fixing 2.x's text/bytes confusion at the root."
+        },
+        {
+          "name": "print as a Function",
+          "description": "Statement to function: the most famous and most controversial breaking change, the symbol of the watershed between the two Pythons."
+        },
+        {
+          "name": "True Division / Iterators Everywhere",
+          "description": "/ is always float division and // floor division; range returns a lazy object, map/filter return iterators — the language de-listed itself overall."
+        }
       ]
     },
     {
@@ -93,8 +172,14 @@
       "tag": "The end",
       "summary": "The last Python 2 release, afterwards coexisting with 3.x for a decade.",
       "features": [
-        { "name": "End of the 2.x Line", "description": "The 2.x line accepted no new features after this; support officially ended on 2020-01-01 as the community completed its long migration to Python 3." },
-        { "name": "2-to-3 Bridge Features", "description": "Dict/set comprehensions, the print function via __future__, and other 3.x-aligned syntax lowered the cost of migration." }
+        {
+          "name": "End of the 2.x Line",
+          "description": "The 2.x line accepted no new features after this; support officially ended on 2020-01-01 as the community completed its long migration to Python 3."
+        },
+        {
+          "name": "2-to-3 Bridge Features",
+          "description": "Dict/set comprehensions, the print function via __future__, and other 3.x-aligned syntax lowered the cost of migration."
+        }
       ]
     },
     {
@@ -103,9 +188,18 @@
       "tag": "async/await",
       "summary": "Native async syntax and a type system landed in the same release.",
       "features": [
-        { "name": "async/await (PEP 492)", "description": "async def and await became language-level syntax (generator-based coroutines graduated), and the asyncio ecosystem took off." },
-        { "name": "Type Hints, PEP 484", "description": "The typing module and function annotation conventions gave Python an official gradual type system, with checkers like mypy rising in their wake." },
-        { "name": "Matrix Multiplication Operator @ (PEP 465)", "description": "A dedicated infix operator @ for the numpy numerical community — matrix multiplication no longer requires a .dot() method call." }
+        {
+          "name": "async/await (PEP 492)",
+          "description": "async def and await became language-level syntax (generator-based coroutines graduated), and the asyncio ecosystem took off."
+        },
+        {
+          "name": "Type Hints, PEP 484",
+          "description": "The typing module and function annotation conventions gave Python an official gradual type system, with checkers like mypy rising in their wake."
+        },
+        {
+          "name": "Matrix Multiplication Operator @ (PEP 465)",
+          "description": "A dedicated infix operator @ for the numpy numerical community — matrix multiplication no longer requires a .dot() method call."
+        }
       ]
     },
     {
@@ -114,9 +208,18 @@
       "tag": "f-string",
       "summary": "f-strings and plenty of syntax polish — a release the community regards as remarkably productive.",
       "features": [
-        { "name": "f-string (Formatted String Literals, PEP 498)", "description": "f\"{name=:.2f}\" embeds expressions directly inside string literals, beating %-formatting and format() on both readability and performance, and quickly became the de facto standard." },
-        { "name": "Variable Annotations, PEP 526", "description": "The count: int = 0 spelling extends type annotations to variable declarations, completing the type system further." },
-        { "name": "async generators, PEP 525/530", "description": "Generators and comprehensions can now be used with async/await, making asynchronous data pipelines possible." }
+        {
+          "name": "f-string (Formatted String Literals, PEP 498)",
+          "description": "f\"{name=:.2f}\" embeds expressions directly inside string literals, beating %-formatting and format() on both readability and performance, and quickly became the de facto standard."
+        },
+        {
+          "name": "Variable Annotations, PEP 526",
+          "description": "The count: int = 0 spelling extends type annotations to variable declarations, completing the type system further."
+        },
+        {
+          "name": "async generators, PEP 525/530",
+          "description": "Generators and comprehensions can now be used with async/await, making asynchronous data pipelines possible."
+        }
       ]
     },
     {
@@ -125,9 +228,18 @@
       "tag": "Walrus operator",
       "summary": "The release of the walrus operator and other controversial features.",
       "features": [
-        { "name": "Walrus Operator, PEP 572", "description": "Assignment inside expressions, as in if (n := len(data)) > 10:, removes repeated evaluation — the proposal that led Guido to step down as BDFL." },
-        { "name": "Positional-Only Parameters, PEP 570", "description": "The / syntax in function signatures disallows passing arguments by name, making it easier to name parameters in the style of builtin APIs." },
-        { "name": "typing.Protocol, PEP 544", "description": "Structural subtyping (static duck typing) arrived, so type checking no longer requires explicit inheritance." }
+        {
+          "name": "Walrus Operator, PEP 572",
+          "description": "Assignment inside expressions, as in if (n := len(data)) > 10:, removes repeated evaluation — the proposal that led Guido to step down as BDFL."
+        },
+        {
+          "name": "Positional-Only Parameters, PEP 570",
+          "description": "The / syntax in function signatures disallows passing arguments by name, making it easier to name parameters in the style of builtin APIs."
+        },
+        {
+          "name": "typing.Protocol, PEP 544",
+          "description": "Structural subtyping (static duck typing) arrived, so type checking no longer requires explicit inheritance."
+        }
       ]
     },
     {
@@ -136,8 +248,14 @@
       "tag": "Dict merge",
       "summary": "The dict merge operator and generic standard collections.",
       "features": [
-        { "name": "Dict Merge Operator, PEP 584", "description": "d1 | d2 and |= finally give dict merging first-class syntax, replacing the {**a, **b} idiom." },
-        { "name": "Generic Standard Collections, PEP 585", "description": "list[int] and dict[str, int] can be used directly as annotations, no longer needing wrappers like typing.List." }
+        {
+          "name": "Dict Merge Operator, PEP 584",
+          "description": "d1 | d2 and |= finally give dict merging first-class syntax, replacing the {**a, **b} idiom."
+        },
+        {
+          "name": "Generic Standard Collections, PEP 585",
+          "description": "list[int] and dict[str, int] can be used directly as annotations, no longer needing wrappers like typing.List."
+        }
       ]
     },
     {
@@ -146,9 +264,18 @@
       "tag": "Pattern matching",
       "summary": "Structural pattern matching — the switch Python waited years for.",
       "features": [
-        { "name": "Structural Pattern Matching, PEP 634", "description": "match/case statements destructure and match arbitrarily nested structures (sequences, mappings, class instances), far beyond a traditional switch." },
-        { "name": "Union Types, PEP 604", "description": "int | None replaces Optional[int], making annotations lighter still." },
-        { "name": "Better Error Messages", "description": "Built on the new PEG parser (PEP 617), error messages pinpoint unclosed brackets and exact error locations — a huge experience upgrade." }
+        {
+          "name": "Structural Pattern Matching, PEP 634",
+          "description": "match/case statements destructure and match arbitrarily nested structures (sequences, mappings, class instances), far beyond a traditional switch."
+        },
+        {
+          "name": "Union Types, PEP 604",
+          "description": "int | None replaces Optional[int], making annotations lighter still."
+        },
+        {
+          "name": "Better Error Messages",
+          "description": "Built on the new PEG parser (PEP 617), error messages pinpoint unclosed brackets and exact error locations — a huge experience upgrade."
+        }
       ]
     },
     {
@@ -157,9 +284,18 @@
       "tag": "Speed",
       "summary": "The Faster CPython plan's first outing: the interpreter gets 10-60% faster.",
       "features": [
-        { "name": "Faster CPython", "description": "The specializing interpreter (PEP 659) makes pure Python code 10-60% faster, and the project set a five-year goal of '1.5x faster every version'." },
-        { "name": "Exception Groups, PEP 654", "description": "The except* syntax and ExceptionGroup support raising and catching multiple exceptions in groups in concurrent scenarios, used with asyncio.TaskGroup." },
-        { "name": "tomllib (PEP 680)", "description": "Read-only TOML parsing built into the standard library — the pyproject.toml ecosystem finally no longer depends on third-party libraries." }
+        {
+          "name": "Faster CPython",
+          "description": "The specializing interpreter (PEP 659) makes pure Python code 10-60% faster, and the project set a five-year goal of '1.5x faster every version'."
+        },
+        {
+          "name": "Exception Groups, PEP 654",
+          "description": "The except* syntax and ExceptionGroup support raising and catching multiple exceptions in groups in concurrent scenarios, used with asyncio.TaskGroup."
+        },
+        {
+          "name": "tomllib (PEP 680)",
+          "description": "Read-only TOML parsing built into the standard library — the pyproject.toml ecosystem finally no longer depends on third-party libraries."
+        }
       ]
     },
     {
@@ -168,9 +304,18 @@
       "tag": "Type parameters",
       "summary": "Type parameter syntax reworked and f-strings formalized.",
       "features": [
-        { "name": "Type Parameter Syntax, PEP 695", "description": "The new class Foo[T]: and def f[T](x: T) spellings free generic declarations from TypeVar boilerplate." },
-        { "name": "Formalized f-strings, PEP 701", "description": "f-strings are handled by a dedicated parser, supporting nested same quotes, multi-line expressions, and arbitrary comments — years of restrictions lifted at once." },
-        { "name": "perf Profiler Support (PEP 669)", "description": "A low-overhead monitoring API connects seamlessly with Linux perf — Python code can be sampled directly by a system-level profiler for the first time." }
+        {
+          "name": "Type Parameter Syntax, PEP 695",
+          "description": "The new class Foo[T]: and def f[T](x: T) spellings free generic declarations from TypeVar boilerplate."
+        },
+        {
+          "name": "Formalized f-strings, PEP 701",
+          "description": "f-strings are handled by a dedicated parser, supporting nested same quotes, multi-line expressions, and arbitrary comments — years of restrictions lifted at once."
+        },
+        {
+          "name": "perf Profiler Support (PEP 669)",
+          "description": "A low-overhead monitoring API connects seamlessly with Linux perf — Python code can be sampled directly by a system-level profiler for the first time."
+        }
       ]
     },
     {
@@ -179,9 +324,18 @@
       "tag": "JIT",
       "summary": "Facing the future: an experimental JIT and a free-threaded build.",
       "features": [
-        { "name": "Experimental JIT, PEP 744", "description": "A brand-new copy-and-patch JIT compiles bytecode to machine code at runtime, laying the groundwork for the performance roadmap of later versions." },
-        { "name": "Free-Threaded Build, PEP 703", "description": "An official experimental build removes the GIL and runs threads truly in parallel with fine-grained locks — a turning point for multicore utilization." },
-        { "name": "New Interactive REPL", "description": "A REPL rewrite based on PyPy's: multiline editing, colored output, F1 help, F2 history browser — a modernized out-of-box experience." }
+        {
+          "name": "Experimental JIT, PEP 744",
+          "description": "A brand-new copy-and-patch JIT compiles bytecode to machine code at runtime, laying the groundwork for the performance roadmap of later versions."
+        },
+        {
+          "name": "Free-Threaded Build, PEP 703",
+          "description": "An official experimental build removes the GIL and runs threads truly in parallel with fine-grained locks — a turning point for multicore utilization."
+        },
+        {
+          "name": "New Interactive REPL",
+          "description": "A REPL rewrite based on PyPy's: multiline editing, colored output, F1 help, F2 history browser — a modernized out-of-box experience."
+        }
       ]
     },
     {
@@ -190,9 +344,18 @@
       "tag": "Free threading",
       "summary": "Free threading reaches official support, and template strings arrive.",
       "features": [
-        { "name": "Free-Threading Phase II, PEP 779", "description": "The no-GIL build was upgraded from experimental to officially supported (PEP 703 Phase II), a key step for parallel Python." },
-        { "name": "Template Strings, PEP 750", "description": "The t\"...\" syntax produces deferred-rendering template objects — a safe generalization of f-strings that leaves room for template engines and safe interpolation." },
-        { "name": "Deferred Annotations, PEP 649/749", "description": "Annotations are lazily evaluated by default, the __future__ annotations import finally graduated, and forward references no longer need the string spelling." }
+        {
+          "name": "Free-Threading Phase II, PEP 779",
+          "description": "The no-GIL build was upgraded from experimental to officially supported (PEP 703 Phase II), a key step for parallel Python."
+        },
+        {
+          "name": "Template Strings, PEP 750",
+          "description": "The t\"...\" syntax produces deferred-rendering template objects — a safe generalization of f-strings that leaves room for template engines and safe interpolation."
+        },
+        {
+          "name": "Deferred Annotations, PEP 649/749",
+          "description": "Annotations are lazily evaluated by default, the __future__ annotations import finally graduated, and forward references no longer need the string spelling."
+        }
       ]
     },
     {
@@ -201,9 +364,18 @@
       "tag": "lazy import",
       "summary": "Explicit lazy imports, built-in frozendict, and UTF-8 by default.",
       "features": [
-        { "name": "lazy import (PEP 810)", "description": "lazy import json defers module loading until first use, significantly optimizing startup time, with a global toggle." },
-        { "name": "frozendict (PEP 814)", "description": "A built-in immutable dict: hashable and insertion-order-independent, entering the language as a first-class type." },
-        { "name": "UTF-8 by Default (PEP 686)", "description": "I/O that doesn't specify an encoding defaults to UTF-8 across the board, decoupled from locale." }
+        {
+          "name": "lazy import (PEP 810)",
+          "description": "lazy import json defers module loading until first use, significantly optimizing startup time, with a global toggle."
+        },
+        {
+          "name": "frozendict (PEP 814)",
+          "description": "A built-in immutable dict: hashable and insertion-order-independent, entering the language as a first-class type."
+        },
+        {
+          "name": "UTF-8 by Default (PEP 686)",
+          "description": "I/O that doesn't specify an encoding defaults to UTF-8 across the board, decoupled from locale."
+        }
       ]
     }
   ]

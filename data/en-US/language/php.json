@@ -2,24 +2,49 @@
   "id": "php",
   "name": "PHP",
   "color": "#777bb4",
-  "categories": ["Dynamically typed","Interpreted","Scripting"],
+  "categories": [
+    "Dynamically typed",
+    "Interpreted",
+    "Scripting"
+  ],
   "creator": "Rasmus Lerdorf",
   "people": [
-    {"name":"Rasmus Lerdorf","born":"1968-11-22"}
+    {
+      "name": "Rasmus Lerdorf",
+      "born": "1968-11-22"
+    }
   ],
-
   "born": 1995,
-  "ext": ["php"],
+  "ext": [
+    "php"
+  ],
   "website": "https://www.php.net",
   "governance": "PHP has no formal standard; language changes are decided by RFC voting on the internals mailing list (requiring a 2/3 majority), with the PHP Group collaborating with the foundation. Release process: one feature release per year (November/December), with maintenance releases in even-numbered months.",
-  "description": "A server-side scripting language born for the Web: it embeds into HTML, deploys simply, and is extremely quick to pick up. It evolved from a personal-homepage tool into a language with a JIT and a modern type system, and applications like WordPress have kept it powering most of the websites on the Internet for the long run.",
+  "description": "A server-side scripting language born for the Web: embeddable in HTML, trivially deployable, now with a JIT and a modern type system.",
   "origins": [
-    {"date":"1994","text":"Rasmus Lerdorf wrote a set of CGI tools for his personal home page — the precursor of PHP (Personal Home Page Tools)."}
+    {
+      "date": "1994",
+      "text": "Rasmus Lerdorf wrote a set of CGI tools for his personal home page — the precursor of PHP (Personal Home Page Tools)."
+    }
   ],
   "events": [
-    {"date":"2002-01","type":"software","title":"Wikipedia's PHP Rewrite","text":"Wikipedia switched to Lee Daniel Crocker's PHP rewrite of its wiki software (later named MediaWiki) — mankind's largest free knowledge base has run on PHP ever since."},
-    {"date":"2003-05-27","type":"software","title":"WordPress Released","text":"Matt Mullenweg and Mike Little released WordPress as a fork of b2/cafelog. It grew to power nearly half the web — PHP's most successful showcase."},
-    {"date":"2014","title":"PHP 6 Abandoned; Next Version Named PHP 7","text":"PHP 6, stuck for years on its Unicode approach, was abandoned; the community voted to skip the name and call the next major release PHP 7 (shipped in 2015). That is why the version line jumps from 5.6 straight to 7.0."}
+    {
+      "date": "2002-01",
+      "type": "software",
+      "title": "Wikipedia's PHP Rewrite",
+      "text": "Wikipedia switched to Lee Daniel Crocker's PHP rewrite of its wiki software (later named MediaWiki) — mankind's largest free knowledge base has run on PHP ever since."
+    },
+    {
+      "date": "2003-05-27",
+      "type": "software",
+      "title": "WordPress Released",
+      "text": "Matt Mullenweg and Mike Little released WordPress as a fork of b2/cafelog. It grew to power nearly half the web — PHP's most successful showcase."
+    },
+    {
+      "date": "2014",
+      "title": "PHP 6 Abandoned; Next Version Named PHP 7",
+      "text": "PHP 6, stuck for years on its Unicode approach, was abandoned; the community voted to skip the name and call the next major release PHP 7 (shipped in 2015). That is why the version line jumps from 5.6 straight to 7.0."
+    }
   ],
   "releases": [
     {
@@ -28,10 +53,22 @@
       "tag": "Complete Rewrite",
       "summary": "A new core team rewrote the engine and officially named it PHP.",
       "features": [
-        { "name": "Complete Rewrite", "description": "Andi Gutmans and Zeev Suraski rewrote the interpreter, fixing numerous underlying flaws of PHP/FI 2.0; for the first time the language core reached engineering grade." },
-        { "name": "PHP: Hypertext Preprocessor", "description": "The recursive acronym PHP replaced the old Personal Home Page Tools name, marking the turn from personal tool to proper language." },
-        { "name": "Extensible Architecture", "description": "The architecture of extensions plugging into the core as modules took shape; from then on, capabilities like databases and protocols were expanded almost entirely through extensions." },
-        { "name": "Basic OOP", "description": "Class and inheritance syntax appeared for the first time, foreshadowing the complete object model of the 5.0 era." }
+        {
+          "name": "Complete Rewrite",
+          "description": "Andi Gutmans and Zeev Suraski rewrote the interpreter, fixing numerous underlying flaws of PHP/FI 2.0; for the first time the language core reached engineering grade."
+        },
+        {
+          "name": "PHP: Hypertext Preprocessor",
+          "description": "The recursive acronym PHP replaced the old Personal Home Page Tools name, marking the turn from personal tool to proper language."
+        },
+        {
+          "name": "Extensible Architecture",
+          "description": "The architecture of extensions plugging into the core as modules took shape; from then on, capabilities like databases and protocols were expanded almost entirely through extensions."
+        },
+        {
+          "name": "Basic OOP",
+          "description": "Class and inheritance syntax appeared for the first time, foreshadowing the complete object model of the 5.0 era."
+        }
       ]
     },
     {
@@ -40,9 +77,18 @@
       "tag": "Zend Engine",
       "summary": "The Zend Engine became the core, and PHP scaled up.",
       "features": [
-        { "name": "Zend Engine", "description": "A new-generation execution engine became PHP's core; its two authors founded Zend, performance and stability improved greatly, and PHP entered the commercial Web era." },
-        { "name": "Sessions", "description": "The session family of functions entered the core, standardizing stateful Web application development." },
-        { "name": "Output Buffering", "description": "The ob_* functions allow rendering before sending response headers, giving template and caching scenarios a proper solution." }
+        {
+          "name": "Zend Engine",
+          "description": "A new-generation execution engine became PHP's core; its two authors founded Zend, performance and stability improved greatly, and PHP entered the commercial Web era."
+        },
+        {
+          "name": "Sessions",
+          "description": "The session family of functions entered the core, standardizing stateful Web application development."
+        },
+        {
+          "name": "Output Buffering",
+          "description": "The ob_* functions allow rendering before sending response headers, giving template and caching scenarios a proper solution."
+        }
       ]
     },
     {
@@ -51,10 +97,22 @@
       "tag": "OOP",
       "summary": "Zend Engine 2 brought a complete object model.",
       "features": [
-        { "name": "Zend Engine 2", "description": "A brand-new engine brought true object-handle semantics — objects are passed by reference by default, and assignment no longer implicitly copies." },
-        { "name": "Full OOP Model", "description": "private/protected/public, static, abstract, final, interfaces, class constants, and the __construct/__destruct magic methods were all present." },
-        { "name": "Exceptions", "description": "try/catch/throw and the SPL exception hierarchy entered the language core." },
-        { "name": "Reflection", "description": "Runtime introspection of classes and objects paved the way for the next generation of frameworks and the dependency-injection ecosystem." }
+        {
+          "name": "Zend Engine 2",
+          "description": "A brand-new engine brought true object-handle semantics — objects are passed by reference by default, and assignment no longer implicitly copies."
+        },
+        {
+          "name": "Full OOP Model",
+          "description": "private/protected/public, static, abstract, final, interfaces, class constants, and the __construct/__destruct magic methods were all present."
+        },
+        {
+          "name": "Exceptions",
+          "description": "try/catch/throw and the SPL exception hierarchy entered the language core."
+        },
+        {
+          "name": "Reflection",
+          "description": "Runtime introspection of classes and objects paved the way for the next generation of frameworks and the dependency-injection ecosystem."
+        }
       ]
     },
     {
@@ -63,9 +121,18 @@
       "tag": "Namespaces",
       "summary": "Namespaces and closures — the turning point of modernization.",
       "features": [
-        { "name": "Namespaces", "description": "Ever-growing codebases finally had a collision-proof isolation mechanism, a prerequisite for the Composer ecosystem and the PSR standards." },
-        { "name": "Closures", "description": "Anonymous functions became first-class citizens; the use clause captures outer variables on demand, greatly simplifying callback-style API code." },
-        { "name": "Late Static Binding", "description": "static:: lets static calls in an inheritance hierarchy be overridden, greatly simplifying the template-method pattern in frameworks." }
+        {
+          "name": "Namespaces",
+          "description": "Ever-growing codebases finally had a collision-proof isolation mechanism, a prerequisite for the Composer ecosystem and the PSR standards."
+        },
+        {
+          "name": "Closures",
+          "description": "Anonymous functions became first-class citizens; the use clause captures outer variables on demand, greatly simplifying callback-style API code."
+        },
+        {
+          "name": "Late Static Binding",
+          "description": "static:: lets static calls in an inheritance hierarchy be overridden, greatly simplifying the template-method pattern in frameworks."
+        }
       ]
     },
     {
@@ -74,9 +141,18 @@
       "tag": "Traits",
       "summary": "Traits and short array syntax.",
       "features": [
-        { "name": "Traits", "description": "The standard answer for horizontal reuse of implementations in a single-inheritance language; a large share of the mixin capabilities in frameworks are built on it." },
-        { "name": "Short Array Syntax", "description": "[1, 2, 3] replaces array(1, 2, 3), halving the typing burden." },
-        { "name": "Built-in Web Server", "description": "php -S starts a dev server with a single command; local debugging no longer depends on Apache/Nginx." }
+        {
+          "name": "Traits",
+          "description": "The standard answer for horizontal reuse of implementations in a single-inheritance language; a large share of the mixin capabilities in frameworks are built on it."
+        },
+        {
+          "name": "Short Array Syntax",
+          "description": "[1, 2, 3] replaces array(1, 2, 3), halving the typing burden."
+        },
+        {
+          "name": "Built-in Web Server",
+          "description": "php -S starts a dev server with a single command; local debugging no longer depends on Apache/Nginx."
+        }
       ]
     },
     {
@@ -85,10 +161,22 @@
       "tag": "Generators",
       "summary": "Generators and OPcache.",
       "features": [
-        { "name": "Generators", "description": "yield lets functions produce values step by step, so traversing large data streams no longer requires loading everything into memory at once." },
-        { "name": "finally", "description": "Resource cleanup finally had a fallback construct." },
-        { "name": "Password Hashing API", "description": "password_hash and password_verify bake in best practices, so developers no longer hand-roll salted hashes." },
-        { "name": "Zend OPcache", "description": "Bytecode caching entered the official distribution; production environments get compiled-code reuse by default." }
+        {
+          "name": "Generators",
+          "description": "yield lets functions produce values step by step, so traversing large data streams no longer requires loading everything into memory at once."
+        },
+        {
+          "name": "finally",
+          "description": "Resource cleanup finally had a fallback construct."
+        },
+        {
+          "name": "Password Hashing API",
+          "description": "password_hash and password_verify bake in best practices, so developers no longer hand-roll salted hashes."
+        },
+        {
+          "name": "Zend OPcache",
+          "description": "Bytecode caching entered the official distribution; production environments get compiled-code reuse by default."
+        }
       ]
     },
     {
@@ -97,9 +185,18 @@
       "tag": "Variadics",
       "summary": "Variadic arguments and operator enhancements — the 5.x finale in sight.",
       "features": [
-        { "name": "Variadic Functions and Argument Unpacking", "description": "function f(...$args) defines variadic parameters and f(...$arr) spreads an array into arguments, completing the expressive power of function signatures." },
-        { "name": "Exponentiation Operator (**)", "description": "2 ** 10 became a language-level operator." },
-        { "name": "Constant Scalar Expressions", "description": "const and default values support expression arithmetic, so declarations can contain formulas." }
+        {
+          "name": "Variadic Functions and Argument Unpacking",
+          "description": "function f(...$args) defines variadic parameters and f(...$arr) spreads an array into arguments, completing the expressive power of function signatures."
+        },
+        {
+          "name": "Exponentiation Operator (**)",
+          "description": "2 ** 10 became a language-level operator."
+        },
+        {
+          "name": "Constant Scalar Expressions",
+          "description": "const and default values support expression arithmetic, so declarations can contain formulas."
+        }
       ]
     },
     {
@@ -108,10 +205,22 @@
       "tag": "2x Faster",
       "summary": "Zend Engine 3 doubled performance and won back the community's confidence.",
       "features": [
-        { "name": "Zend Engine 3", "description": "Core data structures (hash tables and more) were completely rewritten and real-world applications generally doubled in speed — \"PHP 7 is 2x faster\" became the iconic slogan." },
-        { "name": "Scalar Type Declarations", "description": "Parameters can declare scalar types such as int, string, and bool, with declare(strict_types=1) enabling strict validation." },
-        { "name": "Return Type Declarations", "description": "Function signatures gained the other half of their type information — the type system was now fully underway." },
-        { "name": "Anonymous Classes, ?? and <=>", "description": "Define throwaway classes on the spot; the ?? null coalescing and <=> combined comparison operators landed." }
+        {
+          "name": "Zend Engine 3",
+          "description": "Core data structures (hash tables and more) were completely rewritten and real-world applications generally doubled in speed — \"PHP 7 is 2x faster\" became the iconic slogan."
+        },
+        {
+          "name": "Scalar Type Declarations",
+          "description": "Parameters can declare scalar types such as int, string, and bool, with declare(strict_types=1) enabling strict validation."
+        },
+        {
+          "name": "Return Type Declarations",
+          "description": "Function signatures gained the other half of their type information — the type system was now fully underway."
+        },
+        {
+          "name": "Anonymous Classes, ?? and <=>",
+          "description": "Define throwaway classes on the spot; the ?? null coalescing and <=> combined comparison operators landed."
+        }
       ]
     },
     {
@@ -120,10 +229,22 @@
       "tag": "Typed Properties",
       "summary": "Typed properties and arrow functions, building momentum for 8.0.",
       "features": [
-        { "name": "Typed Properties", "description": "Class properties can declare types; type information finally covers object state itself." },
-        { "name": "Arrow Functions", "description": "One-line closures like fn($x) => $x * 2 that automatically capture outer variables by value." },
-        { "name": "Preloading", "description": "Frequently used classes are compiled and cached in memory at startup, noticeably lowering framework cold-start costs." },
-        { "name": "Null Coalescing Assignment (??=)", "description": "A handy assign-only-if-null idiom that wipes out default-value initialization boilerplate." }
+        {
+          "name": "Typed Properties",
+          "description": "Class properties can declare types; type information finally covers object state itself."
+        },
+        {
+          "name": "Arrow Functions",
+          "description": "One-line closures like fn($x) => $x * 2 that automatically capture outer variables by value."
+        },
+        {
+          "name": "Preloading",
+          "description": "Frequently used classes are compiled and cached in memory at startup, noticeably lowering framework cold-start costs."
+        },
+        {
+          "name": "Null Coalescing Assignment (??=)",
+          "description": "A handy assign-only-if-null idiom that wipes out default-value initialization boilerplate."
+        }
       ]
     },
     {
@@ -132,11 +253,26 @@
       "tag": "JIT",
       "summary": "JIT, attributes, and match — a big bang of modern syntax.",
       "features": [
-        { "name": "JIT Compilation", "description": "The Zend engine gained a tracing JIT with clear wins in CPU-intensive scenarios; ordinary Web workloads still rely mainly on OPcache caching." },
-        { "name": "Named Arguments", "description": "f(name: ...) passes arguments by name, skipping strings of defaults while making calls self-documenting." },
-        { "name": "Constructor Promotion", "description": "Constructor parameters automatically become same-named properties, halving boilerplate in controller/DTO classes." },
-        { "name": "match Expression", "description": "A switch replacement with strict comparison, expression semantics, and no fallthrough." },
-        { "name": "Attributes", "description": "Native #[Attr] metadata replaces doc-comment parsing, bringing framework annotation mechanisms into the mainstream." }
+        {
+          "name": "JIT Compilation",
+          "description": "The Zend engine gained a tracing JIT with clear wins in CPU-intensive scenarios; ordinary Web workloads still rely mainly on OPcache caching."
+        },
+        {
+          "name": "Named Arguments",
+          "description": "f(name: ...) passes arguments by name, skipping strings of defaults while making calls self-documenting."
+        },
+        {
+          "name": "Constructor Promotion",
+          "description": "Constructor parameters automatically become same-named properties, halving boilerplate in controller/DTO classes."
+        },
+        {
+          "name": "match Expression",
+          "description": "A switch replacement with strict comparison, expression semantics, and no fallthrough."
+        },
+        {
+          "name": "Attributes",
+          "description": "Native #[Attr] metadata replaces doc-comment parsing, bringing framework annotation mechanisms into the mainstream."
+        }
       ]
     },
     {
@@ -145,10 +281,22 @@
       "tag": "Enums",
       "summary": "Enums and Fibers — the type system keeps maturing.",
       "features": [
-        { "name": "Enums", "description": "Full enum support: pure and backed enums that can implement interfaces — the modern answer for modeling closed sets." },
-        { "name": "readonly Properties", "description": "Unmodifiable after initialization, giving immutable value objects language-level support." },
-        { "name": "Fibers", "description": "Userland coroutine primitives with asymmetric coroutine control-flow switching — the new foundation for Revolt and the async ecosystem." },
-        { "name": "Intersection Types", "description": "A & B requires satisfying multiple constraints at once, making declarations in dependency-injection scenarios more precise." }
+        {
+          "name": "Enums",
+          "description": "Full enum support: pure and backed enums that can implement interfaces — the modern answer for modeling closed sets."
+        },
+        {
+          "name": "readonly Properties",
+          "description": "Unmodifiable after initialization, giving immutable value objects language-level support."
+        },
+        {
+          "name": "Fibers",
+          "description": "Userland coroutine primitives with asymmetric coroutine control-flow switching — the new foundation for Revolt and the async ecosystem."
+        },
+        {
+          "name": "Intersection Types",
+          "description": "A & B requires satisfying multiple constraints at once, making declarations in dependency-injection scenarios more precise."
+        }
       ]
     },
     {
@@ -157,9 +305,18 @@
       "tag": "readonly Classes",
       "summary": "Readonly classes and the deprecation of dynamic properties.",
       "features": [
-        { "name": "readonly Classes", "description": "A single readonly class turns an entire class's properties into an immutable value object." },
-        { "name": "Deprecation of Dynamic Properties", "description": "Undeclared properties are no longer silently created; a historical bad habit formally entered the removal process." },
-        { "name": "Disjunctive Normal Form Types", "description": "Type constraints in any (A & B) | C combination — the last puzzle piece of type expressiveness." }
+        {
+          "name": "readonly Classes",
+          "description": "A single readonly class turns an entire class's properties into an immutable value object."
+        },
+        {
+          "name": "Deprecation of Dynamic Properties",
+          "description": "Undeclared properties are no longer silently created; a historical bad habit formally entered the removal process."
+        },
+        {
+          "name": "Disjunctive Normal Form Types",
+          "description": "Type constraints in any (A & B) | C combination — the last puzzle piece of type expressiveness."
+        }
       ]
     },
     {
@@ -168,10 +325,22 @@
       "tag": "Typed Constants",
       "summary": "Typed class constants and #[\\Override].",
       "features": [
-        { "name": "Typed Class Constants", "description": "Constants gained type annotations with compatibility validated on inheritance — a head start for generic class constants." },
-        { "name": "#[\\Override] Attribute", "description": "Explicitly declares an override of a parent method, so renaming in the parent is caught by the compiler." },
-        { "name": "json_validate", "description": "Lightweight validation of JSON validity without deserializing the entire string." },
-        { "name": "Random\\Randomizer", "description": "An object-oriented random-number API with injectable seeds and reproducibility, benefiting testing and security alike." }
+        {
+          "name": "Typed Class Constants",
+          "description": "Constants gained type annotations with compatibility validated on inheritance — a head start for generic class constants."
+        },
+        {
+          "name": "#[\\Override] Attribute",
+          "description": "Explicitly declares an override of a parent method, so renaming in the parent is caught by the compiler."
+        },
+        {
+          "name": "json_validate",
+          "description": "Lightweight validation of JSON validity without deserializing the entire string."
+        },
+        {
+          "name": "Random\\Randomizer",
+          "description": "An object-oriented random-number API with injectable seeds and reproducibility, benefiting testing and security alike."
+        }
       ]
     },
     {
@@ -180,10 +349,22 @@
       "tag": "Property Hooks",
       "summary": "Property hooks and asymmetric visibility.",
       "features": [
-        { "name": "Property Hooks", "description": "Behavior can be attached directly to a property's get/set, announcing the end of getter/setter boilerplate." },
-        { "name": "Asymmetric Visibility", "description": "public private(set) declares the asymmetric constraint of private writes and public reads in one line." },
-        { "name": "new Without Parentheses", "description": "new Foo->bar() chained calls no longer need extra parentheses." },
-        { "name": "Lazy Objects", "description": "The reflection API creates proxy objects initialized on demand — a powerful tool for DI containers initializing heavy objects." }
+        {
+          "name": "Property Hooks",
+          "description": "Behavior can be attached directly to a property's get/set, announcing the end of getter/setter boilerplate."
+        },
+        {
+          "name": "Asymmetric Visibility",
+          "description": "public private(set) declares the asymmetric constraint of private writes and public reads in one line."
+        },
+        {
+          "name": "new Without Parentheses",
+          "description": "new Foo->bar() chained calls no longer need extra parentheses."
+        },
+        {
+          "name": "Lazy Objects",
+          "description": "The reflection API creates proxy objects initialized on demand — a powerful tool for DI containers initializing heavy objects."
+        }
       ]
     },
     {
@@ -192,9 +373,18 @@
       "tag": "Pipe Operator",
       "summary": "The pipe operator takes the stage.",
       "features": [
-        { "name": "Pipe Operator |>", "description": "$value |> trim |> htmlspecialchars passes the left-hand side's result to the right as a single argument, making functional data pipelines first-class syntax." },
-        { "name": "clone with", "description": "clone $obj with {...} overrides chosen properties while cloning, giving immutable objects a standard way to be \"updated\"." },
-        { "name": "array_first and array_last", "description": "Built-in functions that safely fetch the first and last elements of an array, replacing the boilerplate empty-check-plus-index combo." }
+        {
+          "name": "Pipe Operator |>",
+          "description": "$value |> trim |> htmlspecialchars passes the left-hand side's result to the right as a single argument, making functional data pipelines first-class syntax."
+        },
+        {
+          "name": "clone with",
+          "description": "clone $obj with {...} overrides chosen properties while cloning, giving immutable objects a standard way to be \"updated\"."
+        },
+        {
+          "name": "array_first and array_last",
+          "description": "Built-in functions that safely fetch the first and last elements of an array, replacing the boilerplate empty-check-plus-index combo."
+        }
       ]
     },
     {
@@ -203,9 +393,18 @@
       "tag": "Partial Application",
       "summary": "Partial function application, a Duration type, and an Io\\Poll polling API.",
       "features": [
-        { "name": "Partial Function Application", "description": "version_compare(?, '8.6', '>=') uses ? and ... placeholders to generate closures — a key piece of the functional pipeline." },
-        { "name": "Time\\Duration", "description": "A timezone-independent duration type: nanosecond precision, comparable and computable — a native way to express timeouts and benchmarks." },
-        { "name": "Io\\Poll Polling API", "description": "Scalable I/O multiplexing built on epoll/kqueue, breaking through stream_select's 1024-descriptor limit — a new foundation for event loop libraries." }
+        {
+          "name": "Partial Function Application",
+          "description": "version_compare(?, '8.6', '>=') uses ? and ... placeholders to generate closures — a key piece of the functional pipeline."
+        },
+        {
+          "name": "Time\\Duration",
+          "description": "A timezone-independent duration type: nanosecond precision, comparable and computable — a native way to express timeouts and benchmarks."
+        },
+        {
+          "name": "Io\\Poll Polling API",
+          "description": "Scalable I/O multiplexing built on epoll/kqueue, breaking through stream_select's 1024-descriptor limit — a new foundation for event loop libraries."
+        }
       ]
     }
   ]
