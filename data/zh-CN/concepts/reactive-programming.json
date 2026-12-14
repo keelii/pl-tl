@@ -1,0 +1,66 @@
+{
+  "id": "reactive-programming",
+  "name": "响应式编程",
+  "nameEn": "Reactive Programming",
+  "summary": "声明式描述值如何随时间传播：数据流即程序——订阅、组合、自动更新，无需命令式轮询。",
+  "origin": "响应式编程的思想起点是 Conal Elliott 与 Paul Hudak 1997 年的 FRP（函数式响应式）：用「随时间变化的值」与「离散事件」两个组合子为动画建模，让时间成为可组合的一等维度。2009 年 Erik Meijer 的 Rx.NET 把它工业化为 Observable 操作符体系，RxJS/RxJava/RxSwift 随之席卷各生态；此后流从库下沉为语言内建（Swift Combine、Kotlin Flow），2023 年前端 Signals 提案让细粒度响应式重新回到讨论中心。",
+  "evolution": [
+    {
+      "year": "1997",
+      "title": "FRP 起源",
+      "text": "Elliott 与 Hudak 在 Fran 中提出函数式响应式：随时间连续变化的值与离散事件成为可组合的一等抽象。"
+    },
+    {
+      "year": "2009",
+      "title": "Rx 工业化",
+      "text": "Meijer 的 Rx.NET 把响应式统一为 Observable 组合子（map/filter/merge），此后 Rx 系席卷 JavaScript、Java 与 Swift 生态。"
+    },
+    {
+      "year": "2019",
+      "title": "下沉为语言内建",
+      "text": "Swift Combine 与 Kotlin Flow 把流做成语言/标准库级抽象：结构化并发接管流的取消与生命周期，泄漏与忘记取消成为过去。"
+    },
+    {
+      "year": "2023",
+      "title": "Signals 回潮",
+      "text": "Solid/Vue/Preact 推动细粒度信号方案，TC39 Signals 提案开始标准化——前端状态传播回归响应式本源。"
+    }
+  ],
+  "approaches": [
+    {
+      "name": "Observable 流组合",
+      "langs": ["javascript", "java", "scala"],
+      "text": "以操作符组合事件流：RxJS/RxJava/Akka Streams——表达力最强，学习曲线也最陡（冷热流、背压）。"
+    },
+    {
+      "name": "语言内建流",
+      "langs": ["kotlin", "swift"],
+      "text": "Combine 与 Flow：结构化并发作用域内的冷流/热流，取消与背压由语言运行时接管。"
+    },
+    {
+      "name": "Signals 细粒度信号",
+      "langs": ["javascript"],
+      "text": "细粒度依赖追踪 + 自动失效传播：前端框架（Solid/Vue）与 TC39 提案的形态，比组件级重渲染精确得多。"
+    },
+    {
+      "name": "FRP 原教旨",
+      "langs": ["haskell"],
+      "text": "Reflex 等 FRP 库延续 1997 年的原始形态：时间是一等维度，行为与事件严格区分。"
+    }
+  ],
+  "tradeoffs": [
+    {
+      "title": "推 vs 拉",
+      "text": "推送（push）模型免轮询、低延迟，但控制权倒置——错误栈不在调用链上，调试与追踪成为响应式的经典痛点；拉取（pull）反过来，逻辑直观但吞吐与实时性受限。"
+    },
+    {
+      "title": "冷流 vs 热流",
+      "text": "冷流订阅才开始生产、可重放（每次订阅独立执行）；热流持续广播、订阅时序敏感（错过即错过）。两者混用是 Rx 最常见的 bug 来源。"
+    },
+    {
+      "title": "响应式 vs async/await",
+      "text": "一次性异步用 async/await 更直白，持续的数据流用响应式更自然；把流问题硬写成一串 await（或反之）是常见的设计事故——两者是互补而非竞争关系。"
+    }
+  ],
+  "relatedFeatures": ["async", "coroutines"]
+}

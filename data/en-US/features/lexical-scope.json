@@ -2,7 +2,7 @@
   "id": "lexical-scope",
   "name": "Lexical Scope",
   "nameEn": "",
-  "summary": "Scope rules answer \"which binding does a name refer to\": lexical scope decides visibility where the code is written (determinable at compile time); dynamic scope decides it at the call site (the runtime stack). Modern languages are nearly unanimous on lexical scope — it is the precondition of closures (capturing the definition environment, not the caller's); yet real differences remain in granularity: function-level or block-level, var hoisting or let — and Perl keeps my and local side by side as a live textbook of both rules.",
+  "summary": "Which binding a name refers to is decided by where it is written: lexically scoped, statically determinable — closures capture exactly that defining environment.",
   "aliases": [
     "词法作用域",
     "作用域",

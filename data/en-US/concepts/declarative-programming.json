@@ -1,0 +1,62 @@
+{
+  "id": "declarative-programming",
+  "name": "Declarative Programming",
+  "nameEn": "",
+  "summary": "Describing what the result should be rather than how to produce it step by step: regexes, types, queries and UIs are all declarations.",
+  "origin": "Declarative programming stands opposite the imperative: instead of writing state-transforming steps, you state goals and constraints and leave the \"how\" to a solver or engine. SQL (1970s, Codd's relational algebra) and Prolog (1972, logic programming) are the two founding ancestors — the database remains declarative programming's most durable industrial success; since then regular expressions, type systems, CSS and React's \"UI = f(state)\" have made it ubiquitous: people use it every day without necessarily realizing they are programming declaratively.",
+  "evolution": [
+    {
+      "year": "1970",
+      "title": "The relational model and SQL",
+      "text": "Codd's relational algebra: query what you want, not how to find it — the optimizer owns the execution plan, and databases became declarative programming's greatest industrial success."
+    },
+    {
+      "year": "1972",
+      "title": "Logic programming",
+      "text": "Prolog: state facts and rules, and unification with backtracking does the solving — the extreme form of the declarative approach in AI."
+    },
+    {
+      "year": "1980s",
+      "title": "Patterns as programs",
+      "text": "Regular expressions went mainstream: describe what matches rather than how to scan — the most everyday declarative sublanguage."
+    },
+    {
+      "year": "2013",
+      "title": "Declarative UI",
+      "text": "React defined the interface as a function of state: imperative DOM manipulation was replaced by the declaration of state-to-view mapping, rewriting the frontend paradigm."
+    }
+  ],
+  "approaches": [
+    {
+      "name": "Regexes and patterns",
+      "langs": ["perl", "javascript", "python", "ruby"],
+      "text": "Scripting languages with built-in regular expressions: pattern matching is itself a declarative sublanguage — describe the structure, the engine does the scanning."
+    },
+    {
+      "name": "Data-transformation DSLs",
+      "langs": ["r", "julia"],
+      "text": "dplyr pipelines and DataFrame macros: data transformations described in query semantics, with vectorized execution left to the lower layers."
+    },
+    {
+      "name": "Types as declarations",
+      "langs": ["haskell", "typescript", "rust"],
+      "text": "Type declarations solved by the compiler: inference and checking are the \"how\", signatures are the \"what\" — the type system is itself a declarative program."
+    },
+    {
+      "name": "Declarative UI",
+      "langs": ["javascript", "dart"],
+      "text": "React and Flutter's declarative components: UI = f(state), with view updates derived by the framework's reconciler."
+    }
+  ],
+  "tradeoffs": [
+    {
+      "title": "Optimization room vs escape hatches",
+      "text": "Declaring \"what\" leaves the engine full freedom to optimize — database optimizers have fed on this for forty years; but when the optimizer misses, tuning requires digging into the engine's internals, and expert knowledge cannot be skipped."
+    },
+    {
+      "title": "Close to the problem vs execution black box",
+      "text": "Declarative code follows the structure of the problem and composes naturally; the cost is a black-boxed execution — \"why is it slow\" is the eternal question of declarative systems."
+    }
+  ],
+  "relatedFeatures": ["pattern-matching"]
+}

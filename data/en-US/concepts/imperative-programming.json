@@ -1,0 +1,57 @@
+{
+  "id": "imperative-programming",
+  "name": "Imperative & Procedural Programming",
+  "nameEn": "",
+  "summary": "Describing computation as statements that change state: sequence, branch, loop — the direct translation of the von Neumann architecture and the default foundation of every paradigm.",
+  "origin": "Imperative programming maps directly onto the Turing machine and the von Neumann architecture (1945): a program is a series of instructions mutating stored state. Machine code and assembly are imperative by nature, and FORTRAN and ALGOL carried it into high-level languages — ALGOL 60's blocks and structured control flow, plus Dijkstra's 1968 attack on goto, shaped its modern form; \"procedural\" is imperative organized by subroutines. It has long gone unlisted as a \"paradigm\" because it is the default background against which the others are discussed: a language can do without objects and without functional style, but it can hardly do without being imperative.",
+  "evolution": [
+    {
+      "year": "1945",
+      "title": "The von Neumann architecture",
+      "text": "Stored programs plus state-mutating operations: the hardware foundation of imperative programming, with the assignment statement as its direct translation."
+    },
+    {
+      "year": "1958",
+      "title": "Procedural established",
+      "text": "FORTRAN's SUBROUTINE and ALGOL 60's procedures: imperative logic organized into reusable subroutines — the embryo of modern program structure."
+    },
+    {
+      "year": "1968",
+      "title": "The structured programming movement",
+      "text": "Dijkstra's \"Go To Statement Considered Harmful\" ignited the debate: blocks, loops and subroutines replaced free jumping, and readability became the first principle of program organization."
+    },
+    {
+      "year": "1972",
+      "title": "C: procedural maturity",
+      "text": "A small language core plus explicit memory management: proof that no higher paradigm is needed to build an operating system — or anything else — deeply influencing every systems language since."
+    }
+  ],
+  "approaches": [
+    {
+      "name": "Purely procedural",
+      "langs": ["c", "go", "zig"],
+      "text": "Subroutines plus explicit data structures, no objects, no higher abstraction: transparent logic and plain dependencies — the evergreen shape of systems and embedded work."
+    },
+    {
+      "name": "Imperative skeleton plus paradigm increments",
+      "langs": ["cpp", "java", "csharp", "php", "kotlin", "swift"],
+      "text": "OO, generics and asynchrony layered on a base of statements and assignments: inside every method body still lies a sequential, branching, looping imperative world."
+    },
+    {
+      "name": "Scripting imperative",
+      "langs": ["python", "ruby", "javascript", "perl", "lua", "r"],
+      "text": "Imperative for interactive and glue scenarios: REPL-driven, task-sequence oriented — the procedural spirit at its purest in scripting languages."
+    }
+  ],
+  "tradeoffs": [
+    {
+      "title": "Directness vs evolving state",
+      "text": "Imperative code sits close to the machine model, matches performance intuition, and is readable by everyone as a first step; but mutable state evolving over time makes reasoning hard — every functional argument is a rebuttal aimed at exactly this point."
+    },
+    {
+      "title": "The ubiquitous foundation",
+      "text": "Nearly every mainstream language is an imperative base with paradigm increments, and purely procedural languages (C, Go, Zig) keep proving it suffices to build everything — the paradigm debate is really about how much abstraction to stack on the base, not about replacing it."
+    }
+  ],
+  "relatedFeatures": []
+}

@@ -1,0 +1,66 @@
+{
+  "id": "reactive-programming",
+  "name": "Reactive Programming",
+  "nameEn": "",
+  "summary": "Declaratively describing how values propagate over time: the data flow is the program — subscribe, compose, update automatically, no imperative polling.",
+  "origin": "The idea began with Conal Elliott and Paul Hudak's FRP (functional reactive programming) in 1997: modeling animation with \"values that change over time\" and discrete events, making time a composable first-class dimension. In 2009 Erik Meijer's Rx.NET industrialized it into the Observable operator system, and RxJS/RxJava/RxSwift swept their ecosystems; flows then sank from libraries into the language (Swift Combine, Kotlin Flow), and the 2023 frontend Signals proposals brought fine-grained reactivity back to the center of discussion.",
+  "evolution": [
+    {
+      "year": "1997",
+      "title": "FRP is born",
+      "text": "Elliott and Hudak's Fran proposed functional reactive programming: continuous time-varying values and discrete events as composable first-class abstractions."
+    },
+    {
+      "year": "2009",
+      "title": "Rx industrializes it",
+      "text": "Meijer's Rx.NET unified reactivity into Observable combinators (map/filter/merge); the Rx family then swept the JavaScript, Java and Swift ecosystems."
+    },
+    {
+      "year": "2019",
+      "title": "Sinking into the language",
+      "text": "Swift Combine and Kotlin Flow made flows a language/stdlib-level abstraction: structured concurrency takes over cancellation and lifecycle, ending leaks and forgotten disposals."
+    },
+    {
+      "year": "2023",
+      "title": "The Signals revival",
+      "text": "Solid, Vue and Preact pushed fine-grained signals, and the TC39 Signals proposal began standardizing — frontend state propagation returned to its reactive roots."
+    }
+  ],
+  "approaches": [
+    {
+      "name": "Observable stream composition",
+      "langs": ["javascript", "java", "scala"],
+      "text": "Composing event streams with operators: RxJS, RxJava, Akka Streams — maximally expressive, with the steepest learning curve (hot/cold, backpressure)."
+    },
+    {
+      "name": "Language-built-in flows",
+      "langs": ["kotlin", "swift"],
+      "text": "Combine and Flow: cold/hot streams inside structured concurrency scopes, with cancellation and backpressure managed by the language runtime."
+    },
+    {
+      "name": "Fine-grained Signals",
+      "langs": ["javascript"],
+      "text": "Fine-grained dependency tracking with automatic invalidation propagation: the shape of frontend frameworks (Solid, Vue) and the TC39 proposal — far more precise than component-level re-rendering."
+    },
+    {
+      "name": "FRP orthodoxy",
+      "langs": ["haskell"],
+      "text": "Libraries like Reflex carry on the original 1997 form: time is a first-class dimension, with behaviors and events kept strictly distinct."
+    }
+  ],
+  "tradeoffs": [
+    {
+      "title": "Push vs pull",
+      "text": "Push models avoid polling and cut latency, but invert control — error stacks no longer sit on the call chain, making debugging reactive code's classic pain; pull models are straightforward to reason about but bounded in throughput and responsiveness."
+    },
+    {
+      "title": "Cold vs hot streams",
+      "text": "Cold streams start producing on subscription and can be replayed (each subscription runs independently); hot streams broadcast continuously and are timing-sensitive (miss it, miss it). Mixing the two is the most common source of Rx bugs."
+    },
+    {
+      "title": "Reactive vs async/await",
+      "text": "One-shot asynchrony reads more naturally with async/await, ongoing data flows with reactivity; forcing a stream problem into a chain of awaits (or the reverse) is a common design accident — the two complement rather than compete."
+    }
+  ],
+  "relatedFeatures": ["async", "coroutines"]
+}

@@ -2,7 +2,7 @@
   "id": "locking",
   "name": "Locks & Atomics",
   "nameEn": "",
-  "summary": "The foundation of shared-memory concurrency: mutexes make critical sections exclusive, read-write locks exploit read-heavy workloads, and atomics do lock-free read-modify-write on the smallest units. Languages differ in the semantics — Rust locks the data inside the lock (forget to lock and you cannot even access it), C++ makes forgetting to unlock impossible with RAII, Go leans on defer; the \"no locks\" of JS and PHP is a byproduct of being single-threaded, and Elixir retires locks via process isolation — but wherever shared mutable state exists, locks remain the inescapable primitive.",
+  "summary": "The foundation of shared-memory concurrency: mutexes guard critical sections, read-write locks split readers from writers, atomics update without locks.",
   "aliases": [
     "锁",
     "互斥锁",
