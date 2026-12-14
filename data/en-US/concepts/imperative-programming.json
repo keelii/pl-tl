@@ -29,18 +29,50 @@
   "approaches": [
     {
       "name": "Purely procedural",
-      "langs": ["c", "go", "zig"],
+      "langs": [
+        "c",
+        "go",
+        "zig"
+      ],
       "text": "Subroutines plus explicit data structures, no objects, no higher abstraction: transparent logic and plain dependencies — the evergreen shape of systems and embedded work."
     },
     {
       "name": "Imperative skeleton plus paradigm increments",
-      "langs": ["cpp", "java", "csharp", "php", "kotlin", "swift"],
+      "langs": [
+        "cpp",
+        "java",
+        "csharp",
+        "php",
+        "kotlin",
+        "swift"
+      ],
       "text": "OO, generics and asynchrony layered on a base of statements and assignments: inside every method body still lies a sequential, branching, looping imperative world."
     },
     {
       "name": "Scripting imperative",
-      "langs": ["python", "ruby", "javascript", "perl", "lua", "r"],
+      "langs": [
+        "python",
+        "ruby",
+        "javascript",
+        "perl",
+        "lua",
+        "r"
+      ],
       "text": "Imperative for interactive and glue scenarios: REPL-driven, task-sequence oriented — the procedural spirit at its purest in scripting languages."
+    }
+  ],
+  "cases": [
+    {
+      "name": "UNIX and the Linux kernel (C)",
+      "text": "The pinnacle of building everything procedurally: the operating system, drivers and all core tools are C subroutines over explicit data structures."
+    },
+    {
+      "name": "The Go standard library (Go)",
+      "text": "C's procedural skeleton plus CSP concurrency and garbage collection: proof that procedural needs no objects to modernize."
+    },
+    {
+      "name": "Redis (C)",
+      "text": "Global infrastructure running on single-threaded procedural C: small functions, explicit state, transparent logic."
     }
   ],
   "tradeoffs": [

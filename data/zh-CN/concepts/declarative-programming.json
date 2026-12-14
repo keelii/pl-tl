@@ -29,23 +29,56 @@
   "approaches": [
     {
       "name": "正则与模式",
-      "langs": ["perl", "javascript", "python", "ruby"],
+      "langs": [
+        "perl",
+        "javascript",
+        "python",
+        "ruby"
+      ],
       "text": "内建正则的脚本语言：模式匹配本身就是声明式子语言——描述结构，引擎负责扫描。"
     },
     {
       "name": "数据变换 DSL",
-      "langs": ["r", "julia"],
+      "langs": [
+        "r",
+        "julia"
+      ],
       "text": "dplyr 管道与 DataFrame 宏：以查询语义描述数据变换，向量化执行交由底层优化。"
     },
     {
       "name": "类型即声明",
-      "langs": ["haskell", "typescript", "rust"],
+      "langs": [
+        "haskell",
+        "typescript",
+        "rust"
+      ],
       "text": "类型声明交由编译器求解：推断与检查是「怎么」，签名是「是什么」——类型系统本身就是声明式程序。"
     },
     {
       "name": "声明式 UI",
-      "langs": ["javascript", "dart"],
+      "langs": [
+        "javascript",
+        "dart"
+      ],
       "text": "React 与 Flutter 的声明式组件：UI = f(state)，视图更新由框架的协调器推导。"
+    }
+  ],
+  "cases": [
+    {
+      "name": "SQL 与数据库优化器",
+      "text": "声明式最大的工业成功：只声明查什么，四十年查询优化的引擎替你决定怎么查。"
+    },
+    {
+      "name": "React / Flutter 组件",
+      "text": "UI = f(state)：命令式 DOM 操作被状态到视图的声明取代，前端范式自此改写。"
+    },
+    {
+      "name": "正则表达式",
+      "text": "最日常的声明式子语言：描述匹配什么，引擎负责扫描与回溯。"
+    },
+    {
+      "name": "Kubernetes YAML",
+      "text": "配置即声明：陈述期望状态，控制器负责收敛——声明式从编程语言溢出到基础设施。"
     }
   ],
   "tradeoffs": [
@@ -58,5 +91,7 @@
       "text": "声明式代码接近问题的结构、天然可组合；代价是执行过程黑盒化——「为什么慢」成为声明式系统的永恒追问。"
     }
   ],
-  "relatedFeatures": ["pattern-matching"]
+  "relatedFeatures": [
+    "pattern-matching"
+  ]
 }

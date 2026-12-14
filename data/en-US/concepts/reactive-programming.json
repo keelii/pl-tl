@@ -29,23 +29,52 @@
   "approaches": [
     {
       "name": "Observable stream composition",
-      "langs": ["javascript", "java", "scala"],
+      "langs": [
+        "javascript",
+        "java",
+        "scala"
+      ],
       "text": "Composing event streams with operators: RxJS, RxJava, Akka Streams — maximally expressive, with the steepest learning curve (hot/cold, backpressure)."
     },
     {
       "name": "Language-built-in flows",
-      "langs": ["kotlin", "swift"],
+      "langs": [
+        "kotlin",
+        "swift"
+      ],
       "text": "Combine and Flow: cold/hot streams inside structured concurrency scopes, with cancellation and backpressure managed by the language runtime."
     },
     {
       "name": "Fine-grained Signals",
-      "langs": ["javascript"],
+      "langs": [
+        "javascript"
+      ],
       "text": "Fine-grained dependency tracking with automatic invalidation propagation: the shape of frontend frameworks (Solid, Vue) and the TC39 proposal — far more precise than component-level re-rendering."
     },
     {
       "name": "FRP orthodoxy",
-      "langs": ["haskell"],
+      "langs": [
+        "haskell"
+      ],
       "text": "Libraries like Reflex carry on the original 1997 form: time is a first-class dimension, with behaviors and events kept strictly distinct."
+    }
+  ],
+  "cases": [
+    {
+      "name": "Excel spreadsheets",
+      "text": "The oldest and most widespread reactivity: cell dependencies propagate and recompute automatically — thirty years of unconscious use worldwide."
+    },
+    {
+      "name": "RxJS (JavaScript)",
+      "text": "The de facto standard for composing frontend event streams: operator pipelines for asynchrony, throttling and retry."
+    },
+    {
+      "name": "Swift Combine / Kotlin Flow",
+      "text": "Flows built into the language: structured concurrency takes over cancellation and lifecycle, closing the library-era gaps."
+    },
+    {
+      "name": "Solid / Vue Signals",
+      "text": "The revival of fine-grained dependency tracking: the TC39 Signals proposal aims to standardize it into the language."
     }
   ],
   "tradeoffs": [
@@ -62,5 +91,8 @@
       "text": "One-shot asynchrony reads more naturally with async/await, ongoing data flows with reactivity; forcing a stream problem into a chain of awaits (or the reverse) is a common design accident — the two complement rather than compete."
     }
   ],
-  "relatedFeatures": ["async", "coroutines"]
+  "relatedFeatures": [
+    "async",
+    "coroutines"
+  ]
 }

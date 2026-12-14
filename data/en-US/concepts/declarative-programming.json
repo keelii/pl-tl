@@ -29,23 +29,56 @@
   "approaches": [
     {
       "name": "Regexes and patterns",
-      "langs": ["perl", "javascript", "python", "ruby"],
+      "langs": [
+        "perl",
+        "javascript",
+        "python",
+        "ruby"
+      ],
       "text": "Scripting languages with built-in regular expressions: pattern matching is itself a declarative sublanguage — describe the structure, the engine does the scanning."
     },
     {
       "name": "Data-transformation DSLs",
-      "langs": ["r", "julia"],
+      "langs": [
+        "r",
+        "julia"
+      ],
       "text": "dplyr pipelines and DataFrame macros: data transformations described in query semantics, with vectorized execution left to the lower layers."
     },
     {
       "name": "Types as declarations",
-      "langs": ["haskell", "typescript", "rust"],
+      "langs": [
+        "haskell",
+        "typescript",
+        "rust"
+      ],
       "text": "Type declarations solved by the compiler: inference and checking are the \"how\", signatures are the \"what\" — the type system is itself a declarative program."
     },
     {
       "name": "Declarative UI",
-      "langs": ["javascript", "dart"],
+      "langs": [
+        "javascript",
+        "dart"
+      ],
       "text": "React and Flutter's declarative components: UI = f(state), with view updates derived by the framework's reconciler."
+    }
+  ],
+  "cases": [
+    {
+      "name": "SQL and database optimizers",
+      "text": "Declarative programming's greatest industrial success: declare what to query, and forty years of optimizer engineering decides how."
+    },
+    {
+      "name": "React / Flutter components",
+      "text": "UI = f(state): imperative DOM manipulation replaced by the declaration of state-to-view mapping, rewriting the frontend paradigm."
+    },
+    {
+      "name": "Regular expressions",
+      "text": "The most everyday declarative sublanguage: describe what matches, and the engine does the scanning and backtracking."
+    },
+    {
+      "name": "Kubernetes YAML",
+      "text": "Configuration as declaration: state the desired state and controllers converge toward it — declarative style spilling from languages into infrastructure."
     }
   ],
   "tradeoffs": [
@@ -58,5 +91,7 @@
       "text": "Declarative code follows the structure of the problem and composes naturally; the cost is a black-boxed execution — \"why is it slow\" is the eternal question of declarative systems."
     }
   ],
-  "relatedFeatures": ["pattern-matching"]
+  "relatedFeatures": [
+    "pattern-matching"
+  ]
 }

@@ -29,23 +29,52 @@
   "approaches": [
     {
       "name": "Observable 流组合",
-      "langs": ["javascript", "java", "scala"],
+      "langs": [
+        "javascript",
+        "java",
+        "scala"
+      ],
       "text": "以操作符组合事件流：RxJS/RxJava/Akka Streams——表达力最强，学习曲线也最陡（冷热流、背压）。"
     },
     {
       "name": "语言内建流",
-      "langs": ["kotlin", "swift"],
+      "langs": [
+        "kotlin",
+        "swift"
+      ],
       "text": "Combine 与 Flow：结构化并发作用域内的冷流/热流，取消与背压由语言运行时接管。"
     },
     {
       "name": "Signals 细粒度信号",
-      "langs": ["javascript"],
+      "langs": [
+        "javascript"
+      ],
       "text": "细粒度依赖追踪 + 自动失效传播：前端框架（Solid/Vue）与 TC39 提案的形态，比组件级重渲染精确得多。"
     },
     {
       "name": "FRP 原教旨",
-      "langs": ["haskell"],
+      "langs": [
+        "haskell"
+      ],
       "text": "Reflex 等 FRP 库延续 1997 年的原始形态：时间是一等维度，行为与事件严格区分。"
+    }
+  ],
+  "cases": [
+    {
+      "name": "Excel 电子表格",
+      "text": "最古老也最普及的响应式：单元格依赖自动传播、重算，全球用户无意识使用三十年。"
+    },
+    {
+      "name": "RxJS（JavaScript）",
+      "text": "前端事件流组合的事实标准：操作符管道处理异步、节流、重试。"
+    },
+    {
+      "name": "Swift Combine / Kotlin Flow",
+      "text": "语言内建流：结构化并发接管取消与生命周期，库时代的问题由语言收口。"
+    },
+    {
+      "name": "Solid / Vue Signals",
+      "text": "细粒度依赖追踪的回潮：TC39 Signals 提案试图把它标准化进语言。"
     }
   ],
   "tradeoffs": [
@@ -62,5 +91,8 @@
       "text": "一次性异步用 async/await 更直白，持续的数据流用响应式更自然；把流问题硬写成一串 await（或反之）是常见的设计事故——两者是互补而非竞争关系。"
     }
   ],
-  "relatedFeatures": ["async", "coroutines"]
+  "relatedFeatures": [
+    "async",
+    "coroutines"
+  ]
 }

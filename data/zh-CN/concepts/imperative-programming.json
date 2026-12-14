@@ -29,18 +29,50 @@
   "approaches": [
     {
       "name": "纯过程式",
-      "langs": ["c", "go", "zig"],
+      "langs": [
+        "c",
+        "go",
+        "zig"
+      ],
       "text": "子程序 + 显式数据结构，无对象无高阶抽象：逻辑透明、依赖直白，系统与嵌入式领域的常青形态。"
     },
     {
       "name": "命令式骨架 + 范式增量",
-      "langs": ["cpp", "java", "csharp", "php", "kotlin", "swift"],
+      "langs": [
+        "cpp",
+        "java",
+        "csharp",
+        "php",
+        "kotlin",
+        "swift"
+      ],
       "text": "语句与赋值的底座上叠 OO/泛型/异步：方法体内部依然是顺序、分支、循环的命令式世界。"
     },
     {
       "name": "脚本命令式",
-      "langs": ["python", "ruby", "javascript", "perl", "lua", "r"],
+      "langs": [
+        "python",
+        "ruby",
+        "javascript",
+        "perl",
+        "lua",
+        "r"
+      ],
       "text": "交互式与胶水场景的命令式：REPL 驱动、面向任务序列的快速表达，过程式精神在脚本语言里最纯粹。"
+    }
+  ],
+  "cases": [
+    {
+      "name": "UNIX 与 Linux 内核（C）",
+      "text": "过程式构建一切的巅峰：操作系统、驱动与全部核心工具都是 C 的子程序与显式数据结构。"
+    },
+    {
+      "name": "Go 标准库（Go）",
+      "text": "C 的过程式骨架加 CSP 并发与垃圾回收：证明过程式无需对象也能现代化。"
+    },
+    {
+      "name": "Redis（C）",
+      "text": "全球基础设施跑在一份单线程过程式 C 代码上：小函数、显式状态、逻辑透明。"
     }
   ],
   "tradeoffs": [
