@@ -80,7 +80,7 @@
   "tradeoffs": [
     {
       "title": "Push vs pull",
-      "text": "Push models avoid polling and cut latency, but invert control — error stacks no longer sit on the call chain, making debugging reactive code's classic pain; pull models are straightforward to reason about but bounded in throughput and responsiveness."
+      "text": "Push models avoid polling and cut latency, but invert control — error stacks no longer sit on the call chain, making debugging reactive code's classic pain; pull models are straightforward with natural backpressure, but only see values at the pace of asking, unable to react to events as they happen."
     },
     {
       "title": "Cold vs hot streams",
