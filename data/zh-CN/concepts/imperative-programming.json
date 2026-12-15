@@ -1,7 +1,7 @@
 {
   "id": "imperative-programming",
-  "name": "命令式与过程式",
-  "nameEn": "Imperative & Procedural Programming",
+  "name": "命令式编程",
+  "nameEn": "Imperative Programming",
   "summary": "用语句改变状态来描述计算：顺序、分支、循环——冯·诺依曼架构的直译，一切范式的默认底座。",
   "origin": "命令式是图灵机与冯·诺依曼架构（1945）的直接映射：程序即一串改变存储状态的指令。机器码与汇编天然命令式，FORTRAN 与 ALGOL 把它带进高级语言——ALGOL 60 的块与结构化控制流、Dijkstra 1968 年对 goto 的抨击，塑造了现代命令式的形态；「过程式」即命令式加子程序组织。它长期不被当作「范式」，因为它就是其他范式讨论时的默认背景板：一门语言可以不面向对象、不函数式，但几乎不可能不命令式。",
   "evolution": [

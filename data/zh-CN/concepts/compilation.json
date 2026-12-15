@@ -69,7 +69,7 @@
         "lua",
         "r"
       ],
-      "text": "实现简单、启动快、天然可嵌入；性能靠 C 扩展弥补——「慢语言 + 快库」的实用组合。"
+      "text": "实现简单、启动快、天然可嵌入宿主程序——Lua 以数百 KB 解释器成为游戏、Redis、Nginx 的脚本层；性能靠 C 扩展弥补，「慢语言 + 快库」。"
     },
     {
       "name": "编译到既有 VM",
@@ -106,6 +106,10 @@
     {
       "name": "TypeScript 编译器",
       "text": "转译形态的代表：类型检查后抹去类型，落地到宿主语言运行。"
+    },
+    {
+      "name": "Lua 的嵌入（Redis / Nginx / 游戏）",
+      "text": "「可嵌入」路线的标杆：数百 KB 的解释器经 C API 注入宿主，成为 Redis、OpenResty 与无数游戏的标准脚本层。"
     }
   ],
   "tradeoffs": [
@@ -124,7 +128,6 @@
   ],
   "relatedFeatures": [
     "jit",
-    "embeddable",
     "ffi"
   ]
 }

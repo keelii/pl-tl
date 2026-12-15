@@ -69,7 +69,7 @@
         "lua",
         "r"
       ],
-      "text": "Simple to implement, fast to start, naturally embeddable; performance is rescued by C extensions — the pragmatic pairing of \"slow language, fast libraries\"."
+      "text": "Simple to implement, fast to start, naturally embeddable into host programs — Lua's few-hundred-KB interpreter became the scripting layer of games, Redis and Nginx; performance rescued by C extensions, the \"slow language, fast libraries\" pairing."
     },
     {
       "name": "Compiling to existing VMs",
@@ -106,6 +106,10 @@
     {
       "name": "The TypeScript compiler",
       "text": "The representative of transpilation: type-check, then erase types and land on the host language."
+    },
+    {
+      "name": "Embedding Lua (Redis / Nginx / games)",
+      "text": "The flagship of the embeddable route: a few-hundred-kilobyte interpreter injected into hosts through its C API — the standard scripting layer of Redis, OpenResty and countless games."
     }
   ],
   "tradeoffs": [
@@ -124,7 +128,6 @@
   ],
   "relatedFeatures": [
     "jit",
-    "embeddable",
     "ffi"
   ]
 }

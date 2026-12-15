@@ -1,6 +1,6 @@
 {
   "id": "imperative-programming",
-  "name": "Imperative & Procedural Programming",
+  "name": "Imperative Programming",
   "nameEn": "",
   "summary": "Describing computation as statements that change state: sequence, branch, loop — the direct translation of the von Neumann architecture and the default foundation of every paradigm.",
   "origin": "Imperative programming maps directly onto the Turing machine and the von Neumann architecture (1945): a program is a series of instructions mutating stored state. Machine code and assembly are imperative by nature, and FORTRAN and ALGOL carried it into high-level languages — ALGOL 60's blocks and structured control flow, plus Dijkstra's 1968 attack on goto, shaped its modern form; \"procedural\" is imperative organized by subroutines. It has long gone unlisted as a \"paradigm\" because it is the default background against which the others are discussed: a language can do without objects and without functional style, but it can hardly do without being imperative.",
