@@ -1,0 +1,80 @@
+{
+  "id": "actor",
+  "name": "Actor 模型",
+  "nameEn": "Actor Model",
+  "summary": "并发的基本单位是独立的 Actor：状态私有、只以异步消息通信——不共享内存、位置透明、天生容错的并发模型。",
+  "origin": "Carl Hewitt 1973 年提出 Actor 模型时，目标是给并发计算一个像物理世界一样的形式基础：一切皆 Actor，每个 Actor 有私有状态与一个邮箱，收到消息后可以并发地发送更多消息、创建新 Actor、或决定下一状态——除此之外没有任何交互方式。1978 年 Hoare 的 CSP 给出了消息传递的另一条路线（同步会合），Actor 则坚持异步邮箱；Erlang 1986 年在爱立信把 Actor 风格做成电信级容错的工业系统，此后 Akka、Ractor 把它带回 JVM 与 Ruby。",
+  "evolution": [
+    {
+      "year": "1973",
+      "title": "Hewitt 提出 Actor",
+      "text": "《并发的通用模块化 Actor 形式系统》：一切皆 Actor、消息是唯一交互、内部状态永不共享——不依赖任何具体语言的计算模型。"
+    },
+    {
+      "year": "1978",
+      "title": "与 CSP 分野",
+      "text": "Hoare 的 CSP 选择同步会合，Actor 坚持异步邮箱：消息传递自此分成两条路线，Go 的 channel 继承前者，Erlang 继承后者。"
+    },
+    {
+      "year": "1986",
+      "title": "Erlang 工业化",
+      "text": "爱立信用 Actor 风格的轻量进程构建电信系统：监督树与 let-it-crash（进程失败由监督者重启）把容错做成了模型的一部分。"
+    },
+    {
+      "year": "2009",
+      "title": "Akka 回到 JVM",
+      "text": "Akka 把 Actor 移植到 JVM 并逐步支持集群与位置透明（本地与远程 Actor 同一 API），Scala 生态成为 Actor 在工业界的主力。"
+    },
+    {
+      "year": "2020",
+      "title": "Ractor 进入 Ruby",
+      "text": "Ruby 3.0 引入 Ractor：解释型语言尝试无共享多核并行，消息必须移动（不可共享）——主流动态语言的 Actor 化实验。"
+    }
+  ],
+  "approaches": [
+    {
+      "name": "BEAM 进程",
+      "langs": ["elixir"],
+      "text": "Erlang/Elixir 的轻量进程即 Actor：每进程独立堆、邮箱收信、监督树管理生命周期——容错是运行时的一等能力，百万级进程可并存。"
+    },
+    {
+      "name": "JVM Actor 库",
+      "langs": ["scala", "java"],
+      "text": "Akka/Pekko 以库的形式提供 Actor： mailbox、监督与集群在 JVM 上重建 BEAM 的形态——模型靠框架纪律而非语言运行时。"
+    },
+    {
+      "name": "语言级 Ractor",
+      "langs": ["ruby"],
+      "text": "Ruby 3.0 的 Ractor：解释器强制消息要么可移动要么拷贝，GVL 之外实现真并行——Actor 语义由语言直接保证。"
+    }
+  ],
+  "tradeoffs": [
+    {
+      "title": "隔离 vs 拷贝",
+      "text": "不共享内存就没有锁与数据竞争，但消息携带的状态必须拷贝或移动——小消息高频通信时开销显著，大数据量场景需要重新设计数据流。"
+    },
+    {
+      "title": "异步邮箱 vs 同步调用",
+      "text": "位置透明（本地/远程同语义）与容错是异步邮箱的回报；代价是「调用-响应」要显式建模为两次消息，时序与死锁成为设计问题而非语言问题。"
+    },
+    {
+      "title": "let-it-crash 的前提",
+      "text": "进程崩溃即重启是 Actor 容错的招牌，但它以监督树兜底为前提——脱离监督结构使用 Actor，得到的只是一个没有锁的消息传递库，崩了没人接管。"
+    }
+  ],
+  "cases": [
+    {
+      "name": "WhatsApp（Erlang）",
+      "text": "2012 年公开的单机两百万连接：BEAM 进程的内存占用与容错能力是经典背书。"
+    },
+    {
+      "name": "Akka / Pekko（JVM）",
+      "text": "Actor 模型在 JVM 生态的工业化：从并发原语到集群与流（Akka Streams），影响一大批后端架构。"
+    },
+    {
+      "name": "Ruby Ractor（Ruby 3.0）",
+      "text": "主流动态语言的无共享并行实验：移动语义换取真并行，也是 Actor 语义语言化的一次检验。"
+    }
+  ],
+  "relatedFeatures": ["actor"]
+}

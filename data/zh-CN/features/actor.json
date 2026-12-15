@@ -1,15 +1,15 @@
 {
   "id": "actor",
-  "name": "Actor 模型",
-  "nameEn": "Actor Model",
-  "summary": "以 Actor 为并发单位：私有状态的轻量进程，只以异步消息通信——BEAM 一脉容错的根基。",
+  "name": "Actor 并发",
+  "nameEn": "Actor Concurrency",
+  "summary": "以 Actor 为并发单位：私有状态的轻量进程，只以异步消息通信——各语言的具体实现。",
   "aliases": [
     "actor",
     "actors",
     "ractor",
     "actor 模型"
   ],
-  "concept": "concurrency-model",
+  "concept": "actor",
   "code": {
     "elixir": {
       "since": "1.0",

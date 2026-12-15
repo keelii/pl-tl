@@ -1,0 +1,80 @@
+{
+  "id": "actor",
+  "name": "Actor Model",
+  "nameEn": "",
+  "summary": "The unit of concurrency is an independent actor: private state, asynchronous messages only — a concurrency model with no shared memory, location transparency and fault tolerance built in.",
+  "origin": "When Carl Hewitt proposed the actor model in 1973, the goal was a formal foundation for concurrent computation modeled on the physical world: everything is an actor, each with private state and a mailbox; on receiving a message an actor may concurrently send more messages, create new actors, or decide its next state — and there is no interaction of any other kind. Hoare's CSP (1978) offered the other message-passing route (synchronous rendezvous), while actors kept asynchronous mailboxes; Erlang industrialized actor-style lightweight processes for telecom-grade fault tolerance at Ericsson in 1986, and Akka and Ractor later carried it to the JVM and Ruby.",
+  "evolution": [
+    {
+      "year": "1973",
+      "title": "Hewitt proposes actors",
+      "text": "\"A Universal Modular ACTOR Formalism\": everything is an actor, messages are the only interaction, internal state is never shared — a model of computation that depends on no specific language."
+    },
+    {
+      "year": "1978",
+      "title": "The CSP fork",
+      "text": "Hoare's CSP chose synchronous rendezvous while actors kept asynchronous mailboxes: message passing split into two routes — Go's channels inherit the former, Erlang the latter."
+    },
+    {
+      "year": "1986",
+      "title": "Erlang industrializes it",
+      "text": "Ericsson built telecom systems on actor-style lightweight processes: supervision trees and let-it-crash (a failed process is restarted by its supervisor) made fault tolerance part of the model."
+    },
+    {
+      "year": "2009",
+      "title": "Akka returns to the JVM",
+      "text": "Akka ported actors to the JVM and progressively added clustering and location transparency (local and remote actors behind the same API), making the Scala ecosystem actors' industrial mainstay."
+    },
+    {
+      "year": "2020",
+      "title": "Ractor enters Ruby",
+      "text": "Ruby 3.0 introduced Ractor: an interpreted language's experiment in no-shared-memory parallelism — messages must be moved, not shared — bringing actor semantics into a mainstream dynamic language."
+    }
+  ],
+  "approaches": [
+    {
+      "name": "BEAM processes",
+      "langs": ["elixir"],
+      "text": "Erlang/Elixir's lightweight processes are actors: per-process heaps, mailbox delivery, supervision trees managing lifecycles — fault tolerance as a first-class runtime capability, with millions of processes coexisting."
+    },
+    {
+      "name": "JVM actor libraries",
+      "langs": ["scala", "java"],
+      "text": "Akka/Pekko provide actors as a library: mailboxes, supervision and clustering rebuild the BEAM shape on the JVM — the model enforced by framework discipline rather than the language runtime."
+    },
+    {
+      "name": "Language-level Ractor",
+      "langs": ["ruby"],
+      "text": "Ruby 3.0's Ractor: the interpreter forces messages to be movable or copied, achieving true parallelism outside the GVL — actor semantics guaranteed by the language itself."
+    }
+  ],
+  "tradeoffs": [
+    {
+      "title": "Isolation vs copying",
+      "text": "No shared memory means no locks and no data races, but state carried in messages must be copied or moved — the overhead bites in high-frequency small-message traffic, and large-data scenarios force a redesign of the data flow."
+    },
+    {
+      "title": "Async mailboxes vs synchronous calls",
+      "text": "Location transparency (local and remote behind the same semantics) and fault tolerance are the rewards; the cost is that request-response must be modeled explicitly as two messages, making timing and deadlock a design problem instead of a language problem."
+    },
+    {
+      "title": "The premise of let-it-crash",
+      "text": "Crash-and-restart is the signature of actor fault tolerance, but it presupposes a supervision tree as the safety net — use actors without supervision and you have only a lock-free message-passing library where nobody restarts the fallen."
+    }
+  ],
+  "cases": [
+    {
+      "name": "WhatsApp (Erlang)",
+      "text": "The publicly shared two million connections per server (2012): the memory footprint and fault tolerance of BEAM processes, a classic endorsement."
+    },
+    {
+      "name": "Akka / Pekko (JVM)",
+      "text": "Actors industrialized on the JVM: from concurrency primitive to clustering and streams (Akka Streams), shaping a whole generation of backend architectures."
+    },
+    {
+      "name": "Ruby Ractor (Ruby 3.0)",
+      "text": "A mainstream dynamic language's no-shared-memory parallelism experiment: move semantics in exchange for true parallelism — also a test of actor semantics at the language level."
+    }
+  ],
+  "relatedFeatures": ["actor"]
+}

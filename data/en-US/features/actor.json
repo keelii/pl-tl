@@ -1,15 +1,15 @@
 {
   "id": "actor",
-  "name": "Actor Model",
+  "name": "Actor Concurrency",
   "nameEn": "",
-  "summary": "The actor as the unit of concurrency: lightweight processes with private state, communicating only through asynchronous messages — the fault-tolerant BEAM lineage.",
+  "summary": "Actors as the unit of concurrency: lightweight processes with private state, communicating only via asynchronous messages — per-language implementations.",
   "aliases": [
     "actor",
     "actors",
     "ractor",
     "actor 模型"
   ],
-  "concept": "concurrency-model",
+  "concept": "actor",
   "code": {
     "elixir": {
       "since": "1.0",
