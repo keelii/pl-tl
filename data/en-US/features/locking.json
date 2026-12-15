@@ -2,7 +2,7 @@
   "id": "locking",
   "name": "Locks & Atomics",
   "nameEn": "",
-  "summary": "The foundation of shared-memory concurrency: mutexes guard critical sections, read-write locks split readers from writers, atomics update without locks.",
+  "summary": "The foundation of shared-memory concurrency: mutexes guard shared code, read-write locks split readers from writers, atomics update without locks.",
   "aliases": [
     "锁",
     "互斥锁",

@@ -3,7 +3,7 @@
   "name": "Concurrency Model",
   "nameEn": "",
   "summary": "How concurrent tasks communicate, share state and are scheduled — semaphores, CSP, actors and async/await are different answers to one question.",
-  "origin": "Concurrency was first an operating-systems problem: in 1965 Dijkstra proposed semaphores and mutual exclusion, reducing \"several processes safely sharing resources\" to a pair of P/V primitives. At the language level, Hewitt's actor model (1973) and Hoare's CSP, Communicating Sequential Processes (1978), opened two routes of \"communication instead of sharing\" — the former centered on isolated lightweight processes with asynchronous messages, the latter on synchronous channels. Most language concurrency design over the following four decades has been a recombination of those two routes and the shared-memory route.",
+  "origin": "Concurrency was first an operating-systems problem: in 1965 Dijkstra proposed semaphores and mutual exclusion, reducing \"several processes safely sharing resources\" to a pair of atomic operations — wait and signal (the P/V primitives). At the language level, Hewitt's actor model (1973) and Hoare's CSP, Communicating Sequential Processes (1978), opened two routes of \"communication instead of sharing\" — the former centered on isolated lightweight processes with asynchronous messages, the latter on synchronous channels. Most language concurrency design over the following four decades has been a recombination of those two routes and the shared-memory route.",
   "evolution": [
     {
       "year": "1965",
@@ -110,7 +110,7 @@
   "tradeoffs": [
     {
       "title": "Shared memory vs message passing",
-      "text": "Shared memory is zero-copy with a high performance ceiling, but the correctness of locking is extremely hard to argue; message passing trades copies for isolation — races disappear, but throughput and latency are bounded by channel scheduling."
+      "text": "Shared memory is read and written directly (zero-copy) with a high performance ceiling, but the correctness of locking is extremely hard to argue; message passing trades copies for isolation — races disappear, but throughput and latency are bounded by channel scheduling."
     },
     {
       "title": "Preemptive vs cooperative",
@@ -118,7 +118,7 @@
     },
     {
       "title": "Stackful vs stackless coroutines",
-      "text": "Stackful coroutines can suspend at any nesting depth but each one needs reserved stack space; stackless coroutines (async/await) compile to state machines with tiny memory footprints, at the cost of \"function color\" infecting signatures along the call chain."
+      "text": "Stackful coroutines can suspend at any nesting depth but each one needs reserved stack space; stackless coroutines (async/await) compile to state machines with tiny memory footprints, at the cost of contagion — any function calling an async function must itself be declared async."
     }
   ],
   "relatedFeatures": [

@@ -111,7 +111,7 @@
   "tradeoffs": [
     {
       "title": "Startup vs peak",
-      "text": "JIT needs warm-up to reach full speed while AOT starts at full speed — Serverless and CLI workloads drove the AOT revival (Native Image, ahead-of-time .NET), and the VM camp responded with tiered compilation and AOT modes."
+      "text": "JIT needs warm-up to reach full speed while AOT starts at full speed — Serverless and CLI workloads drove the AOT revival (GraalVM Native Image, ahead-of-time .NET), and the VM camp responded with tiered compilation and AOT modes."
     },
     {
       "title": "Portability vs platform proximity",

@@ -28,7 +28,7 @@
     {
       "year": "2018",
       "title": "依赖管理进入语言",
-      "text": "Cargo（随 Rust 1.0，2015）与 Go modules（2018）把版本解析、可复现构建纳入语言工作流——被 Python/JS 社区的生态分裂倒逼出的一课。"
+      "text": "Cargo（随 Rust 1.0，2015）与 Go modules（2018）把版本解析、可复现构建（同样输入必然产出同样产物）纳入语言工作流——被 Python/JS 社区的生态分裂倒逼出的一课。"
     }
   ],
   "approaches": [

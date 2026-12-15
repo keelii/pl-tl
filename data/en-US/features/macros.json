@@ -2,7 +2,7 @@
   "id": "macros",
   "name": "Macros",
   "nameEn": "",
-  "summary": "Generating and transforming code at compile time: functions transform values, macros transform programs — from textual substitution to hygienic macros, expressiveness step by step.",
+  "summary": "Generating and transforming code at compile time: functions transform values, macros transform programs — from textual substitution to safely expandable macros.",
   "aliases": [
     "宏",
     "macro",

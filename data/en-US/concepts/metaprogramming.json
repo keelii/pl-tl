@@ -33,7 +33,7 @@
     {
       "year": "2015",
       "title": "Hygienic compile-time macros",
-      "text": "Rust proc macros, Swift 5 result builders, Julia's hygienic macros: macros moved from \"careful by convention\" to \"safe by construction\", as type-checked compile-time code generation returned to the mainstream."
+      "text": "Rust proc macros, Swift 5 result builders, Julia's hygienic macros (automatically isolating variable names during expansion): macros moved from \"careful by convention\" to \"safe by construction\", as type-checked compile-time code generation returned to the mainstream."
     }
   ],
   "approaches": [

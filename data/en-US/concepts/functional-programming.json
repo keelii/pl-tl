@@ -93,7 +93,7 @@
   "tradeoffs": [
     {
       "title": "Mutable vs immutable",
-      "text": "Immutability makes concurrent reasoning simple (nothing changes it elsewhere), at the cost of allocation pressure from rebuilding structures — persistent data structures with structural sharing are the standard answer, but they are intricate to implement."
+      "text": "Immutability makes concurrent reasoning simple (nothing changes it elsewhere), at the cost of allocation pressure from rebuilding structures — persistent data structures with structural sharing (new and old versions reuse unchanged parts) are the standard answer, but they are intricate to implement."
     },
     {
       "title": "Purity vs effects",

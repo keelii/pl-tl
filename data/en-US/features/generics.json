@@ -2,7 +2,7 @@
   "id": "generics",
   "name": "Generics",
   "nameEn": "",
-  "summary": "Types as parameters: define containers and algorithms once, reuse them type-safely. C++ monomorphizes, the JVM reifies, Go/Rust constrain — one goal, many trade-offs.",
+  "summary": "Types as parameters: define containers and algorithms once, reuse them type-safely. compile-time specialized code or runtime type retention — one goal, many trade-offs.",
   "aliases": [
     "泛型",
     "类型参数",

@@ -2,7 +2,7 @@
   "id": "ffi",
   "name": "FFI & C Interop",
   "nameEn": "",
-  "summary": "The bridge for C interop: every language must answer how it calls C and gets called back — the C ABI as the common foundation beneath them all.",
+  "summary": "The bridge for C interop: how to call C and get called back — C's binary interface (ABI) as the common foundation beneath them all.",
   "aliases": [
     "FFI",
     "C 互操作",

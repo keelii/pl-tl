@@ -34,7 +34,7 @@
         "java",
         "scala"
       ],
-      "text": "Composing event streams with operators: RxJS, RxJava, Akka Streams — maximally expressive, with the steepest learning curve (hot/cold, backpressure)."
+      "text": "Composing event streams with operators: RxJS, RxJava, Akka Streams — maximally expressive, with the steepest learning curve (hot/cold streams, backpressure — the consumer slowing the producer down instead of drowning)."
     },
     {
       "name": "Language-built-in flows",
@@ -80,7 +80,7 @@
   "tradeoffs": [
     {
       "title": "Push vs pull",
-      "text": "Push models avoid polling and cut latency, but invert control — error stacks no longer sit on the call chain, making debugging reactive code's classic pain; pull models are straightforward with natural backpressure, but only see values at the pace of asking, unable to react to events as they happen."
+      "text": "Push models avoid polling and cut latency, but invert control — error stacks no longer sit on the call chain, making debugging reactive code's classic pain; pull models are straightforward with natural backpressure (the consumer takes only what it can handle), but only see values at the pace of asking, unable to react to events as they happen."
     },
     {
       "title": "Cold vs hot streams",

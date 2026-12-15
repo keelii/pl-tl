@@ -95,11 +95,11 @@
   "tradeoffs": [
     {
       "title": "Inheritance vs composition",
-      "text": "Inheritance expresses \"is-a\" directly, but once a hierarchy is set it resists change and the fragile base class problem follows; composition is looser and freer but needs more delegation boilerplate. The GoF verdict: prefer composition, use inheritance sparingly."
+      "text": "Inheritance expresses \"is-a\" directly, but once a hierarchy is set it resists change, and base-class edits may silently break every subclass (the fragile base class problem); composition is looser and freer but needs more delegation boilerplate. The GoF verdict: prefer composition, use inheritance sparingly."
     },
     {
       "title": "Encapsulation vs flexibility",
-      "text": "Encapsulation hides internal state and constrains the paths of modification, making local reasoning possible; but excessive encapsulation (ten layers of interface for one layer of indirection) produces pass-through boilerplate. Anemic models and god classes are the two directions of excess."
+      "text": "Encapsulation hides internal state and constrains the paths of modification, making local reasoning possible; but excessive encapsulation (ten layers of interface for one layer of indirection) produces pass-through boilerplate. Anemic models (objects reduced to data, logic scattered outside) and god classes (one class doing everything) are the two directions of excess."
     },
     {
       "title": "Object graphs vs data flow",

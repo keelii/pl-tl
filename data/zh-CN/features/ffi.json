@@ -2,7 +2,7 @@
   "id": "ffi",
   "name": "FFI 与 C 互操作",
   "nameEn": "FFI & C Interop",
-  "summary": "与 C 互操作的桥梁：每个语言都要回答怎么调 C、怎么被 C 调——C ABI 是公共底座。",
+  "summary": "与 C 互操作的桥梁：怎么调 C、怎么被 C 调——C 的二进制接口（ABI）是公共底座。",
   "aliases": [
     "FFI",
     "C 互操作",

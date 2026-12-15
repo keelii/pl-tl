@@ -111,7 +111,7 @@
   "tradeoffs": [
     {
       "title": "启动 vs 峰值",
-      "text": "JIT 需要热身才能满速，AOT 即时满速——Serverless 与 CLI 场景推动了 AOT 回潮（如 Native Image、提前编译的 .NET），VM 阵营以分层编译与 AOT 模式应对。"
+      "text": "JIT 需要热身才能满速，AOT 即时满速——Serverless 与 CLI 场景推动了 AOT 回潮（如 GraalVM Native Image、提前编译的 .NET），VM 阵营以分层编译与 AOT 模式应对。"
     },
     {
       "title": "可移植性 vs 平台贴近",

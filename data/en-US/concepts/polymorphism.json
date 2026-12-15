@@ -113,7 +113,7 @@
     },
     {
       "name": "Rust traits",
-      "text": "Parametric and ad-hoc polymorphism unified: monomorphization avoids vtable overhead, the orphan rule keeps coherence."
+      "text": "Parametric and ad-hoc polymorphism combined: generics compile to per-type specialized code (monomorphization), avoiding vtable overhead, while orphan rules (implementing an interface for a foreign type requires sharing its crate) keep coherence."
     },
     {
       "name": "Go interfaces",
@@ -123,7 +123,7 @@
   "tradeoffs": [
     {
       "title": "Early vs late binding",
-      "text": "Static dispatch (monomorphized generics, inlining) performs well and enables optimization, but every type bloats a copy of the code; dynamic dispatch (vtables, method lookup) keeps one copy but pays call overhead and blocks inlining."
+      "text": "Static dispatch (monomorphization: generics specialized per type at compile time) performs well and enables inlining, but every type bloats a copy of the code; dynamic dispatch (vtables, method lookup) keeps one copy but pays call overhead and blocks inlining."
     },
     {
       "title": "Nominal contracts vs structural behavior",

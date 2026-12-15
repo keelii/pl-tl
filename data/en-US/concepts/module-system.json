@@ -28,7 +28,7 @@
     {
       "year": "2018",
       "title": "Dependency management enters the language",
-      "text": "Cargo (with Rust 1.0, 2015) and Go modules (2018) brought version resolution and reproducible builds into the language workflow — a lesson forced by the ecosystem fragmentation suffered by the Python and JS communities."
+      "text": "Cargo (with Rust 1.0, 2015) and Go modules (2018) brought version resolution and reproducible builds (identical inputs always yield identical artifacts) into the language workflow — a lesson forced by the ecosystem fragmentation suffered by the Python and JS communities."
     }
   ],
   "approaches": [

@@ -13,7 +13,7 @@
     {
       "year": "1972",
       "title": "Logic programming",
-      "text": "Prolog: state facts and rules, and unification with backtracking does the solving — the extreme form of the declarative approach in AI."
+      "text": "Prolog: state facts and rules, and the solver does the matching and backtracking — the extreme form of the declarative approach in AI."
     },
     {
       "year": "1980s",

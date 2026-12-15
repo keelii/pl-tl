@@ -109,7 +109,7 @@
   "tradeoffs": [
     {
       "title": "GC vs manual",
-      "text": "GC eliminates whole classes of memory bugs, at the cost of pauses, memory amplification and runtime complexity; manual management offers deterministic performance and precise memory, at the cost of errors turning directly into security holes. The question is not \"which is faster\" but the choice between latency determinism and development determinism."
+      "text": "GC eliminates whole classes of memory bugs, at the cost of pauses, memory amplification (occupying more than strictly needed) and runtime complexity; manual management offers deterministic performance and precise memory, at the cost of errors turning directly into security holes. The question is not \"which is faster\" but the choice between latency determinism and development determinism."
     },
     {
       "title": "Tracing vs reference counting",
