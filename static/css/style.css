@@ -207,6 +207,8 @@ button:hover { border-color: var(--accent); color: var(--accent); }
 .toolbar-right { display: flex; align-items: center; gap: 14px; }
 
 .stats { font-size: var(--fs-sm); color: var(--fg-faint); white-space: nowrap; }
+.stats a { color: var(--fg-muted); }
+.stats a:hover { color: var(--accent); }
 
 /* ---------- 时间线总览 ---------- */
 .timeline-wrap {
@@ -607,6 +609,9 @@ pre.code code {
   font-size: var(--fs-sm);
   color: var(--fg-faint);
 }
+.footer-nav { display: flex; justify-content: center; gap: 18px; margin-bottom: 10px; }
+.footer-nav a { color: var(--fg-muted); }
+.footer-nav a:hover { color: var(--accent); text-decoration: none; }
 .footer p { margin: 0; }
 
 /* ---------- 响应式 ---------- */

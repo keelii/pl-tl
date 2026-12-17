@@ -141,5 +141,8 @@
     "generics",
     "adt",
     "pattern-matching"
+  ],
+  "relatedConcepts": [
+    "type-system"
   ]
 }

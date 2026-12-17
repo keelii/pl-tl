@@ -36,6 +36,15 @@
   </nav>
   {% endif %}
 
+  {% if page.conceptChips %}
+  <nav class="topic-nav" style="--lang-color: {{ page.language.color }}">
+    <h2 class="topic-nav-title">{{ "conceptsTitle" | t }}</h2>
+    {% for c in page.conceptChips %}
+    <a class="topic-chip" href="../concepts/{{ c.id }}" title="{{ c.summary }}">{{ c.name }}</a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+
   {% if page.language.governance %}
   <section class="governance-card" style="--lang-color: {{ page.language.color }}">
     <h2 class="topic-nav-title">{{ "governanceTitle" | t }}</h2>

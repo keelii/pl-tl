@@ -127,5 +127,9 @@
     "actor",
     "single-thread",
     "locking"
+  ],
+  "relatedConcepts": [
+    "actor",
+    "reactive-programming"
   ]
 }

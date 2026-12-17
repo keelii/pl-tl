@@ -680,6 +680,8 @@ func assembleContext(cfg *Config, r rule, p page, st *store, rules []rule, pages
 			// 特性模块：主题 chips 与「查看对比」链接（SSR，替代 detail.js 匹配）
 			pageCtx["topicChips"] = langTopicChips(st.topics(), m)
 			pageCtx["featureLinks"] = langFeatureLinks(st.topics(), m)
+			// 相关概念 chips：语言命中的特性主题 → concept 归属去重（数据派生，无业务逻辑）
+			pageCtx["conceptChips"] = langConceptChips(st, langTopicChips(st.topics(), m))
 			// TIOBE 排名图（无数据为 nil，模板整段省略）
 			pageCtx["tiobe"] = tiobeScene(m, st.shared)
 		}
@@ -752,6 +754,52 @@ func langTopicChips(topics []map[string]any, lang map[string]any) []map[string]a
 		})
 	}
 	return out
+}
+
+// langConceptChips 语言详情页的相关概念 chips：语言命中的特性主题按 concept
+// 字段归并去重，按 ui.conceptOrder 排序（语言 → 概念层的上行路径）。
+func langConceptChips(st *store, chips []map[string]any) []map[string]any {
+	order := map[string]int{}
+	if seq, ok := st.ui()["conceptOrder"].([]any); ok {
+		for i, v := range seq {
+			if id, _ := v.(string); id != "" {
+				order[id] = i
+			}
+		}
+	}
+	byID := map[string]map[string]any{}
+	for _, c := range chips {
+		id, _ := c["id"].(string)
+		if id == "" {
+			continue
+		}
+		topic, _ := st.get("features/" + id).(map[string]any)
+		if topic == nil {
+			continue
+		}
+		cid, _ := topic["concept"].(string)
+		if cid == "" {
+			continue
+		}
+		if _, dup := byID[cid]; dup {
+			continue
+		}
+		if concept, _ := st.get("concepts/" + cid).(map[string]any); concept != nil {
+			byID[cid] = map[string]any{
+				"id": cid, "name": concept["name"], "summary": concept["summary"],
+			}
+		}
+	}
+	out := make([]map[string]any, 0, len(byID))
+	for cid, chip := range byID {
+		out = append(out, map[string]any{"cid": cid, "chip": chip, "ord": order[cid] + len(order)})
+	}
+	sort.SliceStable(out, func(i, j int) bool { return out[i]["ord"].(int) < out[j]["ord"].(int) })
+	chipsOut := make([]map[string]any, 0, len(out))
+	for _, o := range out {
+		chipsOut = append(chipsOut, o["chip"].(map[string]any))
+	}
+	return chipsOut
 }
 
 func langHasTopic(topic map[string]any, lang map[string]any) bool {

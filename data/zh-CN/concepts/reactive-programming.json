@@ -94,5 +94,8 @@
   "relatedFeatures": [
     "async",
     "coroutines"
+  ],
+  "relatedConcepts": [
+    "concurrency-model"
   ]
 }

@@ -4,6 +4,7 @@
 
 {% block header_actions %}
 <div class="topbar-actions">
+  <input id="topic-search" class="search topic-search" type="search" placeholder="{{ "searchPlaceholder" | t }}" autocomplete="off" spellcheck="false">
   <button id="theme-toggle" class="icon-btn" type="button" aria-label="{{ "themeToggle" | t }}">🌙</button>
 </div>
 {% endblock %}
@@ -15,7 +16,7 @@
     <h1>{{ "langList" | t }}</h1>
     <p class="muted">{{ page.languages | length }} {{ "statsSuffix" | t }}</p>
   </div>
-  <div class="topic-cards">
+  <div class="topic-cards" id="topic-cards">
     {% for lang in page.languages %}
     <a class="topic-card" href="{{ lang.id }}">
       <h2>{{ lang.name }}</h2>
@@ -24,6 +25,7 @@
     </a>
     {% endfor %}
   </div>
+  <p class="empty-note" id="feature-empty" hidden>{{ "noMatch" | t }}</p>
 </main>
 
 {% endblock %}

@@ -85,5 +85,8 @@
       "text": "几乎所有主流语言都是命令式底座加范式增量，「纯命令式」语言（C/Go/Zig）持续证明它足以构建一切——范式之争的实质不是取代，而是在底座上叠多少抽象。"
     }
   ],
-  "relatedFeatures": []
+  "relatedFeatures": [],
+  "relatedConcepts": [
+    "declarative-programming"
+  ]
 }

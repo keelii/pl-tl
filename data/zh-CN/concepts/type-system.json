@@ -123,5 +123,9 @@
     "adt",
     "null-safety",
     "pattern-matching"
+  ],
+  "relatedConcepts": [
+    "polymorphism",
+    "error-handling"
   ]
 }

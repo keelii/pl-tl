@@ -104,6 +104,18 @@
       {% endfor %}
     </nav>
     {% endif %}
+
+    {% if page.topic.relatedConcepts %}
+    <nav class="topic-nav concept-related" aria-label="{{ "relatedConceptsTitle" | t }}">
+      <h2 class="topic-nav-title">{{ "relatedConceptsTitle" | t }}</h2>
+      {% for rc in page.topic.relatedConcepts %}
+      {% set rel = data.concepts[rc] %}
+      {% if rel %}
+      <a class="topic-chip" href="./{{ rc }}" title="{{ rel.summary }}">{{ rel.name }}</a>
+      {% endif %}
+      {% endfor %}
+    </nav>
+    {% endif %}
   </section>
 </main>
 

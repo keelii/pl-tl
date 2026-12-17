@@ -122,5 +122,8 @@
   ],
   "relatedFeatures": [
     "gc"
+  ],
+  "relatedConcepts": [
+    "error-handling"
   ]
 }

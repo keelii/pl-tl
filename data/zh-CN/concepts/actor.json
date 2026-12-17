@@ -34,17 +34,24 @@
   "approaches": [
     {
       "name": "BEAM 进程",
-      "langs": ["elixir"],
+      "langs": [
+        "elixir"
+      ],
       "text": "Erlang/Elixir 的轻量进程即 Actor：每进程独立堆、邮箱收信、监督树管理生命周期——容错是运行时的一等能力，百万级进程可并存。"
     },
     {
       "name": "JVM Actor 库",
-      "langs": ["scala", "java"],
+      "langs": [
+        "scala",
+        "java"
+      ],
       "text": "Akka/Pekko 以库的形式提供 Actor： mailbox、监督与集群在 JVM 上重建 BEAM 的形态——模型靠框架纪律而非语言运行时。"
     },
     {
       "name": "语言级 Ractor",
-      "langs": ["ruby"],
+      "langs": [
+        "ruby"
+      ],
       "text": "Ruby 3.0 的 Ractor：解释器强制消息要么可移动要么拷贝，GVL 之外实现真并行——Actor 语义由语言直接保证。"
     }
   ],
@@ -76,5 +83,10 @@
       "text": "主流动态语言的无共享并行实验：移动语义换取真并行，也是 Actor 语义语言化的一次检验。"
     }
   ],
-  "relatedFeatures": ["actor"]
+  "relatedFeatures": [
+    "actor"
+  ],
+  "relatedConcepts": [
+    "concurrency-model"
+  ]
 }

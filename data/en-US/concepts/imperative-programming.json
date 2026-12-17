@@ -85,5 +85,8 @@
       "text": "Nearly every mainstream language is an imperative base with paradigm increments, and purely procedural languages (C, Go, Zig) keep proving it suffices to build everything — the paradigm debate is really about how much abstraction to stack on the base, not about replacing it."
     }
   ],
-  "relatedFeatures": []
+  "relatedFeatures": [],
+  "relatedConcepts": [
+    "declarative-programming"
+  ]
 }

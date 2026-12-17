@@ -34,17 +34,24 @@
   "approaches": [
     {
       "name": "BEAM processes",
-      "langs": ["elixir"],
+      "langs": [
+        "elixir"
+      ],
       "text": "Erlang/Elixir's lightweight processes are actors: per-process heaps, mailbox delivery, supervision trees managing lifecycles — fault tolerance as a first-class runtime capability, with millions of processes coexisting."
     },
     {
       "name": "JVM actor libraries",
-      "langs": ["scala", "java"],
+      "langs": [
+        "scala",
+        "java"
+      ],
       "text": "Akka/Pekko provide actors as a library: mailboxes, supervision and clustering rebuild the BEAM shape on the JVM — the model enforced by framework discipline rather than the language runtime."
     },
     {
       "name": "Language-level Ractor",
-      "langs": ["ruby"],
+      "langs": [
+        "ruby"
+      ],
       "text": "Ruby 3.0's Ractor: the interpreter forces messages to be movable or copied, achieving true parallelism outside the GVL — actor semantics guaranteed by the language itself."
     }
   ],
@@ -76,5 +83,10 @@
       "text": "A mainstream dynamic language's no-shared-memory parallelism experiment: move semantics in exchange for true parallelism — also a test of actor semantics at the language level."
     }
   ],
-  "relatedFeatures": ["actor"]
+  "relatedFeatures": [
+    "actor"
+  ],
+  "relatedConcepts": [
+    "concurrency-model"
+  ]
 }

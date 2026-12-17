@@ -17,7 +17,7 @@
     {% endfor %}
   </div>
   <div class="toolbar-right">
-    <span class="stats" id="stats"><span id="stat-langs">{{ page.timelineStats.langs }}</span> {{ "statsSuffix" | t }} · <span id="stat-releases">{{ page.timelineStats.releases }}</span> {{ "versionsSuffix" | t }} · <span id="stat-events">{{ page.timelineStats.events }}</span> {{ "eventsSuffix" | t }}</span>
+    <span class="stats" id="stats"><span id="stat-langs">{{ page.timelineStats.langs }}</span> {{ "statsSuffix" | t }} · <span id="stat-releases">{{ page.timelineStats.releases }}</span> {{ "versionsSuffix" | t }} · <span id="stat-events">{{ page.timelineStats.events }}</span> {{ "eventsSuffix" | t }} · <a href="{{ navBase | default("") | safe }}/concepts/">{{ data.concepts | length }} {{ "navConcepts" | t }}</a> · <a href="{{ navBase | default("") | safe }}/features/">{{ data.features | length }} {{ "navFeatures" | t }}</a></span>
   </div>
 </div>
 
