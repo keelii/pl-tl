@@ -27,6 +27,18 @@
       "text": "While waiting out a long C++ build at Google, Griesemer, Pike, and Thompson sketched the idea for a new language on a whiteboard; it was then started as a project under Google's 20% time."
     }
   ],
+  "influences": [
+    {
+      "relation": "influenced",
+      "id": "c",
+      "note": "syntax family and engineering ethos"
+    },
+    {
+      "relation": "influenced",
+      "name": "Oberon/Pascal",
+      "note": "packages and declaration style (Pike's Oberon background)"
+    }
+  ],
   "events": [
     {
       "date": "2013-03-20",

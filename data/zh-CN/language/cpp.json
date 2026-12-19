@@ -30,6 +30,18 @@
       "text": "Bjarne Stroustrup 在贝尔实验室开始「带类的 C」（C with Classes）——他在剑桥的博士研究延续成了 C++ 的起点。"
     }
   ],
+  "influences": [
+    {
+      "relation": "derived-from",
+      "id": "c",
+      "note": "「带类的 C」：语法与底层模型直承"
+    },
+    {
+      "relation": "inspired-by",
+      "name": "Simula",
+      "note": "类与继承的来源"
+    }
+  ],
   "events": [
     {
       "date": "1995",

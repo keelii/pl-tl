@@ -27,6 +27,18 @@
       "text": "Griesemer、Pike、Thompson 在 Google 等待一次漫长的 C++ 编译时，在白板上勾勒出一门新语言的构想，随后以 20% 时间立项。"
     }
   ],
+  "influences": [
+    {
+      "relation": "influenced",
+      "id": "c",
+      "note": "语法外观与工程气质"
+    },
+    {
+      "relation": "influenced",
+      "name": "Oberon/Pascal",
+      "note": "包与声明的形态（Pike 的 Oberon 经历）"
+    }
+  ],
   "events": [
     {
       "date": "2013-03-20",

@@ -23,6 +23,18 @@
       "text": "Rich Hickey 花了约两年时间独立设计这门 Lisp 方言，2007 年才对外发布——期间他写下的音频/视频处理代码孕育了它。"
     }
   ],
+  "influences": [
+    {
+      "relation": "extends",
+      "name": "Lisp",
+      "note": "现代 Lisp 方言：S 表达式与宏的同像性完整保留"
+    },
+    {
+      "relation": "influenced",
+      "id": "java",
+      "note": "宿主 JVM 的生态与互操作塑造了它的实践面"
+    }
+  ],
   "releases": [
     {
       "version": "1.0",

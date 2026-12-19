@@ -29,6 +29,18 @@
       "text": "Martin Odersky 在洛桑联邦理工学院（EPFL）开始设计 Scala——「scalable language」之意，试图统一面向对象与函数式。"
     }
   ],
+  "influences": [
+    {
+      "relation": "extends",
+      "id": "java",
+      "note": "JVM 平台直系"
+    },
+    {
+      "relation": "inspired-by",
+      "id": "haskell",
+      "note": "类型系统与函数式表达"
+    }
+  ],
   "events": [
     {
       "date": "2010",

@@ -29,6 +29,18 @@
       "text": "Martin Odersky began designing Scala at EPFL — short for \"scalable language\" — in an attempt to unify object-oriented and functional programming."
     }
   ],
+  "influences": [
+    {
+      "relation": "extends",
+      "id": "java",
+      "note": "direct descendant on the JVM platform"
+    },
+    {
+      "relation": "inspired-by",
+      "id": "haskell",
+      "note": "type system and functional expression"
+    }
+  ],
   "events": [
     {
       "date": "2010",

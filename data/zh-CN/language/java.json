@@ -27,6 +27,18 @@
       "text": "Sun 启动 Green Project：Gosling、Sheridan、Naughton 为机顶盒等嵌入式设备开发新语言，最初以窗外橡树命名为 Oak。"
     }
   ],
+  "influences": [
+    {
+      "relation": "influenced",
+      "id": "c",
+      "note": "C 风格语法"
+    },
+    {
+      "relation": "inspired-by",
+      "name": "Smalltalk",
+      "note": "面向对象思想的影响"
+    }
+  ],
   "events": [
     {
       "date": "2001-01",

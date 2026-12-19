@@ -27,6 +27,13 @@
       "text": "Anders Hejlsberg 的团队在微软内部启动这个「给 JavaScript 加类型」的项目，内部打磨近两年后于 2012 年公开。"
     }
   ],
+  "influences": [
+    {
+      "relation": "extends",
+      "id": "javascript",
+      "note": "类型化超集，编译为纯 JavaScript"
+    }
+  ],
   "events": [
     {
       "date": "2015-04-29",

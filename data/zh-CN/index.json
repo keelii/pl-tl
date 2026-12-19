@@ -37,6 +37,15 @@
     "firstSupport": "特性首次支持",
     "footerNote": "需纠错或补充",
     "featuresTitle": "特性对比",
+    "influenceTitle": "影响脉络",
+    "influencedByTitle": "受影响于",
+    "influencedTitle": "影响了",
+    "influenceRel": {
+      "extends": "扩展自",
+      "derived-from": "派生自",
+      "inspired-by": "借鉴自",
+      "influenced": "受影响"
+    },
     "featuresIntro": "一门语言具体提供的能力：某个版本引入、写进代码即可使用的语法与机制——泛型、闭包、模式匹配、垃圾回收。关注哪些语言支持、从哪个版本开始、具体怎么写。",
     "conceptsTitle": "编程概念",
     "conceptsIntro": "语言背后的设计思想：概念为什么出现、如何演化，不同语言如何实现与取舍。",

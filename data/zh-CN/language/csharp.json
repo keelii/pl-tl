@@ -27,6 +27,18 @@
       "text": "微软内部代号 Cool 的项目开始成形——Anders Hejlsberg 的团队为 .NET 平台打造这门新语言，2000 年更名为 C#。"
     }
   ],
+  "influences": [
+    {
+      "relation": "inspired-by",
+      "id": "java",
+      "note": "同形态的托管面向对象，再加入属性、事件与 LINQ 等自家设计"
+    },
+    {
+      "relation": "influenced",
+      "id": "c",
+      "note": "语法外观"
+    }
+  ],
   "events": [
     {
       "date": "2008-09-15",

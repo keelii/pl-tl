@@ -29,6 +29,13 @@
       "text": "Ken Thompson's B language strained at the PDP-11 port, so Dennis Ritchie evolved it into \"New B\" (NB) to rewrite UNIX — the precursor of C."
     }
   ],
+  "influences": [
+    {
+      "relation": "influenced",
+      "name": "B/BCPL",
+      "note": "Thompson's B simplified BCPL; C is B's typed evolution"
+    }
+  ],
   "events": [
     {
       "date": "1973",

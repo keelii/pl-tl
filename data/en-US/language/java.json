@@ -27,6 +27,18 @@
       "text": "Sun launched the Green Project: Gosling, Sheridan, and Naughton set out to build a new language for set-top boxes and other embedded devices, initially named Oak after an oak tree outside the window."
     }
   ],
+  "influences": [
+    {
+      "relation": "influenced",
+      "id": "c",
+      "note": "C-style syntax"
+    },
+    {
+      "relation": "inspired-by",
+      "name": "Smalltalk",
+      "note": "object-oriented thought"
+    }
+  ],
   "events": [
     {
       "date": "2001-01",

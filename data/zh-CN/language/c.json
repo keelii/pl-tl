@@ -29,6 +29,13 @@
       "text": "Ken Thompson 的 B 语言在 PDP-11 移植中力不从心，Dennis Ritchie 为重写 UNIX 而将其演进为「新 B」（NB），即 C 的前身。"
     }
   ],
+  "influences": [
+    {
+      "relation": "influenced",
+      "name": "B/BCPL",
+      "note": "Thompson 的 B 语言由 BCPL 简化而来，C 是 B 的类型化演进"
+    }
+  ],
   "events": [
     {
       "date": "1973",

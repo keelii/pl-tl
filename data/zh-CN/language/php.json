@@ -27,6 +27,18 @@
       "text": "Rasmus Lerdorf 为自己的个人主页写了一套 CGI 工具集，即 PHP 的前身（Personal Home Page Tools）。"
     }
   ],
+  "influences": [
+    {
+      "relation": "influenced",
+      "id": "perl",
+      "note": "务实脚本与文本处理气质"
+    },
+    {
+      "relation": "influenced",
+      "id": "c",
+      "note": "语法外观"
+    }
+  ],
   "events": [
     {
       "date": "2002-01",

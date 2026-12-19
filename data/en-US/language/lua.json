@@ -21,6 +21,13 @@
       "text": "While working on a project for Petrobras, the Tecgraf team at PUC-Rio merged their two earlier languages, SOL and DEL, to create Lua — the name means \"moon\" in Portuguese."
     }
   ],
+  "influences": [
+    {
+      "relation": "inspired-by",
+      "name": "Scheme",
+      "note": "lightweight design and first-class functions"
+    }
+  ],
   "releases": [
     {
       "version": "1.0",

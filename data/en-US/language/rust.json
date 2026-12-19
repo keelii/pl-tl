@@ -25,6 +25,23 @@
       "text": "Mozilla began sponsoring Rust's development, taking the project from a personal hobby to organizational backing."
     }
   ],
+  "influences": [
+    {
+      "relation": "inspired-by",
+      "id": "cpp",
+      "note": "the zero-overhead abstraction and RAII creed"
+    },
+    {
+      "relation": "inspired-by",
+      "name": "OCaml/ML",
+      "note": "the embryo of its type system"
+    },
+    {
+      "relation": "inspired-by",
+      "id": "haskell",
+      "note": "the type class → trait lineage"
+    }
+  ],
   "events": [
     {
       "date": "2021-02-08",

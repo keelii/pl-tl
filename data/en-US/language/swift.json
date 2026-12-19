@@ -20,6 +20,13 @@
       "text": "Chris Lattner, the father of LLVM, started designing Swift inside Apple, incubating it as a personal project for nearly four years before it was revealed publicly."
     }
   ],
+  "influences": [
+    {
+      "relation": "inspired-by",
+      "id": "objectivec",
+      "note": "Apple platform and runtime heritage; its successor"
+    }
+  ],
   "events": [
     {
       "date": "2015-12-03",

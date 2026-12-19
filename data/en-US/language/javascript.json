@@ -28,6 +28,23 @@
       "text": "Brendan Eich joined Netscape and wrote the Mocha prototype in ten days — it was later renamed LiveScript and finally JavaScript."
     }
   ],
+  "influences": [
+    {
+      "relation": "inspired-by",
+      "name": "Self",
+      "note": "the prototype chain"
+    },
+    {
+      "relation": "inspired-by",
+      "name": "Scheme",
+      "note": "first-class functions and closures"
+    },
+    {
+      "relation": "influenced",
+      "id": "java",
+      "note": "syntax family"
+    }
+  ],
   "events": [
     {
       "date": "2006-01-14",

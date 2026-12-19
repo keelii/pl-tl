@@ -22,6 +22,18 @@
       "text": "While exploring Ruby's concurrency limits, Rails core team member José Valim decided to build a more modern language for the Erlang VM."
     }
   ],
+  "influences": [
+    {
+      "relation": "extends",
+      "name": "Erlang",
+      "note": "a syntax-friendly layer over BEAM: concurrency and fault tolerance inherited"
+    },
+    {
+      "relation": "inspired-by",
+      "id": "ruby",
+      "note": "syntactic affinity"
+    }
+  ],
   "releases": [
     {
       "version": "1.0",

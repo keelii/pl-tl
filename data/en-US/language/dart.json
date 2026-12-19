@@ -15,6 +15,18 @@
   "website": "https://dart.dev",
   "governance": "Dart was standardized early on as ECMA-408; the current language specification is developed and maintained by Google, with changes going through GitHub proposals and DEP (Dart Enhancement Process) review. Release cadence: in step with Flutter stable releases (quarterly), with major version numbers from 3.0 tracking language-level breaking changes.",
   "description": "Google's client-first language and the official language of Flutter: sound types and predictable performance, one codebase compiled to every target.",
+  "influences": [
+    {
+      "relation": "inspired-by",
+      "id": "java",
+      "note": "blueprint for C-style syntax and tooling"
+    },
+    {
+      "relation": "influenced",
+      "id": "javascript",
+      "note": "the target ecosystem (the Web)"
+    }
+  ],
   "events": [
     {
       "date": "2015-03",

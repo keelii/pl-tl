@@ -27,6 +27,13 @@
       "text": "Anders Hejlsberg's team started this \"add types to JavaScript\" project inside Microsoft; after nearly two years of internal polishing it went public in 2012."
     }
   ],
+  "influences": [
+    {
+      "relation": "extends",
+      "id": "javascript",
+      "note": "a typed superset compiling to plain JavaScript"
+    }
+  ],
   "events": [
     {
       "date": "2015-04-29",

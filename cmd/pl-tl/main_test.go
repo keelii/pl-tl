@@ -372,6 +372,41 @@ func TestAssembleContextConcepts(t *testing.T) {
 	}
 }
 
+// 影响脉络：自身 influences 透传（含站外纯文本）；反向索引只收站内条目并带语言名与链接。
+func TestInfluenceEntries(t *testing.T) {
+	st := &store{data: map[string]any{
+		"language/typescript": map[string]any{
+			"id": "typescript", "name": "TypeScript",
+			"influences": []any{
+				map[string]any{"id": "javascript", "relation": "extends", "note": "类型化超集"},
+				map[string]any{"name": "Self", "relation": "inspired-by", "note": "原型"},
+			},
+		},
+		"language/javascript": map[string]any{"id": "javascript", "name": "JavaScript"},
+	}}
+	langs := []any{st.data["language/javascript"], st.data["language/typescript"]}
+
+	by, _ := influenceEntries(st, langs, "typescript")
+	if len(by) != 2 {
+		t.Fatalf("受影响于应有 2 条: %v", by)
+	}
+	if by[0]["href"] != "../language/javascript" || by[0]["langName"] != "JavaScript" {
+		t.Fatalf("站内条目应带链接与名称: %v", by[0])
+	}
+	if by[1]["name"] != "Self" || by[1]["href"] != nil {
+		t.Fatalf("站外条目应为纯文本无链接: %v", by[1])
+	}
+
+	// 反向：JavaScript 被 TypeScript 引用
+	_, jsInfluenced := influenceEntries(st, langs, "javascript")
+	if len(jsInfluenced) != 1 || jsInfluenced[0]["langName"] != "TypeScript" {
+		t.Fatalf("JavaScript 应被 TypeScript 引用: %v", jsInfluenced)
+	}
+	if jsInfluenced[0]["relation"] != "extends" {
+		t.Fatalf("反向条目应携带 relation: %v", jsInfluenced[0])
+	}
+}
+
 // TIOBE 排名图场景：几何正确性与缺数据回退。
 func TestTiobeScene(t *testing.T) {
 	shared := map[string]any{

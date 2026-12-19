@@ -28,6 +28,23 @@
       "text": "松本行弘开始开发 Ruby：想要一门「比 Perl 更强大、比 Python 更面向对象」的脚本语言。这一天被 Matz 视为 Ruby 的诞生日。"
     }
   ],
+  "influences": [
+    {
+      "relation": "influenced",
+      "id": "perl",
+      "note": "文本处理的务实"
+    },
+    {
+      "relation": "inspired-by",
+      "name": "Smalltalk",
+      "note": "纯面向对象哲学"
+    },
+    {
+      "relation": "inspired-by",
+      "name": "Lisp",
+      "note": "块（block）的代码即数据文化"
+    }
+  ],
   "events": [
     {
       "date": "2004-07",

@@ -22,6 +22,18 @@
       "text": "Rails 核心团队的 José Valim 在探索 Ruby 并发瓶颈时，决定为 Erlang VM 打造一门更现代的语言。"
     }
   ],
+  "influences": [
+    {
+      "relation": "extends",
+      "name": "Erlang",
+      "note": "BEAM 之上的语法亲和层：并发与容错直承"
+    },
+    {
+      "relation": "inspired-by",
+      "id": "ruby",
+      "note": "语法亲和度"
+    }
+  ],
   "releases": [
     {
       "version": "1.0",

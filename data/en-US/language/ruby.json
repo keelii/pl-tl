@@ -28,6 +28,23 @@
       "text": "Yukihiro Matsumoto began developing Ruby: he wanted a scripting language \"more powerful than Perl and more object-oriented than Python.\" Matz regards this day as Ruby's birthday."
     }
   ],
+  "influences": [
+    {
+      "relation": "influenced",
+      "id": "perl",
+      "note": "pragmatic text processing"
+    },
+    {
+      "relation": "inspired-by",
+      "name": "Smalltalk",
+      "note": "the pure object-oriented philosophy"
+    },
+    {
+      "relation": "inspired-by",
+      "name": "Lisp",
+      "note": "blocks and code-as-data culture"
+    }
+  ],
   "events": [
     {
       "date": "2004-07",

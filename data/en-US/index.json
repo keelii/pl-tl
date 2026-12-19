@@ -37,6 +37,15 @@
     "firstSupport": "first supported",
     "footerNote": "Contributions",
     "featuresTitle": "Feature Comparison",
+    "influenceTitle": "Influence",
+    "influencedByTitle": "Influenced by",
+    "influencedTitle": "Influenced",
+    "influenceRel": {
+      "extends": "extends",
+      "derived-from": "derived from",
+      "inspired-by": "inspired by",
+      "influenced": "influenced by"
+    },
     "featuresIntro": "The concrete capabilities a language provides: syntax and mechanisms introduced in a specific release, usable directly in code — generics, closures, pattern matching, garbage collection. Which languages support them, since which version, and how they are written.",
     "conceptsTitle": "Programming Concepts",
     "conceptsIntro": "The design ideas behind languages: why a concept emerged, how it evolved, and how different languages implement and trade it off.",

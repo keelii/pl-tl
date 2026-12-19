@@ -28,6 +28,18 @@
       "text": "Larry Wall 在为一个缺陷报告系统写报告工具时，觉得现有工具都不顺手，索性写一门「胶水」语言——同年 12 月 18 日发布 Perl 1.0。"
     }
   ],
+  "influences": [
+    {
+      "relation": "influenced",
+      "id": "c",
+      "note": "语法外观"
+    },
+    {
+      "relation": "influenced",
+      "name": "awk/sed",
+      "note": "文本处理工具的血统"
+    }
+  ],
   "events": [
     {
       "date": "2000-07-19",

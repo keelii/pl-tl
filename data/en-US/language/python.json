@@ -27,6 +27,13 @@
       "text": "Over Christmas break at CWI, Guido van Rossum started writing the Python interpreter as a side project — he later called it 'a hobby programming project'."
     }
   ],
+  "influences": [
+    {
+      "relation": "derived-from",
+      "name": "ABC",
+      "note": "direct descendant of a teaching language (Guido worked on ABC)"
+    }
+  ],
   "events": [
     {
       "date": "2005-07",

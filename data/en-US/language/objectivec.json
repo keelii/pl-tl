@@ -29,6 +29,18 @@
       "text": "At ITT, Brad Cox began researching whether Smalltalk's objects and messaging could be grafted onto C — that research became Objective-C."
     }
   ],
+  "influences": [
+    {
+      "relation": "derived-from",
+      "id": "c",
+      "note": "an object layer in full C compatibility"
+    },
+    {
+      "relation": "inspired-by",
+      "name": "Smalltalk",
+      "note": "message-passing syntax and dynamic dispatch"
+    }
+  ],
   "events": [
     {
       "date": "1996-12-20",

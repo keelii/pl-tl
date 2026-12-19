@@ -21,6 +21,18 @@
       "text": "At the Portland conference on Functional Programming Languages and Computer Architecture (FPCA '87), attendees decided to form a committee that would unify the era's fragmented lazy functional languages into a single open standard."
     }
   ],
+  "influences": [
+    {
+      "relation": "inspired-by",
+      "name": "ML",
+      "note": "the foundation of its type system"
+    },
+    {
+      "relation": "inspired-by",
+      "name": "Miranda",
+      "note": "the precedent for lazy evaluation"
+    }
+  ],
   "releases": [
     {
       "version": "1.0",

@@ -27,6 +27,18 @@
       "text": "Microsoft's internal project codenamed \"Cool\" took shape — Anders Hejlsberg's team built this new language for the .NET platform, renamed C# in 2000."
     }
   ],
+  "influences": [
+    {
+      "relation": "inspired-by",
+      "id": "java",
+      "note": "same shaped managed OO, plus its own additions: properties, events, LINQ"
+    },
+    {
+      "relation": "influenced",
+      "id": "c",
+      "note": "syntax family"
+    }
+  ],
   "events": [
     {
       "date": "2008-09-15",

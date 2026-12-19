@@ -28,6 +28,23 @@
       "text": "Brendan Eich 加入 Netscape，在十天内写出 Mocha 原型——它后来更名为 LiveScript、最终定名 JavaScript。"
     }
   ],
+  "influences": [
+    {
+      "relation": "inspired-by",
+      "name": "Self",
+      "note": "原型链"
+    },
+    {
+      "relation": "inspired-by",
+      "name": "Scheme",
+      "note": "一等函数与闭包"
+    },
+    {
+      "relation": "influenced",
+      "id": "java",
+      "note": "语法外观"
+    }
+  ],
   "events": [
     {
       "date": "2006-01-14",

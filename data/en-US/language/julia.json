@@ -14,6 +14,23 @@
   "website": "https://julialang.org",
   "governance": "Julia has no formal standard; from 1.0 the language API is frozen as the compatibility contract, with RFCs discussed openly on GitHub and evolution led by the MIT-originated community and JuliaLabs. Release process: after the long 0.x exploration, semantic versioning (the 1.x compatibility promise), with 1.6 and 1.10 as long-term support releases.",
   "description": "Built for scientific computing: multiple dispatch as the central abstraction and LLVM JIT performance approaching C, ending the two-language problem.",
+  "influences": [
+    {
+      "relation": "influenced",
+      "id": "python",
+      "note": "approachable syntax and the scientific-computing niche"
+    },
+    {
+      "relation": "inspired-by",
+      "id": "r",
+      "note": "the data-science stance"
+    },
+    {
+      "relation": "inspired-by",
+      "name": "Lisp",
+      "note": "macros and homoiconicity"
+    }
+  ],
   "releases": [
     {
       "version": "0.1",

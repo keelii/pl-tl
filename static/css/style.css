@@ -508,6 +508,12 @@ pre.code code {
 /* 详情页「历史事件」（含起源，区块节奏见上方统一规则） */
 .event-list { list-style: none; margin: 0; padding: 0; }
 .event-item { display: flex; margin: 8px 0 0; color: var(--fg-muted); font-size: var(--fs-md); line-height: 1.7; }
+
+/* 详情页「影响脉络」（行式：关系标签 + 语言 + 说明，行距同 event-item） */
+.influence-sub { margin: 14px 0 0; font-size: var(--fs-sm); font-weight: 600; color: var(--fg-faint); letter-spacing: .5px; }
+.influence-relation { white-space: nowrap; color: var(--lang-color, var(--accent)); font-size: var(--fs-sm); margin-right: 6px; }
+.influence-lang { color: var(--fg); font-weight: 500; }
+a.influence-lang:hover { color: var(--lang-color, var(--accent)); }
 .event-item .event-date {
   white-space: nowrap;
   font-family: var(--mono);

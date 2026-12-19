@@ -21,6 +21,13 @@
       "text": "Ross Ihaka and Robert Gentleman began implementing this GNU dialect of the S language at the University of Auckland; the name R comes from the pair's first initials."
     }
   ],
+  "influences": [
+    {
+      "relation": "derived-from",
+      "name": "S",
+      "note": "the GNU implementation of S"
+    }
+  ],
   "releases": [
     {
       "version": "1.0",

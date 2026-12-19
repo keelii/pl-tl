@@ -21,6 +21,13 @@
       "text": "PUC-Rio 的 Tecgraf 团队在为 Petrobras 做项目时，把此前的 SOL 与 DEL 两种语言合并，创造出 Lua——名字意为葡语「月亮」。"
     }
   ],
+  "influences": [
+    {
+      "relation": "inspired-by",
+      "name": "Scheme",
+      "note": "轻量与一等函数"
+    }
+  ],
   "releases": [
     {
       "version": "1.0",

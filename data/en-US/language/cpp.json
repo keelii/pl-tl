@@ -30,6 +30,18 @@
       "text": "Bjarne Stroustrup began \"C with Classes\" at Bell Labs — his Cambridge PhD research carried forward into the starting point of C++."
     }
   ],
+  "influences": [
+    {
+      "relation": "derived-from",
+      "id": "c",
+      "note": "C with classes: syntax and low-level model inherited directly"
+    },
+    {
+      "relation": "inspired-by",
+      "name": "Simula",
+      "note": "the origin of classes and inheritance"
+    }
+  ],
   "events": [
     {
       "date": "1995",

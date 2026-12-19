@@ -27,6 +27,13 @@
       "text": "Guido van Rossum 在 CWI 度圣诞假期时，作为兴趣项目开始编写 Python 解释器——他后来称之为「a hobby programming project」。"
     }
   ],
+  "influences": [
+    {
+      "relation": "derived-from",
+      "name": "ABC",
+      "note": "教学语言的直系（Guido 参与过 ABC）"
+    }
+  ],
   "events": [
     {
       "date": "2005-07",

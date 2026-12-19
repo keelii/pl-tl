@@ -682,6 +682,8 @@ func assembleContext(cfg *Config, r rule, p page, st *store, rules []rule, pages
 			pageCtx["featureLinks"] = langFeatureLinks(st.topics(), m)
 			// 相关概念 chips：语言命中的特性主题 → concept 归属去重（数据派生，无业务逻辑）
 			pageCtx["conceptChips"] = langConceptChips(st, langTopicChips(st.topics(), m))
+			// 影响脉络：受影响于（自身 influences 原样）+ 影响了（全语言反向索引派生）
+			pageCtx["influencedBy"], pageCtx["influenced"] = influenceEntries(st, langs, id)
 			// TIOBE 排名图（无数据为 nil，模板整段省略）
 			pageCtx["tiobe"] = tiobeScene(m, st.shared)
 		}
@@ -800,6 +802,69 @@ func langConceptChips(st *store, chips []map[string]any) []map[string]any {
 		chipsOut = append(chipsOut, o["chip"].(map[string]any))
 	}
 	return chipsOut
+}
+
+// influenceEntries 语言详情页的影响脉络数据：influencedBy 为该语言自身 influences
+// 原样透传（含站外纯文本条目）；influenced 为扫描全部语言反向索引——谁引用了它。
+// 条目含 langName/href（站内可链接）或 name（站外专名）与 relation/note。
+func influenceEntries(st *store, langs []any, id string) (by, influenced []map[string]any) {
+	langName := func(lid string) string {
+		for _, l := range langs {
+			if m, _ := l.(map[string]any); m != nil {
+				if m["id"] == lid {
+					n, _ := m["name"].(string)
+					return n
+				}
+			}
+		}
+		return ""
+	}
+	entryOf := func(src map[string]any) map[string]any {
+		e := map[string]any{"relation": src["relation"], "note": src["note"]}
+		if ref, _ := src["id"].(string); ref != "" {
+			e["href"] = "../language/" + ref
+			e["langName"] = langName(ref)
+		}
+		if n, _ := src["name"].(string); n != "" {
+			e["name"] = n
+		}
+		return e
+	}
+	// 受影响于：自身 influences
+	if m, _ := st.get("language/" + id).(map[string]any); m != nil {
+		if list, _ := m["influences"].([]any); list != nil {
+			by = make([]map[string]any, 0, len(list))
+			for _, item := range list {
+				if src, _ := item.(map[string]any); src != nil {
+					by = append(by, entryOf(src))
+				}
+			}
+		}
+	}
+	// 影响了：反向索引（只含站内条目——站外源头无法落地到页面）
+	influenced = []map[string]any{}
+	for _, l := range langs {
+		m, _ := l.(map[string]any)
+		if m == nil || m["id"] == id {
+			continue
+		}
+		list, _ := m["influences"].([]any)
+		for _, item := range list {
+			src, _ := item.(map[string]any)
+			if src == nil {
+				continue
+			}
+			if ref, _ := src["id"].(string); ref == id {
+				e := map[string]any{
+					"relation": src["relation"], "note": src["note"],
+					"href":     "../language/" + m["id"].(string),
+					"langName": m["name"],
+				}
+				influenced = append(influenced, e)
+			}
+		}
+	}
+	return by, influenced
 }
 
 func langHasTopic(topic map[string]any, lang map[string]any) bool {

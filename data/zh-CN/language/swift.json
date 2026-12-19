@@ -20,6 +20,13 @@
       "text": "LLVM 之父 Chris Lattner 在苹果内部启动 Swift 设计，先以个人项目孵化近四年才公开。"
     }
   ],
+  "influences": [
+    {
+      "relation": "inspired-by",
+      "id": "objectivec",
+      "note": "Apple 平台与运行时的传承，接棒者"
+    }
+  ],
   "events": [
     {
       "date": "2015-12-03",

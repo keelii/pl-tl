@@ -21,6 +21,13 @@
       "text": "Ross Ihaka 与 Robert Gentleman 在奥克兰大学开始实现这门 S 语言的 GNU 方言，R 之名来自两人名字的首字母。"
     }
   ],
+  "influences": [
+    {
+      "relation": "derived-from",
+      "name": "S",
+      "note": "S 语言的 GNU 实现"
+    }
+  ],
   "releases": [
     {
       "version": "1.0",

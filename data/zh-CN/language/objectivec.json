@@ -29,6 +29,18 @@
       "text": "Brad Cox 在 ITT 开始研究：能否把 Smalltalk 的对象与消息机制嫁接到 C 上——这项研究成了 Objective-C。"
     }
   ],
+  "influences": [
+    {
+      "relation": "derived-from",
+      "id": "c",
+      "note": "完整兼容 C 的对象层"
+    },
+    {
+      "relation": "inspired-by",
+      "name": "Smalltalk",
+      "note": "消息传递语法与动态派发"
+    }
+  ],
   "events": [
     {
       "date": "1996-12-20",

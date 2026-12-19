@@ -14,6 +14,23 @@
   "website": "https://julialang.org",
   "governance": "Julia 无正式标准，1.0 起冻结语言 API 作为兼容契约；RFC 在 GitHub 公开讨论，MIT 起源的社区与 JuliaLabs 主导演进。发布机制：0.x 长线摸索后转入语义化版本（1.x 兼容承诺），1.6/1.10 为长期支持版。",
   "description": "为科学计算而生：多重派发为中心抽象、LLVM JIT 逼近 C 性能，终结「两语言」问题。",
+  "influences": [
+    {
+      "relation": "influenced",
+      "id": "python",
+      "note": "亲和的语法与科学计算生态定位"
+    },
+    {
+      "relation": "inspired-by",
+      "id": "r",
+      "note": "数据科学的立场"
+    },
+    {
+      "relation": "inspired-by",
+      "name": "Lisp",
+      "note": "宏与同像性"
+    }
+  ],
   "releases": [
     {
       "version": "0.1",

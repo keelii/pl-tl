@@ -25,6 +25,23 @@
       "text": "Mozilla 开始赞助 Rust 的开发，项目从个人爱好走向组织支持。"
     }
   ],
+  "influences": [
+    {
+      "relation": "inspired-by",
+      "id": "cpp",
+      "note": "零开销抽象与 RAII 的信条"
+    },
+    {
+      "relation": "inspired-by",
+      "name": "OCaml/ML",
+      "note": "类型系统的雏形"
+    },
+    {
+      "relation": "inspired-by",
+      "id": "haskell",
+      "note": "类型类→trait 的谱系"
+    }
+  ],
   "events": [
     {
       "date": "2021-02-08",

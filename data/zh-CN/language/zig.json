@@ -15,6 +15,13 @@
   "website": "https://ziglang.org",
   "governance": "Zig 尚无完整语言规范（正式 spec 仍在编写），由创立者 Andrew Kelley 与 Zig 软件基金会（ZSF）主导，提案经 GitHub issue 与核心团队评审，0.x 阶段随时可有破坏性变更。发布机制：2024 年起转向时间驱动（0.12→0.13 仅隔两月，目标约每 4 个月一版）。",
   "description": "定位「更好的 C」：手动内存、显式分配器、comptime 取代宏，尚未发布 1.0。",
+  "influences": [
+    {
+      "relation": "derived-from",
+      "id": "c",
+      "note": "明确的「更好的 C」定位：显式、无隐藏控制流"
+    }
+  ],
   "events": [
     {
       "date": "2023-09-03",

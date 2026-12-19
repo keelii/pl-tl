@@ -73,6 +73,36 @@
   </section>
   {% endif %}
 
+  {% if (page.influencedBy and page.influencedBy | length > 0) or (page.influenced and page.influenced | length > 0) %}
+  <section class="event-card influence-card" style="--lang-color: {{ page.language.color }}">
+    <h2 class="topic-nav-title">{{ "influenceTitle" | t }}</h2>
+    {% if page.influencedBy and page.influencedBy | length > 0 %}
+    <h3 class="influence-sub">{{ "influencedByTitle" | t }}</h3>
+    <ul class="event-list">
+      {% for e in page.influencedBy %}
+      <li class="event-item">
+        <span class="influence-relation">{{ ("influenceRel." ~ e.relation) | t }}</span>
+        {% if e.href %}<a class="influence-lang" href="{{ e.href | safe }}">{{ e.langName }}</a>
+        {% else %}<span class="influence-lang">{{ e.name }}</span>{% endif %}
+        {% if e.note %}<span class="event-text">{{ e.note }}</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% if page.influenced and page.influenced | length > 0 %}
+    <h3 class="influence-sub">{{ "influencedTitle" | t }}</h3>
+    <ul class="event-list">
+      {% for e in page.influenced %}
+      <li class="event-item">
+        <a class="influence-lang" href="{{ e.href | safe }}">{{ e.langName }}</a>
+        {% if e.note %}<span class="event-text">{{ e.note }}</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </section>
+  {% endif %}
+
   {% if page.tiobe %}
   <section class="rank-card" style="--lang-color: {{ page.language.color }}">
     <h2 class="topic-nav-title">{{ "tiobeTitle" | t }}</h2>

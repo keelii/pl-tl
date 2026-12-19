@@ -23,6 +23,18 @@
       "text": "Rich Hickey spent about two years designing this Lisp dialect on his own before releasing it publicly in 2007 — the audio/video processing code he wrote along the way nurtured it."
     }
   ],
+  "influences": [
+    {
+      "relation": "extends",
+      "name": "Lisp",
+      "note": "a modern Lisp dialect: S-expressions and homoiconic macros fully retained"
+    },
+    {
+      "relation": "influenced",
+      "id": "java",
+      "note": "hosting on the JVM shaped its practice"
+    }
+  ],
   "releases": [
     {
       "version": "1.0",

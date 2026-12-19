@@ -27,6 +27,18 @@
       "text": "Rasmus Lerdorf wrote a set of CGI tools for his personal home page — the precursor of PHP (Personal Home Page Tools)."
     }
   ],
+  "influences": [
+    {
+      "relation": "influenced",
+      "id": "perl",
+      "note": "pragmatic scripting and text-processing temperament"
+    },
+    {
+      "relation": "influenced",
+      "id": "c",
+      "note": "syntax family"
+    }
+  ],
   "events": [
     {
       "date": "2002-01",

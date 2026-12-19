@@ -15,6 +15,13 @@
   "website": "https://ziglang.org",
   "governance": "Zig has no complete language specification yet (a formal spec is still being written); it is led by founder Andrew Kelley and the Zig Software Foundation (ZSF), with proposals going through GitHub issues and core-team review, and anything can break during 0.x. Releases: time-driven since 2024 (0.12 → 0.13 was just two months apart, targeting roughly one release every 4 months).",
   "description": "Positioned as a better C: manual memory, explicit allocators, comptime instead of macros — not yet 1.0.",
+  "influences": [
+    {
+      "relation": "derived-from",
+      "id": "c",
+      "note": "explicitly positioned as a better C: explicit, no hidden control flow"
+    }
+  ],
   "events": [
     {
       "date": "2023-09-03",

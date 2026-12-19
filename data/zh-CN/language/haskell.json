@@ -21,6 +21,18 @@
       "text": "波特兰函数式编程研讨会（FPCA 87）上，与会者决定成立委员会，把当时纷乱的惰性函数式语言统一为一门开放标准。"
     }
   ],
+  "influences": [
+    {
+      "relation": "inspired-by",
+      "name": "ML",
+      "note": "类型系统的基础"
+    },
+    {
+      "relation": "inspired-by",
+      "name": "Miranda",
+      "note": "惰性求值的先例"
+    }
+  ],
   "releases": [
     {
       "version": "1.0",

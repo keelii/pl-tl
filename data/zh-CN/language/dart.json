@@ -15,6 +15,18 @@
   "website": "https://dart.dev",
   "governance": "Dart 早年经 ECMA-408 标准化，现行语言规范由 Google 制定与维护，变更经 GitHub 提案与 DEP（Dart Enhancement Process）评审。发布机制：与 Flutter 稳定版同轨（季度节奏），3.0 起主版本号随语言级破坏性变更。",
   "description": "Google 的客户端优先语言，Flutter 的官方语言：健全类型、可预测性能，一套代码多端编译。",
+  "influences": [
+    {
+      "relation": "inspired-by",
+      "id": "java",
+      "note": "类 C 语法与工具形态的蓝本"
+    },
+    {
+      "relation": "influenced",
+      "id": "javascript",
+      "note": "目标生态（Web）塑形"
+    }
+  ],
   "events": [
     {
       "date": "2015-03",

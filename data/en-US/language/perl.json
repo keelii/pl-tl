@@ -28,6 +28,18 @@
       "text": "While writing reporting tools for a bug-report system, Larry Wall found none of the existing tools agreeable and simply wrote a \"glue\" language instead — Perl 1.0 was released on December 18 of that year."
     }
   ],
+  "influences": [
+    {
+      "relation": "influenced",
+      "id": "c",
+      "note": "syntax family"
+    },
+    {
+      "relation": "influenced",
+      "name": "awk/sed",
+      "note": "the text-processing tool lineage"
+    }
+  ],
   "events": [
     {
       "date": "2000-07-19",
