@@ -1,10 +1,3 @@
 <footer class="footer">
-  <nav class="footer-nav" aria-label="Sections">
-    {% set navBase = "" if isDefaultLocale else "/" ~ page.locale %}
-    <a href="{{ navBase | safe }}/">{{ "navHome" | t }}</a>
-    <a href="{{ navBase | safe }}/language/">{{ "navLanguages" | t }}</a>
-    <a href="{{ navBase | safe }}/concepts/">{{ "navConcepts" | t }}</a>
-    <a href="{{ navBase | safe }}/features/">{{ "navFeatures" | t }}</a>
-  </nav>
   <p>{{ "footerNote" | t }} · <a href="https://github.com/keelii/pl-tl/issues">Github</a></p>
 </footer>

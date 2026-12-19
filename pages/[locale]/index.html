@@ -3,10 +3,7 @@
 {% block title %}{{ data.index.site.title }}{% endblock %}
 
 {% block header_actions %}
-<div class="topbar-actions">
-  <input id="search" class="search" type="search" placeholder="{{ "searchPlaceholder" | t }}" autocomplete="off" spellcheck="false">
-  <button id="theme-toggle" class="icon-btn" type="button" aria-label="{{ "themeToggle" | t }}" data-light="{{ "themeLight" | t }}" data-dark="{{ "themeDark" | t }}">🌙</button>
-</div>
+<input id="search" class="search" type="search" placeholder="{{ "searchPlaceholder" | t }}" autocomplete="off" spellcheck="false">
 {% endblock %}
 
 {% block content %}

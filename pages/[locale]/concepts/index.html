@@ -3,14 +3,17 @@
 {% block title %}{{ data.index.site.subtitle }} · {{ "conceptsTitle" | t }} · PL-TL{% endblock %}
 
 {% block header_actions %}
-<div class="topbar-actions">
-  <input id="topic-search" class="search topic-search" type="search" placeholder="{{ "searchPlaceholder" | t }}" autocomplete="off" spellcheck="false">
-  <button id="theme-toggle" class="icon-btn" type="button" aria-label="{{ "themeToggle" | t }}">🌙</button>
-</div>
+<input id="topic-search" class="search topic-search" type="search" placeholder="{{ "searchPlaceholder" | t }}" autocomplete="off" spellcheck="false">
 {% endblock %}
 
 {% block content %}
 <main class="page">
+  {% set navBase = "" if isDefaultLocale else "/" ~ page.locale %}
+  <nav class="breadcrumb" aria-label="{{ "breadcrumbLabel" | t }}">
+    <a href="{{ navBase | safe }}/">{{ "navHome" | t }}</a>
+    <span class="bc-sep" aria-hidden="true">/</span>
+    <span class="bc-current" aria-current="page">{{ "navConcepts" | t }}</span>
+  </nav>
   <section id="index-view">
     <div class="features-head">
       <h1>{{ "conceptsTitle" | t }}</h1>
@@ -20,11 +23,11 @@
       {% for cid in ui.conceptOrder %}
       {% set c = data.concepts[cid] %}
       {% if c %}
-      <div class="topic-card">
-        <h2><a href="{{ cid | safe }}">{{ c.name }}</a>{% if c.nameEn %}<span class="en">{{ c.nameEn }}</span>{% endif %}</h2>
+      <a class="topic-card" href="{{ cid | safe }}">
+        <h2>{{ c.name }}{% if c.nameEn %}<span class="en">{{ c.nameEn }}</span>{% endif %}</h2>
         <p>{{ c.summary }}</p>
         <span class="count">{{ c.relatedFeatures | length }} {{ "featureUnit" | t }}</span>
-      </div>
+      </a>
       {% endif %}
       {% endfor %}
     </div>

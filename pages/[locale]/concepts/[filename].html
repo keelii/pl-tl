@@ -3,16 +3,20 @@
 {% block title %}{{ page.topic.name }}{% if page.topic.nameEn %}（{{ page.topic.nameEn }}）{% endif %}{{ "conceptSuffix" | t }} · PL-TL{% endblock %}
 
 {% block header_actions %}
-<div class="topbar-actions">
-  <input id="topic-search" class="search topic-search" type="search" placeholder="{{ "searchPlaceholder" | t }}" autocomplete="off" spellcheck="false">
-  <button id="theme-toggle" class="icon-btn" type="button" aria-label="{{ "themeToggle" | t }}">🌙</button>
-</div>
+<input id="topic-search" class="search topic-search" type="search" placeholder="{{ "searchPlaceholder" | t }}" autocomplete="off" spellcheck="false">
 {% endblock %}
 
 {% block content %}
 <main class="page">
   <section id="topic-view">
-    <a class="back" href="{{ "./" }}">{{ "allConcepts" | t }}</a>
+    {% set navBase = "" if isDefaultLocale else "/" ~ page.locale %}
+    <nav class="breadcrumb" aria-label="{{ "breadcrumbLabel" | t }}">
+      <a href="{{ navBase | safe }}/">{{ "navHome" | t }}</a>
+      <span class="bc-sep" aria-hidden="true">/</span>
+      <a href="{{ navBase | safe }}/concepts/">{{ "navConcepts" | t }}</a>
+      <span class="bc-sep" aria-hidden="true">/</span>
+      <span class="bc-current" aria-current="page">{{ page.topic.name }}</span>
+    </nav>
     <h1 class="topic-title" id="topic-title">{{ page.topic.name }}{% if page.topic.nameEn %}<span class="en">{{ page.topic.nameEn }}</span>{% endif %}</h1>
     <p class="topic-summary" id="topic-summary">{{ page.topic.summary }}</p>
 

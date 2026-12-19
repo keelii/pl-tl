@@ -39,6 +39,15 @@
     return;
   }
 
+  /* 搜索输入 → 跳回索引页继续过滤（置顶逻辑之前注册：特性/概念详情页通用——
+     概念详情页无 topic-entries，早期 return 不再吞掉搜索监听） */
+  if (searchEl) {
+    searchEl.addEventListener('input', function () {
+      var term = (searchEl.value || '').trim();
+      if (term) location.href = './?q=' + encodeURIComponent(term);
+    });
+  }
+
   /* ---------- 主题页：?lang= 置顶 ---------- */
   var entriesEl = document.getElementById('topic-entries');
   var countEl = document.getElementById('topic-count');
@@ -63,14 +72,6 @@
           (D.parenL || '(') + pinned.querySelector('.topic-entry-head a').textContent + ' ' + (D.pinned || '') + (D.parenR || ')');
       }
     }
-  }
-
-  /* 搜索输入 → 跳回索引页继续过滤 */
-  if (searchEl) {
-    searchEl.addEventListener('input', function () {
-      var term = (searchEl.value || '').trim();
-      if (term) location.href = './?q=' + encodeURIComponent(term);
-    });
   }
 })();
 

@@ -3,15 +3,17 @@
 {% block title %}{{ "langListTitle" | t }} · PL-TL{% endblock %}
 
 {% block header_actions %}
-<div class="topbar-actions">
-  <input id="topic-search" class="search topic-search" type="search" placeholder="{{ "searchPlaceholder" | t }}" autocomplete="off" spellcheck="false">
-  <button id="theme-toggle" class="icon-btn" type="button" aria-label="{{ "themeToggle" | t }}">🌙</button>
-</div>
+<input id="topic-search" class="search topic-search" type="search" placeholder="{{ "searchPlaceholder" | t }}" autocomplete="off" spellcheck="false">
 {% endblock %}
 
 {% block content %}
 <main class="page">
-  <a class="back" href="{{ "/" | asset_url }}">{{ "backToOverview" | t }}</a>
+  {% set navBase = "" if isDefaultLocale else "/" ~ page.locale %}
+  <nav class="breadcrumb" aria-label="{{ "breadcrumbLabel" | t }}">
+    <a href="{{ navBase | safe }}/">{{ "navHome" | t }}</a>
+    <span class="bc-sep" aria-hidden="true">/</span>
+    <span class="bc-current" aria-current="page">{{ "navLanguages" | t }}</span>
+  </nav>
   <div class="features-head">
     <h1>{{ "langList" | t }}</h1>
     <p class="muted">{{ page.languages | length }} {{ "statsSuffix" | t }}</p>

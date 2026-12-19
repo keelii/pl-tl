@@ -50,9 +50,8 @@
         <option value="{{ alt.path }}"{% if alt.locale == page.locale %} selected{% endif %} data-locale="{{ alt.locale }}">{{ ("locale." ~ alt.locale) | t }}</option>
         {% endfor %}
       </select>
-      {% block header_actions %}
+      {% block header_actions %}{% endblock %}
       <button id="theme-toggle" class="icon-btn" type="button" aria-label="{{ "themeToggle" | t }}" data-light="{{ "themeLight" | t }}" data-dark="{{ "themeDark" | t }}">🌙</button>
-      {% endblock %}
     </div>
   </header>
 
