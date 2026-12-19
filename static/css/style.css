@@ -564,7 +564,10 @@ a.chart-tab:hover { color: var(--accent); text-decoration: none; }
 .if-label { font-size: 12px; fill: var(--fg-faint); }
 
 /* 全量影响力图谱（/language/ 索引页）：graph.js 悬停增强——非邻居淡出 */
-.influence-all-card { margin-top: 22px; }
+/* 全量影响力图谱：跳出 860px 容器的全宽区块（内层限宽居中，贴近 demo 画幅） */
+.influence-all-wrap { padding: 0 20px 34px; }
+.influence-all-inner { max-width: 1360px; margin: 0 auto; }
+.influence-all-inner .topic-nav-title { margin-top: 18px; }
 .influence-all-svg { display: block; width: 100%; height: auto; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); }
 .ia-node circle { stroke: var(--card); stroke-width: 1.5; cursor: pointer; transition: opacity .15s; }
 .ia-node a circle { cursor: pointer; }

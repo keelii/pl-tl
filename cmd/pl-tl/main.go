@@ -1105,7 +1105,7 @@ func influenceSceneAll(st *store, langs []any) map[string]any {
 	}
 
 	// ---- 确定性力导向（viewBox 适配 860px 内容容器） ----
-	const W, H = 820.0, 1050.0
+	const W, H = 1320.0, 880.0
 	minBorn, maxBorn := math.Inf(1), math.Inf(-1)
 	for _, id := range order {
 		b := float64(nodes[id].Born)
@@ -1123,20 +1123,20 @@ func influenceSceneAll(st *store, langs []any) map[string]any {
 	for _, id := range order {
 		n := nodes[id]
 		t := (float64(n.Born) - minBorn) / span
-		n.X = 56 + t*(W-112)
-		n.Y = H * (0.16 + 0.66*rand01(n.ID))
-		n.R = 7 + float64(n.In+n.Out)*1.1
-		if n.R > 19 {
-			n.R = 19
+		n.X = 70 + t*(W-140)
+		n.Y = H * (0.18 + 0.64*rand01(n.ID))
+		n.R = 7 + float64(n.In+n.Out)*1.5
+		if n.R > 22 {
+			n.R = 22
 		}
-		if n.External && n.R > 10 {
-			n.R = 10
+		if n.External && n.R > 12 {
+			n.R = 12
 		}
 	}
-	const kRep = 130000.0
-	const kSpring = 0.05
+	const kRep = 260000.0
+	const kSpring = 0.055
 	const kCenter = 0.004
-	const L = 120.0
+	const L = 175.0
 	for it := 0; it < 600; it++ {
 		temp := 1 - float64(it)/600
 		fx := map[string]float64{}
@@ -1147,7 +1147,7 @@ func influenceSceneAll(st *store, langs []any) map[string]any {
 				dx, dy := b.X-a.X, b.Y-a.Y
 				d2 := math.Max(dx*dx+dy*dy, 1)
 				d := math.Sqrt(d2)
-				f := math.Min(kRep/d2, 40)
+				f := math.Min(kRep/d2, 45)
 				ux, uy := dx/d, dy/d
 				fx[a.ID] -= ux * f
 				fy[a.ID] -= uy * f
@@ -1178,13 +1178,13 @@ func influenceSceneAll(st *store, langs []any) map[string]any {
 			n.Vy = (n.Vy + fy[id]) * 0.82
 			n.X += n.Vx * temp
 			n.Y += n.Vy * temp
-			m := n.R + 20
+			m := n.R + 26
 			n.X = math.Min(math.Max(n.X, m), W-m)
-			n.Y = math.Min(math.Max(n.Y, m), H-m-12)
+			n.Y = math.Min(math.Max(n.Y, m), H-m-14)
 		}
 	}
 
-	// ---- 输出：节点（数据序）与边（曲线 d + 端点裁剪 + 箭头留白） ----
+	// ---- 输出：节点（数据序）与边（demo 形态：起点在源心，终点裁剪到目标圆缘外） ----
 	outNodes := make([]map[string]any, 0, len(order))
 	for _, id := range order {
 		n := nodes[id]
@@ -1199,25 +1199,17 @@ func influenceSceneAll(st *store, langs []any) map[string]any {
 		dx, dy := b.X-a.X, b.Y-a.Y
 		l := math.Max(math.Hypot(dx, dy), 0.01)
 		nx, ny := -dy/l, dx/l
-		bend := 0.13 * l
+		bend := 0.14 * l
 		if k%2 == 1 {
 			bend = -bend
 		}
 		cx := (a.X+b.X)/2 + nx*bend
 		cy := (a.Y+b.Y)/2 + ny*bend
-		// 起止裁剪到圆缘外（沿曲线方向）
-		trimQ := func(fromX, fromY, qX, qY, toX, toY, keepR float64) (float64, float64) {
-			// 曲线在 t≈1 处方向：Q→T
-			ux, uy := toX-qX, toY-qY
-			ul := math.Max(math.Hypot(ux, uy), 0.01)
-			return toX - ux/ul*(keepR+7), toY - uy/ul*(keepR+7)
-		}
-		sx, sy := trimQ(a.X, a.Y, cx, cy, b.X, b.Y, 0)
-		sx2, sy2 := b.X-sx, b.Y-sy
-		sl := math.Max(math.Hypot(sx2, sy2), 0.01)
-		sx, sy = b.X-sx2/sl*(a.R+7), b.Y-sy2/sl*(a.R+7)
-		ex, ey := trimQ(a.X, a.Y, cx, cy, b.X, b.Y, b.R)
-		d := fmt.Sprintf("M%.1f,%.1f Q%.1f,%.1f %.1f,%.1f", sx, sy, cx, cy, ex, ey)
+		// 终点沿曲线方向缩回目标圆缘外（箭头不被遮挡）
+		ux, uy := b.X-cx, b.Y-cy
+		ul := math.Max(math.Hypot(ux, uy), 0.01)
+		ex, ey := b.X-ux/ul*(b.R+8), b.Y-uy/ul*(b.R+8)
+		d := fmt.Sprintf("M%.1f,%.1f Q%.1f,%.1f %.1f,%.1f", a.X, a.Y, cx, cy, ex, ey)
 		outEdges = append(outEdges, map[string]any{
 			"from": e[0], "to": e[1], "rel": rels[k], "d": d,
 		})
