@@ -34,6 +34,14 @@
       "note": "syntactic affinity"
     }
   ],
+  "events": [
+    {
+      "date": "2014-04-21",
+      "type": "software",
+      "title": "Phoenix Framework Released",
+      "text": "Chris McCord released Phoenix, a Rails-shaped web framework on Elixir's Erlang VM foundations — productive conventions on top of telecom-grade reliability. Its channels and presence rode the websocket wave and made Elixir a true web platform."
+    }
+  ],
   "releases": [
     {
       "version": "1.0",

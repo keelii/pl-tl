@@ -35,6 +35,14 @@
       "note": "宿主 JVM 的生态与互操作塑造了它的实践面"
     }
   ],
+  "events": [
+    {
+      "date": "2015-10",
+      "type": "software",
+      "title": "Metabase 开源",
+      "text": "Metabase 开源其商业智能工具——人人可用的 SQL 问答、仪表盘与图表，核心以 Clojure 写就。它把这门语言以「数据面前最友好的那张脸」带进成千上万家公司。"
+    }
+  ],
   "releases": [
     {
       "version": "1.0",

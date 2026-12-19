@@ -34,6 +34,14 @@
       "note": "语法亲和度"
     }
   ],
+  "events": [
+    {
+      "date": "2014-04-21",
+      "type": "software",
+      "title": "Phoenix Framework 发布",
+      "text": "Chris McCord 发布 Phoenix——Elixir 在 Erlang 虚拟机之上的 Rails 式 Web 框架：生产力的约定，电信级的可靠。Channels 与 Presence 踏上 websocket 浪潮，把 Elixir 变成真正的 Web 平台。"
+    }
+  ],
   "releases": [
     {
       "version": "1.0",

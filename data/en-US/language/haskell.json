@@ -33,6 +33,26 @@
       "note": "the precedent for lazy evaluation"
     }
   ],
+  "events": [
+    {
+      "date": "2006-08-03",
+      "type": "software",
+      "title": "Pandoc Released",
+      "text": "John MacFarlane released Pandoc, a document converter written in Haskell — Markdown, LaTeX, Word, HTML, and dozens more, translated with the reliability only pure functions buy. The universal adapter of the document world."
+    },
+    {
+      "date": "2007-04-22",
+      "type": "software",
+      "title": "xmonad Released",
+      "text": "The first release of xmonad — a tiling window manager written in Haskell and configured in Haskell itself. A famously small, pure core managing real desktops: the standing proof that lazy functional programming works outside the lab."
+    },
+    {
+      "date": "2013-07-23",
+      "type": "software",
+      "title": "ShellCheck Released",
+      "text": "Vidar Holen released ShellCheck, a static analyzer for shell scripts written in Haskell — a parser for a language nobody specs, catching the classic quoting and word-splitting bugs before they ship. It made shell scripting almost safe."
+    }
+  ],
   "releases": [
     {
       "version": "1.0",

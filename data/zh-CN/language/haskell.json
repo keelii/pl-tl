@@ -33,6 +33,26 @@
       "note": "惰性求值的先例"
     }
   ],
+  "events": [
+    {
+      "date": "2006-08-03",
+      "type": "software",
+      "title": "Pandoc 发布",
+      "text": "John MacFarlane 发布 Pandoc——Haskell 写的文档转换器：Markdown、LaTeX、Word、HTML……几十种格式互译，以纯函数换可靠性。文档世界的万能转接头。"
+    },
+    {
+      "date": "2007-04-22",
+      "type": "software",
+      "title": "xmonad 发布",
+      "text": "xmonad 发布——用 Haskell 写、也用 Haskell 配置的平铺式窗口管理器。千行级的核心管理着真实的桌面，证明纯函数式编程不止会证定理。"
+    },
+    {
+      "date": "2013-07-23",
+      "type": "software",
+      "title": "ShellCheck 发布",
+      "text": "Vidar Holen 发布 ShellCheck——Haskell 写的 shell 脚本静态分析器，专治这门没有规范的语言：引号、分词那些经典坑，上线前就被揪出来。shell 脚本从此几乎安全。"
+    }
+  ],
   "releases": [
     {
       "version": "1.0",

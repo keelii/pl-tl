@@ -63,10 +63,22 @@
       "text": "Ryan Dahl 在 JSConf EU 演示 Node.js：把 V8 搬进服务端，用事件循环承载高并发。JavaScript 自此挣脱浏览器，成为一门全栈语言。"
     },
     {
+      "date": "2010-10-20",
+      "type": "software",
+      "title": "AngularJS 发布",
+      "text": "Miško Hevery 的 AngularJS 把双向数据绑定带进 HTML——谷歌背书，让单页应用成为主流，定义了结构化前端的第一代。它的名字后来活在那场 TypeScript 重写里。"
+    },
+    {
       "date": "2013-05-29",
       "type": "software",
       "title": "React 开源",
       "text": "Facebook 在 JSConf US 上开源 React，组件化与虚拟 DOM 重新定义了前端架构，React 此后常年占据前端框架统治地位。"
+    },
+    {
+      "date": "2014-02",
+      "type": "software",
+      "title": "Vue.js 发布",
+      "text": "尤雨溪发布 Vue.js——渐进式框架，按需取用。从第一篇教程起就平易近人，后来长成前端三大框架之一，在亚洲尤其流行。"
     }
   ],
   "releases": [

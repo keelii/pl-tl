@@ -40,6 +40,12 @@
       "type": "software",
       "title": "VS Code 发布",
       "text": "微软在 Build 大会发布 VS Code——编辑器本体以 TypeScript 写就，它后来成为最流行的开发工具之一，也是 TypeScript 最佳的活广告。"
+    },
+    {
+      "date": "2016-09-14",
+      "type": "software",
+      "title": "Angular 2 发布",
+      "text": "谷歌发布以 TypeScript 从零重写的 Angular 2——巨头的押注让 TypeScript 在大型前端站稳脚跟。Angular 成为 TS 的旗舰门面，「严肃前端」的默认语言就此易主。"
     }
   ],
   "releases": [

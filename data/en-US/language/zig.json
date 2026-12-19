@@ -24,10 +24,22 @@
   ],
   "events": [
     {
+      "date": "2022-11-16",
+      "type": "software",
+      "title": "Tigerbeetle Released",
+      "text": "Joran Dirk Greef and team went public with TigerBeetle — a financial accounting database written in Zig, betting on determinism and auditable correctness. A Zig showcase in the least forgiving domain in computing."
+    },
+    {
       "date": "2023-09-03",
       "type": "software",
       "title": "Bun Released",
       "text": "Jarred Sumner released Bun 1.0 — a JavaScript runtime and bundler written in Zig, touting several times Node's performance and putting Zig on the map."
+    },
+    {
+      "date": "2024-12-26",
+      "type": "software",
+      "title": "Ghostty Released",
+      "text": "Mitchell Hashimoto shipped Ghostty, a GPU-native terminal emulator written in Zig — his return to developer tools after Vagrant and Terraform, and a statement that Zig was ready for the front row of polish."
     }
   ],
   "releases": [

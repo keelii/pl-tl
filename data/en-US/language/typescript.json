@@ -40,6 +40,12 @@
       "type": "software",
       "title": "VS Code Released",
       "text": "Microsoft released VS Code at Build. The editor itself is written in TypeScript; it became one of the most popular development tools — and TypeScript's best advertisement."
+    },
+    {
+      "date": "2016-09-14",
+      "type": "software",
+      "title": "Angular 2 Released",
+      "text": "Google shipped Angular 2, rewritten from scratch in TypeScript — the search giant's choice made the language credible for large-scale front-ends. The Angular line became TypeScript's flagship showcase, and TS the default of serious web applications."
     }
   ],
   "releases": [

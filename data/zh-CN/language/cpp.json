@@ -60,6 +60,18 @@
       "type": "software",
       "title": "Chrome 发布",
       "text": "谷歌发布 Chrome 浏览器，其渲染与脚本引擎（V8）的主体由 C++ 写就——现代浏览器是 C++ 工程能力的最大活体展示。"
+    },
+    {
+      "date": "2009-02",
+      "type": "software",
+      "title": "MongoDB 发布",
+      "text": "10gen 发布 MongoDB——存储 JSON 形态文档、schema 交给应用定义的数据库，用 join 换来横向扩展。Web 2.0 时代的 NoSQL 旗舰，C++ 大规模应用的一面招牌。"
+    },
+    {
+      "date": "2015-11-09",
+      "type": "software",
+      "title": "TensorFlow 开源",
+      "text": "谷歌开源 TensorFlow——以 C++ 为引擎、以数据流图描述计算的机器学习框架。它定义了深度学习框架时代的样子，也把 C++ 带进 AI 技术栈的心脏。"
     }
   ],
   "releases": [

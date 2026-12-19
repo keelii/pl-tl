@@ -36,6 +36,24 @@
   ],
   "events": [
     {
+      "date": "2001-07",
+      "type": "software",
+      "title": "BitTorrent Released",
+      "text": "Bram Cohen debuted BitTorrent, a Python-written client for his swarm-transfer protocol — one download split across many peers. It rewired how the internet moves large files and became the defining force of the P2P era."
+    },
+    {
+      "date": "2005-04",
+      "type": "software",
+      "title": "YouTube Launches",
+      "text": "Chad Hurley, Steve Chen, and Jawed Karim launched YouTube with 'Me at the zoo' — a Python-built site that became the proof a giant consumer platform could run on the language, and later one of the largest Python 3 migrations ever undertaken."
+    },
+    {
+      "date": "2005-04-19",
+      "type": "software",
+      "title": "Mercurial Released",
+      "text": "In the weeks after the BitKeeper fallout, Matt Mackall released Mercurial — distributed version control written in Python, born almost alongside Linus's git. The DVCS wars left it the enduring runner-up, and keeper of Python's own source for nearly a decade."
+    },
+    {
       "date": "2005-07",
       "type": "software",
       "title": "Django Open-Sourced",
@@ -52,6 +70,12 @@
       "type": "software",
       "title": "pandas Begins",
       "text": "Wes McKinney started pandas at AQR, giving Python the missing dataframe piece. Python went on to conquer data science, with pandas as its most important weapon."
+    },
+    {
+      "date": "2010-10",
+      "type": "software",
+      "title": "Instagram Launches",
+      "text": "Kevin Systrom and Mike Krieger launched Instagram on iOS — a photo app built on Django that scaled to tens of millions of users on a famously small team. It became the reference Django success story, and later one of the largest production Python 3 migrations."
     },
     {
       "date": "2018-07-12",

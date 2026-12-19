@@ -52,10 +52,40 @@
       "text": "DHH 把从 Basecamp 抽出的 Rails 框架开源，「约定优于配置」重塑了 Web 开发范式——Ruby 也随之从日本小众语言一跃成为全球主流。"
     },
     {
+      "date": "2006-07-15",
+      "type": "software",
+      "title": "Twitter 上线",
+      "text": "Jack Dorsey、Biz Stone、Evan Williams 向公众开放 Twitter——一个 Rails 造的服务。「失败鲸」年代让它成为「Ruby 能不能扩展」之争的靶心，后来的 JVM 迁移则给出了盖棺定论的答案。"
+    },
+    {
       "date": "2008-04-10",
       "type": "software",
       "title": "GitHub 上线",
       "text": "git 诞生三年后，GitHub 以 Rails 写就上线，让开源协作走进千家万户。Ruby on Rails 也借此成为 2008 年前后最炙手可热的 Web 技术栈。"
+    },
+    {
+      "date": "2009-05-20",
+      "type": "software",
+      "title": "Homebrew 发布",
+      "text": "Max Howell 发布 Homebrew——用 Ruby 写的 macOS 包管理器，formula 就是一小段 Ruby DSL。它成为 Mac 开发者装机的第一件事，macOS 开源生态的守门人。"
+    },
+    {
+      "date": "2010-03-08",
+      "type": "software",
+      "title": "Vagrant 发布",
+      "text": "Mitchell Hashimoto 发布 Vagrant——把开发环境写成代码的 Ruby 工具，一个 Vagrantfile 全搞定。它既种下「基础设施即代码」的习惯，也种下了 HashiCorp；作者后来转向 Go，写出了 Terraform。"
+    },
+    {
+      "date": "2011-10",
+      "type": "software",
+      "title": "GitLab 开源",
+      "text": "Dmytro Zaporozhets 开源第一版 GitLab——管理 git 仓库的 Rails 应用，后与 Sid Sijbrandij 一起长成全员远程的 DevOps 平台：用同一套 Ruby 技术栈筑起的 GitHub 开源对垒者。"
+    },
+    {
+      "date": "2013-02-05",
+      "type": "software",
+      "title": "Discourse 上线",
+      "text": "Stack Overflow 联合创始人 Jeff Atwood 推出 Discourse——Rails 写后端、Ember.js 写前端的现代开源论坛，要让网络讨论重新体面。它后来成为社区论坛的新默认选择。"
     }
   ],
   "releases": [

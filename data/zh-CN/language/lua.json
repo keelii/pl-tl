@@ -28,6 +28,26 @@
       "note": "轻量与一等函数"
     }
   ],
+  "events": [
+    {
+      "date": "2004-11-23",
+      "type": "software",
+      "title": "魔兽世界发布",
+      "text": "暴雪发布《魔兽世界》，UI 完全向 Lua 插件开放——一整代玩家变成程序员，写着团队框架与仇恨统计。插件生态成为 Lua 在嵌入式之外最大的舞台。"
+    },
+    {
+      "date": "2006-09",
+      "type": "software",
+      "title": "Roblox 上线",
+      "text": "Roblox 向公众开放——平台上的每个游戏都用 Lua 搭建与编写。一整代玩家在它的编辑器里长成程序员，Lua 成为数百万人的第一门语言，Roblox 自己长成 UGC 游戏巨头。"
+    },
+    {
+      "date": "2010",
+      "type": "software",
+      "title": "OpenResty 发布",
+      "text": "章亦春（agentzh）发布 OpenResty——把 LuaJIT 嵌进 nginx，让 Web 逻辑直接跑在服务器的事件循环里。它撑起了中国互联网巨头与 Cloudflare 的海量请求，成全了 Lua 与 C 服务器最般配的一次联姻。"
+    }
+  ],
   "releases": [
     {
       "version": "1.0",

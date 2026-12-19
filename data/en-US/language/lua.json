@@ -28,6 +28,26 @@
       "note": "lightweight design and first-class functions"
     }
   ],
+  "events": [
+    {
+      "date": "2004-11-23",
+      "type": "software",
+      "title": "World of Warcraft Released",
+      "text": "Blizzard shipped World of Warcraft with its interface open to Lua addons — a generation of players became programmers writing raid UIs, and the addon ecosystem became Lua's largest stage outside embedded devices."
+    },
+    {
+      "date": "2006-09",
+      "type": "software",
+      "title": "Roblox Launches",
+      "text": "Roblox opened to the public — a platform where every game is built and scripted in Lua. A generation of players grew into programmers inside its editor, making Lua the first language of millions and Roblox a giant of user-created games."
+    },
+    {
+      "date": "2010",
+      "type": "software",
+      "title": "OpenResty Released",
+      "text": "Yichun Zhang (agentzh) released OpenResty — nginx with LuaJIT embedded inside, web logic running within the server's event loop. It carried the massive request rates of China's web giants and Cloudflare, marrying Lua to the C server it deserved."
+    }
+  ],
   "releases": [
     {
       "version": "1.0",

@@ -28,6 +28,14 @@
       "note": "the GNU implementation of S"
     }
   ],
+  "events": [
+    {
+      "date": "2007-06-01",
+      "type": "software",
+      "title": "ggplot2 Released",
+      "text": "Hadley Wickham released ggplot2, a reimplementation of the Grammar of Graphics in R — plots composed layer by layer, from data to aesthetics to geoms. It rewired how the world charts data and made R the lingua franca of statistical graphics."
+    }
+  ],
   "releases": [
     {
       "version": "1.0",

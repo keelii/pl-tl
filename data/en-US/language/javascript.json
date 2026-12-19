@@ -63,10 +63,22 @@
       "text": "Ryan Dahl presented Node.js at JSConf EU: V8 on the server, with an event loop for high concurrency. JavaScript broke out of the browser and became a full-stack language."
     },
     {
+      "date": "2010-10-20",
+      "type": "software",
+      "title": "AngularJS Released",
+      "text": "Miško Hevery's AngularJS brought two-way data binding and behavior to plain HTML. Google-backed, it made single-page applications mainstream and defined the first generation of structured front-end; its name lived on in a full TypeScript rewrite."
+    },
+    {
       "date": "2013-05-29",
       "type": "software",
       "title": "React Open-Sourced",
       "text": "Facebook open-sourced React at JSConf US. Components and the virtual DOM redefined front-end architecture, and React went on to dominate front-end frameworks for years."
+    },
+    {
+      "date": "2014-02",
+      "type": "software",
+      "title": "Vue.js Released",
+      "text": "Evan You released Vue.js, the framework he had prototyped at Google — progressive by design, adoptable a little at a time. Approachable from the first tutorial, it grew into one of the three pillars of front-end development, huge across Asia and beyond."
     }
   ],
   "releases": [

@@ -53,6 +53,18 @@
       "text": "Matt Mullenweg and Mike Little released WordPress as a fork of b2/cafelog. It grew to power nearly half the web — PHP's most successful showcase."
     },
     {
+      "date": "2004-02-04",
+      "type": "software",
+      "title": "Facebook Launches",
+      "text": "Mark Zuckerberg launched TheFacebook from his Harvard dorm room — built in PHP, it grew into the largest PHP deployment the world will likely ever see, and eventually willed HHVM and the Hack language into existence."
+    },
+    {
+      "date": "2011-06",
+      "type": "software",
+      "title": "Laravel Released",
+      "text": "Taylor Otwell released Laravel, the PHP framework that made developer experience the product — Eloquent, Blade, and a console for everything. It turned PHP's second act into its most beloved era."
+    },
+    {
       "date": "2014",
       "title": "PHP 6 Abandoned; Next Version Named PHP 7",
       "text": "PHP 6, stuck for years on its Unicode approach, was abandoned; the community voted to skip the name and call the next major release PHP 7 (shipped in 2015). That is why the version line jumps from 5.6 straight to 7.0."

@@ -35,6 +35,14 @@
       "note": "hosting on the JVM shaped its practice"
     }
   ],
+  "events": [
+    {
+      "date": "2015-10",
+      "type": "software",
+      "title": "Metabase Open-Sourced",
+      "text": "Metabase open-sourced its business-intelligence tool — SQL questions, dashboards, and charts for everyone — with its core written in Clojure. It carried the language into thousands of companies as the friendly face of their data."
+    }
+  ],
   "releases": [
     {
       "version": "1.0",

@@ -44,14 +44,44 @@
   ],
   "events": [
     {
+      "date": "2016-09-14",
+      "type": "software",
+      "title": "ripgrep 发布",
+      "text": "Andrew Gallant（BurntSushi）发布 ripgrep——Rust 写的递归搜索工具 rg，遍历目录匹配正则，快得像只是把文件读了一遍。命令行的性能利器，Rust CLI 的门面担当。"
+    },
+    {
+      "date": "2018-06",
+      "type": "software",
+      "title": "Deno 问世",
+      "text": "Node 之父 Ryan Dahl 携 Deno 归来——用 Rust 在 V8 之上再造 JavaScript/TypeScript 运行时，伴随那场著名的《10 Things I Regret About Node.js》演讲。服务端 JavaScript 的第二次设计，这次是从头规划。"
+    },
+    {
+      "date": "2020-06",
+      "type": "software",
+      "title": "Polars 发布",
+      "text": "Ritchie Vink 发布 Polars——用 Rust 写的 DataFrame 库：惰性执行、多线程、默认并行，快到让「不如直接用数据库」变成懒人答案。pandas 在 Rust 时代的回应。"
+    },
+    {
       "date": "2021-02-08",
       "title": "Rust Foundation 成立",
       "text": "2020 年 Mozilla 大裁员几乎波及全部 Rust 团队，次年 AWS、谷歌、微软、Mozilla、华为联合成立 Rust Foundation——治理与商标独立于单一公司，语言得以长存。"
     },
     {
+      "date": "2022-08-27",
+      "type": "software",
+      "title": "Ruff 发布",
+      "text": "Charlie Marsh 发布 Ruff——用 Rust 写的 Python linter：一个工具取代几十个，速度快出数量级。它掀开了 Python 工具链被 Rust 重写的大幕。"
+    },
+    {
       "date": "2022-12-11",
       "title": "合入 Linux 内核",
       "text": "Linux 6.1 正式合入 Rust 基础支持——内核这块 C 垄断了四十年的领地首次迎来第二门语言，Rust「安全系统语言」的立身之战拿下决定性阵地。"
+    },
+    {
+      "date": "2024-02-15",
+      "type": "software",
+      "title": "uv 发布",
+      "text": "Astral 发布 uv——用 Rust 写的 Python 包安装与依赖解析工具，分钟级的解析被压到秒级。与 Ruff 一道，正式宣告 Python 工具链进入 Rust 时代。"
     }
   ],
   "releases": [

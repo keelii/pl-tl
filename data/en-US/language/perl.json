@@ -42,6 +42,12 @@
   ],
   "events": [
     {
+      "date": "1997",
+      "type": "software",
+      "title": "Slashdot Launches",
+      "text": "Rob Malda launched Slashdot — 'News for Nerds', running on Perl with a comment system that prefigured every social feed. Being linked from it could take a site down: the 'Slashdot effect' was the internet's first traffic phenomenon."
+    },
+    {
       "date": "2000-07-19",
       "title": "Perl 6 Project Launched",
       "text": "A famous mug-smashing outburst at the O'Reilly office after the Perl conference ignited the Perl 6 project. Its ground-up reinvention drained the community's energy for a decade while Perl 5's momentum and talent drained away — widely seen today as the turning point of Perl's decline."

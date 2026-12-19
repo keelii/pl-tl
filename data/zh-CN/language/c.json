@@ -43,16 +43,58 @@
       "text": "Thompson 与 Ritchie 用 C 重写了整个 Unix 内核，首次证明操作系统可以用高级语言写出且跨机器可移植——这一事件把 C 推上了系统编程语言的王座起点。"
     },
     {
+      "date": "1987-03-22",
+      "type": "software",
+      "title": "GNU C 编译器发布",
+      "text": "Richard Stallman 发布 GNU C 编译器的首个公开版本——可移植、带优化的自由软件编译器。GCC 日后编译了 Linux、BSD 与整个自由软件世界，成为 C 的事实标准工具链。"
+    },
+    {
       "date": "1991-09-17",
       "type": "software",
       "title": "Linux 发布",
       "text": "Linus Torvalds 发布 Linux 内核首个版本——一个用 C 写就的类 Unix 内核。此后它从个人项目长成一切基础设施的底座，是「C 仍然统治系统编程」的终极证明。"
     },
     {
+      "date": "1991-11-02",
+      "type": "software",
+      "title": "Vim 发布",
+      "text": "Bram Moolenaar 把 vi 搬上 Amiga，发布第一版 Vim（Vi IMitation）——一个 C 程序撑起三十年的编辑器文化，「编辑器之战」里最长寿的冠军。"
+    },
+    {
+      "date": "1995-04",
+      "type": "software",
+      "title": "Apache HTTP Server 发布",
+      "text": "一群志愿者在 NCSA 服务器补丁的基础上发布 Apache——名字本身就是「a patchy server」的双关。它托管了早期互联网的大部分站点，是 LAMP 里的那个 A，开源服务端栈的定盘星。"
+    },
+    {
+      "date": "1998-03-20",
+      "type": "software",
+      "title": "curl 发布",
+      "text": "Daniel Stenberg 发布 curl——从 IRC 机器人的 httpget 小工具长成的命令行传输利器。如今它装在数十亿台设备里，可能是地球上安装量最大的软件。"
+    },
+    {
+      "date": "2000-08-17",
+      "type": "software",
+      "title": "SQLite 发布",
+      "text": "D. Richard Hipp 发布 SQLite——一个 C 库实现的完整 SQL 数据库：无服务器、单文件。如今它运行在几乎每台手机、每个浏览器里，是史上部署量最大的数据库。"
+    },
+    {
+      "date": "2004-10-04",
+      "type": "software",
+      "title": "nginx 发布",
+      "text": "Igor Sysoev 发布 nginx——为 C10K 问题而生的 web 服务器：Apache 为每个连接派生进程，它以事件驱动取而代之。此后它支撑起全球最繁忙的一批网站，成为代理与负载均衡的标准配置。"
+    },
+    {
       "date": "2005-04-07",
       "type": "software",
       "title": "git 诞生",
       "text": "BitKeeper 收回授权后，Linus 仅用十天便写出 git 并立刻接管 Linux 内核开发。今天，全球几乎所有代码协作都运行在这门 C 写就的工具之上。"
+    },
+    {
+      "date": "2009-06",
+      "type": "software",
+      "title": "Redis 发布",
+      "text": "Salvatore Sanfilippo 为自家实时分析服务造出 Redis——把字符串、列表、哈希做成一个 C 写的内存网络服务，用极简换取极速。它后来成为现代 web 的默认缓存、队列与发布订阅。"
     }
   ],
   "releases": [

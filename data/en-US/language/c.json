@@ -43,16 +43,58 @@
       "text": "Thompson and Ritchie rewrote the entire Unix kernel in C, proving for the first time that an operating system could be written in a high-level language and still be fast and portable — the event that set C on the path to ruling systems programming."
     },
     {
+      "date": "1987-03-22",
+      "type": "software",
+      "title": "GNU C Compiler Released",
+      "text": "Richard Stallman released the first public version of the GNU C Compiler — a portable, optimizing compiler published as free software. GCC would go on to compile Linux, the BSDs, and most of the free software world, becoming C's toolchain of record."
+    },
+    {
       "date": "1991-09-17",
       "type": "software",
       "title": "Linux Released",
       "text": "Linus Torvalds released the first version of the Linux kernel — a Unix-like kernel written in C. It grew from a hobby project into the foundation of nearly all modern infrastructure: the ultimate proof that C still rules systems programming."
     },
     {
+      "date": "1991-11-02",
+      "type": "software",
+      "title": "Vim Released",
+      "text": "Bram Moolenaar posted the first version of Vim — 'Vi IMitation' — a C port of vi for his Amiga. It grew into 'Vi IMproved', the heart of a thirty-year editing culture and the longest-running champion of the editor wars."
+    },
+    {
+      "date": "1995-04",
+      "type": "software",
+      "title": "Apache HTTP Server Released",
+      "text": "A group of volunteers released the Apache HTTP Server, assembled from patches to the NCSA web server — 'a patchy server' in both senses. It hosted most of the early web as the A in LAMP and anchored the open-source server stack."
+    },
+    {
+      "date": "1998-03-20",
+      "type": "software",
+      "title": "curl Released",
+      "text": "Daniel Stenberg released curl, a command-line tool for transferring data over a growing list of protocols — grown from an IRC bot's httpget script. It now ships in billions of devices and is arguably the most installed software on earth."
+    },
+    {
+      "date": "2000-08-17",
+      "type": "software",
+      "title": "SQLite Released",
+      "text": "D. Richard Hipp released SQLite — a full SQL database as a C library, with no server and a single file. It now runs inside virtually every phone, browser, and embedded device on earth, making it the most deployed database in history."
+    },
+    {
+      "date": "2004-10-04",
+      "type": "software",
+      "title": "nginx Released",
+      "text": "Igor Sysoev released nginx, a web server built for the C10K era — event-driven where Apache forked a process per connection. It went on to serve some of the busiest sites on the web and became the standard front for proxying and load balancing."
+    },
+    {
       "date": "2005-04-07",
       "type": "software",
       "title": "git Is Born",
       "text": "After BitKeeper revoked its free license, Linus wrote git in about ten days and immediately took over Linux kernel development with it. Today nearly all software collaboration runs on this tool written in C."
+    },
+    {
+      "date": "2009-06",
+      "type": "software",
+      "title": "Redis Released",
+      "text": "Salvatore Sanfilippo released Redis, an in-memory data store he built while scaling his own analytics startup — strings, lists and hashes as a network service, in C for speed and simplicity. It became the default cache, queue, and pub-sub of the modern web."
     }
   ],
   "releases": [

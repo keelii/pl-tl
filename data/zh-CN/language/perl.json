@@ -42,6 +42,12 @@
   ],
   "events": [
     {
+      "date": "1997",
+      "type": "software",
+      "title": "Slashdot 上线",
+      "text": "Rob Malda 上线 Slashdot——「News for Nerds」，Perl 驱动，评论区比社交媒体早了十年。被它链接一次就能把网站打趴：「Slashdot 效应」是互联网第一代流量事件。"
+    },
+    {
       "date": "2000-07-19",
       "title": "Perl 6 立项",
       "text": "Perl 大会后 O'Reilly 办公室里一场著名的「摔马克杯」事件点燃了 Perl 6 项目——彻底重造的野心耗散了社区十年元气，Perl 5 的迭代与人才随之流失，今天普遍被视为 Perl 由盛转衰的转折点。"

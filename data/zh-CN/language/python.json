@@ -36,6 +36,24 @@
   ],
   "events": [
     {
+      "date": "2001-07",
+      "type": "software",
+      "title": "BitTorrent 发布",
+      "text": "Bram Cohen 发布 BitTorrent——用 Python 写出的首个客户端，把一次下载拆给成百上千个节点。它重写了互联网分发大文件的方式，成为 P2P 时代的定义性力量。"
+    },
+    {
+      "date": "2005-04",
+      "type": "software",
+      "title": "YouTube 上线",
+      "text": "Chad Hurley、Steve Chen、Jawed Karim 以一条《Me at the zoo》开启 YouTube——用 Python 搭建的网站，证明巨型消费平台也能跑在这门语言上；它后来的 Python 3 迁移也是史上规模最大的一次。"
+    },
+    {
+      "date": "2005-04-19",
+      "type": "software",
+      "title": "Mercurial 发布",
+      "text": "BitKeeper 事件后，Matt Mackall 用 Python 写出 Mercurial——与 Linus 的 git 几乎同时降生的分布式版本控制。DVCS 之争它屈居第二，却照管了 Python 自家的源码近十年。"
+    },
+    {
       "date": "2005-07",
       "type": "software",
       "title": "Django 开源",
@@ -52,6 +70,12 @@
       "type": "software",
       "title": "pandas 诞生",
       "text": "Wes McKinney 在 AQR 开始编写 pandas，为 Python 补上数据帧这块拼图。此后 Python 在数据科学版图上一路收割，pandas 是其中最重要的一件兵器。"
+    },
+    {
+      "date": "2010-10",
+      "type": "software",
+      "title": "Instagram 上线",
+      "text": "Kevin Systrom 与 Mike Krieger 上线 iOS 版 Instagram——建在 Django 之上的图片应用，一支小团队撑起数千万用户。它成了 Django 的标杆案例，后来又完成了一次最大规模的生产级 Python 3 迁移。"
     },
     {
       "date": "2018-07-12",

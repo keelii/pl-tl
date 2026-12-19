@@ -47,10 +47,28 @@
       "text": "dotCloud open-sourced its container tooling as Docker — written in Go, it ignited the container revolution and made Go synonymous with cloud computing."
     },
     {
+      "date": "2013-07-04",
+      "type": "software",
+      "title": "Hugo Released",
+      "text": "Steve Francia released Hugo, a static site generator that turned minute-long rebuilds into milliseconds — Go's concurrency and template engine making static publishing a real-time workflow. It became the most-starred site generator on GitHub."
+    },
+    {
       "date": "2014-06-25",
       "type": "software",
       "title": "Kubernetes Announced",
       "text": "Google announced Kubernetes at I/O — a container orchestration platform born from its internal Borg system, written in Go. It became the operating system of cloud-native computing and crowned Go as the language of infrastructure."
+    },
+    {
+      "date": "2014-07-28",
+      "type": "software",
+      "title": "Terraform Announced",
+      "text": "HashiCorp announced Terraform — infrastructure described declaratively and provisioned as code, continuing the Go toolchain tradition of Docker and Kubernetes. It became the lingua franca of cloud provisioning and a fixture of the Go infrastructure ecosystem."
+    },
+    {
+      "date": "2015-01-26",
+      "type": "software",
+      "title": "Prometheus Open-Sourced",
+      "text": "SoundCloud open-sourced Prometheus, the monitoring system its engineers built on Google's Borgmon ideas — a Go server with a pull model and its own query language. It joined Kubernetes at the core of cloud-native observability."
     }
   ],
   "releases": [

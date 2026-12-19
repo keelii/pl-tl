@@ -47,9 +47,27 @@
       "text": "JetBrains 发布 IntelliJ IDEA——用 Java 写就的 Java IDE，其平台后来孵化了 Android Studio 与 PyCharm，证明了 Java 桌面应用生态的成熟。"
     },
     {
+      "date": "2001-11",
+      "type": "software",
+      "title": "Eclipse 开源",
+      "text": "IBM 把自家 Java IDE 捐给新生的 Eclipse 开源项目——价值数千万美元的代码，一次对开源工具链的豪赌。它成为 2000 年代 Java 开发的标准环境，也孕育了日后的 Eclipse 基金会。"
+    },
+    {
+      "date": "2004-03",
+      "type": "software",
+      "title": "Spring Framework 发布",
+      "text": "Rod Johnson 把《Expert One-on-One J2EE》中的框架独立发布为 Spring 1.0——以轻量级依赖注入对抗笨重的 EJB，后来长成企业 Java 的默认写法。"
+    },
+    {
       "date": "2006-11-13",
       "title": "以 GPL 开源",
       "text": "Sun 在 JavaOne 宣布 Java 以 GPL 开源，OpenJDK 由此诞生。此后所有主流发行版——包括 Oracle 自己的 JDK——都建立在 OpenJDK 之上，Java 从一家公司的资产变成全行业的公共底座。"
+    },
+    {
+      "date": "2008-09-23",
+      "type": "software",
+      "title": "Android 发布",
+      "text": "谷歌与开放手机联盟随 HTC Dream 发布 Android 1.0——Linux 内核之上、以 Java 为应用层的移动平台。它把 JVM 装进十亿人的口袋，让 Java 成为智能机时代的默认语言。"
     },
     {
       "date": "2009-05-17",

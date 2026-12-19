@@ -47,9 +47,27 @@
       "text": "JetBrains released IntelliJ IDEA — a Java IDE written in Java. Its platform later gave birth to Android Studio and PyCharm, proof of a mature Java desktop ecosystem."
     },
     {
+      "date": "2001-11",
+      "type": "software",
+      "title": "Eclipse Open-Sourced",
+      "text": "IBM donated its Java IDE to the new open-source Eclipse project — code worth tens of millions, a deliberate bet on open tooling. The SWT-based IDE became the standard Java environment of the 2000s and the seed of the Eclipse Foundation."
+    },
+    {
+      "date": "2004-03",
+      "type": "software",
+      "title": "Spring Framework Released",
+      "text": "Rod Johnson released Spring 1.0, extracted from his book 'Expert One-on-One J2EE' — lightweight dependency injection and plain Java objects against heavyweight EJB. It grew into the default way enterprise Java gets written."
+    },
+    {
       "date": "2006-11-13",
       "title": "Open-Sourced under the GPL",
       "text": "Sun announced at JavaOne that Java would be open-sourced under the GPL, giving birth to OpenJDK. Every major distribution since — including Oracle's own JDK — is built on OpenJDK: Java went from one company's asset to the industry's shared foundation."
+    },
+    {
+      "date": "2008-09-23",
+      "type": "software",
+      "title": "Android Launches",
+      "text": "Google and the Open Handset Alliance launched Android 1.0 with the HTC Dream — a Linux-based platform with Java as its application language. Android put a JVM in a billion pockets and made Java the default language of the smartphone decade."
     },
     {
       "date": "2009-05-17",

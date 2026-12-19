@@ -52,10 +52,40 @@
       "text": "DHH open-sourced the framework he had extracted from Basecamp. \"Convention over configuration\" reshaped web development, and Ruby rose with it from a niche Japanese language to the global mainstream."
     },
     {
+      "date": "2006-07-15",
+      "type": "software",
+      "title": "Twitter Launches",
+      "text": "Jack Dorsey, Biz Stone, and Evan Williams opened Twitter to the public — a Rails-built service whose 'fail whale' years made it the definitive 'can Ruby scale?' debate, and whose later migration to the JVM became the definitive answer."
+    },
+    {
       "date": "2008-04-10",
       "type": "software",
       "title": "GitHub Launches",
       "text": "Three years after git, GitHub — built on Rails — went live and made open-source collaboration mainstream. Ruby on Rails became the hottest web stack of its era."
+    },
+    {
+      "date": "2009-05-20",
+      "type": "software",
+      "title": "Homebrew Released",
+      "text": "Max Howell released Homebrew, a package manager for macOS written in Ruby — formulas as tiny Ruby DSL files, the whole thing built on git. It became the first thing most developers install on a Mac, and the gatekeeper of the macOS open-source ecosystem."
+    },
+    {
+      "date": "2010-03-08",
+      "type": "software",
+      "title": "Vagrant Released",
+      "text": "Mitchell Hashimoto released Vagrant — a Ruby tool that turned development environments into code, one Vagrantfile away. It seeded both the infrastructure-as-code habit and HashiCorp itself, before its author moved on to Go and Terraform."
+    },
+    {
+      "date": "2011-10",
+      "type": "software",
+      "title": "GitLab Open-Sourced",
+      "text": "Dmytro Zaporozhets released the first open-source version of GitLab — a Rails application for managing git repositories that grew, with Sid Sijbrandij, into an all-remote DevOps platform: the open-source alternative to GitHub, built on the same Ruby stack."
+    },
+    {
+      "date": "2013-02-05",
+      "type": "software",
+      "title": "Discourse Launches",
+      "text": "Jeff Atwood — co-founder of Stack Overflow — launched Discourse, an open-source forum platform written in Ruby on Rails with an Ember.js front end. It set out to civilize internet discussion and became the modern default for community forums."
     }
   ],
   "releases": [

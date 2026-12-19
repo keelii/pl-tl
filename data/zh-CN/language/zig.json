@@ -24,10 +24,22 @@
   ],
   "events": [
     {
+      "date": "2022-11-16",
+      "type": "software",
+      "title": "Tigerbeetle 发布",
+      "text": "Joran Dirk Greef 团队公开 TigerBeetle——用 Zig 写的金融记账数据库，以确定性与可审计的正确性为最高纲领。Zig 在最不容出错的领域立下的标杆。"
+    },
+    {
       "date": "2023-09-03",
       "type": "software",
       "title": "Bun 发布",
       "text": "Jarred Sumner 的 Bun 1.0 发布——以 Zig 写就的 JavaScript 运行时与打包器，主打数倍于 Node 的性能，是 Zig 工程能力最出圈的展示。"
+    },
+    {
+      "date": "2024-12-26",
+      "type": "software",
+      "title": "Ghostty 发布",
+      "text": "Mitchell Hashimoto 发布 Ghostty——用 Zig 写的 GPU 终端模拟器，Vagrant 与 Terraform 之后的回归之作。它宣告 Zig 已经撑得起「精致」二字。"
     }
   ],
   "releases": [

@@ -60,6 +60,18 @@
       "type": "software",
       "title": "Chrome Released",
       "text": "Google released Chrome, whose rendering and scripting engines (V8) are written largely in C++ — the modern browser is the biggest live showcase of C++ engineering."
+    },
+    {
+      "date": "2009-02",
+      "type": "software",
+      "title": "MongoDB Released",
+      "text": "10gen released MongoDB, a document database storing JSON-shaped records with schemas defined by the application — trading SQL joins for horizontal scale. The flagship NoSQL store of the web 2.0 era, and a C++ showcase at scale."
+    },
+    {
+      "date": "2015-11-09",
+      "type": "software",
+      "title": "TensorFlow Open-Sourced",
+      "text": "Google open-sourced TensorFlow, the machine-learning framework behind its internal systems — a C++ engine driven through dataflow graphs. It set the shape of the deep-learning framework era and carried C++ into the heart of the AI stack."
     }
   ],
   "releases": [

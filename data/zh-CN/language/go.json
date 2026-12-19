@@ -47,10 +47,28 @@
       "text": "dotCloud 把容器工具以 Docker 之名开源——用 Go 写就的它引爆了容器革命，也让「Go 与云计算」画上等号。"
     },
     {
+      "date": "2013-07-04",
+      "type": "software",
+      "title": "Hugo 发布",
+      "text": "Steve Francia 发布 Hugo——静态网站生成器，把分钟级的重建压缩到毫秒级。Go 的并发与模板引擎让静态发布变成实时工作流，它后来成为 GitHub 上星标最多的网站生成器。"
+    },
+    {
       "date": "2014-06-25",
       "type": "software",
       "title": "Kubernetes 宣布开源",
       "text": "谷歌在 I/O 大会公开 Kubernetes——源自内部 Borg 系统的容器编排平台，以 Go 写就。它后来成为云原生的操作系统，也把 Go 推上基础设施语言王座。"
+    },
+    {
+      "date": "2014-07-28",
+      "type": "software",
+      "title": "Terraform 发布",
+      "text": "HashiCorp 公布 Terraform——以声明式代码描述并供给基础设施，延续 Docker 与 Kubernetes 的 Go 工具链传统。它成为云供给领域的通用语，Go 基础设施生态的又一员大将。"
+    },
+    {
+      "date": "2015-01-26",
+      "type": "software",
+      "title": "Prometheus 开源",
+      "text": "SoundCloud 开源 Prometheus——工程师们参照 Google Borgmon 的思路、以 Go 写就的监控系统：拉取式指标、自带查询语言。它与 Kubernetes 并肩，构成云原生可观测性的核心。"
     }
   ],
   "releases": [

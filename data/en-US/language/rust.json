@@ -44,14 +44,44 @@
   ],
   "events": [
     {
+      "date": "2016-09-14",
+      "type": "software",
+      "title": "ripgrep Released",
+      "text": "Andrew Gallant released ripgrep — 'rg' — a recursive regex search tool in Rust that walks directories at roughly the speed of reading them. It became the power tool of the command line and Rust's showcase for fast native CLIs."
+    },
+    {
+      "date": "2018-06",
+      "type": "software",
+      "title": "Deno Announced",
+      "text": "Node's creator Ryan Dahl returned with Deno — a JavaScript and TypeScript runtime built in Rust on V8, announced with his talk '10 Things I Regret About Node.js'. A second take on server-side JavaScript, this time designed rather than grown."
+    },
+    {
+      "date": "2020-06",
+      "type": "software",
+      "title": "Polars Released",
+      "text": "Ritchie Vink released Polars, a DataFrame library written in Rust — lazy execution, multi-threaded, parallel by default, and fast enough to make 'just use a database' a lazy answer. The pandas answer of the Rust era."
+    },
+    {
       "date": "2021-02-08",
       "title": "Rust Foundation Established",
       "text": "After Mozilla's 2020 layoffs swept through nearly the entire Rust team, AWS, Google, Microsoft, Mozilla and Huawei jointly founded the Rust Foundation — moving governance and trademarks beyond any single company and securing the language's survival."
     },
     {
+      "date": "2022-08-27",
+      "type": "software",
+      "title": "Ruff Released",
+      "text": "Charlie Marsh released Ruff, a Python linter written in Rust — one tool replacing dozens, orders of magnitude faster than what it replaced. It opened the wave of Python tooling rebuilt in Rust."
+    },
+    {
       "date": "2022-12-11",
       "title": "Rust Merged into the Linux Kernel",
       "text": "Linux 6.1 landed initial Rust support — the first new language in the kernel's C-only domain in four decades, a decisive beachhead in Rust's campaign as a safe systems language."
+    },
+    {
+      "date": "2024-02-15",
+      "type": "software",
+      "title": "uv Released",
+      "text": "Astral shipped uv, a Python package installer and resolver written in Rust — dependency graphs that took minutes resolved in seconds. Together with Ruff, it made the Rust rewrite of Python's toolchain official policy."
     }
   ],
   "releases": [

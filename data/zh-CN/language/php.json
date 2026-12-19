@@ -53,6 +53,18 @@
       "text": "Matt Mullenweg 与 Mike Little 以 b2/cafelog 分支为起点发布 WordPress。此后它长成覆盖互联网近半网站的建站系统，是 PHP 最成功的代言。"
     },
     {
+      "date": "2004-02-04",
+      "type": "software",
+      "title": "Facebook 上线",
+      "text": "马克·扎克伯格在哈佛宿舍上线 TheFacebook——用 PHP 写就的它，长成人类历史上最大的 PHP 部署，并在日后逼出了 HHVM 与 Hack 语言。"
+    },
+    {
+      "date": "2011-06",
+      "type": "software",
+      "title": "Laravel 发布",
+      "text": "Taylor Otwell 发布 Laravel——把开发者体验当作品的 PHP 框架：Eloquent ORM、Blade 模板，一切皆可命令行。它让 PHP 的第二个黄金时代变得可爱。"
+    },
+    {
       "date": "2014",
       "title": "PHP 6 流产、定名 PHP 7",
       "text": "PHP 6 因 Unicode 路线反复挣扎多年终被放弃，社区投票跳过「6」直接定名 PHP 7（2015 年发布）。这也是版本线上 5.6 之后直接出现 7.0 的原因。"
