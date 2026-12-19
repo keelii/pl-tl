@@ -45,6 +45,43 @@
   </section>
   {% endif %}
 
+  {# 图表区（历史事件上方）：tab 切换 URL 驱动无 JS；tab 链接带 #charts 锚点——
+     切页后落回图表位置。默认页 = TIOBE（无数据语言默认影响脉络、不出 tab 栏） #}
+  {% if page.hasTiobe %}
+  <nav id="charts" class="chart-tabs" style="--lang-color: {{ page.language.color }}" aria-label="{{ "chartTabsLabel" | t }}">
+    {% if page.chartTab == "influence" %}
+    <a class="chart-tab" href="../{{ page.language.id }}#charts">{{ "tiobeTitle" | t }}</a>
+    <span class="chart-tab active" aria-current="page">{{ "influenceTitle" | t }}</span>
+    {% else %}
+    <span class="chart-tab active" aria-current="page">{{ "tiobeTitle" | t }}</span>
+    <a class="chart-tab" href="{{ page.language.id }}/influence#charts">{{ "influenceTitle" | t }}</a>
+    {% endif %}
+  </nav>
+  {% endif %}
+
+  {% if page.hasTiobe and page.chartTab != "influence" %}
+  <section class="rank-card" style="--lang-color: {{ page.language.color }}">
+    <svg class="rank-chart" role="img" aria-label="{{ "tiobeAria" | t }}" viewBox="0 0 {{ page.tiobe.w }} {{ page.tiobe.h }}" preserveAspectRatio="xMidYMid meet" style="width:100%; height:auto; display:block" data-series="{{ page.tiobe.series }}" data-geo="{{ page.tiobe.geo }}">
+    {% include "partials/rank.svg.jinja" %}
+    </svg>
+  </section>
+  {% else %}
+  {% if page.influence and page.influence.hasContent %}
+  <section class="event-card influence-card" style="--lang-color: {{ page.language.color }}">
+    {% include "partials/influence.svg.jinja" %}
+    <p class="influence-legend">
+      <span class="if-key">{{ "influencedByTitle" | t }} ←</span>
+      <span class="if-key">{{ "influencedTitle" | t }} →</span>
+      <span class="if-line if-line-extends"></span>{{ "influenceRel.extends" | t }}
+      <span class="if-line if-line-derived-from"></span>{{ "influenceRel.derived-from" | t }}
+      <span class="if-line if-line-inspired-by"></span>{{ "influenceRel.inspired-by" | t }}
+      <span class="if-line if-line-influenced"></span>{{ "influenceRel.influenced" | t }}
+      <span class="if-dot"></span>{{ "influenceExternal" | t }}
+    </p>
+  </section>
+  {% endif %}
+  {% endif %}
+
   {% set timeline = (page.language.origins or []) + (page.language.events or []) %}
   {% if timeline %}
   <section class="event-card" style="--lang-color: {{ page.language.color }}">
@@ -64,42 +101,6 @@
     </li>
     {% endfor %}
     </ul>
-  </section>
-  {% endif %}
-
-  {# 图表区：tab 切换（URL 驱动，无 JS）——有 TIOBE 数据才出 tab 栏 #}
-  {% if page.hasTiobe %}
-  <nav class="chart-tabs" style="--lang-color: {{ page.language.color }}" aria-label="{{ "chartTabsLabel" | t }}">
-    {% if page.chartTab == "tiobe" %}
-    <a class="chart-tab" href="../{{ page.language.id }}">{{ "influenceTitle" | t }}</a>
-    <span class="chart-tab active" aria-current="page">{{ "tiobeTitle" | t }}</span>
-    {% else %}
-    <span class="chart-tab active" aria-current="page">{{ "influenceTitle" | t }}</span>
-    <a class="chart-tab" href="{{ page.language.id }}/tiobe">{{ "tiobeTitle" | t }}</a>
-    {% endif %}
-  </nav>
-  {% endif %}
-
-  {% if page.chartTab != "tiobe" %}
-  {% if page.influence and page.influence.hasContent %}
-  <section class="event-card influence-card" style="--lang-color: {{ page.language.color }}">
-    {% include "partials/influence.svg.jinja" %}
-    <p class="influence-legend">
-      <span class="if-key">{{ "influencedByTitle" | t }} ←</span>
-      <span class="if-key">{{ "influencedTitle" | t }} →</span>
-      <span class="if-line if-line-extends"></span>{{ "influenceRel.extends" | t }}
-      <span class="if-line if-line-derived-from"></span>{{ "influenceRel.derived-from" | t }}
-      <span class="if-line if-line-inspired-by"></span>{{ "influenceRel.inspired-by" | t }}
-      <span class="if-line if-line-influenced"></span>{{ "influenceRel.influenced" | t }}
-      <span class="if-dot"></span>{{ "influenceExternal" | t }}
-    </p>
-  </section>
-  {% endif %}
-  {% else %}
-  <section class="rank-card" style="--lang-color: {{ page.language.color }}">
-    <svg class="rank-chart" role="img" aria-label="{{ "tiobeAria" | t }}" viewBox="0 0 {{ page.tiobe.w }} {{ page.tiobe.h }}" preserveAspectRatio="xMidYMid meet" style="width:100%; height:auto; display:block" data-series="{{ page.tiobe.series }}" data-geo="{{ page.tiobe.geo }}">
-    {% include "partials/rank.svg.jinja" %}
-    </svg>
   </section>
   {% endif %}
 

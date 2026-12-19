@@ -9,7 +9,7 @@
 #   make clean      删除编译产物（cmd/pl-tl/pl-tl 与 dist/——均为本地构建，不入库）
 
 BINARY := cmd/pl-tl/pl-tl
-ADDR   ?= 127.0.0.1:8080
+ADDR   ?= 127.0.0.1:8090
 
 .PHONY: all binary site serve deploy test clean
 

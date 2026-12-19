@@ -286,8 +286,8 @@ func TestExpandPages(t *testing.T) {
 		{template: "pages/index.html", pagePath: "/"},
 		{template: "pages/[locale]/language/[filename].html", pagePath: "/language/[filename]", dynamic: true},
 		{template: "pages/[locale]/features/[filename].html", pagePath: "/features/[filename]", dynamic: true},
-		// 中段占位符：/language/[id]/tiobe → /language/{python|rust}/tiobe
-		{template: "pages/[locale]/language/[filename]/tiobe.html", pagePath: "/language/[filename]/tiobe", dynamic: true},
+		// 中段占位符：/language/[id]/influence → /language/{python|rust}/influence
+		{template: "pages/[locale]/language/[filename]/influence.html", pagePath: "/language/[filename]/influence", dynamic: true},
 	}
 	out := expandPages(pages, st)
 	var paths []string
@@ -298,9 +298,9 @@ func TestExpandPages(t *testing.T) {
 		"/",
 		"/features/closure",
 		"/language/python",
-		"/language/python/tiobe",
+		"/language/python/influence",
 		"/language/rust",
-		"/language/rust/tiobe",
+		"/language/rust/influence",
 	}
 	if len(paths) != len(want) {
 		t.Fatalf("展开结果: %v", paths)

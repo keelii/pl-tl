@@ -16,4 +16,5 @@
 
 {% block scripts %}
 <script src="{{ "js/detail.js" | asset_url }}" defer></script>
+{% if page.tiobe %}<script src="{{ "js/rank-chart.js" | asset_url }}" defer></script>{% endif %}
 {% endblock %}

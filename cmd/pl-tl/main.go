@@ -549,11 +549,12 @@ func expandPages(pages []page, st *store) []page {
 	return out
 }
 
-// skipPage 内容缺位的页面跳过生成：/language/{id}/tiobe 但该语言无 TIOBE 数据。
+// skipPage 内容缺位的页面跳过生成：/language/{id}/influence（影响脉络 tab 子页）仅对
+// 有 TIOBE 数据的语言生成——无数据的语言默认页即影响脉络、无 tab 栏，子页无意义。
 // build（渲染与 sitemap）与 serve 共用，保证预览与产物一致。
 func skipPage(st *store, p page) bool {
 	segs := strings.Split(strings.Trim(p.pagePath, "/"), "/")
-	if len(segs) != 3 || segs[0] != "language" || segs[2] != "tiobe" {
+	if len(segs) != 3 || segs[0] != "language" || segs[2] != "influence" {
 		return false
 	}
 	m, _ := st.get("language/" + segs[1]).(map[string]any)
