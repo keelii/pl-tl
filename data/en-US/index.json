@@ -39,6 +39,9 @@
     "influenceTitle": "Influence",
     "chartTabsLabel": "Charts",
     "influenceExternal": "external ancestor",
+    "influenceLegendLineage": "extends / derived",
+    "influenceLegendInspired": "inspired",
+    "influenceLegendInfluenced": "influenced",
     "influencedByTitle": "Influenced by",
     "influencedTitle": "Influenced",
     "influenceRel": {

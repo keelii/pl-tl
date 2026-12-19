@@ -70,12 +70,9 @@
   <section class="event-card influence-card" style="--lang-color: {{ page.language.color }}">
     {% include "partials/influence.svg.jinja" %}
     <p class="influence-legend">
-      <span class="if-key">{{ "influencedByTitle" | t }} ←</span>
-      <span class="if-key">{{ "influencedTitle" | t }} →</span>
-      <span class="if-line if-line-extends"></span>{{ "influenceRel.extends" | t }}
-      <span class="if-line if-line-derived-from"></span>{{ "influenceRel.derived-from" | t }}
-      <span class="if-line if-line-inspired-by"></span>{{ "influenceRel.inspired-by" | t }}
-      <span class="if-line if-line-influenced"></span>{{ "influenceRel.influenced" | t }}
+      <span class="if-line if-line-extends"></span>{{ "influenceLegendLineage" | t }}
+      <span class="if-line if-line-inspired-by"></span>{{ "influenceLegendInspired" | t }}
+      <span class="if-line if-line-influenced"></span>{{ "influenceLegendInfluenced" | t }}
       <span class="if-dot"></span>{{ "influenceExternal" | t }}
     </p>
   </section>

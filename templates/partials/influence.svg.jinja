@@ -6,6 +6,9 @@
       <path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--line-strong)" stroke-width="1.6"/>
     </marker>
   </defs>
+  {# 左右弧方向标签（替代原页脚图例的方向说明） #}
+  <text class="if-label" x="16" y="22" text-anchor="start">← {{ "influencedByTitle" | t }}</text>
+  <text class="if-label" x="{{ page.influence.w - 16 }}" y="22" text-anchor="end">{{ "influencedTitle" | t }} →</text>
   {# 边：左→中心（受影响于）与中心→右（影响了），端点裁剪到圆缘外（箭头不被节点遮挡） #}
   {% for n in page.influence.left %}
   <line class="if-edge if-edge-{{ n.relation }}" x1="{{ n.sx | round(1) }}" y1="{{ n.sy | round(1) }}" x2="{{ n.ax | round(1) }}" y2="{{ n.ay | round(1) }}" marker-end="url(#if-arrow)"><title>{{ n.name }} {{ ("influenceRel." ~ n.relation) | t }} {{ page.influence.center.name }}{% if n.note %}——{{ n.note }}{% endif %}</title></line>

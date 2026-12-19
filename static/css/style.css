@@ -555,13 +555,13 @@ a.chart-tab:hover { color: var(--accent); text-decoration: none; }
   display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
   margin: 10px 0 0; font-size: var(--fs-xs); color: var(--fg-faint);
 }
-.influence-legend .if-key { color: var(--fg-muted); font-weight: 600; }
 .if-line { display: inline-block; width: 22px; height: 0; border-top: 2px solid var(--fg-faint); vertical-align: middle; margin-right: 4px; }
 .if-line-extends { border-top-width: 2.5px; }
 .if-line-derived-from { border-top-width: 1.5px; }
 .if-line-inspired-by { border-top-style: dashed; }
 .if-line-influenced { border-top-style: dotted; opacity: .7; }
 .if-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--fg-faint); vertical-align: middle; margin-right: 4px; }
+.if-label { font-size: 12px; fill: var(--fg-faint); }
 .event-item .event-date {
   white-space: nowrap;
   font-family: var(--mono);
