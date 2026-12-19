@@ -42,6 +42,8 @@
     "influenceLegendLineage": "extends / derived",
     "influenceLegendInspired": "inspired",
     "influenceLegendInfluenced": "influenced",
+    "influenceGraphTitle": "Language Influence",
+    "influenceLegendSize": "node size = connections",
     "influencedByTitle": "Influenced by",
     "influencedTitle": "Influenced",
     "influenceRel": {

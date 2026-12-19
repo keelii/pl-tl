@@ -1,0 +1,20 @@
+{# 全量影响力图谱（/language/ 索引页）：page.influenceAll 由 Go influenceSceneAll
+   拼装（确定性力导向布局）。节点为 SSR <a>；边四档关系样式；交互增强见 graph.js #}
+<svg class="influence-all-svg" id="influence-graph" viewBox="0 0 {{ page.influenceAll.w }} {{ page.influenceAll.h }}" role="img" aria-label="{{ "influenceGraphTitle" | t }}">
+  <defs>
+    <marker id="ia-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--line-strong)" stroke-width="1.6"/>
+    </marker>
+  </defs>
+  {% for e in page.influenceAll.edges %}
+  <path class="if-edge if-edge-{{ e.rel }} ia-edge" data-from="{{ e.from }}" data-to="{{ e.to }}" marker-end="url(#ia-arrow)" d="{{ e.d | safe }}"></path>
+  {% endfor %}
+  {% for n in page.influenceAll.nodes %}
+  <g class="ia-node{% if n.external %} if-ext{% endif %}" data-id="{{ n.id }}" data-href="{{ navBase | safe }}{{ n.href | safe }}">
+    {% if n.href %}<a href="{{ navBase | safe }}{{ n.href | safe }}">{% endif %}
+    <circle cx="{{ n.x | round(1) }}" cy="{{ n.y | round(1) }}" r="{{ n.r | round(1) }}" fill="{% if n.color %}{{ n.color }}{% else %}var(--fg-faint){% endif %}"></circle>
+    {% if n.href %}</a>{% endif %}
+    <text x="{{ n.x | round(1) }}" y="{{ (n.y + n.r + 15) | round(1) }}">{{ n.name }}</text>
+  </g>
+  {% endfor %}
+</svg>

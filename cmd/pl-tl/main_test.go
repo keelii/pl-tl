@@ -446,6 +446,64 @@ func TestInfluenceScene(t *testing.T) {
 	}
 }
 
+// 全量影响力图谱：节点含站外幽灵、坐标有界、确定性两跑一致。
+func TestInfluenceSceneAll(t *testing.T) {
+	st := &store{data: map[string]any{
+		"language/typescript": map[string]any{
+			"id": "typescript", "name": "TypeScript", "color": "#3178c6", "born": float64(2012),
+			"influences": []any{
+				map[string]any{"id": "javascript", "relation": "extends"},
+				map[string]any{"name": "Self", "relation": "inspired-by"},
+			},
+		},
+		"language/javascript": map[string]any{
+			"id": "javascript", "name": "JavaScript", "color": "#f7df1e", "born": float64(1995),
+			"influences": []any{},
+		},
+	}}
+	langs := []any{st.data["language/javascript"], st.data["language/typescript"]}
+	sc := influenceSceneAll(st, langs)
+	nodes := sc["nodes"].([]map[string]any)
+	edges := sc["edges"].([]map[string]any)
+	if len(nodes) != 3 { // ts, js, Self(ghost)
+		t.Fatalf("应 3 节点: %v", nodes)
+	}
+	if len(edges) != 2 {
+		t.Fatalf("应 2 边: %v", edges)
+	}
+	// 幽灵节点无 href；站内节点有 /language/ 绝对链接
+	byID := map[string]map[string]any{}
+	for _, n := range nodes {
+		byID[n["id"].(string)] = n
+	}
+	if byID["ext:Self"]["href"] != "" {
+		t.Fatalf("幽灵节点不应有链接: %v", byID["ext:Self"])
+	}
+	if byID["javascript"]["href"] != "/language/javascript" {
+		t.Fatalf("站内节点链接: %v", byID["javascript"])
+	}
+	// 坐标有界
+	W, H := sc["w"].(float64), sc["h"].(float64)
+	for _, n := range nodes {
+		x, y := n["x"].(float64), n["y"].(float64)
+		if x < 0 || x > W || y < 0 || y > H {
+			t.Fatalf("坐标越界: %v", n)
+		}
+	}
+	// 边的路径 d 存在
+	for _, e := range edges {
+		if d, _ := e["d"].(string); len(d) < 10 {
+			t.Fatalf("边路径异常: %v", e)
+		}
+	}
+	// 确定性
+	a := influenceSceneAll(st, langs)
+	b := influenceSceneAll(st, langs)
+	if fmt.Sprintf("%v", a) != fmt.Sprintf("%v", b) {
+		t.Fatal("两跑应一致")
+	}
+}
+
 // TIOBE 排名图场景：几何正确性与缺数据回退。
 func TestTiobeScene(t *testing.T) {
 	shared := map[string]any{

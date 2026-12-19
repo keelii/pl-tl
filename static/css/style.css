@@ -562,6 +562,27 @@ a.chart-tab:hover { color: var(--accent); text-decoration: none; }
 .if-line-influenced { border-top-style: dotted; opacity: .7; }
 .if-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--fg-faint); vertical-align: middle; margin-right: 4px; }
 .if-label { font-size: 12px; fill: var(--fg-faint); }
+
+/* 全量影响力图谱（/language/ 索引页）：graph.js 悬停增强——非邻居淡出 */
+.influence-all-card { margin-top: 22px; }
+.influence-all-svg { display: block; width: 100%; height: auto; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); }
+.ia-node circle { stroke: var(--card); stroke-width: 1.5; cursor: pointer; transition: opacity .15s; }
+.ia-node a circle { cursor: pointer; }
+.ia-node a:hover circle { stroke: var(--fg); }
+.ia-node text { font-size: 12px; fill: var(--fg-muted); text-anchor: middle; pointer-events: none; }
+.ia-node.if-ext circle { cursor: default; }
+.ia-node.if-ext text { fill: var(--fg-faint); font-style: italic; }
+.influence-all-svg .ia-edge { transition: opacity .15s; }
+.influence-all-svg.focus .ia-edge:not(.hl), .influence-all-svg.focus .ia-node:not(.hl) { opacity: .1; }
+.graph-tip {
+  position: fixed; z-index: 9; pointer-events: none;
+  padding: 6px 10px;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm);
+  box-shadow: var(--shadow);
+  font-size: var(--fs-sm); color: var(--fg-muted);
+  display: none;
+}
+.graph-tip b { color: var(--fg); }
 .event-item .event-date {
   white-space: nowrap;
   font-family: var(--mono);

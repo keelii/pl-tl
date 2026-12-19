@@ -18,6 +18,20 @@
     <h1>{{ "langList" | t }}</h1>
     <p class="muted">{{ page.languages | length }} {{ "statsSuffix" | t }}</p>
   </div>
+
+  {# 全量影响力图谱：悬停高亮邻居、点击进语言页（graph.js 增强；SSR 完整可读） #}
+  <section class="influence-all-card">
+    <h2 class="topic-nav-title">{{ "influenceGraphTitle" | t }}</h2>
+    {% include "partials/influence-all.svg.jinja" %}
+    <p class="influence-legend">
+      <span class="if-line if-line-extends"></span>{{ "influenceLegendLineage" | t }}
+      <span class="if-line if-line-inspired-by"></span>{{ "influenceLegendInspired" | t }}
+      <span class="if-line if-line-influenced"></span>{{ "influenceLegendInfluenced" | t }}
+      <span class="if-dot"></span>{{ "influenceExternal" | t }}
+      <span>{{ "influenceLegendSize" | t }}</span>
+    </p>
+  </section>
+
   <div class="topic-cards" id="topic-cards">
     {% for lang in page.languages %}
     <a class="topic-card" href="{{ lang.id }}">
@@ -30,4 +44,9 @@
   <p class="empty-note" id="feature-empty" hidden>{{ "noMatch" | t }}</p>
 </main>
 
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ "js/features.js" | asset_url }}" defer></script>
+<script src="{{ "js/graph.js" | asset_url }}" defer></script>
 {% endblock %}

@@ -719,6 +719,8 @@ func assembleContext(cfg *Config, r rule, p page, st *store, rules []rule, pages
 		pageCtx["timelineStats"] = map[string]any{"langs": len(langs), "releases": countReleases(langs), "events": countEvents(langs)}
 	case p.pagePath == "/language/":
 		pageCtx["languages"] = langs
+		// 全量影响力图谱（构建期确定性力导向；38 节点 44 边）
+		pageCtx["influenceAll"] = influenceSceneAll(st, langs)
 	case strings.HasPrefix(p.pagePath, "/language/"):
 		segs := strings.Split(strings.Trim(p.pagePath, "/"), "/")
 		id := segs[1]
@@ -1022,6 +1024,249 @@ func idOf(n map[string]any) string {
 		return id
 	}
 	return ""
+}
+
+// influenceAllNode 全量影响力图的节点/边中间结构（/language/ 索引页）。
+type influenceAllNode struct {
+	ID, Name, Color, Href string
+	External              bool
+	Born                  int
+	R, X, Y, Vx, Vy       float64
+	In, Out              int
+}
+
+// influenceSceneAll 全量影响力图谱：全部语言 + 站外源头幽灵节点 + 44 条影响边，
+// 构建期力导向布局（确定性：born 定初始 x、fnv 哈希定 y、排序遍历禁 map 顺序）。
+// 曲线路径 d 与端点裁剪在 Go 内完成——坐标决策归 Go，标记输出归模板。
+func influenceSceneAll(st *store, langs []any) map[string]any {
+	nodes := map[string]*influenceAllNode{}
+	var order []string
+	var edges [][2]string
+	var rels []string
+
+	add := func(n *influenceAllNode) {
+		if _, ok := nodes[n.ID]; !ok {
+			nodes[n.ID] = n
+			order = append(order, n.ID)
+		}
+	}
+	for _, l := range langs {
+		m, _ := l.(map[string]any)
+		if m == nil {
+			continue
+		}
+		id, _ := m["id"].(string)
+		name, _ := m["name"].(string)
+		color, _ := m["color"].(string)
+		born, _ := m["born"].(float64)
+		add(&influenceAllNode{ID: id, Name: name, Color: color, Born: int(born), Href: "/language/" + id})
+	}
+	// 站外源头（数据序确定性：按语言 id 排序后遍历其 influences）
+	sortedLangs := make([]map[string]any, 0, len(langs))
+	for _, l := range langs {
+		if m, _ := l.(map[string]any); m != nil {
+			sortedLangs = append(sortedLangs, m)
+		}
+	}
+	sort.SliceStable(sortedLangs, func(i, j int) bool {
+		a, _ := sortedLangs[i]["id"].(string)
+		b, _ := sortedLangs[j]["id"].(string)
+		return a < b
+	})
+	for _, m := range sortedLangs {
+		lid, _ := m["id"].(string)
+		list, _ := m["influences"].([]any)
+		for _, item := range list {
+			src, _ := item.(map[string]any)
+			if src == nil {
+				continue
+			}
+			rel, _ := src["relation"].(string)
+			if id, _ := src["id"].(string); id != "" {
+				if _, ok := nodes[id]; ok {
+					edges = append(edges, [2]string{id, lid})
+					rels = append(rels, rel)
+					continue
+				}
+			}
+			if name, _ := src["name"].(string); name != "" {
+				gid := "ext:" + name
+				if _, ok := nodes[gid]; !ok {
+					add(&influenceAllNode{ID: gid, Name: name, Color: "", External: true, Born: extBorn(name)})
+				}
+				edges = append(edges, [2]string{gid, lid})
+				rels = append(rels, rel)
+			}
+		}
+	}
+	for _, e := range edges {
+		nodes[e[0]].Out++
+		nodes[e[1]].In++
+	}
+
+	// ---- 确定性力导向（viewBox 适配 860px 内容容器） ----
+	const W, H = 820.0, 800.0
+	minBorn, maxBorn := math.Inf(1), math.Inf(-1)
+	for _, id := range order {
+		b := float64(nodes[id].Born)
+		if b < minBorn {
+			minBorn = b
+		}
+		if b > maxBorn {
+			maxBorn = b
+		}
+	}
+	span := maxBorn - minBorn
+	if span == 0 {
+		span = 1
+	}
+	for _, id := range order {
+		n := nodes[id]
+		t := (float64(n.Born) - minBorn) / span
+		n.X = 56 + t*(W-112)
+		n.Y = H * (0.16 + 0.66*rand01(n.ID))
+		n.R = 7 + float64(n.In+n.Out)*1.1
+		if n.R > 19 {
+			n.R = 19
+		}
+		if n.External && n.R > 10 {
+			n.R = 10
+		}
+	}
+	const kRep = 130000.0
+	const kSpring = 0.05
+	const kCenter = 0.004
+	const L = 120.0
+	for it := 0; it < 600; it++ {
+		temp := 1 - float64(it)/600
+		fx := map[string]float64{}
+		fy := map[string]float64{}
+		for i := 0; i < len(order); i++ {
+			for j := i + 1; j < len(order); j++ {
+				a, b := nodes[order[i]], nodes[order[j]]
+				dx, dy := b.X-a.X, b.Y-a.Y
+				d2 := math.Max(dx*dx+dy*dy, 1)
+				d := math.Sqrt(d2)
+				f := math.Min(kRep/d2, 40)
+				ux, uy := dx/d, dy/d
+				fx[a.ID] -= ux * f
+				fy[a.ID] -= uy * f
+				fx[b.ID] += ux * f
+				fy[b.ID] += uy * f
+			}
+		}
+		for k, e := range edges {
+			a, b := nodes[e[0]], nodes[e[1]]
+			dx, dy := b.X-a.X, b.Y-a.Y
+			d := math.Max(math.Hypot(dx, dy), 0.01)
+			f := kSpring * (d - L)
+			ux, uy := dx/d, dy/d
+			fx[a.ID] += ux * f
+			fy[a.ID] += uy * f
+			fx[b.ID] -= ux * f
+			fy[b.ID] -= uy * f
+			_ = k
+		}
+		for _, id := range order {
+			n := nodes[id]
+			fx[id] += (W/2 - n.X) * kCenter
+			fy[id] += (H/2 - n.Y) * kCenter
+		}
+		for _, id := range order {
+			n := nodes[id]
+			n.Vx = (n.Vx + fx[id]) * 0.82
+			n.Vy = (n.Vy + fy[id]) * 0.82
+			n.X += n.Vx * temp
+			n.Y += n.Vy * temp
+			m := n.R + 20
+			n.X = math.Min(math.Max(n.X, m), W-m)
+			n.Y = math.Min(math.Max(n.Y, m), H-m-12)
+		}
+	}
+
+	// ---- 输出：节点（数据序）与边（曲线 d + 端点裁剪 + 箭头留白） ----
+	outNodes := make([]map[string]any, 0, len(order))
+	for _, id := range order {
+		n := nodes[id]
+		outNodes = append(outNodes, map[string]any{
+			"id": id, "name": n.Name, "color": n.Color, "href": n.Href,
+			"external": n.External, "x": n.X, "y": n.Y, "r": n.R, "in": n.In, "out": n.Out,
+		})
+	}
+	outEdges := make([]map[string]any, 0, len(edges))
+	for k, e := range edges {
+		a, b := nodes[e[0]], nodes[e[1]]
+		dx, dy := b.X-a.X, b.Y-a.Y
+		l := math.Max(math.Hypot(dx, dy), 0.01)
+		nx, ny := -dy/l, dx/l
+		bend := 0.13 * l
+		if k%2 == 1 {
+			bend = -bend
+		}
+		cx := (a.X+b.X)/2 + nx*bend
+		cy := (a.Y+b.Y)/2 + ny*bend
+		// 起止裁剪到圆缘外（沿曲线方向）
+		trimQ := func(fromX, fromY, qX, qY, toX, toY, keepR float64) (float64, float64) {
+			// 曲线在 t≈1 处方向：Q→T
+			ux, uy := toX-qX, toY-qY
+			ul := math.Max(math.Hypot(ux, uy), 0.01)
+			return toX - ux/ul*(keepR+7), toY - uy/ul*(keepR+7)
+		}
+		sx, sy := trimQ(a.X, a.Y, cx, cy, b.X, b.Y, 0)
+		sx2, sy2 := b.X-sx, b.Y-sy
+		sl := math.Max(math.Hypot(sx2, sy2), 0.01)
+		sx, sy = b.X-sx2/sl*(a.R+7), b.Y-sy2/sl*(a.R+7)
+		ex, ey := trimQ(a.X, a.Y, cx, cy, b.X, b.Y, b.R)
+		d := fmt.Sprintf("M%.1f,%.1f Q%.1f,%.1f %.1f,%.1f", sx, sy, cx, cy, ex, ey)
+		outEdges = append(outEdges, map[string]any{
+			"from": e[0], "to": e[1], "rel": rels[k], "d": d,
+		})
+	}
+	return map[string]any{"w": W, "h": H, "nodes": outNodes, "edges": outEdges}
+}
+
+// extBorn 站外源头的虚拟诞生年（仅作布局初值，谱系史公认年代）。
+func extBorn(name string) int {
+	switch name {
+	case "Lisp":
+		return 1958
+	case "B/BCPL":
+		return 1967
+	case "Simula":
+		return 1967
+	case "Oberon/Pascal":
+		return 1970
+	case "ML":
+		return 1973
+	case "Scheme":
+		return 1975
+	case "S":
+		return 1976
+	case "awk/sed":
+		return 1977
+	case "Smalltalk":
+		return 1980
+	case "ABC":
+		return 1980
+	case "Miranda":
+		return 1985
+	case "Erlang":
+		return 1986
+	case "Self":
+		return 1987
+	}
+	return 1975
+}
+
+func rand01(s string) float64 { return float64(fnvHash(s)%10000) / 10000 }
+
+func fnvHash(s string) uint32 {
+	h := uint32(2166136261)
+	for _, c := range s {
+		h ^= uint32(c)
+		h *= 16777619
+	}
+	return h
 }
 
 func langHasTopic(topic map[string]any, lang map[string]any) bool {

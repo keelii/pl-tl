@@ -42,6 +42,8 @@
     "influenceLegendLineage": "扩展 / 派生",
     "influenceLegendInspired": "借鉴",
     "influenceLegendInfluenced": "影响",
+    "influenceGraphTitle": "语言影响力",
+    "influenceLegendSize": "节点大小＝连接数",
     "influencedByTitle": "受影响于",
     "influencedTitle": "影响了",
     "influenceRel": {
