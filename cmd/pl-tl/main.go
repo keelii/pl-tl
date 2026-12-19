@@ -461,12 +461,23 @@ func discoverPages(pagesDir string) ([]page, error) {
 		// 剥离 [locale] 段（模板路径保留字面量）
 		dir = strings.Replace(dir, "[locale]/", "", 1)
 
-		p := page{template: "pages/" + rel}
+		// 占位符段可出现在文件名或目录名（如 language/[filename]/tiobe.html）
+		dynamic := false
+		for _, seg := range strings.Split(strings.TrimSuffix(dir, "/"), "/") {
+			if strings.HasPrefix(seg, "[") {
+				dynamic = true
+				break
+			}
+		}
+		if strings.HasPrefix(base, "[") {
+			dynamic = true
+		}
+
+		p := page{template: "pages/" + rel, dynamic: dynamic}
 		switch {
 		case strings.HasPrefix(base, "["):
 			// 占位符文件：目录名即数据目录，构建时展开为 /{dir}{id}（无尾斜杠）
 			p.pagePath = "/" + strings.TrimSuffix(dir, "/") + "/" + base
-			p.dynamic = true
 		case base == "index":
 			// 目录索引：/{dir}/ （尾斜杠）
 			p.pagePath = "/" + dir
@@ -502,6 +513,8 @@ func dynamicIDs(st *store, dir string) []string {
 }
 
 // expandPages 按当前 locale 数据把 [id] 动态页展开为具体页面。
+// 占位符段可在路径任意位置（如 /language/[id]/tiobe）：其所在目录的数据
+// 文件名替换该段，其余段原样保留（文件式 URL：无尾斜杠）。
 func expandPages(pages []page, st *store) []page {
 	out := make([]page, 0, len(pages))
 	for _, p := range pages {
@@ -509,19 +522,45 @@ func expandPages(pages []page, st *store) []page {
 			out = append(out, p)
 			continue
 		}
-		dir, name, found := strings.Cut(strings.TrimPrefix(p.pagePath, "/"), "/[")
-		if !found || !strings.HasSuffix(name, "]") {
-			continue // 占位符必须是路径末段
+		segs := strings.Split(strings.TrimPrefix(p.pagePath, "/"), "/")
+		idx := -1
+		for i, s := range segs {
+			if strings.HasPrefix(s, "[") {
+				idx = i
+				break
+			}
 		}
+		if idx < 0 {
+			continue // 无占位符段
+		}
+		dir := strings.Join(segs[:idx], "/")
 		for _, id := range dynamicIDs(st, dir) {
+			exp := make([]string, 0, len(segs))
+			exp = append(exp, segs[:idx]...)
+			exp = append(exp, id)
+			exp = append(exp, segs[idx+1:]...)
 			out = append(out, page{
 				template: p.template,
-				pagePath: "/" + dir + "/" + id, // 文件式 URL：无尾斜杠
+				pagePath:  "/" + strings.Join(exp, "/"), // 文件式 URL：无尾斜杠
 			})
 		}
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].pagePath < out[j].pagePath })
 	return out
+}
+
+// skipPage 内容缺位的页面跳过生成：/language/{id}/tiobe 但该语言无 TIOBE 数据。
+// build（渲染与 sitemap）与 serve 共用，保证预览与产物一致。
+func skipPage(st *store, p page) bool {
+	segs := strings.Split(strings.Trim(p.pagePath, "/"), "/")
+	if len(segs) != 3 || segs[0] != "language" || segs[2] != "tiobe" {
+		return false
+	}
+	m, _ := st.get("language/" + segs[1]).(map[string]any)
+	if m == nil {
+		return true
+	}
+	return tiobeScene(m, st.shared) == nil
 }
 
 // build 执行完整构建（原子输出：临时目录全部成功后替换 dist，方案 §11.2）。
@@ -562,6 +601,9 @@ func build(cfg *Config) (int, error) {
 		pages := expandPages(pages, st)
 
 		for _, p := range pages {
+			if skipPage(st, p) {
+				continue // 无 TIOBE 数据的 tab 子页不生成
+			}
 			html, err := eng.render(p.template, assembleContext(cfg, r, p, st, rules, pages))
 			if err != nil {
 				return 0, fmt.Errorf("[%s] %s: %w", r.locale, p.pagePath, err)
@@ -577,6 +619,9 @@ func build(cfg *Config) (int, error) {
 		}
 
 		for _, p := range pages {
+			if skipPage(st, p) {
+				continue
+			}
 			sitemap = append(sitemap, sitemapURL{
 				Loc:        urlPath(r, p.pagePath),
 				Alternates: alternatesFor(rules, p),
@@ -674,7 +719,12 @@ func assembleContext(cfg *Config, r rule, p page, st *store, rules []rule, pages
 	case p.pagePath == "/language/":
 		pageCtx["languages"] = langs
 	case strings.HasPrefix(p.pagePath, "/language/"):
-		id := pathID(p.pagePath)
+		segs := strings.Split(strings.Trim(p.pagePath, "/"), "/")
+		id := segs[1]
+		tab := ""
+		if len(segs) > 2 {
+			tab = segs[2] // 图表 tab 子页（/language/{id}/tiobe）；默认页无第三段
+		}
 		if m, _ := st.get("language/" + id).(map[string]any); m != nil {
 			pageCtx["language"] = m
 			// 特性模块：主题 chips 与「查看对比」链接（SSR，替代 detail.js 匹配）
@@ -685,7 +735,10 @@ func assembleContext(cfg *Config, r rule, p page, st *store, rules []rule, pages
 			// 影响脉络图谱：当前语言居中的局部关系图（左=受影响于，右=影响了；坐标决策归 Go）
 			pageCtx["influence"] = influenceScene(st, langs, id)
 			// TIOBE 排名图（无数据为 nil，模板整段省略）
-			pageCtx["tiobe"] = tiobeScene(m, st.shared)
+			tiobe := tiobeScene(m, st.shared)
+			pageCtx["tiobe"] = tiobe
+			pageCtx["hasTiobe"] = tiobe != nil
+			pageCtx["chartTab"] = tab
 		}
 		pageCtx["langList"] = idNameList(langs)
 	case strings.HasPrefix(p.pagePath, "/features/"):
@@ -1770,6 +1823,9 @@ func serve(cfg *Config, addr string) error {
 		}
 		expanded := expandPages(pages, st)
 		for _, p := range expanded {
+			if skipPage(st, p) {
+				continue
+			}
 			if p.pagePath == clean || p.pagePath == cleanDir {
 				html, err := eng.render(p.template, assembleContext(cfg, rl, p, st, rules, expanded))
 				if err != nil {

@@ -514,6 +514,29 @@ pre.code code {
 .event-list { list-style: none; margin: 0; padding: 0; }
 .event-item { display: flex; margin: 8px 0 0; color: var(--fg-muted); font-size: var(--fs-md); line-height: 1.7; }
 
+/* 语言页图表区：URL 驱动的 tab（无 JS 切换，/language/{id} 与 /language/{id}/tiobe 两页）
+   区块节奏与详情页统一规则一致；选中态沿 chips 约定（前景色 + 语言色下划线） */
+.chart-tabs {
+  margin-top: 16px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 18px;
+}
+.chart-tab {
+  padding: 6px 2px 8px;
+  font-size: var(--fs-md);
+  color: var(--fg-muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+a.chart-tab:hover { color: var(--accent); text-decoration: none; }
+.chart-tab.active {
+  color: var(--fg);
+  font-weight: 600;
+  border-bottom-color: var(--lang-color, var(--accent));
+}
+
 /* 详情页「影响脉络」图谱（SSR SVG，坐标由 Go influenceScene 拼装） */
 .influence-svg { display: block; width: 100%; height: auto; margin-top: 8px; }
 .if-edge { stroke: var(--fg-faint); fill: none; }
