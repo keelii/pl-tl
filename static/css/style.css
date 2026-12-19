@@ -564,18 +564,21 @@ a.chart-tab:hover { color: var(--accent); text-decoration: none; }
 .if-label { font-size: 12px; fill: var(--fg-faint); }
 
 /* 全量影响力图谱（/language/ 索引页）：graph.js 悬停增强——非邻居淡出 */
-/* 全量影响力图谱：跳出 860px 容器的全宽区块（内层限宽居中，贴近 demo 画幅） */
-.influence-all-wrap { padding: 0 20px 34px; }
-.influence-all-inner { max-width: 1360px; margin: 0 auto; }
-.influence-all-inner .topic-nav-title { margin-top: 18px; }
+/* 全量影响力图谱：demo 几何（1320×880）等比缩入内容容器——
+   viewBox 单位按 ×0.62 渲染，字号/描边同步放大补偿 */
+.influence-all-card { margin-top: 26px; }
 .influence-all-svg { display: block; width: 100%; height: auto; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); }
-.ia-node circle { stroke: var(--card); stroke-width: 1.5; cursor: pointer; transition: opacity .15s; }
+.ia-node circle { stroke: var(--card); stroke-width: 2.2; cursor: pointer; transition: opacity .15s; }
 .ia-node a circle { cursor: pointer; }
 .ia-node a:hover circle { stroke: var(--fg); }
-.ia-node text { font-size: 12px; fill: var(--fg-muted); text-anchor: middle; pointer-events: none; }
+.ia-node text { font-size: 18px; fill: var(--fg-muted); text-anchor: middle; pointer-events: none; }
 .ia-node.if-ext circle { cursor: default; }
 .ia-node.if-ext text { fill: var(--fg-faint); font-style: italic; }
 .influence-all-svg .ia-edge { transition: opacity .15s; }
+.influence-all-svg .if-edge-extends { stroke-width: 3.6; }
+.influence-all-svg .if-edge-derived-from { stroke-width: 2.7; }
+.influence-all-svg .if-edge-inspired-by { stroke-width: 2.2; stroke-dasharray: 10 6; }
+.influence-all-svg .if-edge-influenced { stroke-width: 1.8; stroke-dasharray: 3 5; }
 .influence-all-svg.focus .ia-edge:not(.hl), .influence-all-svg.focus .ia-node:not(.hl) { opacity: .1; }
 .graph-tip {
   position: fixed; z-index: 9; pointer-events: none;

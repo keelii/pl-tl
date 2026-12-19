@@ -30,11 +30,9 @@
     {% endfor %}
   </div>
   <p class="empty-note" id="feature-empty" hidden>{{ "noMatch" | t }}</p>
-</main>
 
-{# 全量影响力图谱（全宽，卡片下方）：悬停高亮邻居、点击进语言页（graph.js 增强；SSR 完整可读） #}
-<section class="influence-all-wrap">
-  <div class="influence-all-inner">
+  {# 全量影响力图谱：demo 几何（1320×880 viewBox 等比缩入容器）；字号按比例补偿 #}
+  <section class="influence-all-card">
     <h2 class="topic-nav-title">{{ "influenceGraphTitle" | t }}</h2>
     {% include "partials/influence-all.svg.jinja" %}
     <p class="influence-legend">
@@ -44,8 +42,8 @@
       <span class="if-dot"></span>{{ "influenceExternal" | t }}
       <span>{{ "influenceLegendSize" | t }}</span>
     </p>
-  </div>
-</section>
+  </section>
+</main>
 
 {% endblock %}
 
