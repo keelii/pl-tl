@@ -682,8 +682,8 @@ func assembleContext(cfg *Config, r rule, p page, st *store, rules []rule, pages
 			pageCtx["featureLinks"] = langFeatureLinks(st.topics(), m)
 			// 相关概念 chips：语言命中的特性主题 → concept 归属去重（数据派生，无业务逻辑）
 			pageCtx["conceptChips"] = langConceptChips(st, langTopicChips(st.topics(), m))
-			// 影响脉络：受影响于（自身 influences 原样）+ 影响了（全语言反向索引派生）
-			pageCtx["influencedBy"], pageCtx["influenced"] = influenceEntries(st, langs, id)
+			// 影响脉络图谱：当前语言居中的局部关系图（左=受影响于，右=影响了；坐标决策归 Go）
+			pageCtx["influence"] = influenceScene(st, langs, id)
 			// TIOBE 排名图（无数据为 nil，模板整段省略）
 			pageCtx["tiobe"] = tiobeScene(m, st.shared)
 		}
@@ -804,48 +804,59 @@ func langConceptChips(st *store, chips []map[string]any) []map[string]any {
 	return chipsOut
 }
 
-// influenceEntries 语言详情页的影响脉络数据：influencedBy 为该语言自身 influences
-// 原样透传（含站外纯文本条目）；influenced 为扫描全部语言反向索引——谁引用了它。
-// 条目含 langName/href（站内可链接）或 name（站外专名）与 relation/note。
-func influenceEntries(st *store, langs []any, id string) (by, influenced []map[string]any) {
+// influenceScene 语言详情页的影响脉络图谱数据：当前语言居中，左弧为受影响于
+// （含站外幽灵源头），右弧为影响了（全语言反向索引派生）。只做坐标决策，
+// 标记输出归模板（partials/influence.svg.jinja）。
+func influenceScene(st *store, langs []any, langID string) map[string]any {
 	langName := func(lid string) string {
 		for _, l := range langs {
-			if m, _ := l.(map[string]any); m != nil {
-				if m["id"] == lid {
-					n, _ := m["name"].(string)
-					return n
-				}
+			if m, _ := l.(map[string]any); m != nil && m["id"] == lid {
+				n, _ := m["name"].(string)
+				return n
 			}
 		}
 		return ""
 	}
-	entryOf := func(src map[string]any) map[string]any {
-		e := map[string]any{"relation": src["relation"], "note": src["note"]}
-		if ref, _ := src["id"].(string); ref != "" {
-			e["href"] = "../language/" + ref
-			e["langName"] = langName(ref)
-		}
-		if n, _ := src["name"].(string); n != "" {
-			e["name"] = n
-		}
-		return e
-	}
-	// 受影响于：自身 influences
-	if m, _ := st.get("language/" + id).(map[string]any); m != nil {
-		if list, _ := m["influences"].([]any); list != nil {
-			by = make([]map[string]any, 0, len(list))
-			for _, item := range list {
-				if src, _ := item.(map[string]any); src != nil {
-					by = append(by, entryOf(src))
-				}
+	langColor := func(lid string) string {
+		for _, l := range langs {
+			if m, _ := l.(map[string]any); m != nil && m["id"] == lid {
+				n, _ := m["color"].(string)
+				return n
 			}
 		}
+		return ""
 	}
-	// 影响了：反向索引（只含站内条目——站外源头无法落地到页面）
-	influenced = []map[string]any{}
+	// 站内/站外统一节点：id（站内）或 name（站外）
+	type node struct {
+		ID, Name, Color, Href string
+		External               bool
+	}
+	// 左：自身 influences（受影响于）
+	var left []map[string]any
+	self, _ := st.get("language/" + langID).(map[string]any)
+	if list, _ := self["influences"].([]any); list != nil {
+		for _, item := range list {
+			src, _ := item.(map[string]any)
+			if src == nil {
+				continue
+			}
+			n := map[string]any{"relation": src["relation"], "note": src["note"]}
+			if id, _ := src["id"].(string); id != "" {
+				n["id"], n["name"] = id, langName(id)
+				n["href"], n["color"] = "../language/"+id, langColor(id)
+			} else if name, _ := src["name"].(string); name != "" {
+				n["id"], n["name"], n["external"] = "ext:"+name, name, true
+			} else {
+				continue
+			}
+			left = append(left, n)
+		}
+	}
+	// 右：反向索引（谁引用了本语言；只含站内条目）
+	var right []map[string]any
 	for _, l := range langs {
 		m, _ := l.(map[string]any)
-		if m == nil || m["id"] == id {
+		if m == nil || m["id"] == langID {
 			continue
 		}
 		list, _ := m["influences"].([]any)
@@ -854,17 +865,86 @@ func influenceEntries(st *store, langs []any, id string) (by, influenced []map[s
 			if src == nil {
 				continue
 			}
-			if ref, _ := src["id"].(string); ref == id {
-				e := map[string]any{
+			if ref, _ := src["id"].(string); ref == langID {
+				right = append(right, map[string]any{
+					"id": m["id"], "name": m["name"], "color": m["color"],
+					"href": "../language/" + m["id"].(string),
 					"relation": src["relation"], "note": src["note"],
-					"href":     "../language/" + m["id"].(string),
-					"langName": m["name"],
-				}
-				influenced = append(influenced, e)
+				})
 			}
 		}
 	}
-	return by, influenced
+	// ---- 弧形布局：中心 + 左右半圆（确定性，数据序） ----
+	const W, H = 780.0, 470.0
+	cx, cy := W/2, H/2
+	R := 180.0
+	if n := len(left) + len(right); n > 10 {
+		R = 205.0
+	}
+	nodeOf := func(n map[string]any, side int, i, count int, deg int) map[string]any {
+		r := 7.0 + float64(deg)*1.3
+		if r > 14 {
+			r = 14
+		}
+		if ext, _ := n["external"].(bool); ext && r > 9 {
+			r = 9
+		}
+		// 左弧 θ∈(π/2+δ, 3π/2-δ) 自上而下，右弧对称镜像；δ 留出中轴避让
+		t := 0.5
+		if count > 1 {
+			t = float64(i) / float64(count-1)
+		}
+		t = 0.08 + t*0.84
+		var x, y float64
+		if side < 0 { // 左
+			theta := math.Pi/2 + t*math.Pi
+			x, y = cx+R*math.Cos(theta), cy+R*math.Sin(theta)
+		} else { // 右：镜像（时间自左向右流）
+			theta := math.Pi/2 - t*math.Pi
+			x, y = cx+R*math.Cos(theta), cy+R*math.Sin(theta)
+		}
+		n["x"], n["y"], n["r"] = x, y, r
+		return n
+	}
+	// 度数（全站连接数）供节点大小
+	deg := map[string]int{}
+	for _, l := range langs {
+		if m, _ := l.(map[string]any); m != nil {
+			if list, _ := m["influences"].([]any); list != nil {
+				for _, item := range list {
+					if src, _ := item.(map[string]any); src != nil {
+						if id, _ := src["id"].(string); id != "" {
+							deg[id]++
+						}
+						if id, _ := src["id"].(string); id == langID {
+							deg[langID]++
+						}
+					}
+				}
+			}
+		}
+	}
+	for i, n := range left {
+		nodeOf(n, -1, i, len(left), deg[idOf(n)])
+	}
+	for i, n := range right {
+		nodeOf(n, 1, i, len(right), deg[idOf(n)])
+	}
+	center := map[string]any{
+		"id": langID, "name": langName(langID), "color": langColor(langID),
+		"x": cx, "y": cy, "r": 17.0, "deg": deg[langID],
+	}
+	return map[string]any{
+		"w": W, "h": H, "cx": cx, "cy": cy, "center": center,
+		"left": left, "right": right, "hasContent": len(left) > 0 || len(right) > 0,
+	}
+}
+
+func idOf(n map[string]any) string {
+	if id, _ := n["id"].(string); id != "" {
+		return id
+	}
+	return ""
 }
 
 func langHasTopic(topic map[string]any, lang map[string]any) bool {

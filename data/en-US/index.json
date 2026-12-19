@@ -37,6 +37,7 @@
     "footerNote": "Contributions",
     "featuresTitle": "Feature Comparison",
     "influenceTitle": "Influence",
+    "influenceExternal": "external ancestor",
     "influencedByTitle": "Influenced by",
     "influencedTitle": "Influenced",
     "influenceRel": {

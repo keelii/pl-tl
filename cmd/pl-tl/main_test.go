@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -372,38 +373,67 @@ func TestAssembleContextConcepts(t *testing.T) {
 	}
 }
 
-// 影响脉络：自身 influences 透传（含站外纯文本）；反向索引只收站内条目并带语言名与链接。
-func TestInfluenceEntries(t *testing.T) {
+// 影响脉络图谱：左弧=自身 influences（含站外幽灵），右弧=反向索引；中心为当前语言。
+func TestInfluenceScene(t *testing.T) {
 	st := &store{data: map[string]any{
 		"language/typescript": map[string]any{
-			"id": "typescript", "name": "TypeScript",
+			"id": "typescript", "name": "TypeScript", "color": "#3178c6",
 			"influences": []any{
 				map[string]any{"id": "javascript", "relation": "extends", "note": "类型化超集"},
 				map[string]any{"name": "Self", "relation": "inspired-by", "note": "原型"},
 			},
 		},
-		"language/javascript": map[string]any{"id": "javascript", "name": "JavaScript"},
+		"language/javascript": map[string]any{
+			"id": "javascript", "name": "JavaScript", "color": "#f7df1e",
+			"influences": []any{},
+		},
 	}}
 	langs := []any{st.data["language/javascript"], st.data["language/typescript"]}
 
-	by, _ := influenceEntries(st, langs, "typescript")
-	if len(by) != 2 {
-		t.Fatalf("受影响于应有 2 条: %v", by)
+	sc := influenceScene(st, langs, "typescript")
+	left := sc["left"].([]map[string]any)
+	right := sc["right"].([]map[string]any)
+	if len(left) != 2 || len(right) != 0 {
+		t.Fatalf("TypeScript 左弧 2 右弧 0: %d/%d", len(left), len(right))
 	}
-	if by[0]["href"] != "../language/javascript" || by[0]["langName"] != "JavaScript" {
-		t.Fatalf("站内条目应带链接与名称: %v", by[0])
+	// 左弧第一条站内：链接与名称；第二条站外：无链接
+	if left[0]["href"] != "../language/javascript" || left[0]["name"] != "JavaScript" {
+		t.Fatalf("站内条目应带链接与名称: %v", left[0])
 	}
-	if by[1]["name"] != "Self" || by[1]["href"] != nil {
-		t.Fatalf("站外条目应为纯文本无链接: %v", by[1])
+	if _, hasHref := left[1]["href"]; hasHref {
+		t.Fatalf("站外条目不应有链接: %v", left[1])
+	}
+	if left[1]["external"] != true {
+		t.Fatalf("站外条目应标记 external: %v", left[1])
+	}
+	// 中心节点
+	c := sc["center"].(map[string]any)
+	if c["name"] != "TypeScript" || c["id"] != "typescript" {
+		t.Fatalf("中心节点错误: %v", c)
+	}
+	// 坐标在 viewBox 内
+	for _, n := range left {
+		x, y := n["x"].(float64), n["y"].(float64)
+		if x < 0 || x > sc["w"].(float64) || y < 0 || y > sc["h"].(float64) {
+			t.Fatalf("左弧坐标越界: %v", n)
+		}
+	}
+	// 左弧 x 应小于中心（左侧）
+	if left[0]["x"].(float64) >= c["x"].(float64) {
+		t.Fatalf("左弧应在中心左侧: %v vs %v", left[0]["x"], c["x"])
 	}
 
-	// 反向：JavaScript 被 TypeScript 引用
-	_, jsInfluenced := influenceEntries(st, langs, "javascript")
-	if len(jsInfluenced) != 1 || jsInfluenced[0]["langName"] != "TypeScript" {
-		t.Fatalf("JavaScript 应被 TypeScript 引用: %v", jsInfluenced)
+	// 反向：JavaScript 被 TypeScript 引用 → 右弧 1 条
+	scJS := influenceScene(st, langs, "javascript")
+	r := scJS["right"].([]map[string]any)
+	if len(r) != 1 || r[0]["name"] != "TypeScript" || r[0]["href"] != "../language/typescript" {
+		t.Fatalf("JavaScript 右弧应含 TypeScript: %v", r)
 	}
-	if jsInfluenced[0]["relation"] != "extends" {
-		t.Fatalf("反向条目应携带 relation: %v", jsInfluenced[0])
+	// 确定性：两跑一致
+	a := influenceScene(st, langs, "typescript")
+	b := influenceScene(st, langs, "typescript")
+	if fmt.Sprintf("%v", a) != fmt.Sprintf("%v", b) {
+		t.Fatal("布局应确定性一致")
 	}
 }
 

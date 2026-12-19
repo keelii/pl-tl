@@ -1,0 +1,38 @@
+{# 影响脉络图谱（语言详情页）：page.influence 由 Go influenceScene 拼装
+   中心=当前语言，左弧=受影响于（含站外幽灵），右弧=影响了；节点为 SSR <a> 链接 #}
+<svg class="influence-svg" viewBox="0 0 {{ page.influence.w }} {{ page.influence.h }}" role="img" aria-label="{{ page.language.name }}{{ "influenceTitle" | t }}">
+  <defs>
+    <marker id="if-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--line-strong)" stroke-width="1.6"/>
+    </marker>
+  </defs>
+  {# 边：左→中心（受影响于）与中心→右（影响了），四档关系样式 #}
+  {% for n in page.influence.left %}
+  <line class="if-edge if-edge-{{ n.relation }}" x1="{{ n.x | round(1) }}" y1="{{ n.y | round(1) }}" x2="{{ page.influence.cx | round(1) }}" y2="{{ page.influence.cy | round(1) }}" marker-end="url(#if-arrow)"><title>{{ n.name }} {{ ("influenceRel." ~ n.relation) | t }} {{ page.influence.center.name }}{% if n.note %}——{{ n.note }}{% endif %}</title></line>
+  {% endfor %}
+  {% for n in page.influence.right %}
+  <line class="if-edge if-edge-{{ n.relation }}" x1="{{ page.influence.cx | round(1) }}" y1="{{ page.influence.cy | round(1) }}" x2="{{ n.x | round(1) }}" y2="{{ n.y | round(1) }}" marker-end="url(#if-arrow)"><title>{{ page.influence.center.name }} {{ ("influenceRel." ~ n.relation) | t }} {{ n.name }}{% if n.note %}——{{ n.note }}{% endif %}</title></line>
+  {% endfor %}
+  {# 节点：左/右弧（站内 <a> 链接，站外幽灵纯文本） #}
+  {% for n in page.influence.left %}
+  <g class="if-node{% if n.external %} if-ext{% endif %}">
+    {% if n.href %}<a href="{{ n.href | safe }}">{% endif %}
+    <circle cx="{{ n.x | round(1) }}" cy="{{ n.y | round(1) }}" r="{{ n.r | round(1) }}" fill="{% if n.color %}{{ n.color }}{% else %}var(--fg-faint){% endif %}"></circle>
+    {% if n.href %}</a>{% endif %}
+    <text x="{{ n.x | round(1) }}" y="{{ (n.y + n.r + 15) | round(1) }}">{{ n.name }}</text>
+  </g>
+  {% endfor %}
+  {% for n in page.influence.right %}
+  <g class="if-node{% if n.external %} if-ext{% endif %}">
+    {% if n.href %}<a href="{{ n.href | safe }}">{% endif %}
+    <circle cx="{{ n.x | round(1) }}" cy="{{ n.y | round(1) }}" r="{{ n.r | round(1) }}" fill="{% if n.color %}{{ n.color }}{% else %}var(--fg-faint){% endif %}"></circle>
+    {% if n.href %}</a>{% endif %}
+    <text x="{{ n.x | round(1) }}" y="{{ (n.y + n.r + 15) | round(1) }}">{{ n.name }}</text>
+  </g>
+  {% endfor %}
+  {# 中心节点 #}
+  <g class="if-node if-center">
+    <circle cx="{{ page.influence.cx | round(1) }}" cy="{{ page.influence.cy | round(1) }}" r="{{ page.influence.center.r | round(1) }}" fill="{{ page.influence.center.color }}"></circle>
+    <text x="{{ page.influence.cx | round(1) }}" y="{{ (page.influence.cy + page.influence.center.r + 15) | round(1) }}">{{ page.influence.center.name }}</text>
+  </g>
+</svg>
