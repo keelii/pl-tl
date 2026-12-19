@@ -16,7 +16,7 @@
   {# 节点：左/右弧（站内 <a> 链接，站外幽灵纯文本） #}
   {% for n in page.influence.left %}
   <g class="if-node{% if n.external %} if-ext{% endif %}">
-    {% if n.href %}<a href="{{ n.href | safe }}">{% endif %}
+    {% if n.href %}<a href="{{ navBase | safe }}{{ n.href | safe }}">{% endif %}
     <circle cx="{{ n.x | round(1) }}" cy="{{ n.y | round(1) }}" r="{{ n.r | round(1) }}" fill="{% if n.color %}{{ n.color }}{% else %}var(--fg-faint){% endif %}"></circle>
     {% if n.href %}</a>{% endif %}
     <text x="{{ n.x | round(1) }}" y="{{ (n.y + n.r + 15) | round(1) }}">{{ n.name }}</text>
@@ -24,7 +24,7 @@
   {% endfor %}
   {% for n in page.influence.right %}
   <g class="if-node{% if n.external %} if-ext{% endif %}">
-    {% if n.href %}<a href="{{ n.href | safe }}">{% endif %}
+    {% if n.href %}<a href="{{ navBase | safe }}{{ n.href | safe }}">{% endif %}
     <circle cx="{{ n.x | round(1) }}" cy="{{ n.y | round(1) }}" r="{{ n.r | round(1) }}" fill="{% if n.color %}{{ n.color }}{% else %}var(--fg-faint){% endif %}"></circle>
     {% if n.href %}</a>{% endif %}
     <text x="{{ n.x | round(1) }}" y="{{ (n.y + n.r + 15) | round(1) }}">{{ n.name }}</text>

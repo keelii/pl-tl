@@ -24,7 +24,7 @@
   <nav class="topic-nav" id="topic-nav" style="--lang-color: {{ page.language.color }}">
     <h2 class="topic-nav-title">{{ "features" | t }}</h2>
     {% for c in page.topicChips %}
-    <a class="topic-chip" href="../features/{{ c.id }}?lang={{ page.language.id }}" title="{{ c.summary }}">{{ c.name }}</a>
+    <a class="topic-chip" href="{{ navBase | safe }}/features/{{ c.id }}?lang={{ page.language.id }}" title="{{ c.summary }}">{{ c.name }}</a>
     {% endfor %}
   </nav>
   {% endif %}
@@ -33,7 +33,7 @@
   <nav class="topic-nav" style="--lang-color: {{ page.language.color }}">
     <h2 class="topic-nav-title">{{ "conceptsTitle" | t }}</h2>
     {% for c in page.conceptChips %}
-    <a class="topic-chip" href="../concepts/{{ c.id }}" title="{{ c.summary }}">{{ c.name }}</a>
+    <a class="topic-chip" href="{{ navBase | safe }}/concepts/{{ c.id }}" title="{{ c.summary }}">{{ c.name }}</a>
     {% endfor %}
   </nav>
   {% endif %}
@@ -119,7 +119,7 @@
         {% if rel.features %}
         <ul class="feature-list">
           {% for f in rel.features %}
-          <li><strong>{{ f.name }}</strong>{% if page.featureLinks[f.name] %}<a class="topic-link" href="../features/{{ page.featureLinks[f.name] }}?lang={{ page.language.id }}">↗ {{ "viewDetails" | t }}</a>{% endif %}<p>{{ f.description }}</p></li>
+          <li><strong>{{ f.name }}</strong>{% if page.featureLinks[f.name] %}<a class="topic-link" href="{{ navBase | safe }}/features/{{ page.featureLinks[f.name] }}?lang={{ page.language.id }}">↗ {{ "viewDetails" | t }}</a>{% endif %}<p>{{ f.description }}</p></li>
           {% endfor %}
         </ul>
         {% endif %}

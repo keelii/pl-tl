@@ -897,7 +897,7 @@ func influenceScene(st *store, langs []any, langID string) map[string]any {
 			n := map[string]any{"relation": src["relation"], "note": src["note"]}
 			if id, _ := src["id"].(string); id != "" {
 				n["id"], n["name"] = id, langName(id)
-				n["href"], n["color"] = "../language/"+id, langColor(id)
+				n["href"], n["color"] = "/language/"+id, langColor(id)
 			} else if name, _ := src["name"].(string); name != "" {
 				n["id"], n["name"], n["external"] = "ext:"+name, name, true
 			} else {
@@ -922,7 +922,7 @@ func influenceScene(st *store, langs []any, langID string) map[string]any {
 			if ref, _ := src["id"].(string); ref == langID {
 				right = append(right, map[string]any{
 					"id": m["id"], "name": m["name"], "color": m["color"],
-					"href": "../language/" + m["id"].(string),
+					"href": "/language/" + m["id"].(string),
 					"relation": src["relation"], "note": src["note"],
 				})
 			}

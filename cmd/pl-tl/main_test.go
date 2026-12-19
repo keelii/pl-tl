@@ -406,7 +406,7 @@ func TestInfluenceScene(t *testing.T) {
 		t.Fatalf("TypeScript 左弧 2 右弧 0: %d/%d", len(left), len(right))
 	}
 	// 左弧第一条站内：链接与名称；第二条站外：无链接
-	if left[0]["href"] != "../language/javascript" || left[0]["name"] != "JavaScript" {
+	if left[0]["href"] != "/language/javascript" || left[0]["name"] != "JavaScript" {
 		t.Fatalf("站内条目应带链接与名称: %v", left[0])
 	}
 	if _, hasHref := left[1]["href"]; hasHref {
@@ -435,7 +435,7 @@ func TestInfluenceScene(t *testing.T) {
 	// 反向：JavaScript 被 TypeScript 引用 → 右弧 1 条
 	scJS := influenceScene(st, langs, "javascript")
 	r := scJS["right"].([]map[string]any)
-	if len(r) != 1 || r[0]["name"] != "TypeScript" || r[0]["href"] != "../language/typescript" {
+	if len(r) != 1 || r[0]["name"] != "TypeScript" || r[0]["href"] != "/language/typescript" {
 		t.Fatalf("JavaScript 右弧应含 TypeScript: %v", r)
 	}
 	// 确定性：两跑一致
