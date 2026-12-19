@@ -1105,7 +1105,7 @@ func influenceSceneAll(st *store, langs []any) map[string]any {
 	}
 
 	// ---- 确定性力导向（viewBox 适配 860px 内容容器） ----
-	const W, H = 820.0, 800.0
+	const W, H = 820.0, 1050.0
 	minBorn, maxBorn := math.Inf(1), math.Inf(-1)
 	for _, id := range order {
 		b := float64(nodes[id].Born)
