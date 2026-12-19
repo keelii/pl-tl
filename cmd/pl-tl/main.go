@@ -983,6 +983,29 @@ func influenceScene(st *store, langs []any, langID string) map[string]any {
 	for i, n := range right {
 		nodeOf(n, 1, i, len(right), deg[idOf(n)])
 	}
+	centerR := 17.0
+	// 边端点裁剪到圆缘外 7px（箭头落点不被节点遮挡；坐标决策归 Go）
+	// 左弧边：节点圆缘 → 中心圆缘；右弧边：中心圆缘 → 节点圆缘
+	trim := func(fromX, fromY, toX, toY, keepR float64) (float64, float64) {
+		dx, dy := toX-fromX, toY-fromY
+		d := math.Max(math.Hypot(dx, dy), 0.01)
+		return toX - dx/d*(keepR+7), toY - dy/d*(keepR+7)
+	}
+	for _, n := range left {
+		x, y := n["x"].(float64), n["y"].(float64)
+		r := n["r"].(float64)
+		// 起点在节点圆缘、终点在中心圆缘
+		sx, sy := trim(cx, cy, x, y, r)
+		ax, ay := trim(x, y, cx, cy, centerR)
+		n["sx"], n["sy"], n["ax"], n["ay"] = sx, sy, ax, ay
+	}
+	for _, n := range right {
+		x, y := n["x"].(float64), n["y"].(float64)
+		r := n["r"].(float64)
+		sx, sy := trim(x, y, cx, cy, centerR)
+		ax, ay := trim(cx, cy, x, y, r)
+		n["sx"], n["sy"], n["ax"], n["ay"] = sx, sy, ax, ay
+	}
 	center := map[string]any{
 		"id": langID, "name": langName(langID), "color": langColor(langID),
 		"x": cx, "y": cy, "r": 17.0, "deg": deg[langID],

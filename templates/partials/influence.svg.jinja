@@ -6,12 +6,12 @@
       <path d="M0,1 L9,5 L0,9" fill="none" stroke="var(--line-strong)" stroke-width="1.6"/>
     </marker>
   </defs>
-  {# 边：左→中心（受影响于）与中心→右（影响了），四档关系样式 #}
+  {# 边：左→中心（受影响于）与中心→右（影响了），端点裁剪到圆缘外（箭头不被节点遮挡） #}
   {% for n in page.influence.left %}
-  <line class="if-edge if-edge-{{ n.relation }}" x1="{{ n.x | round(1) }}" y1="{{ n.y | round(1) }}" x2="{{ page.influence.cx | round(1) }}" y2="{{ page.influence.cy | round(1) }}" marker-end="url(#if-arrow)"><title>{{ n.name }} {{ ("influenceRel." ~ n.relation) | t }} {{ page.influence.center.name }}{% if n.note %}——{{ n.note }}{% endif %}</title></line>
+  <line class="if-edge if-edge-{{ n.relation }}" x1="{{ n.sx | round(1) }}" y1="{{ n.sy | round(1) }}" x2="{{ n.ax | round(1) }}" y2="{{ n.ay | round(1) }}" marker-end="url(#if-arrow)"><title>{{ n.name }} {{ ("influenceRel." ~ n.relation) | t }} {{ page.influence.center.name }}{% if n.note %}——{{ n.note }}{% endif %}</title></line>
   {% endfor %}
   {% for n in page.influence.right %}
-  <line class="if-edge if-edge-{{ n.relation }}" x1="{{ page.influence.cx | round(1) }}" y1="{{ page.influence.cy | round(1) }}" x2="{{ n.x | round(1) }}" y2="{{ n.y | round(1) }}" marker-end="url(#if-arrow)"><title>{{ page.influence.center.name }} {{ ("influenceRel." ~ n.relation) | t }} {{ n.name }}{% if n.note %}——{{ n.note }}{% endif %}</title></line>
+  <line class="if-edge if-edge-{{ n.relation }}" x1="{{ n.sx | round(1) }}" y1="{{ n.sy | round(1) }}" x2="{{ n.ax | round(1) }}" y2="{{ n.ay | round(1) }}" marker-end="url(#if-arrow)"><title>{{ page.influence.center.name }} {{ ("influenceRel." ~ n.relation) | t }} {{ n.name }}{% if n.note %}——{{ n.note }}{% endif %}</title></line>
   {% endfor %}
   {# 节点：左/右弧（站内 <a> 链接，站外幽灵纯文本） #}
   {% for n in page.influence.left %}
